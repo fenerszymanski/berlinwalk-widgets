@@ -1,10 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="planner">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Berlin Unity Day Plan Board</title>
-<link rel="stylesheet" href="../css/brand.css">
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -41,7 +43,7 @@
   }
   .udb-pill.works { background: #1B5E20; color: #FFFFFF; }
   .udb-pill.reroute { background: #FFE600; color: #123D18; }
-  .udb-pill.dead { background: #E63946; color: #FFFFFF; }
+  .udb-pill.dead { background: #b62436; color: #FFFFFF; }
   .udb-board {
     background: #FFFFFF; border: 1px solid #DDE5D8; border-radius: 12px;
     padding: 12px 12px 6px; margin-bottom: 10px;
@@ -49,32 +51,32 @@
   .udb-axis { position: relative; height: 18px; margin: 0 0 4px; }
   .udb-axis span {
     position: absolute; transform: translateX(-50%);
-    font-size: 10.5px; font-weight: 600; color: #888; top: 0;
+    font-size: 10.5px; font-weight: 600; color: #666666; top: 0;
   }
   .udb-axis-svg { display: block; width: 100%; height: 8px; }
   .udb-row { padding: 8px 0 10px; border-top: 1px solid #F0F2EC; }
   .udb-row-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 5px; }
   .udb-row-label { font-size: 13.5px; font-weight: 700; color: #212121; }
-  .udb-row-state { font-size: 11px; font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase; }
+  .udb-row-state { font-size: 12px; font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase; }
   .udb-row-state.works { color: #1B5E20; }
-  .udb-row-state.reroute { color: #8a7b00; }
-  .udb-row-state.dead { color: #E63946; }
+  .udb-row-state.reroute { color: #746700; }
+  .udb-row-state.dead { color: #bf2f3a; }
   .udb-bar { display: block; width: 100%; height: 16px; margin-bottom: 6px; }
-  .udb-row-note { font-size: 12.5px; line-height: 1.5; color: #555; }
+  .udb-row-note { font-size: 13px; line-height: 1.5; color: #555; }
   .udb-row-note a { color: #1B5E20; font-weight: 600; }
   .udb-empty { font-size: 13px; color: #666; padding: 14px 4px; }
-  .udb-foot { font-size: 11.5px; line-height: 1.5; color: #888; margin-top: 4px; }
+  .udb-foot { font-size: 13px; line-height: 1.5; color: #666666; margin-top: 4px; }
   @media (max-width: 420px) {
     body { padding: 12px 8px 6px; }
     .udb-head h2 { font-size: 18px; }
-    .udb-chip { font-size: 12px; padding: 6px 10px; }
+    .udb-chip { font-size: 13px; padding: 6px 10px; }
   }
 </style>
 </head>
 <body>
 <div class="udb-wrap">
   <div class="udb-head">
-    <h2>Will your plans survive 3 October?</h2>
+    <h2 data-bw-repeat data-bw-heading>Will your plans survive 3 October?</h2>
     <p>German Unity Day puts Berlin on Sunday rules. Tap everything your day was supposed to include, and the board shows when each plan actually works on the holiday, what replaces it, and what is simply gone until Monday.</p>
   </div>
   <div class="udb-picker-label">Tap your plans for the day</div>
@@ -106,7 +108,7 @@
     var svg = '<svg class="udb-bar" viewBox="0 0 200 16" preserveAspectRatio="none" role="img" aria-label="' + item.label + ' on 3 October">';
     svg += '<rect x="0" y="6.5" width="200" height="3" rx="1.5" fill="#EEF1EA"></rect>';
     if (item.state === 'dead') {
-      svg += '<line x1="4" y1="8" x2="196" y2="8" stroke="#E63946" stroke-width="2.5" stroke-dasharray="7 5"></line>';
+      svg += '<line x1="4" y1="8" x2="196" y2="8" stroke="#b62436" stroke-width="2.5" stroke-dasharray="7 5"></line>';
     } else {
       var fill = item.state === 'works' ? '#1B5E20' : '#FFE600';
       var stroke = item.state === 'works' ? 'none' : '#8a7b00';

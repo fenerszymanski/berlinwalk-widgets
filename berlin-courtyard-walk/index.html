@@ -1,15 +1,14 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="map">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>The Höfe Walk: Map the Hidden Courtyards Around Hackescher Markt</title>
 <meta name="description" content="A short self-guided walk through the connected courtyards around Hackescher Markt. Tap each stop on the map to see what it is, what to do there, the walk from the last one, and your running time and distance." />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231B5E20'/%3E%3Crect x='14' y='14' width='16' height='36' rx='2' fill='%23C8873F'/%3E%3Crect x='34' y='22' width='16' height='28' rx='2' fill='%23E0A25A'/%3E%3Crect x='30' y='30' width='6' height='6' fill='%23FFE600'/%3E%3C/svg%3E" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="../css/brand.css" />
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   :root {
     --green: #1B5E20;
@@ -45,7 +44,7 @@
     overflow: hidden;
   }
   .cw-kicker {
-    display: inline-block; font-size: 10.5px; font-weight: 700; letter-spacing: 0.14em;
+    display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 0.14em;
     color: var(--green-dark); background: var(--yellow); border-radius: 999px;
     padding: 4px 11px; margin-bottom: 11px; text-transform: uppercase;
   }
@@ -68,9 +67,9 @@
     background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
     padding: 9px 11px;
   }
-  .cw-stat .k { font-size: 9.5px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
+  .cw-stat .k { font-size: 12px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
   .cw-stat .v { font-size: 17px; font-weight: 800; color: var(--green); margin-top: 2px; line-height: 1.1; }
-  .cw-stat .v small { font-size: 11px; font-weight: 700; color: var(--muted); }
+  .cw-stat .v small { font-size: 12px; font-weight: 700; color: var(--muted); }
 
   /* Map */
   .cw-mapwrap {
@@ -80,7 +79,7 @@
   .cw-map { display: block; width: 100%; height: auto; touch-action: manipulation; }
   .cw-legend {
     display: flex; flex-wrap: wrap; gap: 6px 14px; padding: 9px 12px;
-    font-size: 10.5px; color: var(--muted); border-top: 1px solid var(--line);
+    font-size: 12px; color: var(--muted); border-top: 1px solid var(--line);
     background: #fff;
   }
   .cw-legend span { display: inline-flex; align-items: center; gap: 5px; }
@@ -105,22 +104,22 @@
   }
   .cw-badge {
     display: inline-flex; align-items: center; gap: 6px;
-    font-size: 10px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase;
+    font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase;
     color: #fff; border-radius: 999px; padding: 3px 10px; margin-bottom: 8px;
   }
   .cw-card-top h2 { font-size: 17px; font-weight: 800; color: var(--ink); line-height: 1.22; }
-  .cw-card-top .addr { font-size: 11.5px; color: var(--muted); margin-top: 4px; font-weight: 600; }
+  .cw-card-top .addr { font-size: 12px; color: var(--muted); margin-top: 4px; font-weight: 600; }
   .cw-card-body { padding: 13px 15px 15px; }
   .cw-card-body p { font-size: 13px; line-height: 1.6; }
   .cw-card-body p + p { margin-top: 9px; }
   .cw-note {
-    margin-top: 11px; font-size: 12px; line-height: 1.5;
+    margin-top: 11px; font-size: 13px; line-height: 1.5;
     background: var(--yellow); color: #4a3d00; font-weight: 600;
     border-radius: 10px; padding: 9px 11px;
   }
   .cw-leg {
     display: flex; align-items: center; gap: 8px; margin-top: 12px;
-    font-size: 11.5px; font-weight: 700; color: var(--green);
+    font-size: 12px; font-weight: 700; color: var(--green);
   }
   .cw-leg .arrow { color: var(--brick); }
   .cw-maplink {
@@ -144,12 +143,12 @@
   .cw-btn:disabled { opacity: .38; cursor: default; }
   .cw-reset {
     display: block; margin: 12px auto 0; background: none; border: none;
-    color: var(--muted); font-family: inherit; font-size: 11.5px; font-weight: 700;
+    color: var(--muted); font-family: inherit; font-size: 12px; font-weight: 700;
     cursor: pointer; text-decoration: underline; text-underline-offset: 2px;
     min-height: 44px; padding: 8px 12px;
   }
 
-  .cw-foot { font-size: 11px; color: var(--muted); margin-top: 14px; line-height: 1.5; text-align: center; }
+  .cw-foot { font-size: 12px; color: var(--muted); margin-top: 14px; line-height: 1.5; text-align: center; }
 
   /* SVG node styling */
   .node { cursor: pointer; }
@@ -160,10 +159,10 @@
   .node .halo { fill: var(--green); opacity: 0; transition: opacity .15s; }
   .node.cur .halo { opacity: .16; }
   .street { stroke: #D8DECF; stroke-width: 9; stroke-linecap: round; fill: none; }
-  .street-lbl { font-size: 9.5px; font-weight: 700; fill: #9AA48B; letter-spacing: .02em; }
+  .street-lbl { font-size: 12px; font-weight: 700; fill: #9AA48B; letter-spacing: .02em; }
   .route { fill: none; stroke: var(--brick); stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 3 6; }
   .viaduct { stroke: #B9C0AC; stroke-width: 13; fill: none; }
-  .viaduct-lbl { font-size: 9px; font-weight: 700; fill: #8A937A; }
+  .viaduct-lbl { font-size: 12px; font-weight: 700; fill: #8A937A; }
 
   @media (max-width: 430px) {
     body { padding: 10px 9px 22px; }
@@ -172,7 +171,7 @@
     .cw-body { padding: 13px 12px 17px; }
     .cw-stat .v { font-size: 15px; }
     .cw-nav { flex-direction: row; }
-    .cw-btn { padding: 11px 8px; font-size: 12.5px; }
+    .cw-btn { padding: 11px 8px; font-size: 13px; }
   }
 </style>
 </head>
@@ -180,7 +179,7 @@
 <div class="cw">
   <div class="cw-head">
     <span class="cw-kicker">Self-guided · Hackescher Markt</span>
-    <h1>The Höfe Walk: Berlin's hidden courtyards, in order</h1>
+    <h1 data-bw-heading>The Höfe Walk: Berlin's hidden courtyards, in order</h1>
     <p>Five connected courtyards sit within a ten-minute walk of where my tour ends. Tap a stop on the map to see what it is, what to do there, and how far it is from the last one. Your walking time and distance add up as you go.</p>
   </div>
 
@@ -192,7 +191,7 @@
     </div>
 
     <div class="cw-mapwrap">
-      <svg class="cw-map" id="map" viewBox="0 0 640 460" role="img" aria-label="Map of the courtyard walk around Hackescher Markt">
+      <svg class="cw-map" id="map" viewBox="0 0 640 460" role="group" aria-label="Map of the courtyard walk around Hackescher Markt">
         <!-- streets -->
         <path class="street" d="M120 70 L470 120" />
         <path class="street" d="M470 120 L560 300" />

@@ -1,10 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="planner">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Berlin Leave Year Planner</title>
-<link rel="stylesheet" href="../css/brand.css">
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   :root {
     --green: #1B5E20;
@@ -27,16 +29,16 @@
   .ly-head p { margin: 0; font-size: .78rem; color: var(--muted); line-height: 1.5; }
 
   .ly-bar { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; margin: 12px 0 0; padding: 11px 12px; background: #fff; border: 1px solid var(--line); border-radius: 10px; }
-  .ly-bar label { font-size: .66rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--deep); display: block; margin-bottom: 5px; }
+  .ly-bar label { font-size: .75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--deep); display: block; margin-bottom: 5px; }
   .ly-bar input { font-family: inherit; font-size: 1rem; font-weight: 700; color: var(--deep); width: 84px; padding: 6px 8px; border: 1px solid var(--green); border-radius: 8px; background: #fff; }
   .ly-bar input:focus-visible { outline: 3px solid var(--yellow); outline-offset: 1px; }
-  .ly-bar .hint { font-size: .68rem; color: var(--muted); line-height: 1.45; flex: 1 1 220px; min-width: 180px; }
+  .ly-bar .hint { font-size: .75rem; color: var(--muted); line-height: 1.45; flex: 1 1 220px; min-width: 180px; }
 
   .ly-cal { margin-top: 12px; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 10px 8px 6px; }
   .ly-cal svg { display: block; width: 100%; height: auto; }
   .ly-cal text { font-family: 'Montserrat', sans-serif; }
 
-  .ly-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 9px 4px 2px; font-size: .67rem; color: var(--muted); }
+  .ly-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 9px 4px 2px; font-size: .75rem; color: var(--muted); }
   .ly-legend span { display: inline-flex; align-items: center; gap: 5px; }
   .ly-key { width: 15px; height: 10px; border-radius: 2px; display: inline-block; border: 1px solid rgba(0,0,0,.12); }
 
@@ -44,12 +46,12 @@
   .ly-total .grid { display: flex; flex-wrap: wrap; gap: 14px 26px; }
   .ly-total .cell { min-width: 92px; }
   .ly-total .n { font-size: 1.5rem; font-weight: 700; line-height: 1.05; display: block; }
-  .ly-total .k { font-size: .62rem; letter-spacing: .07em; text-transform: uppercase; color: rgba(255,255,255,.66); display: block; margin-top: 2px; }
+  .ly-total .k { font-size: .75rem; letter-spacing: .07em; text-transform: uppercase; color: rgba(255,255,255,.66); display: block; margin-top: 2px; }
   .ly-total .say { font-size: .78rem; line-height: 1.55; color: rgba(255,255,255,.92); margin: 10px 0 0; }
   .ly-total .say.over { color: var(--yellow); font-weight: 600; }
 
   .ly-pick { margin-top: 12px; }
-  .ly-pick h3 { font-size: .66rem; letter-spacing: .07em; text-transform: uppercase; color: var(--deep); margin: 0 0 8px; }
+  .ly-pick h3 { font-size: .75rem; letter-spacing: .07em; text-transform: uppercase; color: var(--deep); margin: 0 0 8px; }
   .ly-blocks { display: grid; grid-template-columns: repeat(auto-fit, minmax(214px, 1fr)); gap: 7px; }
   .ly-blocks button {
     font-family: inherit; text-align: left; cursor: pointer; padding: 9px 11px;
@@ -57,23 +59,23 @@
     display: block; width: 100%;
   }
   .ly-blocks button .nm { font-size: .8rem; font-weight: 700; line-height: 1.3; display: block; }
-  .ly-blocks button .dt { font-size: .68rem; font-weight: 500; color: var(--muted); display: block; margin-top: 2px; }
-  .ly-blocks button .mt { font-size: .7rem; font-weight: 700; display: block; margin-top: 5px; }
+  .ly-blocks button .dt { font-size: .75rem; font-weight: 500; color: var(--muted); display: block; margin-top: 2px; }
+  .ly-blocks button .mt { font-size: .75rem; font-weight: 700; display: block; margin-top: 5px; }
   .ly-blocks button[aria-pressed="true"] { background: var(--deep); color: #fff; border-color: var(--deep); }
   .ly-blocks button[aria-pressed="true"] .dt { color: rgba(255,255,255,.72); }
   .ly-blocks button[aria-pressed="true"] .mt { color: var(--yellow); }
   .ly-blocks button:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
 
   .ly-notes { margin-top: 12px; }
-  .ly-notes h3 { font-size: .66rem; letter-spacing: .07em; text-transform: uppercase; color: var(--deep); margin: 0 0 7px; }
+  .ly-notes h3 { font-size: .75rem; letter-spacing: .07em; text-transform: uppercase; color: var(--deep); margin: 0 0 7px; }
   .ly-notes ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
-  .ly-notes li { padding: 9px 11px; border-radius: 9px; background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--green); font-size: .74rem; line-height: 1.55; color: var(--ink); }
+  .ly-notes li { padding: 9px 11px; border-radius: 9px; background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--green); font-size: .75rem; line-height: 1.55; color: var(--ink); }
   .ly-notes li.warn { border-left-color: var(--school); }
   .ly-notes li b { color: var(--deep); }
   .ly-notes li.empty { border-left-color: var(--line); color: var(--muted); }
 
-  .ly-foot { margin: 11px 2px 0; font-size: .66rem; color: var(--muted); line-height: 1.55; }
-  .ly-hint-scroll { display: none; margin: 6px 4px 0; font-size: .66rem; color: var(--muted); }
+  .ly-foot { margin: 11px 2px 0; font-size: .75rem; color: var(--muted); line-height: 1.55; }
+  .ly-hint-scroll { display: none; margin: 6px 4px 0; font-size: .75rem; color: var(--muted); }
 
   @media (max-width: 560px) {
     /* At phone width a day cell is about nine pixels across. The numbers stop
@@ -100,7 +102,7 @@
 <body>
 <div class="ly">
   <div class="ly-head">
-    <h2>Berlin Leave Year Planner: 2027</h2>
+    <h2 data-bw-heading>Berlin Leave Year Planner: 2027</h2>
     <p>The whole Berlin working year, with the ten public holidays, the school holidays and the weekends already drawn. Set the leave days you actually have, then add the breaks you want and watch the year fill up.</p>
   </div>
 
@@ -112,7 +114,7 @@
     <p class="hint" id="ly-hint">German law sets a floor of 20 days on a five-day week. Most Berlin contracts run 25 to 30.</p>
   </div>
 
-  <div class="ly-cal">
+  <div class="ly-cal" tabindex="0" role="region" aria-label="Annual leave calendar">
     <svg id="ly-svg" viewBox="0 0 712 296" role="img" aria-labelledby="ly-svg-title">
       <title id="ly-svg-title">A calendar of 2027 showing weekends, Berlin public holidays, Berlin school holidays and the leave days of the breaks you have chosen.</title>
     </svg>

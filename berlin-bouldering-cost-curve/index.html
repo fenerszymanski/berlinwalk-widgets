@@ -1,10 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="calculator">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Berlin Bouldering Cost Curve</title>
-<link rel="stylesheet" href="../css/brand.css">
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   :root {
     --green: #1B5E20;
@@ -26,7 +28,7 @@
 
   .cc-q { margin-top: 12px; display: grid; gap: 8px; }
   .cc-q-row { display: grid; grid-template-columns: 112px 1fr; align-items: center; gap: 8px; }
-  .cc-q-row > span { font-size: .62rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--deep); }
+  .cc-q-row > span { font-size: .75rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--deep); }
   .cc-opts { display: flex; flex-wrap: wrap; gap: 5px; }
   .cc-opts button {
     font-family: inherit; font-size: .78rem; font-weight: 700; cursor: pointer; color: var(--deep);
@@ -37,7 +39,7 @@
 
   .cc-plot { margin-top: 12px; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 10px 8px 6px; }
   .cc-plot canvas { display: block; width: 100%; height: 300px; }
-  .cc-legend { display: flex; flex-wrap: wrap; gap: 4px 12px; padding: 6px 4px 2px; font-size: .66rem; color: var(--muted); }
+  .cc-legend { display: flex; flex-wrap: wrap; gap: 4px 12px; padding: 6px 4px 2px; font-size: .75rem; color: var(--muted); }
   .cc-legend i { display: inline-block; width: 16px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 5px; }
   .cc-legend i.dash { background: repeating-linear-gradient(90deg, var(--red) 0 4px, transparent 4px 7px); height: 2px; }
 
@@ -49,11 +51,11 @@
   .cc-rank li.top { border-color: var(--green); box-shadow: inset 4px 0 0 var(--green); }
   .cc-n { font-weight: 800; font-size: .95rem; color: var(--green); }
   .cc-name { margin: 0; font-size: .86rem; font-weight: 800; color: var(--deep); }
-  .cc-name small { font-weight: 600; color: var(--muted); font-size: .7rem; }
-  .cc-how { margin: 3px 0 0; font-size: .74rem; line-height: 1.45; color: var(--ink); }
+  .cc-name small { font-weight: 600; color: var(--muted); font-size: .75rem; }
+  .cc-how { margin: 3px 0 0; font-size: .75rem; line-height: 1.45; color: var(--ink); }
   .cc-eur { text-align: right; font-weight: 800; font-size: .95rem; color: var(--deep); white-space: nowrap; }
-  .cc-eur small { display: block; font-weight: 600; font-size: .66rem; color: var(--muted); }
-  .cc-foot { margin: 12px 0 0; font-size: .68rem; line-height: 1.5; color: var(--muted); }
+  .cc-eur small { display: block; font-weight: 600; font-size: .75rem; color: var(--muted); }
+  .cc-foot { margin: 12px 0 0; font-size: .75rem; line-height: 1.5; color: var(--muted); }
   @media (max-width: 480px) {
     .cc-q-row { grid-template-columns: 1fr; gap: 4px; }
     .cc-plot canvas { height: 240px; }
@@ -64,7 +66,7 @@
 <body>
 <div class="cc">
   <div class="cc-head">
-    <h2>What bouldering in Berlin really costs you per month</h2>
+    <h2 data-bw-heading>What bouldering in Berlin really costs you per month</h2>
     <p>Pick how often you actually go. The chart draws each hall's cheapest way in at every visit count, and the list ranks the halls for yours.</p>
   </div>
 

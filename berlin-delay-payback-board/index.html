@@ -1,15 +1,14 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="calculator">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Berlin Delay Payback Board</title>
 <meta name="description" content="A late train out of Berlin pays 25 percent at 60 minutes and 50 percent at 120, but DB does not pay rail compensation under 4 euros. Check each single ticket separately or add delays from the same travel card period." />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231B5E20'/%3E%3Ccircle cx='32' cy='32' r='16' fill='%23FFE600'/%3E%3Cpath d='M32 22v11l7 5' stroke='%23123D18' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="../css/brand.css" />
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   :root{
     --green:#1B5E20; --green-dark:#123D18; --green-mid:#2E7D32;
@@ -21,10 +20,10 @@
   html,body{margin:0;padding:0}
   body{font-family:'Montserrat',system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink);background:transparent;line-height:1.5}
   .wrap{max-width:760px;margin:0 auto;padding:4px 14px 20px}
-  .kicker{font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--green-mid);margin:0 0 6px}
+  .kicker{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--green-mid);margin:0 0 6px}
   h1{font-size:22px;font-weight:800;line-height:1.16;margin:0 0 8px;color:var(--green-dark)}
   .lede{font-size:14.5px;color:var(--muted);margin:0 0 16px}
-  .lbl{font-size:11px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--green-mid);margin:0 0 7px;display:block}
+  .lbl{font-size:12px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--green-mid);margin:0 0 7px;display:block}
 
   .deck{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 13px 14px;margin:0 0 12px}
   .modes{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 14px}
@@ -34,7 +33,7 @@
   .md:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
   .md[aria-pressed="true"]{border-color:var(--green);background:var(--green);color:#fff}
   .md b{display:block;font-size:12.5px;font-weight:800}
-  .md span{display:block;font-size:10.5px;font-weight:600;opacity:.78;margin-top:1px}
+  .md span{display:block;font-size:12px;font-weight:600;opacity:.78;margin-top:1px}
 
   .slide{margin:0 0 12px}
   .slide:last-child{margin-bottom:0}
@@ -70,7 +69,7 @@
   .verdict h2{font-size:16.5px;font-weight:800;color:var(--green-dark);margin:0 0 3px}
   .vsub{font-size:13px;color:var(--green-mid);font-weight:700;margin:0 0 10px}
   .facts{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 11px}
-  .fact{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:5px 9px;font-size:11.5px;color:var(--muted)}
+  .fact{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:5px 9px;font-size:12px;color:var(--muted)}
   .fact b{color:var(--green-dark);font-family:'IBM Plex Mono',ui-monospace,monospace;font-weight:700}
   .verdict p{font-size:13.5px;margin:0 0 9px;color:var(--ink)}
   .verdict p:last-child{margin-bottom:0}
@@ -82,14 +81,14 @@
   .case.paid{border-color:var(--green);background:#F1F6EC}
   .cmain{flex:1 1 auto;min-width:0}
   .cname{display:block;font-size:12.5px;font-weight:800;color:var(--green-dark);overflow-wrap:anywhere}
-  .cmeta{display:block;font-size:11px;color:var(--muted);margin-top:1px}
+  .cmeta{display:block;font-size:12px;color:var(--muted);margin-top:1px}
   .camt{flex:0 0 auto;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:14.5px;font-weight:700;color:var(--green-dark)}
   .drop{appearance:none;flex:0 0 auto;border:2px solid var(--line);background:#fff;border-radius:9px;width:44px;height:44px;
         font-family:inherit;font-size:15px;font-weight:800;line-height:1;color:var(--muted);cursor:pointer}
   .drop:hover{border-color:#E63946;color:#E63946}
   .drop:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
   .empty{font-size:12.5px;color:var(--muted);padding:12px;border:2px dashed var(--line);border-radius:12px;margin:0 0 12px}
-  .src{font-size:10.5px;color:#5c655c;margin:0}
+  .src{font-size:12px;color:#5c655c;margin:0}
   .src a{color:var(--green)}
   @media(max-width:420px){ h1{font-size:19.5px} .read{font-size:21px} .case{padding:6px 8px;gap:8px} }
 </style>
@@ -97,7 +96,7 @@
 <body>
 <div class="wrap">
   <p class="kicker">Berlin Tools</p>
-  <h1>Berlin Delay Payback Board</h1>
+  <h1 data-bw-heading>Berlin Delay Payback Board</h1>
   <p class="lede">A late train out of Berlin pays 25 percent at 60 minutes and 50 percent at 120. The four euro minimum applies to rail compensation, not to the BVG guarantee. Set the delay and add each journey. The €4 minimum applies separately to each single ticket or travel card period.</p>
 
   <div class="loadstate" id="loadstate" role="status" aria-live="polite">

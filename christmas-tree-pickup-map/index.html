@@ -1,23 +1,25 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="map">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Christmas Tree Pickup Map</title>
 <meta name="description" content="Tap your Berlin neighbourhood on the map to see the two January days BSR collects Christmas trees there, then slide to the day your tree comes down and see which pickup to aim for.">
-<link rel="stylesheet" href="../css/brand.css">
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { overflow-x: hidden; }
   body { font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #fff; color: #1f2a2e; padding: 12px; }
   .tp { border-radius: 16px; border: 1px solid #d3d9cf; background: #f4f5ef; overflow: hidden; }
   .tp-head { padding: 18px 18px 6px; }
-  .tp-kick { display: inline-block; font-size: 10.5px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #1f2a2e; background: #FFE600; padding: 3px 8px; border-radius: 4px; }
+  .tp-kick { display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #1f2a2e; background: #FFE600; padding: 3px 8px; border-radius: 4px; }
   .tp-head h1 { font-family: 'Merriweather', Georgia, serif; font-size: 21px; line-height: 1.3; margin-top: 9px; color: #1B5E20; }
   .tp-head p { font-size: 13px; line-height: 1.6; color: #3c4a50; margin-top: 7px; max-width: 760px; }
   .tp-main { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 12px; padding: 12px; align-items: start; }
   .box { background: #fff; border: 1px solid #dde3da; border-radius: 14px; padding: 12px; min-width: 0; }
-  .box h2 { font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #1B5E20; margin-bottom: 8px; }
+  .box h2 { font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #1B5E20; margin-bottom: 8px; }
   .find { display: flex; gap: 8px; margin-bottom: 8px; }
   .find input { flex: 1; min-width: 0; font: inherit; font-size: 14px; padding: 9px 11px; border: 1.5px solid #b9c4b5; border-radius: 10px; color: #1f2a2e; background: #fff; }
   .find input:focus { outline: none; border-color: #1B5E20; box-shadow: 0 0 0 3px rgba(27,94,32,.15); }
@@ -28,7 +30,7 @@
   svg.map.dim path.ot.other { opacity: .35; }
   svg.map text { font-size: 13px; font-weight: 800; fill: #1f2a2e; paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; pointer-events: none; }
   .legend { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 10px; }
-  .legend button { display: flex; align-items: center; gap: 6px; font: inherit; font-size: 11.5px; font-weight: 700; color: #1f2a2e; background: #f4f5ef; border: 1px solid #dde3da; border-radius: 8px; padding: 6px 7px; cursor: pointer; text-align: left; line-height: 1.25; }
+  .legend button { display: flex; align-items: center; gap: 6px; font: inherit; font-size: 13px; font-weight: 700; color: #1f2a2e; background: #f4f5ef; border: 1px solid #dde3da; border-radius: 8px; padding: 6px 7px; cursor: pointer; text-align: left; line-height: 1.25; }
   .legend button[aria-pressed="true"] { border-color: #1f2a2e; background: #fff; }
   .legend i { flex: none; width: 13px; height: 13px; border-radius: 3px; border: 1px solid rgba(0,0,0,.18); }
   .res { border-radius: 12px; background: #1B5E20; color: #fff; padding: 13px 14px; }
@@ -39,7 +41,7 @@
   .cal { margin-top: 12px; }
   svg.jan { width: 100%; height: auto; display: block; touch-action: none; }
   .slide { margin-top: 12px; }
-  .slide label { display: block; font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #1B5E20; }
+  .slide label { display: block; font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #1B5E20; }
   .slide label span { font-size: 15px; letter-spacing: 0; text-transform: none; color: #1f2a2e; margin-left: 4px; }
   .slide input[type=range] { width: 100%; margin-top: 8px; accent-color: #1B5E20; height: 28px; cursor: pointer; }
   .scale { display: flex; justify-content: space-between; font-size: 10.5px; color: #5d6a6e; font-weight: 700; }
@@ -50,7 +52,7 @@
   ul.check li:first-child { border-top: 0; }
   ul.check li::before { content: ''; position: absolute; left: 2px; top: 10px; width: 12px; height: 12px; border-radius: 50%; background: #FFE600; border: 2px solid #1B5E20; }
   ul.check b { color: #1f2a2e; }
-  .foot { padding: 4px 18px 16px; font-size: 11.5px; line-height: 1.5; color: #4b585c; }
+  .foot { padding: 4px 18px 16px; font-size: 13px; line-height: 1.5; color: #4b585c; }
   @media (max-width: 760px) {
     .tp-main { grid-template-columns: 1fr; }
     .tp-head h1 { font-size: 19px; }
@@ -62,7 +64,7 @@
 <div class="tp" id="tp">
   <div class="tp-head">
     <span class="tp-kick">BSR pickup · January 2027</span>
-    <h1>Christmas Tree Pickup Map</h1>
+    <h1 data-bw-heading>Christmas Tree Pickup Map</h1>
     <p>BSR picks up Christmas trees in Berlin between 9 and 23 January 2027, on two days per neighbourhood. Tap your Ortsteil on the map or type its name to see your two days, then slide to the day your tree comes down. I tell you which pickup to aim for and when it has to be at the kerb.</p>
   </div>
   <div class="tp-main">

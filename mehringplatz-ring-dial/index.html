@@ -1,23 +1,25 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="map">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mehringplatz Ring Dial</title>
 <meta name="description" content="Stand at the Peace Column on Mehringplatz in Berlin and turn round on a real map: see how far the view runs in each direction, where the passages are and what lies beyond the ring.">
-<link rel="stylesheet" href="../css/brand.css">
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { overflow-x: hidden; }
   body { font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #FFFFFF; color: #20241d; padding: 12px; }
   .wg { border-radius: 16px; overflow: hidden; border: 1px solid #d8dfd0; background: #f4f6ef; }
   .wg-head { padding: 18px 18px 6px; }
-  .wg-kick { display: inline-block; font-size: 10.5px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #20241d; background: #FFE600; padding: 3px 8px; border-radius: 4px; }
+  .wg-kick { display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #20241d; background: #FFE600; padding: 3px 8px; border-radius: 4px; }
   .wg-head h1 { font-family: 'Merriweather', Georgia, serif; font-size: 21px; line-height: 1.3; margin-top: 9px; color: #1B5E20; }
   .wg-head p { font-size: 13px; line-height: 1.6; color: #43493f; margin-top: 7px; max-width: 760px; }
   .grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 12px; padding: 12px; align-items: start; }
   .panel { background: #fff; border: 1px solid #dfe5d8; border-radius: 14px; padding: 12px; min-width: 0; }
-  .panel h2 { font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #1B5E20; margin-bottom: 8px; }
+  .panel h2 { font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #1B5E20; margin-bottom: 8px; }
   svg { display: block; width: 100%; height: auto; border-radius: 10px; background: #FBF8EC; touch-action: none; cursor: grab; }
   svg text { paint-order: stroke; stroke: #FBF8EC; stroke-width: 4px; stroke-linejoin: round; font-family: Montserrat, sans-serif; }
   .dial { margin-top: 10px; }
@@ -25,18 +27,18 @@
   .turn button { font-family: inherit; font-size: 14px; font-weight: 800; color: #20241d; background: #FFE600; border: 2px solid #20241d; border-radius: 10px; min-height: 44px; padding: 0 12px; cursor: pointer; }
   .turn button:focus-visible, svg:focus-visible { outline: 3px solid #1B5E20; outline-offset: 3px; }
   .facing { text-align: center; }
-  .facing span { display: block; font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #43493f; }
+  .facing span { display: block; font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #43493f; }
   .facing output { font-family: 'Merriweather', Georgia, serif; font-size: 24px; color: #1B5E20; }
   .jump { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-  .jump button { font-family: inherit; font-size: 12px; font-weight: 800; color: #20241d; background: #fff; border: 2px solid #123D18; border-radius: 9px; min-height: 36px; padding: 0 10px; cursor: pointer; }
+  .jump button { font-family: inherit; font-size: 13px; font-weight: 800; color: #20241d; background: #fff; border: 2px solid #123D18; border-radius: 9px; min-height: 36px; padding: 0 10px; cursor: pointer; }
   .jump button:focus-visible { outline: 3px solid #1B5E20; outline-offset: 2px; }
   .jump button.on { background: #FFE600; box-shadow: inset 0 0 0 2px #20241d; }
-  .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 11.5px; color: #20241d; margin-top: 8px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: #20241d; margin-top: 8px; }
   .legend i { display: inline-block; width: 16px; height: 10px; border-radius: 2px; vertical-align: middle; margin-right: 5px; }
   .meters { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
   .m { background: #f4f6ef; border-radius: 10px; padding: 8px 10px; }
   .m b { display: block; font-family: 'Merriweather', Georgia, serif; font-size: 22px; color: #123D18; line-height: 1.2; }
-  .m span { font-size: 11px; color: #43493f; line-height: 1.35; display: block; }
+  .m span { font-size: 12px; color: #43493f; line-height: 1.35; display: block; }
   .verdict { font-size: 13px; line-height: 1.6; padding: 8px 10px; border-left: 4px solid #1B5E20; background: #f4f6ef; border-radius: 0 8px 8px 0; margin-bottom: 10px; }
   .verdict.open { background: #FFF9C4; border-left-color: #20241d; }
   .verdict b { color: #123D18; }
@@ -47,7 +49,7 @@
   .sector li b { color: #123D18; }
   .bar { height: 10px; border-radius: 5px; background: #e6ebdf; overflow: hidden; margin-top: 6px; }
   .bar i { display: block; height: 100%; background: #1B5E20; width: 0; transition: width .15s; }
-  .foot { font-size: 11.5px; color: #43493f; padding: 0 18px 14px; line-height: 1.5; }
+  .foot { font-size: 13px; color: #43493f; padding: 0 18px 14px; line-height: 1.5; }
   @media (max-width: 760px) {
     .grid { grid-template-columns: minmax(0, 1fr); padding: 8px; }
     .wg-head h1 { font-size: 18px; }
@@ -59,7 +61,7 @@
 <div class="wg">
   <div class="wg-head">
     <span class="wg-kick">Mehringplatz · Kreuzberg</span>
-    <h1>Stand at the Peace Column and turn round</h1>
+    <h1 data-bw-heading>Stand at the Peace Column and turn round</h1>
     <p>The map is drawn from real building outlines. Turn the dial, or drag on the map, and see how far your view runs from the column, where the passages through the ring are and what lies beyond it that way.</p>
   </div>
   <div class="grid">

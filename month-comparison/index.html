@@ -1,10 +1,12 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bw-ui="guide">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Compare Berlin Months | Walk of Berlin</title>
-  <link rel="stylesheet" href="../css/brand.css">
+  <style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
   <script defer src="../js/brand.js"></script>
   <style>
     #bw-month-compare {
@@ -31,7 +33,7 @@
     }
     .mc-kicker {
       color: var(--bw-yellow);
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 800;
       letter-spacing: 2.5px;
       text-transform: uppercase;
@@ -45,7 +47,7 @@
     }
     .mc-sub {
       color: rgba(255,255,255,0.75);
-      font-size: 12px;
+      font-size: 13px;
       margin-top: 4px;
       font-weight: 500;
     }
@@ -58,7 +60,7 @@
     .mc-body thead th {
       background: var(--bw-cream);
       color: var(--bw-muted);
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 800;
       letter-spacing: 1.2px;
       text-transform: uppercase;
@@ -110,7 +112,7 @@
       font-size: 10px;
       font-weight: 600;
       color: var(--bw-green);
-      opacity: 0.7;
+      opacity: 1;
       letter-spacing: 0.4px;
       pointer-events: none;
     }
@@ -146,7 +148,7 @@
       }
       .mc-body tbody td::before {
         content: attr(data-label);
-        font-size: 10px;
+        font-size: 12px;
         font-weight: 800;
         letter-spacing: 0.8px;
         text-transform: uppercase;
@@ -157,7 +159,7 @@
       .mc-body tbody td[data-label="Month"] { padding-bottom: 8px; margin-bottom: 6px; border-bottom: 1px solid var(--bw-border); }
       .mc-body tbody td[data-label="Month"]::before { display: none; }
       .mc-body tbody td[data-label="Key Strengths"] { flex-direction: column; align-items: flex-start; gap: 4px; }
-      .mc-watermark { right: 10px; bottom: -14px; font-size: 9px; }
+      .mc-watermark { right: 10px; bottom: -14px; font-size: 12px; }
     }
 
     /* Interactive tool-page comparison mode (scoped to .mc-tool so blog embeds stay unchanged) */
@@ -197,7 +199,7 @@
       display: flex;
       align-items: center;
       gap: 6px;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 800;
       letter-spacing: 0.9px;
       text-transform: uppercase;
@@ -269,7 +271,7 @@
       margin-top: 10px;
     }
     .mc-tool .mct-presets-label {
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 800;
       letter-spacing: 0.8px;
       text-transform: uppercase;
@@ -283,7 +285,7 @@
       border-radius: 999px;
       padding: 5px 10px;
       font-family: Montserrat, Arial, sans-serif;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 700;
       cursor: pointer;
       line-height: 1.2;
@@ -326,7 +328,7 @@
       color: var(--bw-text);
     }
     .mc-tool .mct-metric-hint {
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 500;
       color: var(--bw-muted);
       margin-left: 5px;
@@ -376,7 +378,7 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 700;
       color: var(--bw-muted);
       text-transform: uppercase;
@@ -417,7 +419,7 @@
       z-index: 2;
     }
     .mc-tool .mct-subval {
-      font-size: 11px;
+      font-size: 12px;
       color: var(--bw-muted);
       margin-top: 4px;
       line-height: 1.3;
@@ -440,7 +442,7 @@
       background: var(--mct-b-soft);
     }
     .mc-tool .mct-list-title {
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.7px;
@@ -472,7 +474,7 @@
       line-height: 1.4;
     }
     .mc-tool .mct-note {
-      font-size: 11px;
+      font-size: 12px;
       color: var(--bw-muted);
       margin-top: 6px;
       line-height: 1.35;
@@ -511,7 +513,7 @@
       margin-top: 12px;
       padding-top: 10px;
       border-top: 1px solid var(--bw-border);
-      font-size: 11px;
+      font-size: 12px;
       line-height: 1.45;
       color: var(--bw-muted);
     }
@@ -544,19 +546,19 @@
         gap: 4px;
       }
       .mc-tool .mct-presets-label {
-        font-size: 9.5px;
+        font-size: 12px;
         letter-spacing: 0.5px;
         margin-right: 1px;
       }
       .mc-tool .mct-preset {
         padding: 4px 7px;
-        font-size: 10.5px;
+        font-size: 12px;
       }
       .mc-tool .mct-list-col {
         padding: 7px 8px;
       }
       .mc-tool .mct-items li {
-        font-size: 11.5px;
+        font-size: 12px;
       }
     }
   </style>
@@ -570,7 +572,7 @@
 (function () {
   var root = document.getElementById('bw-month-compare');
   var params = new URLSearchParams(window.location.search);
-  var isToolCompare = params.get('surface') === 'tool-page' && !params.has('post');
+  var isToolCompare = (params.get('surface') === 'tool-page' || params.get('view') === 'interactive') && !params.has('post');
   var postKey = params.get('post') || 'visiting-berlin-in-june';
 
   function escapeHtml(s) {

@@ -1,11 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="planner">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Grüne Woche Hall Planner</title>
 <meta name="description" content="Build your own walk through the Grüne Woche halls on a real plan of the Berlin fairground, with the clock at every stop and the cheapest ticket for your group.">
-<link rel="stylesheet" href="../css/brand.css">
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { overflow-x: hidden; }
@@ -39,7 +41,7 @@
   .days { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin: 6px 0 12px; }
   .days label { position: relative; }
   .days input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; cursor: pointer; }
-  .days span { display: block; text-align: center; border: 1px solid #aebba4; border-radius: 6px; background: #fff; padding: 6px 0; min-height: 44px; font-size: 11px; line-height: 1.35; }
+  .days span { display: block; text-align: center; border: 1px solid #aebba4; border-radius: 6px; background: #fff; padding: 6px 0; min-height: 44px; font-size: 12px; line-height: 1.35; }
   .days span b { display: block; font-size: 15px; }
   .days input:checked + span { background: #123D18; border-color: #123D18; color: #fff; }
   .days input:focus-visible + span { outline: 3px solid #0b57d0; outline-offset: 1px; }
@@ -75,7 +77,7 @@
 <body>
 <div class="gw">
   <div class="top">
-    <h1>Build your walk through Grüne Woche, hall by hall</h1>
+    <h1 data-bw-heading>Build your walk through Grüne Woche, hall by hall</h1>
     <p>Tap a hall and it becomes your next stop. The clock runs with you, so you see when you reach each hall and whether the walk still fits before closing.</p>
   </div>
   <div class="main">

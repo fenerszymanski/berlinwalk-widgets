@@ -1,10 +1,12 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bw-ui="map">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Berlin Public Toilets Near You | Walk of Berlin</title>
-  <link rel="stylesheet" href="../css/brand.css">
+  <style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
   <script defer src="../js/brand.js"></script>
 </head>
 <body>
@@ -57,7 +59,7 @@
     #bw-toilet-map .bw-kicker {
       color: var(--bw-yellow);
       display: block;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 800;
       letter-spacing: 2.2px;
       line-height: 1.25;
@@ -290,7 +292,7 @@
 
     #bw-toilet-map .bw-panel-sub {
       color: var(--bw-muted);
-      font-size: 11.5px;
+      font-size: 13px;
       line-height: 1.45;
       margin: 4px 0 0;
     }
@@ -329,7 +331,7 @@
       color: var(--bw-muted);
       display: flex;
       flex-wrap: wrap;
-      font-size: 11px;
+      font-size: 12px;
       gap: 5px;
       line-height: 1.45;
       margin-top: 6px;
@@ -341,7 +343,7 @@
       border-radius: 999px;
       color: var(--bw-muted);
       display: inline-flex;
-      font-size: 10.5px;
+      font-size: 12px;
       font-weight: 700;
       line-height: 1;
       padding: 5px 7px;
@@ -372,7 +374,7 @@
       color: var(--bw-muted);
       display: flex;
       flex-wrap: wrap;
-      font-size: 11.5px;
+      font-size: 12px;
       gap: 8px;
       justify-content: space-between;
       line-height: 1.45;
@@ -418,7 +420,7 @@
     #bw-toilet-map .bw-popup-type {
       color: var(--bw-yellow);
       display: block;
-      font-size: 9px;
+      font-size: 12px;
       font-weight: 800;
       letter-spacing: 1.5px;
       line-height: 1.25;
@@ -453,7 +455,7 @@
 
     #bw-toilet-map .bw-popup-label {
       color: var(--bw-green);
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 800;
       letter-spacing: 0.5px;
       text-transform: uppercase;
@@ -484,7 +486,7 @@
       border-radius: 8px;
       color: var(--bw-green);
       display: inline-flex;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 800;
       line-height: 1;
       margin-top: 9px;
@@ -563,7 +565,12 @@
     #bw-toilet-map .leaflet-popup-content { max-width: calc(100vw - 50px); overflow-wrap: anywhere; }
     #bw-toilet-map .bw-retry { margin: 10px 0; padding: 10px 16px; border: 1px solid #123D18; border-radius: 8px; background: #FFE600; color: #123D18; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
     #bw-toilet-map .bw-retry[hidden] { display: none !important; }
-  </style>
+  .bw-nearest-list > li {list-style:none;padding-inline:0;margin:0}
+  .bw-nearest-list button.bw-nearest-item{display:block;width:100%;margin:0;border:0;border-bottom:1px solid #dce8c8;
+    color:inherit;background:#fff;cursor:pointer;text-align:left;font:inherit;min-height:44px}
+  .bw-nearest-list button.bw-nearest-item:is(:hover,:focus-visible){background:#f2f7ed}
+  .bw-nearest-list button.bw-nearest-item:focus-visible {outline-offset:-4px!important}
+</style>
 
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 
@@ -571,7 +578,7 @@
     <div class="bw-head">
       <div class="bw-title-group">
         <span class="bw-kicker">Berlin Public Toilet Finder</span>
-        <div class="bw-title">Find the nearest official toilet</div>
+        <div class="bw-title" data-bw-heading>Find the nearest official toilet</div>
       </div>
       <div class="bw-live" aria-live="polite"><span class="bw-live-dot" aria-hidden="true"></span><span id="bw-toilet-live">Loading live data</span></div>
     </div>
@@ -579,7 +586,7 @@
     <div class="bw-body">
       <div class="bw-controls">
         <div class="bw-search-wrap">
-          <input class="bw-search" id="bw-toilet-search" type="search" placeholder="Search by place, district, or type" autocomplete="off">
+          <input class="bw-search" id="bw-toilet-search" aria-label="Search toilets by place, district or type" type="search" placeholder="Search by place, district, or type" autocomplete="off">
         </div>
         <button class="bw-locate" id="bw-toilet-locate" type="button">
           <span class="bw-locate-icon" aria-hidden="true"></span>
@@ -925,29 +932,28 @@
 
         if (!topItems.length) {
           if (state.loaded && !state.all.length) {
-            listEl.innerHTML = '<p class="bw-empty">No toilet facilities are currently returned by Berlin Open Data.</p>';
+            listEl.innerHTML = '<li class="bw-empty">No toilet facilities are currently returned by Berlin Open Data.</li>';
           } else {
-            listEl.innerHTML = '<p class="bw-empty">No toilets match these filters. Try clearing the search or switching back to all toilets.</p>';
+            listEl.innerHTML = '<li class="bw-empty">No toilets match these filters. Try clearing the search or switching back to all toilets.</li>';
           }
           return;
         }
 
         topItems.forEach(function (toilet) {
-          var item = document.createElement('li');
+          var line = document.createElement('li');
+          var item = document.createElement('button');
+          item.type = 'button';
           item.className = 'bw-nearest-item' + (state.activeId === toilet.id ? ' active' : '');
-          item.tabIndex = 0;
-          item.setAttribute('role', 'button');
+          item.setAttribute('aria-pressed',String(state.activeId === toilet.id));
           item.innerHTML = listItemHtml(toilet);
           item.addEventListener('click', function () {
+            var restore = document.activeElement === item;
             selectToilet(toilet.id, true);
+            var active = listEl.querySelector('.bw-nearest-item.active');
+            if (restore && active) active.focus({preventScroll:true});
           });
-          item.addEventListener('keydown', function (event) {
-            if (event.key === 'Enter' || event.key === ' ') {
-              event.preventDefault();
-              selectToilet(toilet.id, true);
-            }
-          });
-          listEl.appendChild(item);
+          line.appendChild(item);
+          listEl.appendChild(line);
         });
       }
 
@@ -1173,7 +1179,7 @@
             loadingEl.textContent = 'Could not load the live toilet map. Please try again in a moment.';
             liveEl.textContent = 'Data unavailable';
             statusEl.textContent = 'Berlin Open Data did not respond.';
-            listEl.innerHTML = '<p class="bw-empty">Could not load toilet locations. Please check your connection and reload the page.</p>';
+            listEl.innerHTML = '<li class="bw-empty">Could not load toilet locations. Please check your connection and reload the page.</li>';
             retryButton.hidden = false;
           });
       }

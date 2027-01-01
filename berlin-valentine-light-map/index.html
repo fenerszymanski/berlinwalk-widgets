@@ -1,11 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="planner">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Berlin Valentine Light Map</title>
 <meta name="description" content="Slide through Sunday 14 February 2027 on a map of Berlin, watch the daylight go, and see which views, flower shops and shows fit together for two.">
-<link rel="stylesheet" href="../css/brand.css">
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { overflow-x: hidden; }
@@ -47,7 +49,7 @@
   .open h2 { font-size: 15px; }
   .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
   .chips button { min-height: 44px; text-align: left; border: 1px solid #C5E1A5; border-radius: 8px; background: none; color: #fff; font: 600 13px/1.35 Montserrat, sans-serif; padding: 6px 12px; cursor: pointer; }
-  .chips button small { display: block; font-weight: 500; font-size: 12px; color: #dbe8d4; }
+  .chips button small { display: block; font-weight: 500; font-size: 13px; color: #dbe8d4; }
   .chips button.in { background: #FFE600; border-color: #FFE600; color: #123D18; }
   .chips button.in small { color: #123D18; }
   .fine { font-size: 12px; line-height: 1.6; color: #dbe8d4; margin-top: 14px; }
@@ -64,7 +66,7 @@
 <body>
 <div class="vl">
   <div class="top">
-    <h1>Your Valentine's Sunday in Berlin, by the light</h1>
+    <h1 data-bw-heading>Your Valentine's Sunday in Berlin, by the light</h1>
     <p>Move the time and the map gets dark the way Berlin will on 14 February 2027. Tap a place to put it into your day at that hour. You see at once if the next one still fits.</p>
   </div>
   <div class="clock">

@@ -1,10 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="calculator">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Berlin Rent Increase Limits</title>
-<link rel="stylesheet" href="../css/brand.css">
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   :root {
     --green: #1B5E20;
@@ -25,40 +27,40 @@
   .rl-head p { margin: 0; font-size: .78rem; color: var(--muted); line-height: 1.55; }
 
   .rl-box { margin-top: 12px; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 11px 12px 13px; }
-  .rl-box h3 { font-size: .63rem; letter-spacing: .07em; text-transform: uppercase; color: var(--deep); margin: 0 0 9px; }
+  .rl-box h3 { font-size: .75rem; letter-spacing: .07em; text-transform: uppercase; color: var(--deep); margin: 0 0 9px; }
 
   .rl-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
   .rl-grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   @media (max-width: 520px) { .rl-grid, .rl-grid.two { grid-template-columns: 1fr; } }
-  .rl-f label { display: block; font-size: .68rem; font-weight: 600; color: var(--deep); margin-bottom: 4px; line-height: 1.35; }
+  .rl-f label { display: block; font-size: .75rem; font-weight: 600; color: var(--deep); margin-bottom: 4px; line-height: 1.35; }
   .rl-f input {
     font-family: inherit; font-size: .82rem; width: 100%; padding: 8px 10px;
     border: 1px solid var(--green); border-radius: 8px; background: #fff; color: var(--ink);
   }
   .rl-f input:focus-visible, button:focus-visible { outline: 3px solid var(--yellow); outline-offset: 1px; }
-  .rl-hint { font-size: .66rem; color: var(--muted); margin-top: 8px; line-height: 1.55; }
+  .rl-hint { font-size: .75rem; color: var(--muted); margin-top: 8px; line-height: 1.55; }
   .rl-hint a { color: var(--green); }
 
   .rl-kinds { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
   .rl-kind {
-    font-family: inherit; font-size: .68rem; font-weight: 600; padding: 6px 11px; border-radius: 999px;
+    font-family: inherit; font-size: .75rem; font-weight: 600; padding: 6px 11px; border-radius: 999px;
     border: 1px solid var(--green); background: #fff; color: var(--green); cursor: pointer;
   }
   .rl-kind[aria-pressed="true"] { background: var(--green); color: #fff; }
-  .rl-lease { font-size: .68rem; color: var(--muted); line-height: 1.55; margin: 8px 0 0; }
+  .rl-lease { font-size: .75rem; color: var(--muted); line-height: 1.55; margin: 8px 0 0; }
 
   .rl-btn { font-family: inherit; font-weight: 700; font-size: .76rem; padding: 8px 14px; border-radius: 999px; border: 0; background: var(--green); color: #fff; cursor: pointer; }
   .rl-btn.ghost { background: transparent; color: var(--green); border: 1px solid var(--green); }
   .rl-rows { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
-  .rl-rows li { display: flex; align-items: center; gap: 9px; font-size: .71rem; background: var(--cream); border: 1px solid var(--line); border-radius: 8px; padding: 6px 7px 6px 11px; }
+  .rl-rows li { display: flex; align-items: center; gap: 9px; font-size: .75rem; background: var(--cream); border: 1px solid var(--line); border-radius: 8px; padding: 6px 7px 6px 11px; }
   .rl-rows li b { color: var(--deep); }
-  .rl-rows li .tag { font-size: .62rem; color: var(--muted); }
+  .rl-rows li .tag { font-size: .75rem; color: var(--muted); }
   .rl-rows li .sp { margin-left: auto; }
-  .rl-x { width: 20px; height: 20px; border-radius: 999px; border: 0; background: var(--deep); color: #fff; font-size: .72rem; line-height: 20px; cursor: pointer; padding: 0; font-family: inherit; }
-  .rl-empty { font-size: .68rem; color: var(--muted); margin: 10px 0 0; line-height: 1.5; }
+  .rl-x { width: 20px; height: 20px; border-radius: 999px; border: 0; background: var(--deep); color: #fff; font-size: .75rem; line-height: 20px; cursor: pointer; padding: 0; font-family: inherit; }
+  .rl-empty { font-size: .75rem; color: var(--muted); margin: 10px 0 0; line-height: 1.5; }
 
   .rl-chart svg { display: block; width: 100%; height: auto; }
-  .rl-key { display: flex; flex-wrap: wrap; gap: 5px 16px; margin-top: 9px; font-size: .64rem; color: var(--muted); }
+  .rl-key { display: flex; flex-wrap: wrap; gap: 5px 16px; margin-top: 9px; font-size: .75rem; color: var(--muted); }
   .rl-key i { display: inline-block; width: 13px; height: 4px; border-radius: 2px; vertical-align: 3px; margin-right: 5px; }
 
   .rl-out { margin-top: 12px; border-radius: 10px; background: var(--deep); color: #fff; padding: 13px 14px 14px; }
@@ -67,21 +69,27 @@
   .rl-cells { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 12px; padding-top: 11px; border-top: 1px solid rgba(255,255,255,.2); }
   .rl-cells .cell { min-width: 128px; }
   .rl-cells .v { font-size: 1rem; font-weight: 700; color: var(--yellow); }
-  .rl-cells .k { font-size: .64rem; color: rgba(255,255,255,.85); line-height: 1.45; margin-top: 2px; }
-  .rl-flags { margin: 11px 0 0; padding: 0; list-style: none; font-size: .74rem; line-height: 1.55; }
+  .rl-cells .k { font-size: .75rem; color: rgba(255,255,255,.85); line-height: 1.45; margin-top: 2px; }
+  .rl-flags { margin: 11px 0 0; padding: 0; list-style: none; font-size: .75rem; line-height: 1.55; }
   .rl-flags li { margin-bottom: 5px; padding-left: 16px; position: relative; }
   .rl-flags li::before { content: ""; position: absolute; left: 0; top: .48em; width: 7px; height: 7px; border-radius: 2px; background: var(--lime); }
   .rl-flags li.bad::before { background: var(--yellow); }
   .rl-move { margin-top: 12px; padding: 10px 12px; border-radius: 8px; background: var(--yellow); color: var(--deep); font-size: .77rem; line-height: 1.5; font-weight: 600; }
-  .rl-move b { text-transform: uppercase; letter-spacing: .06em; font-size: .62rem; display: block; margin-bottom: 3px; }
-  .rl-note { margin-top: 11px; font-size: .66rem; color: var(--muted); line-height: 1.6; }
+  .rl-move b { text-transform: uppercase; letter-spacing: .06em; font-size: .75rem; display: block; margin-bottom: 3px; }
+  .rl-note { margin-top: 11px; font-size: .75rem; color: var(--muted); line-height: 1.6; }
   .rl-note a { color: var(--green); }
+  @media (max-width:760px), (pointer:coarse) {
+    #add {min-height:44px !important}
+  }
+  @media (max-width:760px), (pointer:coarse) {
+    #clear {min-height:44px}
+  }
 </style>
 </head>
 <body>
 <div class="rl">
   <div class="rl-head">
-    <h2>Berlin rent increase limits</h2>
+    <h2 data-bw-heading>Berlin rent increase limits</h2>
     <p>A Berlin rent rise has to clear four separate hurdles, and only one of them is the famous 15 per cent. Put in your own figures and dates and the tool shows which hurdle stops the letter first, and the two dates you are actually working to.</p>
   </div>
 

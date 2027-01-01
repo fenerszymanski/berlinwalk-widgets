@@ -1,12 +1,14 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bw-ui="guide">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Berlin Public Holiday Checker | Walk of Berlin</title>
   <meta name="description" content="Check whether your Berlin travel dates hit a 2027 public holiday, and see what closes, what stays open, and how to plan around it.">
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="../css/brand.css">
+  <style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
   <script defer src="../js/brand.js"></script>
 </head>
 <body>
@@ -32,7 +34,7 @@
       --bw-muted: #4E5A4E;
       --bw-white: #FFFFFF;
       --bw-cream: #FAFAF5;
-      --bw-red: #E63946;
+      --bw-red: #b62436;
       color: var(--bw-text);
       font-family: Montserrat, Arial, sans-serif;
       margin: 28px 0;
@@ -66,7 +68,7 @@
 
     #bw-holiday-checker .bw-kicker {
       color: var(--bw-yellow);
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 900;
       letter-spacing: 2px;
       line-height: 1.2;
@@ -136,7 +138,7 @@
     #bw-holiday-checker .bw-label {
       color: var(--bw-green);
       display: block;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 900;
       letter-spacing: 1.1px;
       line-height: 1.3;
@@ -177,7 +179,7 @@
       color: var(--bw-green);
       cursor: pointer;
       font: inherit;
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 900;
       line-height: 1.25;
       min-height: 42px;
@@ -199,7 +201,7 @@
       border: 1px solid rgba(124, 179, 66, 0.32);
       border-radius: 8px;
       color: var(--bw-muted);
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 650;
       line-height: 1.55;
       margin: 0;
@@ -215,7 +217,7 @@
       border-radius: 999px;
       color: var(--bw-green);
       display: inline-flex;
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 900;
       letter-spacing: 1px;
       line-height: 1.2;
@@ -273,7 +275,7 @@
       border: 1px solid var(--bw-border);
       border-radius: 999px;
       color: var(--bw-muted);
-      font-size: 11.5px;
+      font-size: 13px;
       font-weight: 850;
       line-height: 1.25;
       padding: 6px 8px;
@@ -340,7 +342,7 @@
       background: var(--bw-green);
       border-radius: 7px;
       color: var(--bw-white);
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 900;
       line-height: 1.2;
       padding: 8px 6px;
@@ -364,7 +366,7 @@
     #bw-holiday-checker .bw-holiday-tip {
       color: var(--bw-muted);
       display: block;
-      font-size: 11.7px;
+      font-size: 12px;
       font-weight: 650;
       line-height: 1.4;
       margin-top: 3px;
@@ -398,12 +400,16 @@
         font-size: 24px;
       }
     }
-  </style>
+  @media (max-width:319px) {
+    #bw-holiday-checker .bw-holiday {grid-template-columns:minmax(0,1fr)}
+    #bw-holiday-checker .bw-holiday-tip {overflow-wrap:anywhere}
+  }
+</style>
 
   <section class="bw-wrap" aria-labelledby="bw-holiday-title">
     <header class="bw-head">
       <p class="bw-kicker">Walk of Berlin travel tool</p>
-      <h2 class="bw-title" id="bw-holiday-title">Berlin Public Holiday Checker</h2>
+      <h2 class="bw-title" id="bw-holiday-title" data-bw-repeat data-bw-heading>Berlin Public Holiday Checker</h2>
       <p class="bw-sub">Enter your 2027 Berlin dates and see whether a public holiday changes shopping, museums, transport or first-day plans.</p>
     </header>
 
@@ -444,7 +450,7 @@
 
       <section class="bw-result" aria-live="polite">
         <span class="bw-badge" id="bw-status">Checking dates</span>
-        <h3 class="bw-result-title" id="bw-result-title">Pick your Berlin dates.</h3>
+        <h3 class="bw-result-title" id="bw-result-title" data-bw-display>Pick your Berlin dates.</h3>
         <p class="bw-copy" id="bw-result-copy">The checker will flag any public holiday inside your stay and translate it into practical tourist advice.</p>
         <div class="bw-chip-row" id="bw-chip-row"></div>
         <div id="bw-alert"></div>

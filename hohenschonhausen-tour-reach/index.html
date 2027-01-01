@@ -1,11 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="planner">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hohenschönhausen Tour Reach: the leave-by time for each English tour | Walk of Berlin</title>
 <meta name="description" content="The Stasi prison at Hohenschönhausen can only be seen on a guided tour. Pick where you are staying and see the latest you can leave for the 10.40, 12.40 and 14.40 English tours, and which stop to get off at.">
-<link rel="stylesheet" href="../css/brand.css">
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   :root{
     --g:#1B5E20; --gd:#123D18; --lime:#7CB342; --lightg:#C5E1A5;
@@ -14,12 +16,12 @@
   *{box-sizing:border-box;}
   body{margin:0;font-family:'Montserrat',-apple-system,'Segoe UI',sans-serif;background:var(--cream);color:var(--ink);}
   .bw-wrap{max-width:900px;margin:0 auto;padding:16px 13px 24px;}
-  .bw-kick{font-size:11px;letter-spacing:.14em;font-weight:700;color:var(--lime);text-transform:uppercase;margin:0;}
+  .bw-kick{font-size:12px;letter-spacing:.14em;font-weight:700;color:#3d6824;text-transform:uppercase;margin:0;}
   h1{font-size:23px;line-height:1.2;margin:5px 0 7px;color:var(--gd);}
   .bw-lead{font-size:14px;line-height:1.55;margin:0 0 14px;max-width:680px;color:#3a4038;}
 
   .bw-pickwrap{background:#fff;border:1.5px solid var(--lightg);border-radius:16px;padding:12px 13px 13px;}
-  .bw-picklab{font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--g);margin:0 0 9px;}
+  .bw-picklab{font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--g);margin:0 0 9px;}
   .bw-picks{display:flex;flex-wrap:wrap;gap:7px;}
   .bw-picks button{font-family:inherit;font-size:13px;font-weight:600;color:var(--gd);background:#F4F8EE;
     border:1.5px solid var(--lightg);border-radius:999px;padding:9px 13px;min-height:40px;cursor:pointer;line-height:1.1;}
@@ -30,13 +32,13 @@
   .bw-board{margin:14px 0 0;background:#fff;border:1.5px solid #E4EAD9;border-radius:16px;padding:12px 10px 8px;overflow-x:auto;}
   .bw-board svg{display:block;width:100%;min-width:520px;height:auto;}
 
-  .bw-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--mute);margin:10px 4px 2px;}
+  .bw-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mute);margin:10px 4px 2px;}
   .bw-legend span{display:inline-flex;align-items:center;gap:6px;}
   .bw-sw{width:12px;height:12px;border-radius:3px;display:inline-block;}
 
   .bw-route{margin:13px 0 0;border-radius:16px;padding:14px 16px 13px;background:var(--gd);color:#fff;}
   .bw-route h2{margin:0 0 2px;font-size:18px;line-height:1.25;color:var(--yellow);}
-  .bw-route .sub{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--lightg);font-weight:700;margin:0 0 11px;}
+  .bw-route .sub{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--lightg);font-weight:700;margin:0 0 11px;}
   .bw-legs{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 10px;}
   .bw-leg{background:rgba(255,255,255,.12);border-radius:8px;padding:6px 10px;font-size:13px;font-weight:700;}
   .bw-leg.walk{background:transparent;border:1.5px dashed rgba(197,225,165,.6);font-weight:600;color:#DCE8CE;}
@@ -51,12 +53,12 @@
   .bw-stopscroll{overflow-x:auto;}
   .bw-stops svg{display:block;width:100%;min-width:560px;height:auto;}
 
-  .bw-foot{margin:13px 4px 0;font-size:11px;line-height:1.6;color:var(--mute);}
+  .bw-foot{margin:13px 4px 0;font-size:12px;line-height:1.6;color:var(--mute);}
 
   @media (max-width:400px){
     .bw-wrap{padding:14px 8px 20px;}
     h1{font-size:20px;}
-    .bw-picks button{font-size:12px;padding:8px 11px;}
+    .bw-picks button{font-size:13px;padding:8px 11px;}
     .bw-board{padding:10px 7px 6px;}
   }
 </style>
@@ -64,7 +66,7 @@
 <body>
 <div class="bw-wrap">
   <p class="bw-kick">Walk of Berlin tool</p>
-  <h1>Hohenschönhausen Tour Reach</h1>
+  <h1 data-bw-heading>Hohenschönhausen Tour Reach</h1>
   <p class="bw-lead">The former Stasi remand prison in Hohenschönhausen can only be seen on a guided tour, and the English tours run at three fixed times on opening days. Pick where your morning starts and the board shows the latest you can leave, what the visit costs you in daylight, and which stop to get off at.</p>
 
   <div class="bw-pickwrap">
@@ -72,7 +74,7 @@
     <div class="bw-picks" id="bw-picks" role="radiogroup" aria-labelledby="bw-picklab"></div>
   </div>
 
-  <div class="bw-board">
+  <div class="bw-board" tabindex="0" role="region" aria-label="Tour start times and travel options">
     <svg id="bw-svg" viewBox="0 0 900 372" role="img" aria-labelledby="bw-svg-title">
       <title id="bw-svg-title">Timeline of the three English tours with the travel time from the selected starting point</title>
     </svg>
@@ -84,7 +86,7 @@
   <div class="bw-stops">
     <h2>The four stops have different names. Only one is close.</h2>
     <p class="intro">Genslerstraße 66 sits in a quiet block with no station of its own. The chart shows distances to the gate to scale. The route planner uses walking distances, which can be longer.</p>
-    <div class="bw-stopscroll">
+    <div class="bw-stopscroll" role="region" aria-label="Stops on the way to the memorial" tabindex="0">
       <svg id="bw-stopsvg" viewBox="0 0 900 168" role="img" aria-label="Distances from four nearby stops to Genslerstraße 66. Walking routes can be longer."></svg>
     </div>
   </div>

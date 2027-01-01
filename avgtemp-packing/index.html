@@ -1,99 +1,143 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bw-ui="guide">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>What to Pack for Berlin Seasonal Guide | BerlinWalk</title>
-  <link rel="stylesheet" href="../css/brand.css">
+  <title>What to Pack for Berlin Seasonal Guide | Walk of Berlin</title>
+  <style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
   <script defer src="../js/brand.js"></script>
+  <style>
+    #packing {max-width:760px;margin:6px auto 8px;color:#1c2a1e;font:500 15px/1.5 Montserrat,Arial,sans-serif}
+    #packing * {box-sizing:border-box}
+    #packing [hidden]{display:none!important}
+    #packing .season-choice {padding:16px;background:#123d18;color:#fff;border-radius:12px}
+    #packing .picker {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px}
+    #packing .picker label {font:400 27px/1.1 Wobby,Montserrat,sans-serif}
+    #packing select {background:white;color:#123d18;border:0;border-radius:8px;font:700 16px Montserrat,Arial,sans-serif;min-height:44px;padding:8px 11px;max-width:100%;flex:1}
+    #packing .progress {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 8px;margin-top:8px}
+    #packing output {font:600 14px/1.3 "Space Grotesk",sans-serif}
+    #packing progress {width:100%;height:10px;display:block;border:0;border-radius:15px;overflow:hidden;appearance:none;background:#587d5b;color:#ffe600;accent-color:#ffe600}
+    #packing progress::-webkit-progress-bar {background:#587d5b;border-radius:12px}
+    #packing progress::-webkit-progress-value {background:#ffe600;border-radius:12px}
+    #packing progress::-moz-progress-bar {background:#ffe600}
+    #packing button {font:700 14px Montserrat,Arial,sans-serif;color:white;background:transparent;text-decoration:underline;text-underline-offset:3px;padding:0 3px;border:0;min-height:44px}
+    #packing button:disabled {color:#cedecc;text-decoration:none}
+    #packing .sheets {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(292px,100%),1fr));gap:15px;margin-top:14px}
+    #packing section {padding:14px;border:1px solid #c9d8c6;background:white;border-radius:12px}
+    #packing h2 {margin:0;color:#123d18;font-size:28px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+    #packing h2 small {color:#40543d;font:600 13px "Space Grotesk",Arial,sans-serif}
+    #packing ul {list-style:none;padding:0;margin:6px 0 12px}
+    #packing li {margin:0;border-bottom:1px solid #dfe7dd}
+    #packing label:has(input) {display:flex;align-items:center;gap:12px;min-height:48px;line-height:1.45;padding:7px 0}
+    #packing input {accent-color:#1b5e20;flex:none;width:24px;height:24px;margin:0}
+    #packing input:checked+span {color:#39553d;text-decoration:line-through}
+    #packing section p {margin:0;background:#f2f8e8;border-left:4px solid #ffe600;padding:10px 12px;color:#27442a;font-size:14px}
+    #packing .note {font-size:13px;color:#425240}
+    @media(max-width:385px){#packing .picker label{flex:1 0 100%}}
+    @media print {#packing .season-choice,#packing .note{display:none}#packing section {break-inside:avoid}}
+  </style>
 </head>
 <body>
-<div style="max-width:100%;margin:0 auto 10px;font-family:Montserrat,sans-serif;border-radius:12px;overflow:hidden;border:1px solid #e0e0e0;">
-  <div style="background:#1B5E20;padding:14px 20px;">
-    <span style="font-size:13px;font-weight:700;color:#FFE600;letter-spacing:1px;text-transform:uppercase;">🧳 What to Pack for Berlin</span>
+<main id="packing" aria-label="Berlin packing checklist">
+  <div class="season-choice" hidden>
+    <div class="picker">
+      <label for="pack-when">When are you going?</label>
+      <select id="pack-when">
+        <option value="0">Spring</option><option value="1">Summer</option>
+        <option value="2">Autumn</option><option value="3">Winter</option>
+        <option value="all">All seasons</option>
+      </select>
+    </div>
+    <div class="progress"><output aria-live="polite"></output><button type="button" disabled>Reset list</button></div>
+    <progress value="0" max="6" aria-label="Packing progress"></progress>
   </div>
-  <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:0;background:#fff;">
-    <!-- SPRING -->
-    <div style="padding:20px;border-right:1px solid #eee;border-bottom:1px solid #eee;">
-      <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;">
-        <div style="width:36px;height:36px;background:#7CB34220;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;">🌸</div>
-        <div>
-          <div style="font-size:13px;font-weight:800;color:#1B5E20;">Spring</div>
-          <div style="font-size:10px;color:#7CB342;font-weight:600;">Mar – May · 8–19°C</div>
-        </div>
-      </div>
-      <div style="font-size:11px;color:#555;line-height:1.8;">
-        ✅ Light jacket or blazer<br>
-        ✅ Layerable sweater/cardigan<br>
-        ✅ T-shirts + long sleeves<br>
-        ✅ Comfortable walking shoes<br>
-        ✅ Packable rain jacket<br>
-        ✅ Sunglasses<br>
-        ⚡ <span style="color:#1B5E20;font-weight:600;">Key tip:</span> Layers are everything — mornings cold, afternoons warm
-      </div>
-    </div>
-    <!-- SUMMER -->
-    <div style="padding:20px;border-bottom:1px solid #eee;">
-      <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;">
-        <div style="width:36px;height:36px;background:#E6394620;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;">☀️</div>
-        <div>
-          <div style="font-size:13px;font-weight:800;color:#1B5E20;">Summer</div>
-          <div style="font-size:10px;color:#E63946;font-weight:600;">Jun – Aug · 23–25°C</div>
-        </div>
-      </div>
-      <div style="font-size:11px;color:#555;line-height:1.8;">
-        ✅ Light clothing (shorts, dresses)<br>
-        ✅ Sunscreen SPF 30+<br>
-        ✅ Sun hat<br>
-        ✅ Reusable water bottle<br>
-        ✅ Comfortable sandals/sneakers<br>
-        ✅ Light rain jacket (thunderstorms!)<br>
-        ⚡ <span style="color:#1B5E20;font-weight:600;">Key tip:</span> Pack one evening layer — it cools after sunset
-      </div>
-    </div>
-    <!-- AUTUMN -->
-    <div style="padding:20px;border-right:1px solid #eee;">
-      <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;">
-        <div style="width:36px;height:36px;background:#F5A62320;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;">🍂</div>
-        <div>
-          <div style="font-size:13px;font-weight:800;color:#1B5E20;">Autumn</div>
-          <div style="font-size:10px;color:#F5A623;font-weight:600;">Sep – Nov · 7–20°C</div>
-        </div>
-      </div>
-      <div style="font-size:11px;color:#555;line-height:1.8;">
-        ✅ Medium-weight jacket<br>
-        ✅ Warm sweater<br>
-        ✅ Jeans/long trousers<br>
-        ✅ Closed waterproof shoes<br>
-        ✅ Scarf (especially Nov)<br>
-        ✅ Umbrella<br>
-        ⚡ <span style="color:#1B5E20;font-weight:600;">Key tip:</span> September is still warm; November is pre-winter
-      </div>
-    </div>
-    <!-- WINTER -->
-    <div style="padding:20px;">
-      <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;">
-        <div style="width:36px;height:36px;background:#4A90D920;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;">❄️</div>
-        <div>
-          <div style="font-size:13px;font-weight:800;color:#1B5E20;">Winter</div>
-          <div style="font-size:10px;color:#4A90D9;font-weight:600;">Dec – Feb · 0–4°C</div>
-        </div>
-      </div>
-      <div style="font-size:11px;color:#555;line-height:1.8;">
-        ✅ Heavy winter coat<br>
-        ✅ Thermal underlayer<br>
-        ✅ Warm hat + gloves + scarf<br>
-        ✅ Waterproof insulated boots<br>
-        ✅ Thick socks (2 pairs/day)<br>
-        ✅ Hand warmers (optional)<br>
-        ⚡ <span style="color:#1B5E20;font-weight:600;">Key tip:</span> Waterproof boots are non-negotiable for walking tours
-      </div>
-    </div>
+  <div class="sheets">
+    <section data-season="0" aria-labelledby="pack-0">
+      <h2 id="pack-0">Spring <small>March to May</small></h2>
+      <ul>
+        <li><label><input type="checkbox"><span>Light jacket or blazer</span></label></li>
+        <li><label><input type="checkbox"><span>Sweater or cardigan</span></label></li>
+        <li><label><input type="checkbox"><span>T-shirts and long sleeves</span></label></li>
+        <li><label><input type="checkbox"><span>Comfortable walking shoes</span></label></li>
+        <li><label><input type="checkbox"><span>Packable rain jacket</span></label></li>
+        <li><label><input type="checkbox"><span>Sunglasses</span></label></li>
+      </ul>
+      <p>I pack a layer I can take off on a warm afternoon and put back on after sunset.</p>
+    </section>
+    <section data-season="1" aria-labelledby="pack-1">
+      <h2 id="pack-1">Summer <small>June to August</small></h2>
+      <ul>
+        <li><label><input type="checkbox"><span>Light clothing (shorts, dresses)</span></label></li>
+        <li><label><input type="checkbox"><span>Sunscreen SPF 30+</span></label></li>
+        <li><label><input type="checkbox"><span>Sun hat</span></label></li>
+        <li><label><input type="checkbox"><span>Reusable water bottle</span></label></li>
+        <li><label><input type="checkbox"><span>Comfortable sandals/sneakers</span></label></li>
+        <li><label><input type="checkbox"><span>Light rain jacket</span></label></li>
+      </ul>
+      <p>For an evening by the Spree, bring one extra layer even on a hot day.</p>
+    </section>
+    <section data-season="2" aria-labelledby="pack-2">
+      <h2 id="pack-2">Autumn <small>September to November</small></h2>
+      <ul>
+        <li><label><input type="checkbox"><span>Medium-weight jacket</span></label></li>
+        <li><label><input type="checkbox"><span>Warm sweater</span></label></li>
+        <li><label><input type="checkbox"><span>Jeans/long trousers</span></label></li>
+        <li><label><input type="checkbox"><span>Closed waterproof shoes</span></label></li>
+        <li><label><input type="checkbox"><span>Scarf (especially Nov)</span></label></li>
+        <li><label><input type="checkbox"><span>Umbrella</span></label></li>
+      </ul>
+      <p>A September afternoon can feel quite different from a November morning. Check the overnight low before you pack.</p>
+    </section>
+    <section data-season="3" aria-labelledby="pack-3">
+      <h2 id="pack-3" data-bw-display>Winter <small>December to February</small></h2>
+      <ul>
+        <li><label><input type="checkbox"><span>Heavy winter coat</span></label></li>
+        <li><label><input type="checkbox"><span>Thermal underlayer</span></label></li>
+        <li><label><input type="checkbox"><span>Warm hat, gloves and scarf</span></label></li>
+        <li><label><input type="checkbox"><span>Waterproof insulated boots</span></label></li>
+        <li><label><input type="checkbox"><span>Thick socks and a spare pair</span></label></li>
+        <li><label><input type="checkbox"><span>Hand warmers (optional)</span></label></li>
+      </ul>
+      <p>For a winter walk I start with warm socks and waterproof boots. Standing still is the cold part.</p>
+    </section>
   </div>
-  <div style="background:linear-gradient(90deg,#FFE600,#7CB342);height:3px;"></div>
-  <div style="background:#F5F8F0;padding:12px 20px;text-align:center;">
-    <span style="font-size:11px;color:#1B5E20;font-weight:600;">My walking tour is about 2.5 hours outdoors, so dress for the weather! 🚶</span>
-  </div>
-</div>
+  <p class="note">Tick each item as you pack. Your checks stay here while this page is open.</p>
+</main>
+<script>
+(() => {
+  const box=document.getElementById('packing');
+  const picker=box.querySelector('select');
+  const sheets=Array.from(box.querySelectorAll('section'));
+  const button=box.querySelector('button');
+  const bar=box.querySelector('progress');
+  const status=box.querySelector('output');
+  const params=new URLSearchParams(location.search);
+  const month=(params.get('month')||new Intl.DateTimeFormat('en-GB',{month:'long', timeZone:'Europe/Berlin'}).format(new Date())).toLowerCase();
+  const names='january february march april may june july august september october november december'.split(' ');
+  const index=names.findIndex((key,i)=> key===month || month===key.slice(0,3) || Number(month)===i+1);
+  const season=['spring','summer','autumn','winter','all'].indexOf((params.get('season')||'').toLowerCase());
+  picker.value=season===4?'all':season>=0?String(season):index>=0?String(Math.floor(((index+10)%12)/3)):'all';
+  const visible=()=>Array.from(box.querySelectorAll('section:not([hidden]) input'));
+  function update() {
+    const chosen=picker.value;
+    for(const sheet of sheets)sheet.hidden=chosen!=='all' && sheet.dataset.season!==chosen;
+    const items=visible(),checked=items.filter(item=>item.checked).length;
+    bar.max=items.length;
+    bar.value=checked;
+    status.textContent=checked+' of '+items.length+' packed';
+    button.disabled=!checked;
+  }
+  box.addEventListener('change',update);
+  button.addEventListener('click',()=>{
+    for(const item of visible())item.checked=false;
+    update();
+    visible()[0].focus({preventScroll:true});
+  });
+  box.querySelector('.season-choice').hidden=false;
+  update();
+})();
+</script>
 </body>
 </html>

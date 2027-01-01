@@ -1,11 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="planner">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Berlin Busy Week Calendar: the fair and event windows that fill the hotels | Walk of Berlin</title>
 <meta name="description" content="Put in your arrival date and see which Berlin trade fair, festival or race window your stay lands in, and how far you would have to move it to find a clear one.">
-<link rel="stylesheet" href="../css/brand.css">
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   :root{
     --g:#1B5E20; --gd:#123D18; --lime:#7CB342; --lightg:#C5E1A5;
@@ -14,24 +16,24 @@
   *{box-sizing:border-box;}
   body{margin:0;font-family:'Montserrat',-apple-system,'Segoe UI',sans-serif;background:var(--cream);color:var(--ink);}
   .bw-wrap{max-width:900px;margin:0 auto;padding:16px 13px 24px;}
-  .bw-kick{font-size:11px;letter-spacing:.14em;font-weight:700;color:var(--lime);text-transform:uppercase;}
+  .bw-kick{font-size:12px;letter-spacing:.14em;font-weight:700;color:#3d6824;text-transform:uppercase;}
   h1{font-size:23px;line-height:1.2;margin:5px 0 7px;color:var(--gd);}
   .bw-lead{font-size:14px;line-height:1.55;margin:0 0 14px;max-width:660px;color:#3a4038;}
 
   .bw-controls{background:#fff;border:1.5px solid var(--lightg);border-radius:16px;padding:13px 15px;
     display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end;}
   .bw-field{display:flex;flex-direction:column;gap:6px;min-width:150px;flex:1 1 170px;}
-  .bw-field label{font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--g);}
+  .bw-field label{font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--g);}
   .bw-field input, .bw-field select{font-family:inherit;font-size:15px;font-weight:600;color:var(--gd);
     background:#fff;border:1.5px solid var(--lightg);border-radius:10px;padding:9px 10px;width:100%;min-height:44px;}
   .bw-field input:focus-visible, .bw-field select:focus-visible{outline:3px solid var(--lime);outline-offset:1px;}
 
   .bw-answer{margin:13px 0 0;border-radius:16px;padding:15px 16px 14px;background:var(--gd);color:#fff;}
   .bw-answer h2{margin:0 0 3px;font-size:19px;line-height:1.25;color:var(--yellow);}
-  .bw-answer .sub{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--lightg);font-weight:700;margin:0 0 11px;}
+  .bw-answer .sub{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--lightg);font-weight:700;margin:0 0 11px;}
   .bw-hit{background:rgba(255,255,255,.09);border-left:4px solid var(--yellow);border-radius:10px;padding:10px 12px;margin:0 0 9px;}
   .bw-hit b{display:block;font-size:15px;line-height:1.3;color:#fff;}
-  .bw-hit .when{font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--lightg);font-weight:700;margin:3px 0 6px;}
+  .bw-hit .when{font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--lightg);font-weight:700;margin:3px 0 6px;}
   .bw-hit p{margin:0;font-size:13.5px;line-height:1.55;color:#E8EFE2;}
   .bw-hit .sz{margin:6px 0 0;font-size:12px;color:#B9CBA9;}
   .bw-clear{background:rgba(255,255,255,.09);border-left:4px solid var(--lime);border-radius:10px;padding:11px 12px;font-size:14px;line-height:1.55;color:#EDF3E7;}
@@ -42,9 +44,9 @@
   .bw-month{background:#fff;border:1.5px solid #E4EAD9;border-radius:13px;padding:9px 9px 7px;}
   .bw-month h3{margin:0 0 6px;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--g);font-weight:800;}
   .bw-month svg{display:block;width:100%;height:auto;}
-  .bw-month .mnote{margin:6px 0 0;font-size:10.5px;line-height:1.45;color:var(--mute);}
+  .bw-month .mnote{margin:6px 0 0;font-size:12px;line-height:1.45;color:var(--mute);}
 
-  .bw-legend{display:flex;gap:13px;flex-wrap:wrap;font-size:11.5px;color:var(--mute);margin:14px 2px 0;}
+  .bw-legend{display:flex;gap:13px;flex-wrap:wrap;font-size:12px;color:var(--mute);margin:14px 2px 0;}
   .bw-legend span{display:inline-flex;align-items:center;gap:6px;}
   .bw-sw{width:12px;height:12px;border-radius:3px;display:inline-block;}
 
@@ -55,7 +57,7 @@
   .bw-undated li{font-size:12.5px;line-height:1.6;color:#3D4238;margin:0 0 6px;}
   .bw-undated li b{color:var(--gd);}
 
-  .bw-foot{margin:13px 2px 0;font-size:11px;line-height:1.55;color:var(--mute);}
+  .bw-foot{margin:13px 2px 0;font-size:12px;line-height:1.55;color:var(--mute);}
 
   @media (max-width:400px){
     .bw-wrap{padding:14px 8px 20px;}
@@ -67,7 +69,7 @@
 <body>
 <div class="bw-wrap">
   <p class="bw-kick">Walk of Berlin tool</p>
-  <h1>Berlin Busy Week Calendar</h1>
+  <h1 data-bw-heading>Berlin Busy Week Calendar</h1>
   <p class="bw-lead">Berlin does not get busy evenly. It gets busy in windows, and most of them are trade fairs out at the Messe grounds in Charlottenburg. Put your arrival date in and see what your stay lands on.</p>
 
   <div class="bw-controls">

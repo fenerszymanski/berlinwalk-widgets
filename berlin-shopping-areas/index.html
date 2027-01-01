@@ -1,10 +1,12 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bw-ui="map">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Berlin Shopping Areas Map | BerlinWalk</title>
-  <link rel="stylesheet" href="../css/brand.css">
+  <title>Berlin Shopping Areas Map | Walk of Berlin</title>
+  <style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
   <script defer src="../js/brand.js"></script>
 </head>
 <body>
@@ -48,7 +50,7 @@
 
     #bw-shopping-areas .bw-kicker {
       color: var(--bw-yellow);
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 800;
       letter-spacing: 2.5px;
       text-transform: uppercase;
@@ -145,7 +147,7 @@
 
     #bw-shopping-areas .bw-popup-type {
       color: var(--bw-yellow);
-      font-size: 9px;
+      font-size: 12px;
       font-weight: 800;
       letter-spacing: 1.5px;
       text-transform: uppercase;
@@ -163,7 +165,7 @@
     #bw-shopping-areas .bw-popup-body { padding: 12px 14px; }
 
     #bw-shopping-areas .bw-popup-note {
-      font-size: 12px;
+      font-size: 13px;
       color: var(--bw-text);
       line-height: 1.55;
       margin: 0 0 10px;
@@ -202,7 +204,7 @@
       background: var(--bw-yellow);
       color: var(--bw-green);
       font-weight: 800;
-      font-size: 11px;
+      font-size: 12px;
       text-decoration: none;
       border-radius: 8px;
       transition: background 0.15s ease;
@@ -244,7 +246,7 @@
       flex-wrap: wrap;
       gap: 6px 14px;
       margin-top: 12px;
-      font-size: 11px;
+      font-size: 12px;
       color: var(--bw-muted);
       line-height: 1.4;
     }
@@ -261,7 +263,7 @@
     #bw-shopping-areas .bw-dot.tour { background: var(--bw-yellow); border-color: var(--bw-green); }
 
     #bw-shopping-areas .bw-count {
-      font-size: 11px;
+      font-size: 12px;
       color: var(--bw-muted);
       margin-top: 10px;
       text-align: center;
@@ -275,7 +277,7 @@
       background: var(--bw-lime-soft);
       border: 1px solid var(--bw-border);
       border-radius: 10px;
-      font-size: 12px;
+      font-size: 13px;
       line-height: 1.55;
       color: var(--bw-text);
     }
@@ -286,14 +288,14 @@
       #bw-shopping-areas { margin: 22px 0; }
       #bw-shopping-areas .bw-head { padding: 12px 16px; gap: 8px; }
       #bw-shopping-areas .bw-head-icon { font-size: 16px; }
-      #bw-shopping-areas .bw-kicker { font-size: 10px; letter-spacing: 2px; }
+      #bw-shopping-areas .bw-kicker { font-size: 12px; letter-spacing: 2px; }
       #bw-shopping-areas .bw-body { padding: 14px; }
-      #bw-shopping-areas .bw-hint { font-size: 12px; margin-bottom: 12px; }
-      #bw-shopping-areas .bw-filter { font-size: 11px; padding: 7px 12px; }
+      #bw-shopping-areas .bw-hint { font-size: 13px; margin-bottom: 12px; }
+      #bw-shopping-areas .bw-filter { font-size: 12px; padding: 7px 12px; }
       #bw-shopping-areas .bw-map-container { height: 380px; }
       #bw-shopping-areas .leaflet-popup-content { width: 215px !important; }
       #bw-shopping-areas .bw-popup-name { font-size: 14px; }
-      #bw-shopping-areas .bw-popup-row { font-size: 11.5px; }
+      #bw-shopping-areas .bw-popup-row { font-size: 12px; }
     }
     #bw-shopping-areas .leaflet-popup-content { max-width: calc(100vw - 50px); overflow-wrap: anywhere; }
   </style>

@@ -39,10 +39,10 @@
   // height has held for 700 ms, so the early bw-resize (122 px before the real 1287 px on berlin-3-day-itinerary)
   // never collapses and regrows the page. While the visitor works inside the tool (focus in the frame), shrinks
   // apply at once as before.
-  var applied = 1251, shrinkTarget = 0, shrinkDue = 0, shrinkTimer = 0;
+  var applied = 1200, shrinkTarget = 0, shrinkDue = 0, shrinkTimer = 0;
   // Known short widgets start near their real height instead of 1200 px: [narrow viewport < 768 px, wide].
   var hint = configuredUrl ? null : {"berlin-weather-by-month":[500,380]}[slug];
-  if (hint) { height = hint[innerWidth < 768 ? 0 : 1]; applied = height + 51; }
+  if (hint) { height = hint[innerWidth < 768 ? 0 : 1]; applied = height; }
   var tracked = ['berlin-ticket-machine-simulator', 'berlin-address-time-machine', 'berlin-hotel-location-checker', 'berlin-dates-check', 'berlin-doner-price-index'];
   function stop() {
     stopped = true;
@@ -87,6 +87,14 @@
     } catch (_) { return ''; }
   }
   function schedule() { if (queued || stopped) return; queued = true; requestAnimationFrame(place); }
+  // The slot and the portal are different DOM trees. Reuse coordinates on
+  // document scroll and avoid reapplying styles or re-registering a frame.
+  var previousBox = {}, linkedBridge = null;
+  function setBox(key, value) {
+    if (previousBox[key] === value && portal.style[key] === value) return;
+    previousBox[key] = value;
+    portal.style[key] = value;
+  }
   function place() {
     queued = false;
     if (stopped || !portal || !spacer || !spacer.isConnected) return;
@@ -104,14 +112,19 @@
     if (Math.abs(spacer.getBoundingClientRect().height - applied) > 1) spacer.style.height = applied + 'px';
     var r = spacer.getBoundingClientRect();
     var bodyRect = document.body.getBoundingClientRect();
-    portal.style.left = (r.left - bodyRect.left + document.body.scrollLeft - document.body.clientLeft) + 'px';
-    portal.style.top = (r.top - bodyRect.top + document.body.scrollTop - document.body.clientTop) + 'px';
-    portal.style.width = r.width + 'px';
-    portal.style.visibility = r.width > 0 ? 'visible' : 'hidden';
+    setBox('left', (r.left - bodyRect.left + document.body.scrollLeft - document.body.clientLeft) + 'px');
+    setBox('top', (r.top - bodyRect.top + document.body.scrollTop - document.body.clientTop) + 'px');
+    setBox('width', r.width + 'px');
+    setBox('visibility', r.width > 0 ? 'visible' : 'hidden');
     if (r.width > 0 && tracked.indexOf(slug) !== -1) {
-      frame.setAttribute('data-bw-tool-frame', '1'); frame.setAttribute('data-bw-tool-slug', slug);
+      if (frame.getAttribute('data-bw-tool-slug') !== slug) {
+        frame.setAttribute('data-bw-tool-frame', '1'); frame.setAttribute('data-bw-tool-slug', slug);
+      }
       var bridge = window.BWToolEventHost && window.BWToolEventHost.install();
-      if (bridge && bridge.scanForToolFrames) bridge.scanForToolFrames(frame);
+      if (bridge && bridge.scanForToolFrames && linkedBridge !== bridge) {
+        bridge.scanForToolFrames(frame);
+        linkedBridge = bridge;
+      }
     }
   }
   function deferNative() {
@@ -142,7 +155,7 @@
       entry.style.cssText = 'box-sizing:border-box;padding:13px 16px 22px;color:#123D18;background:#f8f9f3;font:700 11px/1.4 Arial,sans-serif;letter-spacing:.07em'; portal.appendChild(entry);
       var before = document.createElement('span'); before.tabIndex = 0; before.textContent = 'Previous page content';
       before.style.cssText = 'position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)';
-      before.addEventListener('focus', function () { var target = document.querySelector('[data-bw-shell-v2-breadcrumb]'); if (target) target.focus(); }); portal.appendChild(before);
+      before.addEventListener('focus', function () { var target = document.querySelector('.bw-tool-nav a,[data-bw-shell-v2-breadcrumb]'); if (target) target.focus(); }); portal.appendChild(before);
       frame = document.createElement('iframe'); frame.title = 'Berlin tool'; frame.name = configuredUrl ? 'bw-fast-secondary' : 'bw-fast-tool'; frame.loading = 'eager'; frame.setAttribute('allow', configuredUrl ? 'fullscreen' : 'fullscreen; geolocation *'); frame.setAttribute('scrolling', 'no');
       frame.style.cssText = 'display:block;width:100%;height:' + height + 'px;border:0;background:#fff'; frame.setAttribute('data-bw-fast-tool-frame', slug);
       frame.addEventListener('load', function () { frameLoadCount++; portal.setAttribute('data-bw-fast-load-count', frameLoadCount); portal.setAttribute('data-bw-fast-loaded-ms', Math.round(performance.now())); schedule(); });
@@ -168,13 +181,26 @@
       // Unslotted light DOM stays hidden, but the shell sees a real source and keeps this optional section open.
       host.appendChild(sourceLink);
     }
+    // Use only the public page heading, never query parameters, form values or frame contents.
+    var title = document.querySelector('#comp-mozch2i3 h1');
+    var name = title && title.textContent.trim();
+    if (name) {
+      var label = configuredUrl ? 'Additional tool for ' + name : name;
+      if (frame.title !== label) frame.title = label;
+      if (portal.getAttribute('aria-label') !== label) portal.setAttribute('aria-label', label);
+    }
     deferNative(); schedule();
   }
   function receive(event) {
     if (!frame || !frame.isConnected || event.source !== frame.contentWindow || event.origin !== 'https://fenerszymanski.github.io') return;
     var d = event.data;
     if (!d || d.type !== 'bw-resize' || typeof d.height !== 'number' || !isFinite(d.height) || d.height <= 0 || d.height > 30000) return;
-    height = Math.ceil(d.height); frame.style.height = height + 'px'; portal.setAttribute('data-bw-fast-ready-ms', Math.round(performance.now())); schedule();
+    var reported = Math.ceil(d.height);
+    if (height === reported && portal.hasAttribute('data-bw-fast-ready-ms')) return;
+    height = reported;
+    frame.style.height = height + 'px';
+    portal.setAttribute('data-bw-fast-ready-ms', Math.round(performance.now()));
+    schedule();
   }
   window.addEventListener('message', receive);
   window.addEventListener('resize', schedule, { passive: true });

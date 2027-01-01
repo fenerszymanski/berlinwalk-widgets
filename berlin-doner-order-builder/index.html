@@ -1,13 +1,12 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bw-ui="guide">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Berlin Döner Order Builder: Say It Right at the Counter</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="../css/brand.css" />
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   :root{
     --green:#1B5E20; --green-deep:#123D18; --lime:#7CB342; --soft:#C5E1A5;
@@ -20,7 +19,7 @@
   .wrap{max-width:940px;margin:0 auto;padding:4px}
   .card{background:var(--panel);border:1px solid #e7eee0;border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
   .head{background:linear-gradient(135deg,var(--green) 0%,#2e7d32 100%);color:#fff;padding:20px 22px}
-  .kick{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--yellow);font-weight:700;margin:0 0 6px;font-family:"IBM Plex Mono",monospace}
+  .kick{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--yellow);font-weight:700;margin:0 0 6px;font-family:"IBM Plex Mono",monospace}
   .head h1{margin:0;font-size:22px;font-weight:800;line-height:1.2}
   .head p{margin:8px 0 0;font-size:14px;color:#e7f3e2;max-width:680px}
 
@@ -31,11 +30,11 @@
   @media (max-width:760px){.choices{border-right:none;border-bottom:1px solid var(--line)}}
   .field{margin:0 0 15px}
   .field:last-child{margin-bottom:4px}
-  .flabel{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#5f7355;font-weight:700;margin:0 0 7px;display:flex;align-items:center;gap:7px}
-  .flabel .de{font-family:"IBM Plex Mono",monospace;color:var(--green);text-transform:none;letter-spacing:0;font-size:11px}
+  .flabel{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#5f7355;font-weight:700;margin:0 0 7px;display:flex;align-items:center;gap:7px}
+  .flabel .de{font-family:"IBM Plex Mono",monospace;color:var(--green);text-transform:none;letter-spacing:0;font-size:12px}
   .opts{display:flex;gap:7px;flex-wrap:wrap}
   .opt{border:1px solid var(--line);background:#fff;color:var(--green-deep);font:inherit;font-weight:600;font-size:13px;padding:8px 11px;border-radius:11px;cursor:pointer;transition:.12s;line-height:1.2;text-align:left}
-  .opt small{display:block;font-size:10.5px;color:#84937b;font-weight:600;margin-top:1px}
+  .opt small{display:block;font-size:12px;color:#5f6a59;font-weight:600;margin-top:1px}
   .opt:hover{border-color:var(--lime)}
   .opt[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
   .opt[aria-pressed="true"] small{color:#cfe6bd}
@@ -43,7 +42,7 @@
   .slip{padding:16px 18px;background:var(--bone)}
   .slipcard{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
   .sliptop{background:repeating-linear-gradient(90deg,#fff,#fff 8px,#f4f9ec 8px,#f4f9ec 16px);border-bottom:1px dashed #cddab9;padding:11px 14px 10px}
-  .sliptop .tag{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#6d8163;font-weight:700}
+  .sliptop .tag{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#6d8163;font-weight:700}
   .say{font-family:"IBM Plex Mono",monospace;font-size:16px;font-weight:600;color:var(--green-deep);margin:6px 0 0;line-height:1.4}
   .phon{font-size:12.5px;color:#6d8163;font-style:italic;margin:6px 0 0;line-height:1.35}
   .slipbtn{display:flex;gap:8px;padding:11px 14px 0}
@@ -51,14 +50,17 @@
   .copy:hover{filter:brightness(.97)}
   .copy.done{background:var(--green);color:#fff;border-color:var(--green)}
   .gets{padding:12px 14px 6px}
-  .gets h3{margin:0 0 6px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#5f7355;font-weight:700}
+  .gets h3{margin:0 0 6px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#5f7355;font-weight:700}
   .gets ul{margin:0;padding:0;list-style:none}
   .gets li{font-size:12.8px;color:#33452f;padding:3px 0 3px 17px;position:relative;line-height:1.4}
   .gets li::before{content:"";position:absolute;left:2px;top:8px;width:6px;height:6px;border-radius:50%;background:var(--lime)}
   .price{display:flex;align-items:baseline;justify-content:space-between;padding:11px 14px;border-top:1px dashed #cddab9;margin-top:6px}
-  .price .lab{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#5f7355;font-weight:700}
+  .price .lab{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#5f7355;font-weight:700}
   .price .val{font-family:"IBM Plex Mono",monospace;font-size:19px;font-weight:700;color:var(--green)}
-  .note{font-size:11.5px;color:#84937b;margin:10px 2px 0;line-height:1.4}
+  .note{font-size:13px;color:#5f6a59;margin:10px 2px 0;line-height:1.4}
+  @media (max-width:760px), (pointer:coarse) {
+    #copy {min-height:44px !important}
+  }
 </style>
 </head>
 <body>
@@ -66,7 +68,7 @@
   <div class="card">
     <div class="head">
       <p class="kick">Walk of Berlin • Döner Counter Helper</p>
-      <h1>Build your döner order, then say it right</h1>
+      <h1 data-bw-heading>Build your döner order, then say it right</h1>
       <p>Pick what you want. The slip on the right gives you the exact German line to say at the counter, roughly how it sounds, and what lands in your hand. Berlin counters move fast, so having the sentence ready helps.</p>
     </div>
     <div class="body">

@@ -15,7 +15,7 @@
  * in the per-widget embed snippet panel.
  */
 
-const BW_WIDGETS_HUB_DATA_URL = 'https://fenerszymanski.github.io/berlinwalk-widgets/tools-hub/data.json?v=20260914-featured-listings';
+const BW_WIDGETS_HUB_DATA_URL = 'https://fenerszymanski.github.io/berlinwalk-widgets/tools-hub/data.json?v=20270101';
 const BW_EMBED_RESIZE_URL = 'https://fenerszymanski.github.io/berlinwalk-widgets/embed-resize.js';
 // Wobby, the brand headline face (25 Nov 2026): the Wix-hosted site font, the same file every other Wobby heading on the site loads.
 // Used only for this gallery's own page headings and widget card titles. The embed snippets that visitors copy stay Arial (third-party sites do not have Wobby).
@@ -42,7 +42,7 @@ const BW_WIDGETS_THEMES = {
     textColor: '#212121',
     linkColor: '#1B5E20',
     footerStrong: '#1B5E20',
-    footerArrow: '#C9A500',
+    footerArrow: '#1B5E20',
     swatchBg: '#FAFAF5',
     swatchBorder: '#FFE600'
   },
@@ -63,10 +63,12 @@ const BW_WIDGETS_THEMES = {
 class BWWidgetsHubElement extends HTMLElement {
   constructor() {
     super();
-    this._observer = null;
+    this._life = null;
   }
 
   connectedCallback() {
+    this._life?.abort();
+    this._life = new AbortController();
     this._renderShell();
     this._loadResizeScript();
     this._loadDataAndRender();
@@ -74,7 +76,7 @@ class BWWidgetsHubElement extends HTMLElement {
   }
 
   disconnectedCallback() {
-    if (this._observer) this._observer.disconnect();
+    this._life?.abort();
   }
 
   _loadResizeScript() {
@@ -114,728 +116,169 @@ class BWWidgetsHubElement extends HTMLElement {
           width: 100%;
         }
 
+        @font-face{
+          font-family:BWGallery;
+          font-weight:300 700;
+          font-display:swap;
+          src:url("https://fenerszymanski.github.io/berlinwalk-widgets/home-two-doors/assets/fonts/SpaceGrotesk-Variable-latin.woff2") format("woff2");
+        }
         .bw-widgets-hub {
-          --serif: Merriweather, Georgia, serif;
-          background: #FAFAF5;
-          color: #212121;
-          font-family: Montserrat, Arial, sans-serif;
-          margin: 0;
-          max-width: 100%;
-          overflow-x: hidden;
-        }
-
-        .bw-widgets-hub *,
-        .bw-widgets-hub *::before,
-        .bw-widgets-hub *::after {
-          box-sizing: border-box;
-        }
-
-        .bw-widgets-hub .bw-hub-hero {
-          background: #1B5E20;
-          color: #FFFFFF;
-          padding: 56px 28px 46px;
-          position: relative;
-          text-align: center;
-        }
-
-        .bw-widgets-hub .bw-hub-hero::after,
-        .bw-widgets-hub .bw-hub-footer::before,
-        .bw-widgets-hub .bw-hub-footer::after {
-          background: linear-gradient(90deg, #FFE600, #7CB342);
-          content: "";
-          display: block;
-          height: 4px;
-          left: 0;
-          position: absolute;
-          width: 100%;
-        }
-
-        .bw-widgets-hub .bw-hub-hero::after { bottom: 0; }
-
-        .bw-widgets-hub .bw-hub-hero-inner,
-        .bw-widgets-hub .bw-hub-main { margin: 0 auto; max-width: 980px; }
-
-        .bw-widgets-hub h1,
-        .bw-widgets-hub h2,
-        .bw-widgets-hub h3,
-        .bw-widgets-hub p { margin-top: 0; }
-
-        /* Wobby step 9 (Yusuf, 25 Nov 2026: "/widgets gallery ... bunlari da degistir"): page headings and widget card titles are Wobby Regular 400
-           (font-synthesis:none). Wobby is about 35 % narrower and lighter than Montserrat ExtraBold, so the sizes grow a little. Descriptions (Merriweather),
-           mono-style labels, chips and buttons keep their faces. */
-        .bw-widgets-hub h1 {
-          color: #FFFFFF;
-          font-family: Wobby, Montserrat, Arial, sans-serif;
-          font-size: 40px;
-          font-synthesis: none;
-          font-weight: 400;
-          letter-spacing: 0;
-          line-height: 1.12;
-          margin-bottom: 14px;
-          text-wrap: balance;
-        }
-
-        .bw-widgets-hub .bw-highlight { color: #FFE600; }
-
-        .bw-widgets-hub .bw-hero-lead {
-          color: rgba(255, 255, 255, 0.92);
-          font-family: var(--serif);
-          font-size: 17px;
-          line-height: 1.6;
-          margin: 0 auto 18px;
-          max-width: 680px;
-        }
-
-        .bw-widgets-hub .bw-hero-tags {
-          display: flex;
-          flex-wrap: wrap;
-          gap: 8px;
-          justify-content: center;
-        }
-
-        .bw-widgets-hub .bw-hero-tag {
-          background: rgba(255, 230, 0, 0.16);
-          border: 1px solid rgba(255, 230, 0, 0.45);
-          border-radius: 22px;
-          color: #FFE600;
-          font-size: 11px;
-          font-weight: 800;
-          letter-spacing: 1.2px;
-          padding: 7px 12px;
-          text-transform: uppercase;
-        }
-
-        .bw-widgets-hub .bw-hub-main { padding: 36px 24px 48px; }
-
-        .bw-widgets-hub .bw-terms-card {
-          background: #FFFFFF;
-          border: 1px solid #C5E1A5;
-          border-left: 4px solid #1B5E20;
-          border-radius: 10px;
-          color: #212121;
-          font-size: 14.5px;
-          line-height: 1.6;
-          margin: 0 0 24px;
-          padding: 18px 22px;
-        }
-
-        .bw-widgets-hub .bw-terms-card strong { color: #1B5E20; }
-
-        .bw-widgets-hub .bw-terms-card ul {
-          list-style: none;
-          margin: 12px 0 0;
-          padding: 0;
-        }
-
-        .bw-widgets-hub .bw-terms-card li {
-          padding: 4px 0 4px 22px;
-          position: relative;
-        }
-
-        .bw-widgets-hub .bw-terms-card li::before {
-          color: #1B5E20;
-          content: "\\2713";
-          font-weight: 900;
-          left: 0;
-          position: absolute;
-        }
-
-        .bw-widgets-hub .bw-terms-note { margin: 12px 0 0; }
-
-        .bw-widgets-hub .bw-terms-note a {
-          color: #1B5E20;
-          font-weight: 700;
-          text-decoration: underline;
-          text-underline-offset: 2px;
-        }
-
-        .bw-widgets-hub .bw-category-nav {
-          background: #FFFFFF;
-          border: 1px solid #C5E1A5;
-          border-radius: 12px;
-          padding: 12px 14px;
-          margin: 0 0 28px;
-          position: sticky;
-          top: 0;
-          z-index: 5;
-          box-shadow: 0 4px 12px rgba(27, 94, 32, 0.06);
-        }
-
-        .bw-widgets-hub .bw-category-nav-inner {
-          display: flex;
-          flex-wrap: wrap;
-          gap: 8px;
-          align-items: center;
-        }
-
-        .bw-widgets-hub .bw-category-nav-label {
-          color: #4E5A4E;
-          font-size: 11px;
-          font-weight: 800;
-          letter-spacing: 1.1px;
-          margin-right: 4px;
-          text-transform: uppercase;
-        }
-
-        .bw-widgets-hub .bw-category-pill {
-          align-items: center;
-          background: #FAFAF5;
-          border: 1px solid #C5E1A5;
-          border-radius: 22px;
-          color: #1B5E20;
-          cursor: pointer;
-          display: inline-flex;
-          font-family: inherit;
-          font-size: 12px;
-          font-weight: 800;
-          gap: 6px;
-          letter-spacing: 0.5px;
-          padding: 8px 14px;
-          text-decoration: none;
-          transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-        }
-
-        .bw-widgets-hub .bw-category-pill:hover,
-        .bw-widgets-hub .bw-category-pill:focus-visible {
-          background: #1B5E20;
-          color: #FFE600;
-          border-color: #1B5E20;
-          outline: none;
-        }
-
-        .bw-widgets-hub .bw-category-pill .bw-count {
-          background: #FFE600;
-          border-radius: 12px;
-          color: #1B5E20;
-          font-size: 10px;
-          font-weight: 900;
-          padding: 2px 7px;
-          line-height: 1;
-        }
-
-        .bw-widgets-hub .bw-tools-root {
-          min-height: 200px;
-        }
-
-        .bw-widgets-hub .bw-start-here {
-          background: #123D18;
-          border-radius: 14px;
-          color: #FFFFFF;
-          margin: 0 0 32px;
-          padding: 22px;
-        }
-
-        .bw-widgets-hub .bw-start-here h2 {
-          color: #FFE600;
-          font-family: Wobby, Montserrat, Arial, sans-serif;
-          font-size: 25px;
-          font-synthesis: none;
-          font-weight: 400;
-          letter-spacing: 0;
-          line-height: 1.2;
-          margin: 0 0 6px;
-        }
-
-        .bw-widgets-hub .bw-start-lead {
-          color: rgba(255, 255, 255, 0.86);
-          font-family: var(--serif);
-          font-size: 14px;
-          line-height: 1.5;
-          margin: 0 0 16px;
-        }
-
-        .bw-widgets-hub .bw-start-grid {
-          display: grid;
-          gap: 10px;
-          grid-template-columns: repeat(3, minmax(0, 1fr));
-        }
-
-        .bw-widgets-hub .bw-start-card {
-          align-items: center;
-          background: #FFFFFF;
-          border: 1px solid rgba(255, 230, 0, 0.48);
-          border-radius: 10px;
-          color: #123D18;
-          display: flex;
-          font-size: 13px;
-          font-weight: 800;
-          gap: 9px;
-          min-width: 0;
-          padding: 11px 12px;
-          text-decoration: none;
-        }
-
-        .bw-widgets-hub .bw-start-card:hover,
-        .bw-widgets-hub .bw-start-card:focus-visible {
-          background: #FFE600;
-          color: #123D18;
-          outline: none;
-        }
-
-        .bw-widgets-hub .bw-start-card img {
-          border-radius: 7px;
-          flex: 0 0 32px;
-          height: 32px;
-          object-fit: cover;
-          width: 32px;
-        }
-
-        .bw-widgets-hub .bw-start-card span {
-          font-family: Wobby, Montserrat, Arial, sans-serif;
-          font-size: 17px;
-          font-synthesis: none;
-          font-weight: 400;
-          letter-spacing: 0;
-          line-height: 1.2;
-          min-width: 0;
-          overflow-wrap: anywhere;
-          text-wrap: balance;
-        }
-
-        .bw-widgets-hub .bw-category-section { margin-bottom: 44px; }
-        .bw-widgets-hub .bw-category-section:last-child { margin-bottom: 0; }
-
-        .bw-widgets-hub .bw-category-heading {
-          align-items: center;
-          color: #1B5E20;
-          display: flex;
-          font-family: Wobby, Montserrat, Arial, sans-serif;
-          font-size: 30px;
-          font-synthesis: none;
-          font-weight: 400;
-          gap: 10px;
-          letter-spacing: 0;
-          line-height: 1.15;
-          margin-bottom: 8px;
-          scroll-margin-top: 80px;
-          text-wrap: balance;
-        }
-
-        .bw-widgets-hub .bw-category-icon {
-          font-size: 30px;
-          line-height: 1;
-        }
-
-        .bw-widgets-hub .bw-category-blurb {
-          color: #4E5A4E;
-          font-family: var(--serif);
-          font-size: 15px;
-          line-height: 1.6;
-          margin-bottom: 22px;
-          max-width: 640px;
-        }
-
-        .bw-widgets-hub .bw-widget-card {
-          background: #FFFFFF;
-          border: 1px solid #C5E1A5;
-          border-radius: 14px;
-          margin: 0 0 22px;
-          overflow: hidden;
-          transition: border-color 0.16s ease;
-        }
-
-        .bw-widgets-hub .bw-widget-card:hover { border-color: #1B5E20; }
-
-        .bw-widgets-hub .bw-widget-head { padding: 20px 22px 16px; }
-
-        .bw-widgets-hub .bw-widget-head-row {
-          align-items: baseline;
-          display: flex;
-          gap: 14px;
-          justify-content: space-between;
-          flex-wrap: wrap;
-        }
-
-        .bw-widgets-hub .bw-widget-title-row {
-          align-items: flex-start;
-          display: flex;
-          gap: 12px;
-          min-width: min(100%, 520px);
-        }
-
-        .bw-widgets-hub .bw-widget-icon {
-          align-items: center;
-          background: #FAFAF5;
-          border: 1px solid #C5E1A5;
-          border-radius: 12px;
-          color: #1B5E20;
-          display: inline-flex;
-          flex: 0 0 54px;
-          font-size: 22px;
-          font-weight: 900;
-          height: 54px;
-          justify-content: center;
-          overflow: hidden;
-          width: 54px;
-        }
-
-        .bw-widgets-hub .bw-widget-icon img {
-          display: block;
-          height: 100%;
-          object-fit: cover;
-          width: 100%;
-        }
-
-        .bw-widgets-hub .bw-widget-title {
-          color: #1B5E20;
-          font-family: Wobby, Montserrat, Arial, sans-serif;
-          font-size: 23px;
-          font-synthesis: none;
-          font-weight: 400;
-          letter-spacing: 0;
-          line-height: 1.2;
-          margin: 0 0 6px;
-          text-wrap: pretty;
-        }
-
-        .bw-widgets-hub .bw-widget-meta {
-          color: #4E5A4E;
-          font-size: 11px;
-          font-weight: 800;
-          letter-spacing: 1.1px;
-          margin-top: 2px;
-          text-transform: uppercase;
-          white-space: nowrap;
-        }
-
-        .bw-widgets-hub .bw-widget-lead {
-          color: #212121;
-          font-family: var(--serif);
-          font-size: 14.5px;
-          line-height: 1.55;
-          margin: 0;
-        }
-
-        .bw-widgets-hub .bw-preview-hint {
-          background: rgba(27, 94, 32, 0.04);
-          border-top: 1px solid #C5E1A5;
-          border-bottom: 1px solid #C5E1A5;
-          color: #4E5A4E;
-          font-size: 11px;
-          font-weight: 700;
-          letter-spacing: 0.6px;
-          padding: 8px 22px;
-          text-transform: uppercase;
-        }
-
-        .bw-widgets-hub .bw-preview-frame {
-          background: #FAFAF5;
-          border-bottom: 1px solid #C5E1A5;
-        }
-
-        .bw-widgets-hub .bw-preview-frame iframe {
-          background: transparent;
-          border: 0;
-          display: block;
-          width: 100%;
-        }
-
-        .bw-widgets-hub .bw-preview-panel[hidden] { display: none; }
-
-        .bw-widgets-hub .bw-widget-actions {
-          align-items: center;
-          background: #FFFFFF;
-          display: flex;
-          flex-wrap: wrap;
-          gap: 10px;
-          justify-content: flex-start;
-          padding: 14px 22px;
-        }
-
-        .bw-widgets-hub .bw-preview-toggle,
-        .bw-widgets-hub .bw-embed-toggle {
-          align-items: center;
-          border-radius: 8px;
-          cursor: pointer;
-          display: inline-flex;
-          font-family: inherit;
-          font-size: 12px;
-          font-weight: 800;
-          gap: 8px;
-          letter-spacing: 0.8px;
-          padding: 11px 16px;
-          text-transform: uppercase;
-          transition: background 0.16s ease;
-        }
-
-        .bw-widgets-hub .bw-preview-toggle {
-          background: #FFE600;
-          border: 1px solid #123D18;
-          color: #123D18;
-        }
-
-        .bw-widgets-hub .bw-preview-toggle:hover,
-        .bw-widgets-hub .bw-preview-toggle:focus-visible {
-          background: #fff04a;
-          outline: 2px solid #123D18;
-          outline-offset: 2px;
-        }
-
-        .bw-widgets-hub .bw-embed-toggle {
-          background: #1B5E20;
-          border: 1px solid #1B5E20;
-          color: #FFE600;
-        }
-
-        .bw-widgets-hub .bw-embed-toggle:hover,
-        .bw-widgets-hub .bw-embed-toggle:focus-visible {
-          background: #164a1a;
-          outline: none;
-        }
-
-        .bw-widgets-hub .bw-open-link {
-          color: #1B5E20;
-          font-size: 12px;
-          font-weight: 800;
-          letter-spacing: 0.8px;
-          margin-left: auto;
-          text-decoration: none;
-          text-transform: uppercase;
-        }
-
-        .bw-widgets-hub .bw-open-link:hover { text-decoration: underline; }
-
-        .bw-widgets-hub .bw-embed-panel {
-          border-top: 1px solid #C5E1A5;
-          background: #FAFAF5;
-          padding: 16px 22px 18px;
-        }
-
-        .bw-widgets-hub .bw-embed-panel[hidden] { display: none; }
-
-        .bw-widgets-hub .bw-embed-info {
-          color: #4E5A4E;
-          font-size: 12.5px;
-          line-height: 1.5;
-          margin: 0 0 12px;
-        }
-
-        .bw-widgets-hub .bw-embed-row {
-          align-items: center;
-          display: flex;
-          gap: 12px;
-          flex-wrap: wrap;
-          margin-bottom: 12px;
-        }
-
-        .bw-widgets-hub .bw-embed-row > label {
-          color: #4E5A4E;
-          font-size: 11px;
-          font-weight: 800;
-          letter-spacing: 0.8px;
-          text-transform: uppercase;
-        }
-
-        .bw-widgets-hub .bw-theme-pills {
-          display: flex;
-          gap: 6px;
-          flex-wrap: wrap;
-        }
-
-        .bw-widgets-hub .bw-theme-pill {
-          align-items: center;
-          background: #FFFFFF;
-          border: 1px solid #C5E1A5;
-          border-radius: 22px;
-          color: #212121;
-          cursor: pointer;
-          display: inline-flex;
-          font-family: inherit;
-          font-size: 12px;
-          font-weight: 700;
-          gap: 7px;
-          letter-spacing: 0.3px;
-          padding: 6px 12px 6px 6px;
-          transition: border-color .15s ease, background .15s ease, color .15s ease;
-        }
-
-        .bw-widgets-hub .bw-theme-pill:hover { border-color: #1B5E20; }
-
-        .bw-widgets-hub .bw-theme-pill.is-active {
-          background: #1B5E20;
-          border-color: #1B5E20;
-          color: #FFE600;
-        }
-
-        .bw-widgets-hub .bw-theme-pill.is-active .bw-theme-swatch {
-          border-color: #FFE600;
-        }
-
-        .bw-widgets-hub .bw-theme-swatch {
-          border: 1px solid rgba(0, 0, 0, 0.18);
-          border-radius: 50%;
-          display: inline-block;
-          flex: 0 0 18px;
-          height: 18px;
-          width: 18px;
-        }
-
-        .bw-widgets-hub .bw-embed-code {
-          background: #FFFFFF;
-          border: 1px solid #C5E1A5;
-          border-radius: 8px;
-          color: #212121;
-          font-family: ui-monospace, "SFMono-Regular", "Menlo", "Consolas", monospace;
-          font-size: 12.5px;
-          line-height: 1.55;
-          padding: 12px 14px;
-          resize: vertical;
-          width: 100%;
-          min-height: 96px;
-        }
-
-        .bw-widgets-hub .bw-embed-actions {
-          align-items: center;
-          display: flex;
-          gap: 10px;
-          margin-top: 10px;
-        }
-
-        .bw-widgets-hub .bw-copy-btn {
-          background: #FFE600;
-          border: 0;
-          border-radius: 8px;
-          color: #1B5E20;
-          cursor: pointer;
-          font-family: inherit;
-          font-size: 12px;
-          font-weight: 800;
-          letter-spacing: 0.8px;
-          padding: 11px 18px;
-          text-transform: uppercase;
-          transition: background 0.16s ease;
-        }
-
-        .bw-widgets-hub .bw-copy-btn:hover { background: #fff04a; }
-        .bw-widgets-hub .bw-copy-btn.is-copied { background: #7CB342; color: #FFFFFF; }
-
-        .bw-widgets-hub .bw-copy-feedback {
-          color: #4E5A4E;
-          font-size: 12px;
-          min-height: 16px;
-        }
-
-        .bw-widgets-hub .bw-copy-feedback.ok { color: #1B5E20; font-weight: 700; }
-
-        .bw-widgets-hub .bw-tools-error {
-          color: #4E5A4E;
-          font-family: var(--serif);
-          font-size: 15px;
-          padding: 12px 0;
-          text-align: center;
-        }
-
-        .bw-widgets-hub .bw-hub-footer {
-          background: #1B5E20;
-          color: #FFFFFF;
-          margin: 0 auto;
-          overflow: hidden;
-          padding: 38px 24px 42px;
-          position: relative;
-          text-align: center;
-        }
-
-        .bw-widgets-hub .bw-hub-footer::before { top: 0; }
-        .bw-widgets-hub .bw-hub-footer::after { bottom: 0; }
-
-        .bw-widgets-hub .bw-hub-footer h2 {
-          color: #FFFFFF;
-          font-family: Wobby, Montserrat, Arial, sans-serif;
-          font-size: 30px;
-          font-synthesis: none;
-          font-weight: 400;
-          letter-spacing: 0;
-          line-height: 1.15;
-          margin-bottom: 10px;
-          text-wrap: balance;
-        }
-
-        .bw-widgets-hub .bw-hub-footer p {
-          color: rgba(255, 255, 255, 0.88);
-          font-family: var(--serif);
-          font-size: 15px;
-          line-height: 1.6;
-          margin: 0 auto 20px;
-          max-width: 640px;
-        }
-
-        .bw-widgets-hub .bw-btn-primary {
-          background: #FFE600;
-          border-radius: 10px;
-          color: #1B5E20;
-          display: inline-block;
-          font-size: 14px;
-          font-weight: 800;
-          letter-spacing: 0.6px;
-          padding: 14px 24px;
-          text-decoration: none;
-        }
-
-        .bw-widgets-hub .bw-btn-primary:hover { background: #fff04a; }
-
-        @media (max-width: 700px) {
-          .bw-widgets-hub h1 { font-size: 32px; }
-          .bw-widgets-hub .bw-hero-lead { font-size: 15px; }
-          .bw-widgets-hub .bw-hub-main { padding: 28px 16px 36px; }
-          .bw-widgets-hub .bw-terms-card { padding: 16px 18px; font-size: 14px; }
-          .bw-widgets-hub .bw-start-here { padding: 18px; }
-          .bw-widgets-hub .bw-start-grid { grid-template-columns: 1fr; }
-          .bw-widgets-hub .bw-category-heading { font-size: 25px; }
-          .bw-widgets-hub .bw-widget-title { font-size: 22px; }
-          .bw-widgets-hub .bw-category-icon { font-size: 26px; }
-          .bw-widgets-hub .bw-widget-head { padding: 16px 18px 12px; }
-          .bw-widgets-hub .bw-widget-actions { padding: 12px 18px; }
-          .bw-widgets-hub .bw-embed-panel { padding: 14px 18px; }
-          .bw-widgets-hub .bw-preview-hint { padding: 8px 18px; }
+          color:#123d18;
+          font:450 16px/1.49 BWGallery,Montserrat,Arial,sans-serif;
+          background:#fafaf5;
+          width:100%;
+          --pad:clamp(15px,4vw,36px);
+        }
+        .bw-widgets-hub [hidden]{display:none!important}
+        .bw-widgets-hub *,.bw-widgets-hub *::before,.bw-widgets-hub *::after{box-sizing:border-box}
+        .bw-widgets-hub :is(h1,h2,h3,p){margin:0;overflow-wrap:anywhere}
+        .bw-widgets-hub :is(h1,h2,h3) {font:400 32px/1.13 Wobby,Montserrat,sans-serif;letter-spacing:0;text-wrap:balance;font-synthesis:none}
+        .bw-widgets-hub a {color:#18531e;text-underline-offset:3px}
+        .bw-widgets-hub :is(button,input,select,textarea){font:inherit;color:#123d18}
+        .bw-widgets-hub :is(button,select,summary){cursor:pointer;touch-action:manipulation}
+        .bw-widgets-hub button {display:inline-flex;align-items:center;justify-content:center;min-height:44px;background:white;padding:9px 16px;border:1px solid #799778;border-radius:10px;font-weight:650;font-size:15px;text-align:center;line-height:1.28}
+        .bw-widgets-hub :is(button,a,select,input,textarea,summary,[tabindex]):focus-visible{outline:3px solid #123d18!important;outline-offset:2px!important;box-shadow:0 0 0 6px white}
+        .bw-widgets-hub .bw-hub-hero,.bw-widgets-hub .bw-hub-footer{background:#123d18;color:#fff;padding:clamp(25px,4vw,42px) var(--pad)}
+        .bw-widgets-hub .bw-hub-hero-inner,.bw-widgets-hub .bw-hub-main{max-width:1020px;margin:0 auto}
+        .bw-widgets-hub h1{font-size:clamp(38px,6vw,57px);color:white}
+        .bw-widgets-hub h1 span{color:#ffe600}
+        .bw-widgets-hub .bw-hero-lead{font-size:clamp(16px,2vw,18px);max-width:61ch;margin-top:8px;color:#fff}
+        .bw-widgets-hub .bw-find{margin-top:22px;display:grid;grid-template-columns:minmax(0,1.8fr) minmax(205px,1fr) max-content;gap:12px;align-items:end}
+        .bw-widgets-hub .bw-find label{display:grid;font-size:14px;font-weight:600;gap:6px;min-width:0}
+        .bw-widgets-hub .bw-find :is(input,select){min-width:0;width:100%;height:50px;border:1px solid #dce8c8;border-radius:11px;padding:8px 13px;font:500 16px/1.3 BWGallery,Arial,sans-serif;background:#fff}
+        .bw-widgets-hub .bw-find input::placeholder{color:#526953;opacity:1}
+        .bw-widgets-hub .bw-find .bw-clear-search{height:50px;color:#123d18;background:#ffe600;border-color:#ffe600}
+        .bw-widgets-hub .bw-find .bw-clear-search:disabled{background:transparent;color:#e5efdf;border-color:#85a286;cursor:default}
+        .bw-widgets-hub .bw-found {min-height:20px;margin-top:11px;font-size:14px;font-weight:550;color:#ecf5e8}
+        .bw-widgets-hub .bw-hub-main{width:calc(100% - var(--pad) * 2);padding:10px 0 34px}
+        .bw-widgets-hub .bw-terms-card {border-bottom:1px solid #c5d6be;margin-bottom:22px}
+        .bw-widgets-hub summary{font-weight:650;font-size:15px;min-height:46px;padding:12px 0;list-style:revert}
+        .bw-widgets-hub .bw-terms-card>div {padding:8px 6px 18px;font-size:15px;max-width:78ch}
+        .bw-widgets-hub ul {list-style:disc;margin:14px 0;padding-left:22px}
+        .bw-widgets-hub li {list-style:disc}
+        .bw-widgets-hub .bw-terms-note {font-size:14px}
+        .bw-widgets-hub .bw-start-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+        .bw-widgets-hub .bw-start-card {display:flex;align-items:center;min-width:0;gap:11px;border:1px solid #c4d6be;border-radius:13px;font-size:16px;line-height:1.22;font-weight:650;background:#fff;color:#123d18;text-decoration:none;padding:10px;overflow-wrap:anywhere}
+        .bw-widgets-hub .bw-start-card img{display:block;width:52px;height:52px;border-radius:10px}
+        .bw-widgets-hub .bw-start-card:hover{background:#f0f7e9;border-color:#1b5e20}
+        .bw-widgets-hub .bw-category-section{margin-top:32px;scroll-margin-top:114px}
+        .bw-widgets-hub .bw-category-heading {display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+        .bw-widgets-hub [data-topic-count] {font:600 16px/1.2 BWGallery,Arial,sans-serif;color:#456047}
+        .bw-widgets-hub .bw-category-blurb {color:#455744;margin-top:6px;max-width:72ch}
+        .bw-widgets-hub .bw-widget-card{padding:18px 22px;background:#fff;border:1px solid #c4d6be;margin-top:12px;border-radius:16px;scroll-margin-top:118px}
+        .bw-widgets-hub .bw-widget-card:target,.bw-widgets-hub .bw-widget-card:focus {border-color:#1b5e20;box-shadow:0 0 0 2px #1b5e20}
+        .bw-widgets-hub .bw-widget-title-row{display:flex;gap:16px;align-items:flex-start}
+        .bw-widgets-hub .bw-widget-title-row>div {min-width:0;flex:1}
+        .bw-widgets-hub .bw-widget-icon {display:flex;flex:0 0 64px;align-items:center;justify-content:center;height:64px;border-radius:13px;font-weight:700;font-size:22px;background:#f2f7ee;overflow:hidden}
+        .bw-widgets-hub .bw-widget-icon img {display:block;width:100%;height:100%;object-fit:cover}
+        .bw-widgets-hub h3 {font-size:27px}
+        .bw-widgets-hub .bw-widget-lead {max-width:78ch;margin-top:5px;font-size:16px;color:#314836}
+        .bw-widgets-hub .bw-widget-actions,.bw-widgets-hub .bw-category-actions,.bw-widgets-hub .bw-embed-actions,.bw-widgets-hub .bw-embed-row,.bw-widgets-hub .bw-theme-pills{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px}
+        .bw-widgets-hub .bw-widget-actions{margin-left:80px}
+        .bw-widgets-hub .bw-category-actions{justify-content:space-between}
+        .bw-widgets-hub .bw-category-actions a,.bw-widgets-hub .bw-open-link{display:inline-flex;align-items:center;min-height:44px;font-weight:650;font-size:14px;text-decoration:underline}
+        .bw-widgets-hub .bw-open-link {margin-left:auto}
+        .bw-widgets-hub .bw-embed-toggle,.bw-widgets-hub .bw-copy-btn,.bw-widgets-hub .bw-tools-error button {background:#123d18;border-color:#123d18;color:white}
+        .bw-widgets-hub .bw-btn-primary,.bw-widgets-hub button:not(:disabled):hover,.bw-widgets-hub [aria-expanded="true"],.bw-widgets-hub .bw-theme-pill.is-active {color:#123d18;background-color:#ffe600;border-color:#123d18}
+        .bw-widgets-hub .bw-embed-panel,.bw-widgets-hub .bw-preview-panel {border-top:1px solid #c4d6be;margin-top:14px;padding-top:16px}
+        .bw-widgets-hub .bw-preview-hint {font-size:14px;font-weight:650;margin-bottom:12px}
+        .bw-widgets-hub .bw-preview-frame iframe {display:block;width:100%;max-width:100%;border:0}
+        .bw-widgets-hub .bw-theme-pills {margin-top:0;gap:8px}
+        .bw-widgets-hub .bw-theme-pill {padding:8px 12px;gap:6px}
+        .bw-widgets-hub .bw-theme-swatch {display:block;width:14px;height:14px;border:1px solid;border-radius:50%}
+        .bw-widgets-hub textarea.bw-embed-code {width:100%;min-height:140px;padding:14px;display:block;margin-top:15px;border:1px solid #759372;border-radius:10px;background:#f7faf4;resize:vertical;font:16px/1.4 monospace}
+        .bw-widgets-hub .bw-copy-feedback {font-size:15px;color:#18531e;font-weight:600}
+        .bw-widgets-hub .bw-empty,.bw-widgets-hub .bw-tools-error {padding:30px 0}
+        .bw-widgets-hub .bw-hub-footer {text-align:center}
+        .bw-widgets-hub .bw-hub-footer p {margin:10px auto 16px;max-width:64ch}
+        .bw-widgets-hub .bw-btn-primary{display:inline-flex;align-items:center;justify-content:center;font-weight:700;padding:10px 22px;min-height:48px;border-radius:30px;text-decoration:none}
+        @media(max-width:735px){
+          .bw-widgets-hub .bw-find {grid-template-columns:minmax(0,1fr) auto;gap:9px}
+          .bw-widgets-hub .bw-find>label:first-child{grid-column:1/-1}
+          .bw-widgets-hub .bw-start-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+          .bw-widgets-hub .bw-widget-actions {margin-left:0}
+          .bw-widgets-hub .bw-widget-card{padding:14px}
+          .bw-widgets-hub .bw-widget-icon {flex-basis:50px;height:50px}
+          .bw-widgets-hub .bw-widget-title-row {gap:11px}
+          .bw-widgets-hub .bw-preview-frame {margin-inline:-10px}
+        }
+        @media(max-width:550px){
+          .bw-widgets-hub .bw-hub-hero {padding-block:22px 18px}
+          .bw-widgets-hub .bw-find {margin-top:15px}
+          .bw-widgets-hub .bw-start-grid {gap:7px}
+          .bw-widgets-hub .bw-start-card {font-size:14px;padding:8px;gap:5px}
+          .bw-widgets-hub .bw-start-card img {width:37px;height:37px}
+          .bw-widgets-hub .bw-start-here h2 {font-size:28px}
+          .bw-widgets-hub .bw-open-link{margin-left:0}
+          .bw-widgets-hub .bw-widget-lead{margin-left:-61px;padding-top:10px}
+          .bw-widgets-hub .bw-widget-title {min-height:50px;display:flex;align-items:center}
+          .bw-widgets-hub .bw-widget-actions {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:8px}
+          .bw-widgets-hub .bw-widget-actions a {grid-column:1/-1;min-height:32px}
+          .bw-widgets-hub .bw-widget-actions button {padding:8px;min-width:0}
+        }
+        @media(max-width:365px){
+          .bw-widgets-hub .bw-start-grid {grid-template-columns:1fr}
+          .bw-widgets-hub .bw-theme-pill {padding:7px 9px}
+        }
+        @media(prefers-reduced-motion:reduce) {
+          .bw-widgets-hub *{transition:none!important;scroll-behavior:auto!important}
         }
       </style>
 
       <section class="bw-widgets-hub">
         <div class="bw-hub-hero" aria-labelledby="bw-widgets-hub-title">
           <div class="bw-hub-hero-inner">
-            <h1 id="bw-widgets-hub-title">Embed free Berlin planning tools <span class="bw-highlight">on your site</span></h1>
-            <p class="bw-hero-lead">Interactive Berlin calculators, maps, and planning widgets built by a local guide. Copy one snippet and use them on WordPress, Squarespace, Wix, hotel sites, travel blogs, anywhere.</p>
-            <div class="bw-hero-tags">
-              <span class="bw-hero-tag">No signup</span>
-              <span class="bw-hero-tag">BerlinTools by Walk of Berlin</span>
-              <span class="bw-hero-tag">Mobile friendly</span>
-              <span class="bw-hero-tag">Auto-height</span>
+            <h1 id="bw-widgets-hub-title">Berlin widgets <span>for your site</span></h1>
+            <p class="bw-hero-lead">Add a map, calculator or day planner to your site for free. Keep the Walk of Berlin credit visible.</p>
+            <div class="bw-find" role="search" aria-label="Find a widget">
+              <label>Search widgets
+                <input type="search" id="bw-widget-query" placeholder="Try luggage, tickets or rain" autocomplete="off" maxlength="120">
+              </label>
+              <label>Topic
+                <select id="bw-widget-topic"><option value="">All topics</option></select>
+              </label>
+              <button type="button" class="bw-clear-search" data-clear-search>Clear</button>
             </div>
+            <p class="bw-found" role="status" aria-atomic="true"></p>
           </div>
         </div>
 
         <main class="bw-hub-main">
-          <div class="bw-terms-card">
-            <strong>How it works:</strong> choose a tool, open its preview if you need it, then click "Get embed code" and paste the snippet into your site's HTML or custom HTML block.
+          <details class="bw-terms-card">
+            <summary>How to embed a widget and keep the credit</summary>
+            <div>
+            <p>Choose a widget, check the preview and select “Get embed code”. Copy the code into an HTML block on your site.</p>
             <ul>
               <li>Free for any use, including commercial sites and hotels.</li>
               <li>The "by @walkofberlin" badge at the bottom of each widget must stay visible.</li>
-              <li>Widgets update automatically: data, design, mobile fixes. Your embed always loads the latest version.</li>
+              <li>Updates and mobile fixes appear automatically.</li>
               <li>Previews load when you open them. Embedded widgets resize to their content height.</li>
             </ul>
             <p class="bw-terms-note">Curious how your own site does in Google and AI answers? I ran Walk of Berlin through <a href="https://www.odaq.ai/free-website-ai-audit" target="_blank" rel="noopener">Odaq's free website audit</a>.</p>
-          </div>
+            </div>
+          </details>
 
           <div class="bw-tools-root" aria-live="polite">Loading widgets...</div>
         </main>
 
         <div class="bw-hub-footer">
           <h2>Walk Berlin with a real local</h2>
-          <p>The widgets are useful. The walking tour is the real thing: Berlin Then and Now, about 2.5 hours from Alexanderplatz, max 10 people, €15.</p>
-          <a href="https://www.walkofberlin.com/book-berlin-walking-tour/berlin-then-and-now" class="bw-btn-primary">See dates and book</a>
+          <p>I start my Berlin Then and Now walk at Alexanderplatz. Come along to see how the old centre has changed.</p>
+          <a href="https://walkofberlin.com/book-berlin-walking-tour/berlin-then-and-now" class="bw-btn-primary">See dates and book</a>
         </div>
       </section>
     `;
   }
 
   async _loadDataAndRender() {
+    const { signal } = this._life;
     try {
-      const response = await fetch(BW_WIDGETS_HUB_DATA_URL);
+      const response = await fetch(BW_WIDGETS_HUB_DATA_URL, { signal });
       if (!response.ok) throw new Error('Could not load widgets');
       const data = await response.json();
-      this._renderHub(data);
+      if (!signal.aborted) this._renderHub(data);
     } catch (error) {
-      this._renderError();
+      if (!signal.aborted) this._renderError();
     }
   }
 
@@ -845,6 +288,14 @@ class BWWidgetsHubElement extends HTMLElement {
     const tools = data && Array.isArray(data.tools)
       ? data.tools.filter(tool => this._isVisibleTool(tool))
       : [];
+    // The full trip planner accepts frames only on Walk of Berlin. For
+    // external publishers use the interactive, self-contained itinerary.
+    const planner = tools.findIndex(tool => tool.slug === 'ultimate-berlin-trip-planner');
+    if (planner >= 0) tools[planner] = {
+      ...tools[planner], title:'Berlin trip planner',
+      lead:'Choose a focus and a length of stay to get one part of Berlin for each day, with two places to explore on foot.',
+      widgetUrl:new URL('itinerary.html',tools[planner].widgetUrl).href
+    };
     this._data = Object.assign({}, data, { tools });
     if (!root || !categories.length || !tools.length) {
       this._renderError();
@@ -852,13 +303,144 @@ class BWWidgetsHubElement extends HTMLElement {
     }
     root.removeAttribute('aria-live');
 
-    const nav = this._renderCategoryNav(categories, tools);
-    const startHere = this._renderStartHere(tools);
-    const sections = categories
-      .map(category => this._renderCategory(category, tools))
-      .filter(Boolean)
-      .join('');
-    root.innerHTML = nav + startHere + sections;
+    const q = this.querySelector('#bw-widget-query');
+    const topic = this.querySelector('#bw-widget-topic');
+    const count = this.querySelector('.bw-found');
+    const clear = this.querySelector('[data-clear-search]');
+    const {signal} = this._life;
+    const featured = this._renderStartHere(tools);
+    const sections = categories.map(category => this._renderCategory(category, tools)).join('');
+    root.innerHTML = featured + '<p hidden class="bw-empty">No matches. Try a place name or clear the filters.</p>' + sections;
+    const start = root.querySelector('.bw-start-here');
+    const empty = root.querySelector('.bw-empty');
+    const normalize = value => String(value || '').toLowerCase().replace(/ß/g,'ss')
+      .normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+    const tokens = new Map(tools.map(t => [t.slug, normalize([
+      t.title, t.slug, t.lead, t.category, t.hubCategory, t.aliases, t.tags
+    ].flat().join(' '))]));
+    const titles = new Map(tools.map(t => [t.slug, normalize(t.title)]));
+    function inOrder(rows, cursor) {
+      for (const row of rows) {
+        if (row === cursor) cursor = cursor.nextElementSibling;
+        else cursor.before(row);
+      }
+    }
+    const all = [...root.querySelectorAll('.bw-category-section')].map(section => {
+      const key = section.dataset.topic;
+      const label = categories.find(c => c.key === key).label;
+      const cards = [...section.querySelectorAll('.bw-widget-card')];
+      const more = section.querySelector('[data-more]');
+      topic.add(new Option(label + ' (' + cards.length + ')', key));
+      const group = {section, label, cards, key, more, visible:3, total:section.querySelector('[data-topic-count]')};
+      more.addEventListener('click', () => {
+        const first = group.matches[group.visible];
+        group.visible += 12;
+        draw(group);
+        first?.focus({preventScroll:true});
+        first?.scrollIntoView({block:'nearest'});
+      },{signal});
+      return group;
+    });
+    function draw(g) {
+      const size = g.matches.length;
+      g.section.hidden = !size;
+      g.total.textContent = '(' + size + ')';
+      g.matches.forEach((card,i) => { card.hidden = i >= g.visible; });
+      const remaining = size - g.visible;
+      g.more.hidden = remaining <= 0;
+      if (remaining > 0) g.more.textContent = 'Show ' + Math.min(12,remaining) + ' more in ' + g.label;
+    }
+    function filter() {
+      const words = normalize(q.value).split(' ').filter(Boolean);
+      const active = Boolean(topic.value || words.length);
+      // Exact title matches take priority over a mention in another card.
+      // Keep screen reader and Tab order consistent with the visual order.
+      const phrase = words.join(' ');
+      function score(card) {
+        if (!phrase || !card) return 0;
+        const title = titles.get(card.dataset.slug);
+        return (title === phrase ? 1000 : title.includes(phrase) ? 100 : 0)
+          + words.filter(word => title.includes(word)).length * 10
+          + (title.replace(/^berlin /,'').startsWith(phrase) ? 5 : 0);
+      }
+      let found = 0;
+      for (const g of all) {
+        const inTopic = !topic.value || topic.value === g.key;
+        g.matches = g.cards.filter(card => {
+          const match = inTopic && words.every(word => tokens.get(card.dataset.slug).includes(word));
+          if (!match) {
+            card.hidden = true;
+            card.querySelector('[data-preview-slug][aria-expanded="true"]')?.click();
+          }
+          return match;
+        });
+        g.matches.sort((a,b) => score(b)-score(a));
+        inOrder(g.matches, g.section.querySelector('.bw-widget-card'));
+        found += g.matches.length;
+        g.visible = active ? 12 : 3;
+        draw(g);
+      }
+      const ordered = all.slice().sort((a,b) => score(b.matches[0])-score(a.matches[0]));
+      inOrder(ordered.map(g => g.section), root.querySelector('.bw-category-section'));
+      if (start) start.hidden = active;
+      clear.disabled = !q.value && !topic.value;
+      empty.hidden = found !== 0;
+      count.textContent = active
+        ? found + (found === 1 ? ' widget matches' : ' widgets match')
+        : found + ' widgets in ' + all.length + ' topics';
+    }
+    const reset = () => { q.value = ''; topic.value = ''; filter(); };
+    function reveal(id) {
+      const target = document.getElementById(id);
+      if (!target || !root.contains(target)) return;
+      const group = all.find(g => g.section.contains(target));
+      if (!group) return;
+      if (group.section.hidden || (target.matches('.bw-widget-card') && !group.matches.includes(target))) reset();
+      const at = group.matches.indexOf(target);
+      if (at >= group.visible) {
+        // Keep deep links fast without opening hundreds of unrelated panels.
+        group.visible = at + 1;
+        draw(group);
+      }
+      target.focus({preventScroll:true});
+      target.scrollIntoView({block:'start'});
+    }
+    q.addEventListener('input', filter, {signal});
+    q.addEventListener('keydown', e => {
+      if (e.key === 'Escape') { e.preventDefault(); reset(); }
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        root.querySelector('.bw-category-section:not([hidden]) .bw-widget-card:not([hidden])')?.focus();
+      }
+    },{signal});
+    topic.addEventListener('change',filter,{signal});
+    clear.addEventListener('click',() => { reset(); q.focus(); },{signal});
+    root.addEventListener('click', e => {
+      const back = e.target.closest('[data-back]');
+      if (back) { e.preventDefault(); q.focus({preventScroll:true}); q.scrollIntoView({block:'center'}); return; }
+      const jump = e.target.closest('a.bw-start-card');
+      if (jump && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+        e.preventDefault();
+        if (location.hash === jump.hash) reveal(jump.hash.slice(1));
+        else location.hash = jump.hash;
+      }
+    },{signal});
+    const fromHash = () => {
+      const hash = location.hash.slice(1);
+      if (/^bw-(widget|wcat)-[-a-z0-9]+$/.test(hash)) reveal(hash);
+    };
+    window.addEventListener('hashchange',fromHash,{signal});
+    filter();
+    if (location.hash) requestAnimationFrame(fromHash);
+  }
+
+  _image(raw) {
+    if (!raw) return '';
+    try {
+      const u = new URL(raw);
+      if (u.hostname !== 'static.wixstatic.com') return raw;
+      return u.origin + u.pathname.split('/v1/')[0] + '/v1/fill/w_120,h_120,al_c,q_82,enc_avif,quality_auto/tool.avif';
+    } catch { return ''; }
   }
 
   _renderStartHere(tools) {
@@ -867,43 +449,18 @@ class BWWidgetsHubElement extends HTMLElement {
     const cards = featured.map(tool => {
       const slug = this._escapeAttribute(tool.slug || '');
       const title = this._escapeHtml(tool.title || '');
-      const image = this._escapeAttribute(tool.image || '');
+      const image = this._escapeAttribute(this._image(tool.image));
       return `
         <a class="bw-start-card" href="#bw-widget-${slug}">
-          ${image ? `<img src="${image}" alt="" loading="lazy" decoding="async">` : ''}
+          ${image ? `<img src="${image}" alt="" loading="eager" decoding="async" width="56" height="56">` : ''}
           <span>${title}</span>
         </a>`;
     }).join('');
     return `
       <section class="bw-start-here" aria-labelledby="bw-start-here-title">
-        <h2 id="bw-start-here-title">Start here</h2>
-        <p class="bw-start-lead">Six useful first stops. Every other widget stays easy to scan below.</p>
+        <h2 id="bw-start-here-title">Six useful widgets for visitors</h2>
         <div class="bw-start-grid">${cards}</div>
       </section>`;
-  }
-
-  _renderCategoryNav(categories, tools) {
-    const pills = categories
-      .map(category => {
-        const count = tools.filter(t => t.category === category.key && t.widgetUrl).length;
-        if (!count) return '';
-        const id = `bw-wcat-${String(category.key || '').toLowerCase()}`;
-        return `
-          <a class="bw-category-pill" href="#${this._escapeAttribute(id)}">
-            <span aria-hidden="true">${this._escapeHtml(category.icon || '')}</span>
-            ${this._escapeHtml(category.label || '')}
-            <span class="bw-count" aria-label="${count} widgets">${count}</span>
-          </a>`;
-      })
-      .join('');
-    if (!pills.trim()) return '';
-    return `
-      <nav class="bw-category-nav" aria-label="Jump to widget category">
-        <div class="bw-category-nav-inner">
-          <span class="bw-category-nav-label">Jump to:</span>
-          ${pills}
-        </div>
-      </nav>`;
   }
 
   _renderCategory(category, tools) {
@@ -911,45 +468,48 @@ class BWWidgetsHubElement extends HTMLElement {
     if (!categoryTools.length) return '';
     const id = `bw-wcat-${String(category.key || '').toLowerCase()}`;
     return `
-      <section class="bw-category-section" id="${this._escapeAttribute(id)}" aria-labelledby="${this._escapeAttribute(id + '-h')}">
+      <section class="bw-category-section" data-topic="${this._escapeAttribute(category.key)}" id="${this._escapeAttribute(id)}" aria-labelledby="${this._escapeAttribute(id + '-h')}">
         <h2 class="bw-category-heading" id="${this._escapeAttribute(id + '-h')}">
-          <span class="bw-category-icon" aria-hidden="true">${this._escapeHtml(category.icon || '')}</span>
-          ${this._escapeHtml(category.label || '')} (${categoryTools.length})
+          ${this._escapeHtml(category.label || '')} <span data-topic-count>(${categoryTools.length})</span>
         </h2>
         <p class="bw-category-blurb">${this._escapeHtml(category.blurb || '')}</p>
         ${categoryTools.map(tool => this._renderWidgetCard(tool)).join('')}
+        <div class="bw-category-actions">
+          <button type="button" data-more></button>
+          <a href="#bw-widget-query" data-back>Back to search ↑</a>
+        </div>
       </section>`;
   }
 
   _isVisibleTool(tool) {
     if (!tool || !tool.widgetUrl) return false;
     const hosted = /^https:\/\/fenerszymanski\.github\.io\/berlinwalk-widgets\/[a-zA-Z0-9-]+\/$/;
-    if (!hosted.test(tool.widgetUrl) && tool.widgetUrl !== 'https://www.berlinwalk.com/products/hidden-berlin-photo-missions') return false;
+    const itinerary = tool.slug === 'ultimate-berlin-trip-planner' &&
+      tool.widgetUrl === 'https://fenerszymanski.github.io/berlinwalk-widgets/ultimate-berlin-trip-planner/itinerary.html';
+    if (!hosted.test(tool.widgetUrl) && !itinerary) return false;
     const status = String(tool.status || '').toLowerCase();
     return tool.hidden !== true && tool.embedHidden !== true && tool.published !== false && status !== 'draft';
+  }
+
+  // The article embeds keep their editorial month. In the gallery, readers
+  // can choose instead. Do not opt external pages into the Wix host layout.
+  _widgetUrl(tool) {
+    const url = new URL(tool.widgetUrl);
+    if (/^\/berlinwalk-widgets\/(month-comparison|daylight-visualizer)\/$/.test(url.pathname)) {
+      url.searchParams.set('view', 'interactive');
+    }
+    return url.href;
   }
 
   _renderWidgetCard(tool) {
     const slug = this._escapeAttribute(tool.slug || '');
     const title = this._escapeHtml(tool.title || '');
     const lead = this._escapeHtml(tool.lead || '');
-    const image = this._escapeAttribute(tool.image || '');
+    const image = this._escapeAttribute(this._image(tool.image));
     const fallbackLetter = this._escapeHtml((tool.title || tool.slug || 'B').trim().charAt(0).toUpperCase());
-    const standaloneUrl = this._escapeAttribute(tool.widgetUrl);
-    const initialCode = this._escapeHtml(this._buildSnippet(tool, 'standard'));
-    const themePills = Object.keys(BW_WIDGETS_THEMES)
-      .map(key => {
-        const theme = BW_WIDGETS_THEMES[key];
-        const active = key === 'standard';
-        return `
-          <button class="bw-theme-pill${active ? ' is-active' : ''}" type="button" role="radio" aria-checked="${active}" data-theme="${this._escapeAttribute(key)}" data-slug="${slug}" title="${this._escapeAttribute(theme.desc)}">
-            <span class="bw-theme-swatch" style="background:${theme.swatchBg}; border-color:${theme.swatchBorder};"></span>
-            <span>${this._escapeHtml(theme.label)}</span>
-          </button>`;
-      })
-      .join('');
+    const standaloneUrl = this._escapeAttribute(this._widgetUrl(tool));
     return `
-      <article class="bw-widget-card" id="bw-widget-${slug}" data-slug="${slug}">
+      <article class="bw-widget-card" tabindex="-1" id="bw-widget-${slug}" data-slug="${slug}">
         <div class="bw-widget-head">
           <div class="bw-widget-head-row">
             <div class="bw-widget-title-row">
@@ -961,38 +521,57 @@ class BWWidgetsHubElement extends HTMLElement {
                 <p class="bw-widget-lead">${lead}</p>
               </div>
             </div>
-            <div class="bw-widget-meta">Preview on demand · ${this._escapeHtml(tool.category || '')}</div>
           </div>
         </div>
-        <div class="bw-preview-panel" hidden data-preview-panel-slug="${slug}">
+        <div class="bw-widget-actions">
+          <button class="bw-preview-toggle" type="button" data-preview-slug="${slug}" aria-controls="bw-preview-${slug}" aria-expanded="false">Preview</button>
+          <button class="bw-embed-toggle" type="button" data-toggle-slug="${slug}" aria-controls="bw-code-${slug}" aria-expanded="false">Get embed code</button>
+          <a class="bw-open-link" href="${standaloneUrl}" target="_blank" rel="noopener">Open in a new tab &rarr;</a>
+        </div>
+        <div class="bw-preview-panel" id="bw-preview-${slug}" hidden data-preview-panel-slug="${slug}">
           <div class="bw-preview-hint">Live preview</div>
           <div class="bw-preview-frame" data-preview-frame-slug="${slug}" data-preview-title="${this._escapeAttribute(tool.title || '')}"></div>
         </div>
-        <div class="bw-widget-actions">
-          <button class="bw-preview-toggle" type="button" data-preview-slug="${slug}" aria-expanded="false">Preview</button>
-          <button class="bw-embed-toggle" type="button" data-toggle-slug="${slug}" aria-expanded="false">Get embed code</button>
-          <a class="bw-open-link" href="${standaloneUrl}" target="_blank" rel="noopener">Open standalone &rarr;</a>
-        </div>
-        <div class="bw-embed-panel" hidden data-panel-slug="${slug}">
-          <p class="bw-embed-info">Widget auto-resizes to fit its content on the host page. Pick a theme to match where you embed it.</p>
+        <div class="bw-embed-panel" id="bw-code-${slug}" hidden data-panel-slug="${slug}"></div>
+      </article>`;
+  }
+
+  _panel(tool) {
+    const slug = this._escapeAttribute(tool.slug);
+    const initialCode = this._escapeHtml(this._buildSnippet(tool, 'standard'));
+    const themePills = Object.keys(BW_WIDGETS_THEMES)
+      .map(key => {
+        const theme = BW_WIDGETS_THEMES[key];
+        const active = key === 'standard';
+        return `
+          <button class="bw-theme-pill${active ? ' is-active' : ''}" type="button" role="radio" tabindex="${active ? 0 : -1}" aria-checked="${active}" data-theme="${this._escapeAttribute(key)}" data-slug="${slug}" title="${this._escapeAttribute(theme.desc)}">
+            <span class="bw-theme-swatch" style="background:${theme.swatchBg}; border-color:${theme.swatchBorder};"></span>
+            <span>${this._escapeHtml(theme.label)}</span>
+          </button>`;
+      })
+      .join('');
+    return `
+          <p class="bw-embed-info">Pick a theme for the title and credit. The frame adjusts to the height of the widget.</p>
           <div class="bw-embed-row">
-            <label>Theme</label>
+            <span>Theme</span>
             <div class="bw-theme-pills" role="radiogroup" aria-label="Embed theme">${themePills}</div>
           </div>
-          <textarea class="bw-embed-code" readonly data-code-slug="${slug}">${initialCode}</textarea>
+          <textarea class="bw-embed-code" readonly aria-label="Embed code for ${this._escapeAttribute(tool.title)}" data-code-slug="${slug}">${initialCode}</textarea>
           <div class="bw-embed-actions">
             <button class="bw-copy-btn" type="button" data-copy-slug="${slug}">Copy code</button>
-            <span class="bw-copy-feedback" data-feedback-slug="${slug}"></span>
-          </div>
-        </div>
-      </article>`;
+            <span class="bw-copy-feedback" role="status" data-feedback-slug="${slug}"></span>
+          </div>`;
   }
 
   _buildSnippet(tool, themeKey) {
     const theme = BW_WIDGETS_THEMES[themeKey] || BW_WIDGETS_THEMES.standard;
     const safeTitle = this._escapeHtml(tool.title || tool.slug);
     const safeLead = this._escapeHtml(tool.lead || '');
-    const deepLink = 'https://walkofberlin.com/tools/' + (tool.slug || '');
+    const dedicated = {
+      'ultimate-berlin-trip-planner':'/berlin-trip-planner',
+      'berlin-dates-check':'/berlin-dates-check'
+    };
+    const deepLink = 'https://walkofberlin.com' + (dedicated[tool.slug] || '/tools/' + tool.slug);
     const utmHome = 'https://walkofberlin.com/widgets?utm_source=embed&amp;utm_medium=textlink&amp;utm_campaign=' + (tool.slug || '');
     return `<!-- ${safeTitle}: BerlinTools by Walk of Berlin -->
 <aside class="bw-embed" style="margin:1em 0; max-width:100%; font-family:Arial,Helvetica,sans-serif;${theme.aside ? ' ' + theme.aside : ''}">
@@ -1000,10 +579,10 @@ class BWWidgetsHubElement extends HTMLElement {
     <a href="${this._escapeHtml(deepLink)}" rel="noopener" style="color:${theme.headingColor}; text-decoration:none;">${safeTitle}</a>
   </h3>
   <p style="font:14px/1.55 Arial,sans-serif; color:${theme.textColor}; margin:0 0 10px;">${safeLead}</p>
-  <iframe data-bw-frame src="${tool.widgetUrl}"
+  <iframe data-bw-frame src="${this._escapeAttribute(this._widgetUrl(tool))}"
     title="${safeTitle}: BerlinTools by Walk of Berlin"
     width="100%" height="480"
-    frameborder="0" loading="lazy" scrolling="no"
+    frameborder="0" loading="lazy" scrolling="auto"
     style="border:0; width:100%; max-width:100%; transition:height .2s ease;"></iframe>
   <p style="margin:8px 0 0; font:600 12px/1.4 Arial,sans-serif; text-align:center;">
     <a href="${utmHome}" rel="noopener" style="color:${theme.linkColor}; text-decoration:none;">
@@ -1015,7 +594,26 @@ class BWWidgetsHubElement extends HTMLElement {
   }
 
   _bindGlobalHandlers() {
+    // The preview may also be mounted in a detached element.
+    if (!this._life || this._life.signal.aborted) this._life = new AbortController();
+    const {signal} = this._life;
+    this.addEventListener('keydown', ev => {
+      const current = ev.target.closest('.bw-theme-pill');
+      if (!current || !['ArrowRight','ArrowLeft','ArrowUp','ArrowDown','Home','End'].includes(ev.key)) return;
+      ev.preventDefault();
+      const group = Array.from(current.parentElement.querySelectorAll('.bw-theme-pill'));
+      const delta = ['ArrowRight','ArrowDown'].includes(ev.key) ? 1 : -1;
+      const i = ev.key === 'Home' ? 0 : ev.key === 'End' ? group.length-1 :
+        (group.indexOf(current) + delta + group.length) % group.length;
+      group[i].focus();
+      group[i].click();
+    },{signal});
     this.addEventListener('click', (ev) => {
+      if (ev.target.closest('[data-retry]')) {
+        this.querySelector('.bw-tools-root').textContent = 'Loading widgets…';
+        this._loadDataAndRender();
+        return;
+      }
       const previewToggle = ev.target.closest('[data-preview-slug]');
       if (previewToggle) {
         const slug = previewToggle.getAttribute('data-preview-slug');
@@ -1047,13 +645,13 @@ class BWWidgetsHubElement extends HTMLElement {
         if (opening && frameHost && !frameHost.querySelector('iframe')) {
           const frame = document.createElement('iframe');
           frame.setAttribute('data-bw-frame', '');
-          const preview = new URL(tool.widgetUrl);
+          const preview = new URL(this._widgetUrl(tool));
           preview.searchParams.set('attribution', 'none');
           frame.src = preview.href;
           frame.title = (frameHost.getAttribute('data-preview-title') || slug) + ' live preview';
           frame.loading = 'eager';
           frame.setAttribute('frameborder', '0');
-          frame.setAttribute('scrolling', 'no');
+          frame.setAttribute('scrolling', 'auto');
           frame.height = '420';
           frame.style.cssText = 'width:100%; border:0; transition:height .2s ease;';
           frameHost.appendChild(frame);
@@ -1069,6 +667,11 @@ class BWWidgetsHubElement extends HTMLElement {
         const slug = toggle.getAttribute('data-toggle-slug');
         const panel = this.querySelector('[data-panel-slug="' + CSS.escape(slug) + '"]');
         if (!panel) return;
+        if (!panel.childElementCount) {
+          const tool = this._toolBySlug(slug);
+          if (!tool) return;
+          panel.innerHTML = this._panel(tool);
+        }
         const open = !panel.hidden;
         panel.hidden = open;
         toggle.setAttribute('aria-expanded', String(!open));
@@ -1086,6 +689,7 @@ class BWWidgetsHubElement extends HTMLElement {
           const active = p === pill;
           p.classList.toggle('is-active', active);
           p.setAttribute('aria-checked', String(active));
+          p.tabIndex = active ? 0 : -1;
         });
         const tool = this._toolBySlug(slug);
         if (!tool) return;
@@ -1109,8 +713,8 @@ class BWWidgetsHubElement extends HTMLElement {
         if (!code) return;
         const done = () => {
           copyBtn.classList.add('is-copied');
-          copyBtn.textContent = 'Copied ✓';
-          if (fb) { fb.textContent = 'Iframe copied to clipboard'; fb.classList.add('ok'); }
+          copyBtn.textContent = 'Copied';
+          if (fb) { fb.textContent = 'Embed code copied'; fb.classList.add('ok'); }
           setTimeout(() => {
             copyBtn.classList.remove('is-copied');
             copyBtn.textContent = 'Copy code';
@@ -1123,16 +727,16 @@ class BWWidgetsHubElement extends HTMLElement {
           this._fallbackCopy(code, done, fb);
         }
       }
-    });
+    },{signal});
   }
 
   _fallbackCopy(code, done, fb) {
     try {
       code.select();
-      document.execCommand('copy');
+      if (!document.execCommand('copy')) throw new Error('Manual copy needed');
       done();
     } catch (e) {
-      if (fb) fb.textContent = 'Press Cmd/Ctrl + C to copy.';
+      if (fb) fb.textContent = 'Select the code and use Copy on your device.';
     }
   }
 
@@ -1145,7 +749,7 @@ class BWWidgetsHubElement extends HTMLElement {
     const root = this.querySelector('.bw-tools-root');
     if (!root) return;
     root.setAttribute('aria-live', 'polite');
-    root.innerHTML = '<p class="bw-tools-error">Widgets temporarily unavailable.</p>';
+    root.innerHTML = '<p class="bw-tools-error">The widgets could not load. <button data-retry type="button">Try again</button></p>';
   }
 
   _escapeHtml(value) {

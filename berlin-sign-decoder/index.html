@@ -1,12 +1,14 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bw-ui="guide">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Berlin Sign Decoder | Walk of Berlin</title>
   <meta name="description" content="Decode common German signs in Berlin stations, shops, ticket machines and everyday tourist situations.">
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="../css/brand.css">
+  <style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
   <style>
     :root {
       --bw-green: #1B5E20;
@@ -351,7 +353,7 @@
       border-radius: 999px;
       background: var(--bw-warn);
       color: #5E4C00;
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 900;
       text-transform: uppercase;
     }
@@ -420,7 +422,7 @@
       <header class="bw-hero">
         <div>
           <p class="bw-kicker">Walk of Berlin tool</p>
-          <h1>Berlin Sign Decoder</h1>
+          <h1 data-bw-repeat data-bw-heading>Berlin Sign Decoder</h1>
           <p>Tap a word you see on a Berlin sign, ticket machine, shop door or station board. The decoder gives you the meaning and the next tourist move.</p>
         </div>
         <div class="bw-signpost" aria-hidden="true">
@@ -450,7 +452,7 @@
           <article class="bw-selected" id="selectedCard">
             <div>
               <span class="bw-badge" id="selectedCategory">Station</span>
-              <h2 id="selectedWord">Ausgang</h2>
+              <h2 id="selectedWord" data-bw-display>Ausgang</h2>
               <p id="selectedMeaning">Exit. Follow it when you want to leave a station, museum, shop or public building.</p>
             </div>
             <div class="bw-glyph" id="selectedGlyph" aria-hidden="true">A</div>

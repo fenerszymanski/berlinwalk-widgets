@@ -1,44 +1,46 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="map">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Berlin After-Christmas Market Map</title>
 <meta name="description" content="Slide through the days from 24 December to 6 January and see on a map which Berlin Christmas markets are still open that day, with the hours each organiser publishes.">
-<link rel="stylesheet" href="../css/brand.css">
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { overflow-x: hidden; }
   body { font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #FFFFFF; color: #1f2a2e; padding: 12px; }
   .am { border-radius: 16px; overflow: hidden; border: 1px solid #d5dde0; background: #f4f6f2; }
   .am-head { padding: 18px 18px 4px; }
-  .am-kick { display: inline-block; font-size: 10.5px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #1f2a2e; background: #FFE600; padding: 3px 8px; border-radius: 4px; }
+  .am-kick { display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #1f2a2e; background: #FFE600; padding: 3px 8px; border-radius: 4px; }
   .am-head h1 { font-family: 'Merriweather', Georgia, serif; font-size: 21px; line-height: 1.3; margin-top: 9px; color: #1B5E20; }
   .am-head p { font-size: 13px; line-height: 1.6; color: #3c4a50; margin-top: 7px; max-width: 760px; }
   .slide { padding: 12px 18px 4px; }
   .daylabel { font-family: 'Merriweather', Georgia, serif; font-size: 20px; font-weight: 700; color: #1f2a2e; margin-top: 12px; }
   .cal { display: grid; grid-template-columns: repeat(14, minmax(0, 1fr)); gap: 4px; }
   .cal button { font: inherit; min-height: 58px; border-radius: 10px; border: 2px solid #c3ced2; background: #fff; color: #1f2a2e; cursor: pointer; padding: 4px 2px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; }
-  .cal button small { font-size: 9.5px; font-weight: 700; color: #55646a; text-transform: uppercase; letter-spacing: .04em; }
+  .cal button small { font-size: 12px; font-weight: 700; color: #55646a; text-transform: uppercase; letter-spacing: .04em; }
   .cal button strong { font-size: 15px; font-weight: 800; line-height: 1.1; }
   .cal button em { font-style: normal; white-space: nowrap; font-size: 10px; font-weight: 800; color: #1B5E20; }
-  .cal button.zero em { color: #8b979b; }
+  .cal button.zero em { color: #60686b; }
   .cal button.hol { border-color: #6f9a6f; background: #dcebd8; }
   .cal button[aria-pressed=true] { background: #FFE600; border-color: #1f2a2e; color: #1f2a2e; }
   .cal button[aria-pressed=true] small, .cal button[aria-pressed=true] em { color: #1f2a2e; }
   .cal button:focus-visible { outline: 3px solid #1B5E20; outline-offset: 2px; }
-  .calhint { font-size: 10.5px; color: #55646a; margin-top: 5px; }
+  .calhint { font-size: 12px; color: #55646a; margin-top: 5px; }
   .daynote { font-size: 13px; line-height: 1.55; color: #26343a; margin-top: 10px; min-height: 20px; }
   .grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 12px; padding: 12px; align-items: start; }
   .panel { background: #fff; border: 1px solid #dde4e6; border-radius: 14px; padding: 12px; min-width: 0; }
-  .panel h2 { font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #1B5E20; margin-bottom: 8px; }
+  .panel h2 { font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #1B5E20; margin-bottom: 8px; }
   .map { position: relative; width: 100%; border-radius: 10px; overflow: hidden; background: #eef2ec; }
   .map svg { display: block; width: 100%; height: auto; }
   .map text { font-family: Montserrat, sans-serif; font-weight: 800; paint-order: stroke; stroke: #eef2ec; stroke-width: 5px; stroke-linejoin: round; }
   .insettitle { margin-top: 12px; }
-  .num { display: inline-block; min-width: 20px; height: 20px; line-height: 20px; border-radius: 10px; background: #1B5E20; color: #fff; font-size: 11px; font-weight: 800; text-align: center; margin-right: 6px; vertical-align: 1px; }
+  .num { display: inline-block; min-width: 20px; height: 20px; line-height: 20px; border-radius: 10px; background: #1B5E20; color: #fff; font-size: 12px; font-weight: 800; text-align: center; margin-right: 6px; vertical-align: 1px; }
   .shut .num { background: #9aa7ab; }
-  .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 11.5px; color: #1f2a2e; margin-top: 8px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: #1f2a2e; margin-top: 8px; }
   .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; vertical-align: -1px; margin-right: 5px; }
   .count { font-family: 'Merriweather', Georgia, serif; font-size: 19px; line-height: 1.35; color: #1B5E20; margin-bottom: 8px; }
   .list { list-style: none; }
@@ -52,22 +54,30 @@
   .shut li { color: #55646a; }
   .shut li b { color: #55646a; }
   .move { margin-top: 10px; font-size: 13px; line-height: 1.6; padding: 8px 10px; border-left: 4px solid #1f2a2e; background: #FFF9C4; border-radius: 0 8px 8px 0; color: #1f2a2e; }
-  .foot { font-size: 11.5px; color: #3c4a50; padding: 0 18px 14px; line-height: 1.5; }
+  .foot { font-size: 13px; color: #3c4a50; padding: 0 18px 14px; line-height: 1.5; }
   @media (max-width: 760px) {
     .grid { grid-template-columns: minmax(0, 1fr); padding: 8px; }
     .slide { padding: 10px 10px 4px; }
     .am-head h1 { font-size: 18px; }
     .daylabel { font-size: 18px; }
     .cal { grid-template-columns: repeat(7, minmax(0, 1fr)); }
-    .cal button em { font-size: 9px; }
+    .cal button em { font-size: 12px; }
+  }
+  .cal button em {font-size:12px;line-height:1.25;white-space:normal;text-align:center}
+  @media (max-width:920px) {.cal {grid-template-columns:repeat(7,minmax(0,1fr))}}
+  @media (max-width:475px) {.cal button {padding:5px 0}.cal button em{max-width:33px}.cal button small{font-size:11px;letter-spacing:0}}
+  @media (max-width:362px) {
+    body {padding-inline:6px} .slide {padding-inline:5px} .cal {gap:2px}
   }
 </style>
 </head>
 <body>
+  <aside class="bw-edition" hidden data-bw-archive-from="2027-01-07T00:00:00+01:00"><strong>Winter 2026/27 archive</strong> This map covers 24 December 2026 to 6 January 2027. Check the next winter programme for opening hours.</aside>
+  <script defer src="../js/tool-edition.js"></script>
 <div class="am">
   <div class="am-head">
     <span class="am-kick">After Christmas</span>
-    <h1>Which Berlin Christmas markets are still open that day?</h1>
+    <h1 data-bw-heading>Which Berlin Christmas markets are still open that day?</h1>
     <p>Pick the day you are in Berlin, from Christmas Eve to 6 January. The map lights up the markets that are open, and the list gives the hours the organiser publishes for that day.</p>
   </div>
   <div class="slide">
@@ -227,7 +237,10 @@
     document.getElementById("move").textContent = mv;
     if (window.BerlinWalk && typeof window.BerlinWalk.resize === "function") window.BerlinWalk.resize();
   }
-  render(4);
+  // The published calendar includes both sides of New Year.
+  var berlinDate = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Berlin', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+  var initial = days.findIndex(function (day) { return day.iso === berlinDate; });
+  render(initial < 0 ? 0 : initial);
 })();
 </script>
 <script src="../js/brand.js"></script>

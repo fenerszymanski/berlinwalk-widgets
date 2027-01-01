@@ -1,10 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="calculator">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Berlin Electricity Offer Lines</title>
-<link rel="stylesheet" href="../css/brand.css">
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   :root {
     --green: #1B5E20;
@@ -26,15 +28,15 @@
   .el-top p { margin: 4px 0 0; font-size: .78rem; line-height: 1.5; color: var(--muted); max-width: 560px; }
 
   .el-use { margin-top: 12px; display: grid; grid-template-columns: 170px 1fr; gap: 10px 14px; align-items: start; padding: 10px 12px; border-left: 4px solid var(--yellow); background: #fff; border-radius: 0 12px 12px 0; }
-  .el-kwh label { display: block; font-size: .6rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--deep); }
+  .el-kwh label { display: block; font-size: .75rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--deep); }
   .el-kwh input { width: 100%; margin-top: 3px; font: 800 1.35rem/1.1 'Montserrat', sans-serif; color: var(--deep); border: 0; border-bottom: 2px solid var(--green); background: transparent; padding: 2px 0; }
   .el-kwh input:focus-visible, .el-row input:focus-visible { outline: 3px solid var(--lime); outline-offset: 2px; }
-  .el-kwh small { display: block; margin-top: 4px; font-size: .64rem; line-height: 1.35; color: var(--muted); }
-  .el-house p { margin: 0 0 5px; font-size: .68rem; color: var(--muted); line-height: 1.4; }
+  .el-kwh small { display: block; margin-top: 4px; font-size: .75rem; line-height: 1.35; color: var(--muted); }
+  .el-house p { margin: 0 0 5px; font-size: .75rem; color: var(--muted); line-height: 1.4; }
   .el-house .people { display: flex; flex-wrap: wrap; gap: 5px; }
-  .el-house button { font: 700 .72rem 'Montserrat', sans-serif; padding: 6px 10px; border-radius: 999px; border: 1.5px solid var(--green); background: #fff; color: var(--deep); cursor: pointer; }
+  .el-house button { font: 700 .75rem 'Montserrat', sans-serif; padding: 6px 10px; border-radius: 999px; border: 1.5px solid var(--green); background: #fff; color: var(--deep); cursor: pointer; }
   .el-house button[aria-pressed="true"] { background: var(--yellow); border-color: var(--yellow); color: var(--deep); }
-  .el-house label.hw { display: inline-flex; gap: 6px; align-items: center; margin-top: 7px; font-size: .72rem; font-weight: 600; color: var(--deep); cursor: pointer; }
+  .el-house label.hw { display: inline-flex; gap: 6px; align-items: center; margin-top: 7px; font-size: .75rem; font-weight: 600; color: var(--deep); cursor: pointer; }
   .el-house label.hw input { accent-color: var(--green); width: 15px; height: 15px; }
 
   .el-plot { margin-top: 12px; background: #fff; border-radius: 12px; border: 1px solid var(--rule); padding: 8px 6px 4px; }
@@ -42,7 +44,7 @@
   .el-plot .axis text { font: 600 10px 'Montserrat', sans-serif; fill: #6b7163; }
   .el-plot .grid line { stroke: rgba(18,61,24,.08); }
   .el-plot .lbl { font: 700 10.5px 'Montserrat', sans-serif; }
-  .el-key { display: flex; flex-wrap: wrap; gap: 4px 14px; padding: 4px 8px 4px; font-size: .66rem; color: var(--muted); }
+  .el-key { display: flex; flex-wrap: wrap; gap: 4px 14px; padding: 4px 8px 4px; font-size: .75rem; color: var(--muted); }
   .el-key i { display: inline-block; width: 18px; height: 0; border-top: 3px solid; vertical-align: middle; margin-right: 5px; }
   .el-key i.dash { border-top-style: dashed; }
 
@@ -52,18 +54,18 @@
   .el-rows { margin-top: 12px; display: grid; gap: 7px; }
   .el-row { display: grid; grid-template-columns: 8px minmax(0,1.3fr) repeat(3, minmax(0, .8fr)) auto; gap: 8px; align-items: end; background: #fff; border: 1px solid var(--rule); border-radius: 10px; padding: 8px 10px 8px 0; overflow: hidden; }
   .el-row .sw { align-self: stretch; }
-  .el-row label { display: grid; gap: 2px; font-size: .56rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--deep); min-width: 0; }
+  .el-row label { display: grid; gap: 2px; font-size: .75rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--deep); min-width: 0; }
   .el-row input { width: 100%; min-width: 0; font: 700 .84rem 'Montserrat', sans-serif; color: var(--deep); border: 0; border-bottom: 1.5px solid rgba(27,94,32,.28); padding: 3px 0; background: transparent; }
-  .el-row .out { grid-column: 2 / -1; display: block; font-size: .7rem; line-height: 1.55; color: var(--muted); }
+  .el-row .out { grid-column: 2 / -1; display: block; font-size: .75rem; line-height: 1.55; color: var(--muted); }
   .el-row .out b { color: var(--deep); }
   .el-row .out .win { color: var(--green); font-weight: 800; }
   .el-row .out .lose { color: var(--default); font-weight: 800; }
-  .el-row button.rm { font: 700 .66rem 'Montserrat', sans-serif; border: 0; background: none; color: var(--muted); text-decoration: underline; cursor: pointer; padding: 4px; }
+  .el-row button.rm { font: 700 .75rem 'Montserrat', sans-serif; border: 0; background: none; color: var(--muted); text-decoration: underline; cursor: pointer; padding: 4px; }
   .el-add { margin-top: 8px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
   .el-add button { font: 800 .76rem 'Montserrat', sans-serif; padding: 9px 14px; border-radius: 10px; border: 0; background: var(--yellow); color: var(--deep); cursor: pointer; }
   .el-add button:disabled { opacity: .45; cursor: default; }
-  .el-add small { font-size: .66rem; color: var(--muted); line-height: 1.4; }
-  .el-foot { margin-top: 10px; font-size: .64rem; line-height: 1.5; color: var(--muted); }
+  .el-add small { font-size: .75rem; color: var(--muted); line-height: 1.4; }
+  .el-foot { margin-top: 10px; font-size: .75rem; line-height: 1.5; color: var(--muted); }
 
   @media (max-width: 600px) {
     .el-use { grid-template-columns: 1fr; }
@@ -73,13 +75,17 @@
     .el-row button.rm { grid-column: 2 / -1; justify-self: start; padding: 2px 0; position: relative; z-index: 1; }
     .el-row .out { grid-column: 2 / -1; }
   }
+  @media (pointer:coarse),(max-width:760px) {
+    .el-house label.hw {display:inline-flex;align-items:center;min-height:44px;cursor:pointer;line-height:1.4;font-size:14px}
+    .el-house label.hw input[type="checkbox"] {height:21px;width:21px;flex-shrink:0;cursor:pointer}
+  }
 </style>
 </head>
 <body>
 <div class="el">
   <div class="el-top">
     <div>
-      <h2>Is that electricity offer cheaper at the amount you actually use?</h2>
+      <h2 data-bw-heading>Is that electricity offer cheaper at the amount you actually use?</h2>
       <p>Each line is one tariff's yearly bill across every possible consumption. The yellow marker is your year. Type the two prices from any offer and see where it crosses Vattenfall's Berlin default tariff.</p>
     </div>
   </div>

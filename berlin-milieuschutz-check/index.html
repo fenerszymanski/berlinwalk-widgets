@@ -1,10 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="map">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Berlin Milieuschutz Check</title>
-<link rel="stylesheet" href="../css/brand.css">
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -15,17 +17,17 @@
 
   /* Step rail */
   .ms-rail { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 14px 0 4px; }
-  .ms-rail div { border-top: 3px solid #e2e8d9; padding-top: 6px; font-size: 10.5px; font-weight: 800;
-    letter-spacing: .05em; text-transform: uppercase; color: #9aa394; line-height: 1.3; }
+  .ms-rail div { border-top: 3px solid #e2e8d9; padding-top: 6px; font-size: 12px; font-weight: 800;
+    letter-spacing: .05em; text-transform: uppercase; color: #63685f; line-height: 1.3; }
   .ms-rail div.is-done { border-top-color: #8FBF7F; color: #4C956C; }
   .ms-rail div.is-now { border-top-color: #1B5E20; color: #1B5E20; }
-  .ms-rail b { display: block; font-size: 9.5px; letter-spacing: .08em; }
+  .ms-rail b { display: block; font-size: 12px; letter-spacing: .08em; }
 
   .ms-find { display: flex; gap: 8px; align-items: stretch; margin-top: 10px; flex-wrap: wrap; }
   .ms-find input { flex: 1 1 190px; min-width: 0; font-family: inherit; font-size: 14px; color: #1f241d;
     border: 1.5px solid #cfd9c4; border-radius: 9px; padding: 9px 11px; background: #fff; }
   .ms-find input:focus { outline: none; border-color: #1B5E20; }
-  .ms-find button { font-family: inherit; font-size: 12.5px; font-weight: 800; border: 1.5px solid #cfd9c4;
+  .ms-find button { font-family: inherit; font-size: 13px; font-weight: 800; border: 1.5px solid #cfd9c4;
     background: #fff; color: #3f473c; border-radius: 9px; padding: 9px 12px; cursor: pointer; }
   .ms-find button:hover { border-color: #1B5E20; }
 
@@ -33,7 +35,7 @@
   .ms-hit { font-family: inherit; font-size: 12px; font-weight: 700; border: 1.5px solid #dde5d3; background: #fff;
     color: #3f473c; border-radius: 999px; padding: 5px 10px; cursor: pointer; }
   .ms-hit:hover { border-color: #1B5E20; }
-  .ms-hit em { font-style: normal; color: #7c856f; font-weight: 600; }
+  .ms-hit em { font-style: normal; color: #626958; font-weight: 600; }
   .ms-none { font-size: 12.5px; color: #8a5a1c; background: #FFF7DE; border-radius: 8px; padding: 8px 10px; margin-top: 8px; line-height: 1.45; }
 
   .ms-map { margin-top: 10px; border: 1px solid #dfe6d6; border-radius: 12px; overflow: hidden; background: #f7f9f3; }
@@ -43,20 +45,20 @@
   .ms-zone:hover { fill: #1B5E20; }
   .ms-zone.is-on { fill: #FFE600; stroke: #10230f; stroke-width: 1.8; fill-opacity: 1; }
   .ms-zone:focus { outline: none; }
-  .ms-legend { font-size: 11.5px; color: #4d5649; padding: 7px 10px; border-top: 1px solid #dfe6d6;
+  .ms-legend { font-size: 12px; color: #4d5649; padding: 7px 10px; border-top: 1px solid #dfe6d6;
     background: #fcfdf9; line-height: 1.45; }
 
   .ms-area { margin-top: 12px; border: 1.5px solid #1B5E20; border-radius: 12px; padding: 12px; }
   .ms-area h2 { font-size: 16.5px; color: #1B5E20; line-height: 1.3; }
-  .ms-area .ms-sub { font-size: 12.5px; color: #596254; margin-top: 3px; }
+  .ms-area .ms-sub { font-size: 13px; color: #596254; margin-top: 3px; }
   .ms-facts { margin-top: 9px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
   .ms-facts div { background: #f4f8ee; border-radius: 9px; padding: 7px 8px; }
-  .ms-facts dt { font-size: 9.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #6d7766; }
+  .ms-facts dt { font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #6d7766; }
   .ms-facts dd { font-size: 14.5px; font-weight: 800; color: #1B5E20; margin-top: 2px; line-height: 1.2; }
   .ms-new { margin-top: 9px; background: #FFE600; color: #123D18; border-radius: 8px; padding: 7px 9px;
     font-size: 12.5px; line-height: 1.45; font-weight: 700; }
 
-  .ms-label { font-size: 10.5px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase;
+  .ms-label { font-size: 12px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase;
     color: #1B5E20; margin: 18px 0 7px; }
   .ms-work { display: flex; flex-wrap: wrap; gap: 6px; }
   .ms-wb { font-family: inherit; font-size: 12.5px; font-weight: 700; border: 1.5px solid #dde5d3; background: #fff;
@@ -69,7 +71,7 @@
   .ms-out.v-refused { border-color: #C1440E; background: #fdf3ef; }
   .ms-out.v-allowed { border-color: #1B5E20; background: #f2f8ee; }
   .ms-out.v-conditional { border-color: #B8860B; background: #fdf9ea; }
-  .ms-stamp { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+  .ms-stamp { display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
     border-radius: 999px; padding: 4px 11px; color: #fff; }
   .v-refused .ms-stamp { background: #C1440E; }
   .v-allowed .ms-stamp { background: #1B5E20; }
@@ -78,22 +80,22 @@
   .ms-out .ms-rule { font-size: 13px; line-height: 1.55; color: #3c433a; margin-top: 7px; }
   .ms-out .ms-why { font-size: 12.5px; line-height: 1.5; color: #596254; margin-top: 8px;
     border-left: 3px solid #8FBF7F; padding-left: 9px; }
-  .ms-out .ms-clause { font-size: 11px; color: #7c856f; margin-top: 9px; font-weight: 700; letter-spacing: .03em; }
-  .ms-wait { font-size: 13px; line-height: 1.5; color: #7c856f; }
+  .ms-out .ms-clause { font-size: 12px; color: #626958; margin-top: 9px; font-weight: 700; letter-spacing: .03em; }
+  .ms-wait { font-size: 13px; line-height: 1.5; color: #626958; }
 
-  .ms-src { margin-top: 14px; font-size: 11px; line-height: 1.5; color: #7c856f; border-top: 1px solid #e6ece0; padding-top: 9px; }
+  .ms-src { margin-top: 14px; font-size: 12px; line-height: 1.5; color: #626958; border-top: 1px solid #e6ece0; padding-top: 9px; }
 
   @media (max-width: 430px) {
     body { padding: 12px 10px 8px; }
     .ms-head h1 { font-size: 17.5px; }
     .ms-facts { grid-template-columns: 1fr 1fr; }
-    .ms-rail div { font-size: 9.5px; }
+    .ms-rail div { font-size: 12px; }
   }
 </style>
 </head>
 <body>
   <div class="ms-head">
-    <h1>Is your flat inside a Milieuschutz area, and what does that stop?</h1>
+    <h1 data-bw-heading>Is your flat inside a Milieuschutz area, and what does that stop?</h1>
     <p>Berlin has 82 social preservation areas. Find yours on the map, then pick the work someone wants to do to the building and read what the borough is allowed to say to it.</p>
   </div>
 
@@ -110,7 +112,7 @@
   <div class="ms-hits" id="msHits"></div>
 
   <div class="ms-map">
-    <svg id="msMap" viewBox="0 0 640 470" role="img" aria-label="Map of Berlin showing the 82 social preservation areas"></svg>
+    <svg id="msMap" viewBox="0 0 640 470" role="group" aria-label="Map of Berlin showing the 82 social preservation areas"></svg>
     <div class="ms-legend" id="msLegend"></div>
   </div>
 

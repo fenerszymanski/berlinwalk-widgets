@@ -1,12 +1,14 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bw-ui="planner">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Berlin Day Duet | BerlinWalk</title>
+  <title>Berlin Day Duet | Walk of Berlin</title>
   <meta name="description" content="Two travellers privately choose two Berlin postcards each, then reveal one shared stop and a fair shape for the day.">
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="../css/brand.css">
+  <style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
   <script defer src="../js/brand.js"></script>
 </head>
 <body>
@@ -68,7 +70,7 @@
       border-radius: 999px;
       background: var(--duet-yellow);
       color: var(--duet-deep);
-      font-size: .72rem;
+      font-size: .75rem;
       font-weight: 900;
       letter-spacing: .09em;
       text-transform: uppercase;
@@ -131,7 +133,7 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      color: #758075;
+      color: #606960;
       font-size: .75rem;
       font-weight: 850;
     }
@@ -222,7 +224,7 @@
     .duet-card img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
     .duet-card-copy { display: block; padding: 11px 12px 13px; }
     .duet-card-copy strong { display: block; color: var(--duet-deep); font-size: .88rem; line-height: 1.25; }
-    .duet-card-copy small { display: block; margin-top: 4px; color: var(--duet-muted); font-size: .72rem; line-height: 1.35; }
+    .duet-card-copy small { display: block; margin-top: 4px; color: var(--duet-muted); font-size: .75rem; line-height: 1.35; }
     .duet-actions {
       display: flex;
       align-items: center;
@@ -289,7 +291,7 @@
       background: var(--duet-cream);
     }
     .duet-result-head { padding: 23px 24px 21px; color: #fff; background: var(--duet-deep); }
-    .duet-result-label { margin: 0 0 6px; color: var(--duet-yellow); font-size: .73rem; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; }
+    .duet-result-label { margin: 0 0 6px; color: var(--duet-yellow); font-size: .75rem; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; }
     .duet-result-head h3 { margin: 0; font-family: Merriweather, Georgia, serif; font-size: clamp(1.45rem, 4vw, 2rem); line-height: 1.18; }
     .duet-result-head p:last-child { margin: 9px 0 0; color: #e8f2e7; line-height: 1.55; }
     .duet-route { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; align-items: stretch; gap: 10px; padding: 20px; }
@@ -301,10 +303,10 @@
       background: #fff;
     }
     .duet-route-card.is-hinge { background: var(--duet-yellow); border-color: var(--duet-deep); }
-    .duet-route-card span { display: block; margin-bottom: 5px; color: var(--duet-green); font-size: .65rem; font-weight: 900; letter-spacing: .07em; text-transform: uppercase; }
+    .duet-route-card span { display: block; margin-bottom: 5px; color: var(--duet-green); font-size: .75rem; font-weight: 900; letter-spacing: .07em; text-transform: uppercase; }
     .duet-route-card.is-hinge span { color: var(--duet-deep); }
     .duet-route-card strong { display: block; color: var(--duet-deep); font-size: .93rem; line-height: 1.25; }
-    .duet-route-card p { margin: 6px 0 0; color: var(--duet-muted); font-size: .73rem; line-height: 1.45; }
+    .duet-route-card p { margin: 6px 0 0; color: var(--duet-muted); font-size: .75rem; line-height: 1.45; }
     .duet-route-card.is-hinge p { color: #334530; }
     .duet-arrow { display: grid; place-items: center; color: var(--duet-green); font-weight: 900; }
     .duet-note { margin: 0 20px 20px; padding: 13px 15px; border-left: 4px solid var(--duet-coral); border-radius: 0 12px 12px 0; background: #fff; color: var(--duet-muted); font-size: .82rem; line-height: 1.55; }
@@ -390,23 +392,34 @@
       .duet-primary, .duet-secondary { width: 100%; }
     }
     @media (max-width: 390px) {
-      .duet-progress li { gap: 4px; font-size: .66rem; }
+      .duet-progress li { gap: 4px; font-size: .75rem; }
       .duet-progress li::before { flex-basis: 23px; width: 23px; height: 23px; }
       .duet-card-copy { padding: 9px 9px 11px; }
       .duet-card-copy strong { font-size: .8rem; }
-      .duet-card-copy small { font-size: .67rem; }
+      .duet-card-copy small { font-size: .75rem; }
       .duet-mini-card { width: 150px; height: 190px; }
     }
     @media (prefers-reduced-motion: reduce) {
       #bw-day-duet * { scroll-behavior: auto !important; transition: none !important; }
     }
-  </style>
+
+  @media (max-width:720px) {
+    .duet-hero {grid-template-columns:minmax(0,1fr)}
+    .duet-hero > * {min-width:0}
+    .duet-card-copy strong {overflow-wrap:anywhere;hyphens:auto}
+  }
+  @media (max-width:350px) {
+    .duet-card-copy {padding:9px 5px}
+    .duet-grid {gap:6px}
+    .duet-mini-card {width:136px}
+  }
+</style>
 
   <section class="duet-shell">
     <header class="duet-hero">
       <div class="duet-hero-copy">
         <p class="duet-kicker">Two travellers • one phone</p>
-        <h2>Build one Berlin day from two honest wish lists</h2>
+        <h2 data-bw-heading>Build one Berlin day from two honest wish lists</h2>
         <p>Pick privately, pass the phone, then reveal a shared stop and one part of the day that belongs to each of you.</p>
       </div>
       <div class="duet-postcard-stack" aria-hidden="true">

@@ -1,13 +1,12 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bw-ui="guide">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>The Giraffatitan Scale: How Tall Is the World's Tallest Mounted Dinosaur?</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="../css/brand.css" />
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   :root{
     --green:#1B5E20; --green-deep:#123D18; --lime:#7CB342; --soft:#C5E1A5;
@@ -20,7 +19,7 @@
   .wrap{max-width:940px;margin:0 auto;padding:4px}
   .card{background:var(--panel);border:1px solid #e7eee0;border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
   .head{background:linear-gradient(135deg,var(--green) 0%,#2e7d32 100%);color:#fff;padding:20px 22px}
-  .kick{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--yellow);font-weight:700;margin:0 0 6px}
+  .kick{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--yellow);font-weight:700;margin:0 0 6px}
   .head h1{margin:0;font-size:22px;font-weight:800;line-height:1.2}
   .head p{margin:8px 0 0;font-size:14px;color:#e7f3e2;max-width:640px}
   .body{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:0}
@@ -43,26 +42,26 @@
   .htbox input{width:66px;font:inherit;font-weight:800;font-size:20px;color:var(--green);border:1px solid var(--bone-line);border-radius:8px;padding:4px 6px;text-align:right}
   .htbox .u{font-size:13px;color:#6d7a67;font-weight:700}
   .presets{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 4px}
-  .presets button{border:1px solid var(--soft);background:#f4f9ec;color:var(--green-deep);font:inherit;font-weight:600;font-size:12px;padding:6px 10px;border-radius:999px;cursor:pointer;transition:.12s}
+  .presets button{border:1px solid var(--soft);background:#f4f9ec;color:var(--green-deep);font:inherit;font-weight:600;font-size:13px;padding:6px 10px;border-radius:999px;cursor:pointer;transition:.12s}
   .presets button:hover{background:var(--soft)}
   .presets button.on{background:var(--green);color:#fff;border-color:var(--green)}
   .result{margin-top:16px;background:#f3f8ec;border:1px solid #e0eccf;border-radius:14px;padding:16px}
   .big{font-size:15px;font-weight:600;color:#26361f;margin:0}
   .big b{color:var(--green)}
   .stat{font-size:34px;font-weight:800;color:var(--green);line-height:1;margin:2px 0 2px}
-  .sub{font-size:12.5px;color:#5d6a56;margin:2px 0 0}
+  .sub{font-size:13px;color:#5d6a56;margin:2px 0 0}
   /* mini bar viz */
   .viz{margin-top:16px;display:flex;align-items:flex-end;gap:18px;height:150px;padding:0 4px;border-bottom:2px solid var(--bone-line)}
   .bar{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;flex:0 0 auto;width:52px}
   .bar .col{width:34px;border-radius:6px 6px 0 0}
   .bar.dino .col{background:linear-gradient(180deg,#8a6d3b,#b08d4e)}
   .bar.you .col{background:linear-gradient(180deg,var(--lime),var(--green))}
-  .bar .cap{font-size:11px;font-weight:700;margin-top:6px;text-align:center;color:#43503d}
-  .bar .m{font-size:11px;font-weight:800;color:var(--green-deep)}
+  .bar .cap{font-size:12px;font-weight:700;margin-top:6px;text-align:center;color:#43503d}
+  .bar .m{font-size:12px;font-weight:800;color:var(--green-deep)}
   .facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
   .facts .f{background:#fff;border:1px solid var(--bone-line);border-radius:10px;padding:8px 11px;font-size:12px;color:#3d4b37;font-weight:600}
   .facts .f b{display:block;font-size:15px;color:var(--green);font-weight:800}
-  .foot{padding:12px 22px 16px;font-size:11px;color:#7a8574;border-top:1px solid #eef3e8}
+  .foot{padding:12px 22px 16px;font-size:12px;color:#60695c;border-top:1px solid #eef3e8}
   .foot a{color:var(--green);font-weight:700;text-decoration:none}
 </style>
 </head>
@@ -71,7 +70,7 @@
   <div class="card">
     <div class="head">
       <p class="kick">Berlin Natural History Museum</p>
-      <h1>How tall is the world's tallest mounted dinosaur?</h1>
+      <h1 data-bw-heading>How tall is the world's tallest mounted dinosaur?</h1>
       <p>The Giraffatitan skeleton in the museum's central hall stands <b>13.27 metres</b> high. Set your own height and see what you are actually walking up to.</p>
     </div>
     <div class="body">
@@ -85,7 +84,7 @@
         <label class="b" for="ht">Your height</label>
         <div class="row">
           <input type="range" id="ht" min="60" max="260" step="1" value="170" />
-          <div class="htbox"><input type="number" id="htn" min="60" max="260" value="170" /><span class="u">cm</span></div>
+          <div class="htbox"><input type="number" id="htn" aria-label="Your height in centimetres" min="60" max="260" value="170" /><span class="u">cm</span></div>
         </div>
         <div class="presets" id="presets">
           <button data-h="115">A 6-year-old</button>

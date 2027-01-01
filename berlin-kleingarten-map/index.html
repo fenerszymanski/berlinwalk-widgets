@@ -1,10 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="map">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Berlin Kleingarten Colony Map</title>
-<link rel="stylesheet" href="../css/brand.css">
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -15,7 +17,7 @@
   .kgm-head p { font-size: 13px; color: #4a5548; margin-top: 5px; line-height: 1.45; }
   .kgm-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 13px 0 10px; }
   .kgm-chip {
-    font-family: inherit; font-size: 11.5px; font-weight: 600; color: #1B5E20;
+    font-family: inherit; font-size: 13px; font-weight: 600; color: #1B5E20;
     background: #fff; border: 1.5px solid #C5E1A5; border-radius: 999px;
     padding: 6px 10px; cursor: pointer; line-height: 1;
   }
@@ -23,7 +25,7 @@
   .kgm-map-wrap { background: #eef3e4; border: 1px solid #d7e3c2; border-radius: 12px; overflow: hidden; }
   .kgm-map-wrap svg { display: block; width: 100%; height: auto; }
   .kgm-dot { cursor: pointer; }
-  .kgm-legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 11px; color: #4a5548; padding: 7px 10px; border-top: 1px solid #d7e3c2; background: #f6f8ee; }
+  .kgm-legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; color: #4a5548; padding: 7px 10px; border-top: 1px solid #d7e3c2; background: #f6f8ee; }
   .kgm-legend span { display: inline-flex; align-items: center; gap: 5px; }
   .kgm-swatch { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
   .kgm-panel { margin-top: 12px; background: #fff; border: 1px solid #e2e8d5; border-radius: 12px; padding: 14px 14px 12px; }
@@ -32,8 +34,8 @@
   .kgm-stats { display: flex; gap: 8px; margin-top: 9px; flex-wrap: wrap; }
   .kgm-stat { flex: 1 1 90px; background: #FAFAF5; border: 1px solid #e8ecdd; border-radius: 9px; padding: 8px 9px; }
   .kgm-stat b { display: block; font-size: 19px; color: #1B5E20; }
-  .kgm-stat i { font-style: normal; font-size: 10.5px; color: #6a7565; }
-  .kgm-note { font-size: 12.5px; line-height: 1.5; color: #33402f; margin-top: 10px; }
+  .kgm-stat i { font-style: normal; font-size: 12px; color: #6a7565; }
+  .kgm-note { font-size: 13px; line-height: 1.5; color: #33402f; margin-top: 10px; }
   .kgm-note strong { color: #1B5E20; }
   .kgm-list { list-style: none; }
   .kgm-list li { font-size: 12.5px; line-height: 1.5; padding: 4px 0; border-bottom: 1px dashed #e6ebdc; display: flex; justify-content: space-between; gap: 10px; }
@@ -44,23 +46,23 @@
   .kgm-barlabel { flex: 0 0 34%; font-size: 11px; color: #4a5548; line-height: 1.25; }
   .kgm-bartrack { flex: 1 1 auto; height: 11px; background: #eef3e4; border-radius: 4px; overflow: hidden; }
   .kgm-barfill { display: block; height: 100%; background: #7CB342; border-radius: 4px; }
-  .kgm-barval { flex: 0 0 44px; text-align: right; font-size: 11px; font-weight: 600; color: #1B5E20; }
+  .kgm-barval { flex: 0 0 44px; text-align: right; font-size: 12px; font-weight: 600; color: #1B5E20; }
   @media (max-width: 420px) { .kgm-barlabel { flex-basis: 40%; font-size: 10px; } }
   .kgm-colony-card { margin-top: 10px; background: #F4F8EA; border: 1.5px solid #C5E1A5; border-radius: 10px; padding: 10px 12px; }
   .kgm-colony-card h4 { font-size: 13.5px; color: #1B5E20; }
   .kgm-colony-card p { font-size: 12px; color: #4a5548; margin-top: 3px; line-height: 1.5; }
-  .kgm-src { font-size: 10.5px; color: #8b937f; margin-top: 10px; line-height: 1.45; }
+  .kgm-src { font-size: 12px; color: #63685a; margin-top: 10px; line-height: 1.45; }
   @media (max-width: 420px) {
     body { padding: 12px 10px 8px; }
     .kgm-head h1 { font-size: 17px; }
-    .kgm-chip { font-size: 10.5px; padding: 5px 8px; }
+    .kgm-chip { font-size: 12px; padding: 5px 8px; }
     .kgm-stat b { font-size: 16px; }
   }
 </style>
 </head>
 <body>
 <div class="kgm-head">
-  <h1>Berlin Kleingarten Colony Map</h1>
+  <h1 data-bw-heading>Berlin Kleingarten Colony Map</h1>
   <p>Every allotment colony in the city, sized by how many plots it holds. Tap your district to see how thin or generous the supply really is, and which association runs the waiting list you would join.</p>
 </div>
 <div class="kgm-chips" id="kgmChips"></div>

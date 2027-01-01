@@ -1,13 +1,19 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bw-ui="map">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Berlin Christmas Markets Map | Walk of Berlin</title>
-  <link rel="stylesheet" href="../css/brand.css">
+  <style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
   <script defer src="../js/brand.js"></script>
+  <link rel="stylesheet" href="../css/tools/map-groups.css">
+  <script async src="../js/tool-map-groups.js"></script>
 </head>
 <body>
+  <aside class="bw-edition" hidden data-bw-archive-from="2027-01-04T00:00:00+01:00"><strong>Winter 2026/27 archive</strong> These dates cover the 2026/27 season. Use the map for locations and check market dates before your visit.</aside>
+  <script defer src="../js/tool-edition.js"></script>
 <div id="bw-christmas-markets-map">
   <style>
     #bw-christmas-markets-map {
@@ -48,7 +54,7 @@
 
     #bw-christmas-markets-map .bw-kicker {
       color: var(--bw-yellow);
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 800;
       letter-spacing: 2.5px;
       text-transform: uppercase;
@@ -73,7 +79,7 @@
     }
 
     #bw-christmas-markets-map .bw-filter-label {
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 800;
       text-transform: uppercase;
       color: var(--bw-muted);
@@ -159,7 +165,7 @@
 
     #bw-christmas-markets-map .bw-popup-type {
       color: var(--bw-yellow);
-      font-size: 9px;
+      font-size: 12px;
       font-weight: 800;
       letter-spacing: 1.5px;
       text-transform: uppercase;
@@ -177,7 +183,7 @@
     #bw-christmas-markets-map .bw-popup-body { padding: 12px 14px; }
 
     #bw-christmas-markets-map .bw-popup-note {
-      font-size: 12px;
+      font-size: 13px;
       color: var(--bw-text);
       line-height: 1.55;
       margin: 0 0 10px;
@@ -187,7 +193,7 @@
       display: flex;
       align-items: flex-start;
       gap: 8px;
-      font-size: 11.5px;
+      font-size: 12px;
       color: var(--bw-text);
       line-height: 1.5;
       margin-bottom: 6px;
@@ -198,7 +204,7 @@
     #bw-christmas-markets-map .bw-popup-label {
       color: var(--bw-green);
       font-weight: 800;
-      font-size: 9px;
+      font-size: 12px;
       letter-spacing: 0.5px;
       text-transform: uppercase;
       min-width: 58px;
@@ -214,7 +220,7 @@
       background: var(--bw-yellow);
       color: var(--bw-green);
       font-weight: 800;
-      font-size: 11px;
+      font-size: 12px;
       text-decoration: none;
       border-radius: 8px;
       transition: background 0.15s ease;
@@ -248,7 +254,7 @@
       flex-wrap: wrap;
       gap: 6px 14px;
       margin-top: 12px;
-      font-size: 11px;
+      font-size: 12px;
       color: var(--bw-muted);
       line-height: 1.4;
     }
@@ -264,7 +270,7 @@
     }
 
     #bw-christmas-markets-map .bw-count {
-      font-size: 11px;
+      font-size: 12px;
       color: var(--bw-muted);
       margin-top: 10px;
       text-align: center;
@@ -278,7 +284,7 @@
       background: var(--bw-lime-soft);
       border: 1px solid var(--bw-border);
       border-radius: 10px;
-      font-size: 12px;
+      font-size: 13px;
       line-height: 1.55;
       color: var(--bw-text);
     }
@@ -301,17 +307,29 @@
       #bw-christmas-markets-map { margin: 22px 0; }
       #bw-christmas-markets-map .bw-head { padding: 12px 16px; gap: 8px; }
       #bw-christmas-markets-map .bw-head-icon { font-size: 16px; }
-      #bw-christmas-markets-map .bw-kicker { font-size: 10px; letter-spacing: 2px; }
+      #bw-christmas-markets-map .bw-kicker { font-size: 12px; letter-spacing: 2px; }
       #bw-christmas-markets-map .bw-body { padding: 14px; }
-      #bw-christmas-markets-map .bw-hint { font-size: 12px; margin: 12px 0; }
-      #bw-christmas-markets-map .bw-filter { font-size: 10px; padding: 5px 10px; }
+      #bw-christmas-markets-map .bw-hint { font-size: 13px; margin: 12px 0; }
+      #bw-christmas-markets-map .bw-filter { font-size: 12px; padding: 5px 10px; }
       #bw-christmas-markets-map .bw-map-container { height: 380px; }
       #bw-christmas-markets-map .leaflet-popup-content { width: 235px !important; }
       #bw-christmas-markets-map .bw-popup-name { font-size: 13px; }
-      #bw-christmas-markets-map .bw-popup-row { font-size: 11px; }
+      #bw-christmas-markets-map .bw-popup-row { font-size: 12px; }
     }
     #bw-christmas-markets-map .leaflet-popup-content { max-width: calc(100vw - 50px); overflow-wrap: anywhere; }
-  </style>
+  #bw-christmas-markets-map .bw-market-list {margin:8px 0 14px;padding:0 12px;border:1px solid #c5d5ba;background:#fafaf5;border-radius:12px}
+  #bw-christmas-markets-map .bw-market-list summary {min-height:44px;padding:12px 0;font-weight:700;cursor:pointer;color:#123d18}
+  #bw-market-results {list-style:none;padding:0;margin:0}
+  #bw-market-results li {border-top:1px solid #d6e0cd;padding:12px 0 6px;font-size:14px;line-height:1.55;overflow-wrap:anywhere}
+  #bw-market-results li :is(strong,span) {display:block}
+  #bw-market-results li span {font-size:13px;color:#42503f}
+  #bw-market-results li :is(button,a) {display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;color:#123d18;font-size:14px;font-weight:700;cursor:pointer;background:none;border:0;padding:0 14px 0 0}
+  #bw-christmas-markets-map .bw-tour-note a {color:#123d18;font-weight:700;text-decoration:underline}
+  #bw-christmas-markets-map .bw-count {margin:8px 0;text-align:left;color:#123d18}
+  #bw-christmas-markets-map .bw-map-container[hidden],#bw-market-results li[hidden] {display:none!important}
+  #bw-christmas-markets-map .bw-place-popup .leaflet-popup-content {width:auto!important;margin:12px;max-width:calc(100vw - 120px)}
+  #bw-christmas-markets-map .bw-popup-wrapper .leaflet-popup-content {max-width:calc(100vw - 76px)}
+</style>
 
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 
@@ -321,7 +339,7 @@
       <span class="bw-kicker">Berlin Christmas Markets Map</span>
     </div>
     <div class="bw-body">
-      <p class="bw-ask">Filter the 2026 Markets:</p>
+      <p class="bw-ask">Compare the 2026/27 markets</p>
       
       <div class="bw-filter-section">
         <span class="bw-filter-label">Admission:</span>
@@ -346,26 +364,26 @@
         <span class="bw-filter-label">Schedule:</span>
         <div class="bw-filters" data-group="schedule">
           <button class="bw-filter active" type="button" data-filter="all">All Schedules</button>
-          <button class="bw-filter" type="button" data-filter="open-past">Open Past Dec 25</button>
-          <button class="bw-filter" type="button" data-filter="closes-24">Closes by Dec 24/25</button>
-          <button class="bw-filter" type="button" data-filter="weekend">Weekend-Only</button>
+          <button class="bw-filter" type="button" data-filter="open-past">After 25 Dec</button>
+          <button class="bw-filter" type="button" data-filter="january">Into January</button>
+          <button class="bw-filter" type="button" data-filter="closes-24">Ends by 25 Dec</button>
+          <button class="bw-filter" type="button" data-filter="weekend">Weekends</button>
         </div>
       </div>
 
-      <p class="bw-hint">Tap any pin to view dates, admission fees, nearest transit, and directions. Find the perfect market for your Berlin winter trip.</p>
+      <p class="bw-hint">Choose a pin or use the list to see dates, admission and the nearest station. A date range can include days off.</p>
 
+      <p class="bw-count" role="status" aria-atomic="true"><strong id="bw-count-num">15</strong> <span id="bw-count-label">markets</span></p>
+      <details class="bw-market-list">
+        <summary>View as a list</summary>
+        <ul id="bw-market-results"></ul>
+      </details>
       <div class="bw-map-container">
-        <div class="bw-map" id="bw-christmas-markets-map-canvas"></div>
+        <div class="bw-map" id="bw-christmas-markets-map-canvas" aria-label="Map of Berlin Christmas markets" role="region"></div>
       </div>
-
-      <div class="bw-legend">
-        <span><i class="bw-dot"></i> Berlin Christmas Market</span>
-      </div>
-
-      <p class="bw-count"><strong id="bw-count-num">15</strong> markets mapped</p>
-
       <div class="bw-tour-note">
-        <strong>Local Tip:</strong> Joining my <strong>Berlin Then and Now</strong> walk at 12:30? It finishes at <strong>Hackescher Markt</strong> at about 15:00, making the eco-friendly <strong>Sophienstraße Market</strong> (on Advent weekends) or a quick ride to <strong>Rotes Rathaus</strong> or <strong>Gendarmenmarkt</strong> the perfect post-tour plan!
+        <strong>Visiting after Christmas?</strong> For 24 December 2026 to 6 January 2027,
+        <a href="https://walkofberlin.com/tools/berlin-after-christmas-market-map" target="_blank" rel="noopener">check the opening hours by day</a>.
       </div>
     </div>
   </div>
@@ -381,7 +399,7 @@
           name: 'WeihnachtsZauber Gendarmenmarkt',
           type: 'Elegant & Traditional',
           note: 'Widely considered Berlin’s most beautiful market. On the renovated Gendarmenmarkt square in 2026. Premium crafts, heated food tents, and live choir performances.',
-          dates: 'Nov 23 – Dec 31, 2026',
+          dates: 'Nov 23 to Dec 31, 2026',
           price: 'Paid (€2; free Mon-Fri 11:00-14:00, except Dec 24, 25, 26 and 31)',
           area: 'Mitte',
           station: 'U Hausvogteiplatz / U Stadtmitte',
@@ -393,7 +411,7 @@
           name: 'Berliner Weihnachtszeit am Roten Rathaus',
           type: 'Classic & Family',
           note: 'Set against Berlin’s City Hall. Features a massive circular ice rink built around the Neptunbrunnen and a 50-meter-high Ferris wheel with panoramic views.',
-          dates: 'Nov 23, 2026 – Jan 3, 2027',
+          dates: 'Nov 23, 2026 to Jan 3, 2027',
           price: 'Free',
           area: 'Mitte',
           station: 'S+U Alexanderplatz / U Rotes Rathaus',
@@ -405,7 +423,7 @@
           name: 'Weihnachtsmarkt am Alexanderplatz',
           type: 'Commercial & Funfair',
           note: 'Located at Berlin’s busiest transport hub. Known for its massive walk-in wooden Christmas pyramid, party huts, and casual street food.',
-          dates: 'Nov 23 – Dec 26, 2026',
+          dates: 'Nov 23 to Dec 26, 2026',
           price: 'Free',
           area: 'Mitte',
           station: 'S+U Alexanderplatz',
@@ -417,7 +435,7 @@
           name: 'Lucia Christmas Market (Kulturbrauerei)',
           type: 'Cozy & Nordic',
           note: 'Dedicated to Scandinavian traditions in a historic brick brewery yard. Cozy open-air log stoves, mobile sauna coats, elk meatballs, and Swedish Glögg.',
-          dates: 'Nov 23 – Dec 22, 2026',
+          dates: 'Nov 23 to Dec 22, 2026',
           price: 'Free',
           area: 'Prenzlauer Berg',
           station: 'U Eberswalder Straße',
@@ -429,7 +447,7 @@
           name: 'Historical Christmas Market at RAW-Gelände',
           type: 'Medieval & Gritty',
           note: 'Set in a historic train repair yard. Illuminated by torches and open fires. Features blacksmiths, honey mead in clay mugs, fire shows, and wooden rides.',
-          dates: 'Nov 12 – Dec 22, 2026 (closed Nov 22)',
+          dates: 'Nov 12 to Dec 22, 2026 (closed Nov 22)',
           price: 'Paid (free Mondays; €3 Tue-Fri; €4 Sat-Sun; concessions available)',
           area: 'Friedrichshain',
           station: 'S+U Warschauer Straße',
@@ -441,7 +459,7 @@
           name: 'Weihnachtsmarkt Schloss Charlottenburg',
           type: 'Royal & Romantic',
           note: 'Postcard-perfect romantic setting. The royal palace is bathed in gorgeous light projections while classical music drifts past wooden chalet stalls.',
-          dates: 'Nov 23 – Dec 27, 2026 (closed Dec 24)',
+          dates: 'Nov 23 to Dec 27, 2026 (closed Dec 24)',
           price: 'Free',
           area: 'Charlottenburg',
           station: 'U Richard-Wagner-Platz / S Westend',
@@ -465,7 +483,7 @@
           name: 'Alt-Rixdorfer Weihnachtsmarkt',
           type: 'Nostalgic & Charity',
           note: 'Held for one weekend in a historic bohemian village square. Lit entirely by petroleum and gas lamps. Run by local charity groups serving homecooked food.',
-          dates: 'Dec 4 – Dec 6, 2026',
+          dates: 'Dec 4 to Dec 6, 2026',
           price: 'Free',
           area: 'Neukölln',
           station: 'U Karl-Marx-Straße',
@@ -477,7 +495,7 @@
           name: 'Christmas Market at Kaiser Wilhelm Memorial Church',
           type: 'Traditional & Central',
           note: 'Surrounds the historic ruined church tower. Highly popular West Berlin market featuring over 100 stalls, heavy decorations, and legendary gourmet huts.',
-          dates: 'Nov 13, 2026 – Jan 1, 2027 (closed Nov 15 and 22)',
+          dates: 'Nov 13, 2026 to Jan 1, 2027 (closed Nov 15 and 22)',
           price: 'Free',
           area: 'Charlottenburg',
           station: 'U/S Zoologischer Garten',
@@ -489,7 +507,7 @@
           name: 'Christmas Market am Humboldt Forum',
           type: 'Modern & Grand',
           note: 'Set in the grand inner courtyards of the newly rebuilt Berlin Palace (Schloss). Blends historic Prussian architecture with sleek festive lights and food options.',
-          dates: 'Nov 18, 2026 – Jan 3, 2027 (closed Nov 22 and Dec 24)',
+          dates: 'Nov 18, 2026 to Jan 3, 2027 (closed Nov 22 and Dec 24)',
           price: 'Free',
           area: 'Mitte',
           station: 'U Museumsinsel',
@@ -501,7 +519,7 @@
           name: 'Winter World & Christmas Market at Potsdamer Platz',
           type: 'Alpine & Sporty',
           note: 'Austria-themed winter village. Highlights include a 12-meter-high snow tubing slide, ice curling rink, and traditional Austrian wooden ski cabins.',
-          dates: 'Nov 23 – Dec 26, 2026 (Dec 24 closes at 16:00)',
+          dates: 'Nov 23 to Dec 26, 2026 (Dec 24 closes at 16:00)',
           price: 'Free',
           area: 'Tiergarten',
           station: 'S+U Potsdamer Platz',
@@ -513,7 +531,7 @@
           name: 'Spandau Christmas Market',
           type: 'Traditional Old Town',
           note: 'Berlin’s largest continuous market. Completely takes over the historic pedestrian zone of Spandau’s old town. Classic wooden booths and a massive nativity scene.',
-          dates: 'Nov 23 – Dec 22, 2026',
+          dates: 'Nov 23 to Dec 22, 2026',
           price: 'Free',
           area: 'Spandau',
           station: 'U Altstadt Spandau / S Spandau',
@@ -525,7 +543,7 @@
           name: 'Lichtenberger Winterzeit',
           type: 'Festive Funfair',
           note: 'A massive winter carnival (Rummel) featuring spectacular rollercoasters, family rides, and funfair food. Opens exceptionally early in the season.',
-          dates: 'Oct 31 – Dec 27, 2026',
+          dates: 'Oct 31 to Dec 27, 2026',
           price: 'Free (rides charged individually)',
           area: 'Lichtenberg',
           station: 'Tram M6/16 Genslerstraße',
@@ -537,7 +555,7 @@
           name: 'Heissa Holzmarkt (Holzmarkt 25)',
           type: 'Alternative & Creative',
           note: 'Hip, riverside creative village along the Spree. Transformed into an alternative winter village with organic food, craft stalls, fires, and live music or DJs.',
-          dates: 'Nov 6 – Dec 20, 2026, Wed-Sun (Wed-Fri 16:00-22:00; Sat 12:00-22:00; Sun 12:00-20:00)',
+          dates: 'Nov 6 to Dec 20, 2026, Wed-Sun (Wed-Fri 16:00-22:00; Sat 12:00-22:00; Sun 12:00-20:00)',
           price: 'Paid (€2 Wed-Thu; €3 Fri-Sun; listed child/senior exceptions)',
           area: 'Friedrichshain',
           station: 'S+U Jannowitzbrücke / S Ostbahnhof',
@@ -562,21 +580,32 @@
       var mapEl = document.getElementById('bw-christmas-markets-map-canvas');
       var countEl = document.getElementById('bw-count-num');
       
-      var map = L.map(mapEl, {
-        zoomControl: false,
-        center: [52.510, 13.385],
-        zoom: 11,
-        scrollWheelZoom: false,
-        tap: true
-      });
-      L.control.zoom({ position: 'bottomright' }).addTo(map);
+      var list = root.querySelector('.bw-market-list');
+      var results = root.querySelector('#bw-market-results');
+      var countLabel = root.querySelector('#bw-count-label');
+      var map = null;
+      if (window.L) {
+        map = L.map(mapEl, {
+          zoomControl: false,
+          center: [52.510, 13.385],
+          zoom: 11,
+          scrollWheelZoom: false,
+          tap: true
+        });
+        L.control.zoom({ position: 'bottomright' }).addTo(map);
 
-      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
-        maxZoom: 18
-      }).addTo(map);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+          maxZoom: 18
+        }).addTo(map);
 
-      map.once('click', function () { map.scrollWheelZoom.enable(); });
+        map.once('click', function () { map.scrollWheelZoom.enable(); });
+
+        (window.bwToolMaps = window.bwToolMaps || []).push(map);
+      } else {
+        mapEl.parentElement.hidden = true;
+        list.open = true;
+      }
 
       var markers = [];
 
@@ -613,50 +642,70 @@
       }
 
       locations.forEach(function (loc) {
-        var marker = L.marker([loc.lat, loc.lng], {
-          icon: createMarkerIcon(loc)
-        }).bindPopup(createPopup(loc), {
-          closeButton: true,
-          maxWidth: 280,
-          autoPanPaddingTopLeft: [8, 8],
-          autoPanPaddingBottomRight: [8, 82],
-          maxHeight: Math.max(160, mapEl.clientHeight - 108),
-          className: 'bw-popup-wrapper'
-        });
-        marker.addTo(map);
-        marker._cats = loc.cats;
-        markers.push(marker);
+        var pin = null;
+        var row = document.createElement('li');
+        // Names and dates are available without the map tiles or Leaflet.
+        row.innerHTML = '<strong>' + loc.name + '</strong><span>' + loc.dates +
+          '</span><span>' + loc.price + ' · ' + loc.station +
+          '</span><a href="' + loc.gmaps + '" target="_blank" rel="noopener" aria-label="Directions to ' +
+          loc.name + ' in Google Maps">Directions</a>';
+        if (map) {
+          pin = L.marker([loc.lat, loc.lng], {
+            icon: createMarkerIcon(loc), bwPlace: true, title: loc.name, alt: loc.name
+          }).bindPopup(createPopup(loc), {
+            closeButton: true, maxWidth: 280, autoPanPaddingTopLeft: [8, 8],
+            autoPanPaddingBottomRight: [8, 82],
+            maxHeight: Math.max(160, mapEl.clientHeight - 108), className: 'bw-popup-wrapper'
+          });
+          pin.addTo(map);
+          var show = document.createElement('button');
+          show.type = 'button';
+          show.textContent = 'Show on map';
+          show.setAttribute('aria-label', 'Show on map: ' + loc.name);
+          show.addEventListener('click', function () {
+            list.open = false;
+            map.setView(pin.getLatLng(), 15, { animate: false });
+            pin.openPopup();
+            var popup = pin.getPopup().getElement();
+            popup.tabIndex = -1;
+            popup.focus({ preventScroll: true });
+            mapEl.scrollIntoView({ block: 'center' });
+          });
+          row.append(show);
+        }
+        results.append(row);
+        markers.push({ row: row, pin: pin, cats: loc.cats, january: /Jan [0-9]+, 2027/.test(loc.dates) });
       });
-
-      countEl.textContent = markers.length;
 
       function applyFilters() {
         var visibleCount = 0;
         var visibleMarkers = [];
-
-        markers.forEach(function (m) {
-          var matchPrice = currentFilters.price === 'all' || m._cats.price === currentFilters.price;
-          var matchSize = currentFilters.size === 'all' || m._cats.size === currentFilters.size;
-          var matchSchedule = currentFilters.schedule === 'all' || m._cats.schedule === currentFilters.schedule;
-
+        if (map) map.closePopup();
+        markers.forEach(function (item) {
+          var matchPrice = currentFilters.price === 'all' || item.cats.price === currentFilters.price;
+          var matchSize = currentFilters.size === 'all' || item.cats.size === currentFilters.size;
+          var matchSchedule = currentFilters.schedule === 'all' || item.cats.schedule === currentFilters.schedule ||
+            (currentFilters.schedule === 'january' && item.january);
           var show = matchPrice && matchSize && matchSchedule;
-
-          if (show) {
-            if (!map.hasLayer(m)) m.addTo(map);
-            visibleCount++;
-            visibleMarkers.push(m);
-          } else {
-            if (map.hasLayer(m)) map.removeLayer(m);
+          item.row.hidden = !show;
+          if (show) visibleCount++;
+          if (map) {
+            var m = item.pin;
+            if (show) {
+              if (!map.hasLayer(m)) m.addTo(map);
+              visibleMarkers.push(m);
+            } else if (map.hasLayer(m)) map.removeLayer(m);
           }
         });
-
         countEl.textContent = visibleCount;
-
-        // Fit bounds to visible markers if subset is shown
+        countLabel.textContent = !visibleCount ? 'markets. Try a different size, admission or date.' :
+          visibleCount === 1 ? 'market' : 'markets';
+        list.hidden = !visibleCount;
+        if (!map) return;
         var hasActiveFilters = currentFilters.price !== 'all' || currentFilters.size !== 'all' || currentFilters.schedule !== 'all';
         if (visibleMarkers.length > 0 && hasActiveFilters) {
           var group = new L.featureGroup(visibleMarkers);
-          map.fitBounds(group.getBounds().pad(0.15));
+          map.fitBounds(group.getBounds().pad(0.15), { maxZoom: 15 });
         } else if (!hasActiveFilters) {
           map.setView([52.510, 13.385], 11);
         }
@@ -669,9 +718,11 @@
         var buttons = section.querySelectorAll('.bw-filter');
 
         buttons.forEach(function (btn) {
+          btn.setAttribute('aria-pressed', String(btn.classList.contains('active')));
           btn.addEventListener('click', function () {
-            buttons.forEach(function (b) { b.classList.remove('active'); });
+            buttons.forEach(function (b) { b.classList.remove('active'); b.setAttribute('aria-pressed', 'false'); });
             btn.classList.add('active');
+            btn.setAttribute('aria-pressed', 'true');
             
             currentFilters[groupName] = btn.getAttribute('data-filter');
             applyFilters();
@@ -679,7 +730,7 @@
         });
       });
 
-      setTimeout(function () { map.invalidateSize(); }, 200);
+      if (map) setTimeout(function () { map.invalidateSize(); }, 200);
     })();
   </script>
 </div>

@@ -1,41 +1,43 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="calculator">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Christmas Market Suitcase Test: Will Your Berlin Haul Fly Home?</title>
-<link rel="stylesheet" href="../css/brand.css">
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { overflow-x: hidden; }
   body { font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #FFFFFF; color: #24211b; padding: 12px; }
   .st { border-radius: 16px; overflow: hidden; border: 1px solid #d8cdb4; background: #f6efdf; }
   .st-head { padding: 18px 18px 8px; }
-  .st-kick { display: inline-block; font-size: 10.5px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #123D18; background: #FFE600; padding: 3px 8px; border-radius: 4px; }
+  .st-kick { display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #123D18; background: #FFE600; padding: 3px 8px; border-radius: 4px; }
   .st-head h1 { font-family: 'Merriweather', Georgia, serif; font-size: 21px; line-height: 1.3; margin-top: 9px; color: #1B5E20; }
   .st-head p { font-size: 13px; line-height: 1.6; color: #4d463a; margin-top: 7px; max-width: 760px; }
   .st-steps { display: flex; gap: 6px; margin: 10px 12px 0; }
-  .st-steps button { flex: 1 1 0; min-width: 0; font-family: inherit; font-size: 12px; font-weight: 800; padding: 9px 6px; border-radius: 10px; border: 2px solid #c9bc9f; background: #fffdf6; color: #6b604c; cursor: pointer; line-height: 1.25; }
+  .st-steps button { flex: 1 1 0; min-width: 0; font-family: inherit; font-size: 13px; font-weight: 800; padding: 9px 6px; border-radius: 10px; border: 2px solid #c9bc9f; background: #fffdf6; color: #6b604c; cursor: pointer; line-height: 1.25; }
   .st-steps button[aria-current=step] { background: #1B5E20; border-color: #1B5E20; color: #fff; }
   .st-steps button:focus-visible, .st-box button:focus-visible { outline: 3px solid #FFE600; outline-offset: 1px; }
-  .st-steps b { display: block; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; opacity: .8; }
+  .st-steps b { display: block; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; opacity: 1; }
   .st-box { margin: 12px 12px 0; background: #fffdf6; border: 1px solid #e3d8c0; border-radius: 14px; padding: 12px 14px; }
   .st-box[hidden] { display: none; }
-  .st-lab { font-size: 10.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #6b604c; margin-bottom: 8px; }
+  .st-lab { font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #6b604c; margin-bottom: 8px; }
   .st-bags { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-  .st-bags button { font-family: inherit; text-align: left; font-size: 12.5px; line-height: 1.45; padding: 10px 11px; border-radius: 12px; border: 2px solid #c9bc9f; background: #fff; color: #3b352b; cursor: pointer; }
+  .st-bags button { font-family: inherit; text-align: left; font-size: 13px; line-height: 1.45; padding: 10px 11px; border-radius: 12px; border: 2px solid #c9bc9f; background: #fff; color: #3b352b; cursor: pointer; }
   .st-bags button strong { display: block; font-size: 13.5px; color: #123D18; margin-bottom: 2px; }
   .st-bags button[aria-pressed=true] { border-color: #1B5E20; background: #E8F5E9; }
   .st-shelf { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .it { display: grid; grid-template-columns: 1fr auto; gap: 4px 8px; align-items: center; padding: 9px 10px; border-radius: 12px; background: #fff; border: 1.5px solid #e3d8c0; }
   .it.on { border-color: #1B5E20; background: #f3faf0; }
   .it-n { font-size: 13px; font-weight: 800; color: #24211b; line-height: 1.3; }
-  .it-m { grid-column: 1 / -1; font-size: 11.5px; color: #6b604c; line-height: 1.45; }
+  .it-m { grid-column: 1 / -1; font-size: 12px; color: #6b604c; line-height: 1.45; }
   .it-c { display: inline-flex; align-items: center; gap: 4px; }
   .it-c button { width: 30px; height: 30px; border-radius: 8px; border: 2px solid #1B5E20; background: #fff; color: #1B5E20; font-family: inherit; font-size: 17px; font-weight: 800; line-height: 1; cursor: pointer; }
   .it-c button:disabled { border-color: #d8cdb4; color: #c9bc9f; cursor: default; }
   .it-c span { min-width: 18px; text-align: center; font-weight: 800; font-size: 14px; }
-  .tag { display: inline-block; font-size: 10px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; padding: 2px 6px; border-radius: 4px; margin-right: 4px; }
+  .tag { display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; padding: 2px 6px; border-radius: 4px; margin-right: 4px; }
   .t-liq { background: #f3dede; color: #6d1f1f; }
   .t-fra { background: #FFF6BF; color: #4a3b00; }
   .t-flat { background: #E8F5E9; color: #123D18; }
@@ -44,11 +46,11 @@
   .st-next button.ghost { background: #fff; color: #1B5E20; }
   .st-viz { margin: 12px 12px 0; background: #fffdf6; border: 1px solid #e3d8c0; border-radius: 14px; padding: 10px; }
   #bag { display: block; width: 100%; height: 260px; }
-  .st-key { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 11px; color: #4d463a; margin: 6px 4px 0; }
+  .st-key { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 12px; color: #4d463a; margin: 6px 4px 0; }
   .st-key span { display: inline-flex; align-items: center; gap: 5px; }
   .st-key i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
   .st-sum { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 12px 12px 0; }
-  .st-sum div { background: #123D18; color: #f6efdf; border-radius: 12px; padding: 10px 12px; font-size: 11.5px; line-height: 1.4; }
+  .st-sum div { background: #123D18; color: #f6efdf; border-radius: 12px; padding: 10px 12px; font-size: 12px; line-height: 1.4; }
   .st-sum b { display: block; font-family: 'Merriweather', Georgia, serif; font-size: 19px; color: #FFE600; margin-bottom: 2px; }
   .st-out { margin: 12px 12px 0; padding: 13px 15px; border-radius: 14px; background: #fff; border: 2px solid #1B5E20; font-size: 13px; line-height: 1.6; color: #2f2a22; }
   .st-out h2 { font-family: 'Merriweather', Georgia, serif; font-size: 16px; color: #123D18; margin-bottom: 6px; }
@@ -57,7 +59,7 @@
   .st-out .bad { color: #8a2b2b; font-weight: 800; }
   .st-out .warn { color: #6a5200; font-weight: 800; }
   .st-out .ok { color: #1B5E20; font-weight: 800; }
-  .st-foot { padding: 12px 16px 16px; font-size: 11px; line-height: 1.55; color: #6b604c; }
+  .st-foot { padding: 12px 16px 16px; font-size: 12px; line-height: 1.55; color: #6b604c; }
   .st-foot a, .st-out a { color: #1B5E20; font-weight: 700; }
   @media (max-width: 640px) {
     body { padding: 6px; }
@@ -65,7 +67,7 @@
     .st-bags { grid-template-columns: 1fr; }
     .st-shelf { grid-template-columns: 1fr; }
     .st-sum { grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
-    .st-sum div { padding: 8px; font-size: 10.5px; }
+    .st-sum div { padding: 8px; font-size: 12px; }
     .st-sum b { font-size: 16px; }
     #bag { height: 220px; }
   }
@@ -75,7 +77,7 @@
 <div class="st">
   <div class="st-head">
     <span class="st-kick">Christmas market suitcase test</span>
-    <h1>Will your Christmas market haul fly home?</h1>
+    <h1 data-bw-heading>Will your Christmas market haul fly home?</h1>
     <p>Pick the bag you are flying with, add what you want to buy, and see how much space and weight it takes, what the airport will not let through the cabin, and what needs wrapping.</p>
   </div>
   <div class="st-steps" role="group" aria-label="Steps">

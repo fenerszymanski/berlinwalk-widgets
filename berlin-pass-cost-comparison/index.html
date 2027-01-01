@@ -1,11 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="calculator">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Berlin Pass Cost Comparison</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="../css/brand.css">
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   :root{
     --green:#1B5E20;
@@ -31,11 +33,11 @@
   .pc-controls{background:var(--cream);border:1px solid var(--border);border-radius:14px;padding:14px 14px 6px;margin:0 0 14px}
   .ctl{margin:0 0 13px}
   .ctl > .lab{display:block;font-weight:800;font-size:.82rem;color:var(--ink);margin:0 0 7px}
-  .ctl > .lab small{display:block;font-weight:600;font-size:.7rem;color:var(--muted);margin-top:1px}
+  .ctl > .lab small{display:block;font-weight:600;font-size:.75rem;color:var(--muted);margin-top:1px}
 
   .seg{display:inline-flex;flex-wrap:wrap;gap:6px}
   .seg button{border:1.5px solid var(--border);background:#fff;color:#40513a;font-family:inherit;font-weight:700;font-size:.8rem;padding:8px 14px;min-height:44px;border-radius:999px;cursor:pointer;transition:all .14s;line-height:1.15}
-  .seg button .sub{display:block;font-size:.66rem;font-weight:600;color:#8a978a;margin-top:1px}
+  .seg button .sub{display:block;font-size:.75rem;font-weight:600;color:#5f685f;margin-top:1px}
   .seg button:hover{border-color:var(--lime)}
   .seg button[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
   .seg button[aria-pressed="true"] .sub{color:#c9e0c0}
@@ -46,28 +48,28 @@
   .stepper button:hover{background:var(--lime-soft)}
   .stepper button:focus-visible{outline:3px solid var(--yellow);outline-offset:-3px}
   .stepper .val{min-width:52px;text-align:center;font-weight:800;font-size:.95rem;color:var(--ink)}
-  .stepper .val small{display:block;font-size:.6rem;font-weight:600;color:var(--muted);letter-spacing:.02em}
+  .stepper .val small{display:block;font-size:.75rem;font-weight:600;color:var(--muted);letter-spacing:.02em}
 
   /* results */
   .pc-out{margin:2px 0 0}
-  .pc-out h3{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--green);margin:0 0 11px}
+  .pc-out h3{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--green);margin:0 0 11px}
   .opt{margin:0 0 11px}
   .opt-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0 0 5px}
   .opt-name{font-weight:700;font-size:.86rem;color:var(--ink)}
-  .opt-name .tag{display:inline-block;font-size:.62rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#3a3600;background:var(--yellow);border-radius:4px;padding:1px 6px;margin-left:6px;vertical-align:middle}
+  .opt-name .tag{display:inline-block;font-size:.75rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#3a3600;background:var(--yellow);border-radius:4px;padding:1px 6px;margin-left:6px;vertical-align:middle}
   .opt-price{font-weight:800;font-size:.9rem;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
   .track{height:15px;background:#eef2e6;border-radius:8px;overflow:hidden}
   .fill{height:100%;width:0;background:var(--bar);border-radius:8px;transition:width .5s cubic-bezier(.22,.61,.36,1)}
   .opt.win .fill{background:var(--bar-win)}
   .opt.win .opt-price{color:var(--win)}
   .opt.na{opacity:.5}
-  .opt .note{font-size:.7rem;color:var(--muted);margin:4px 0 0;line-height:1.4}
+  .opt .note{font-size:.75rem;color:var(--muted);margin:4px 0 0;line-height:1.4}
 
   .verdict{background:var(--green);color:#fff;border-radius:13px;padding:14px 15px;margin:15px 0 4px;font-size:.9rem;line-height:1.55}
   .verdict b{color:var(--yellow)}
-  .verdict .vh{display:block;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--yellow);margin:0 0 5px}
+  .verdict .vh{display:block;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--yellow);margin:0 0 5px}
 
-  .pc-fine{font-size:.7rem;color:#7a857a;line-height:1.5;margin:12px 2px 0}
+  .pc-fine{font-size:.75rem;color:#606960;line-height:1.5;margin:12px 2px 0}
   .pc-fine b{color:var(--muted)}
 </style>
 </head>

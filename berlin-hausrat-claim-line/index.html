@@ -1,10 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="calculator">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Berlin Hausrat Claim Line</title>
-<link rel="stylesheet" href="../css/brand.css">
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   :root {
     --green: #1B5E20;
@@ -27,7 +29,7 @@
   .cl-box { margin-top: 12px; padding: 12px; background: #fff; border: 1px solid var(--line); border-radius: 10px; }
   .cl-slider + .cl-slider { margin-top: 14px; }
   .cl-lab { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 6px; }
-  .cl-lab span { font-size: .61rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--deep); }
+  .cl-lab span { font-size: .75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--deep); }
   .cl-lab b { font-size: .95rem; color: var(--green); white-space: nowrap; }
   input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 26px; background: transparent; margin: 0; display: block; }
   input[type=range]::-webkit-slider-runnable-track { height: 6px; border-radius: 4px; background: var(--soft); }
@@ -35,31 +37,31 @@
   input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 24px; height: 24px; margin-top: -9px; border-radius: 50%; background: var(--green); border: 3px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.28); cursor: pointer; }
   input[type=range]::-moz-range-thumb { width: 24px; height: 24px; border-radius: 50%; background: var(--green); border: 3px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.28); cursor: pointer; }
   input[type=range]:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; border-radius: 6px; }
-  .cl-hint { margin: 5px 1px 0; font-size: .66rem; color: var(--muted); line-height: 1.5; }
+  .cl-hint { margin: 5px 1px 0; font-size: .75rem; color: var(--muted); line-height: 1.5; }
 
   .cl-chart { margin-top: 12px; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 10px 6px 4px; }
   .cl-chart svg { display: block; width: 100%; height: auto; }
   .cl-chart text { font-family: 'Montserrat', sans-serif; }
-  .cl-cap { margin: 4px 8px 2px; font-size: .64rem; color: var(--muted); line-height: 1.5; }
+  .cl-cap { margin: 4px 8px 2px; font-size: .75rem; color: var(--muted); line-height: 1.5; }
 
-  .cl-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 9px 6px 2px; font-size: .66rem; color: var(--muted); }
+  .cl-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 9px 6px 2px; font-size: .75rem; color: var(--muted); }
   .cl-legend span { display: inline-flex; align-items: center; gap: 5px; }
   .cl-key { width: 16px; height: 4px; border-radius: 2px; display: inline-block; }
 
   .cl-out { margin-top: 12px; padding: 13px 14px; border-radius: 10px; background: var(--deep); color: #fff; }
-  .cl-out .cap { display: block; font-size: .61rem; letter-spacing: .07em; text-transform: uppercase; color: rgba(255,255,255,.66); }
+  .cl-out .cap { display: block; font-size: .75rem; letter-spacing: .07em; text-transform: uppercase; color: rgba(255,255,255,.66); }
   .cl-out .big { display: block; font-size: 1.42rem; font-weight: 700; line-height: 1.15; color: var(--yellow); margin-top: 3px; }
   .cl-out p { margin: 10px 0 0; font-size: .79rem; line-height: 1.6; color: rgba(255,255,255,.93); }
   .cl-out p b { color: var(--yellow); }
 
-  .cl-note { margin: 12px 2px 0; font-size: .66rem; color: var(--muted); line-height: 1.6; }
+  .cl-note { margin: 12px 2px 0; font-size: .75rem; color: var(--muted); line-height: 1.6; }
   .cl-note strong { color: var(--deep); }
 </style>
 </head>
 <body>
 <div class="cl">
   <div class="cl-head">
-    <h2>What your Hausrat policy would actually pay</h2>
+    <h2 data-bw-heading>What your Hausrat policy would actually pay</h2>
     <p>Set the size of your flat and the sum insured written on your policy. The chart draws what you get back for a claim of any size, and where the two Berlin averages land on it.</p>
   </div>
 
@@ -77,7 +79,7 @@
   </div>
 
   <div class="cl-chart">
-    <svg id="chart" viewBox="0 0 700 430" role="img" aria-labelledby="chartTitle">
+    <svg id="chart" aria-label="Household contents cover and claim amount" viewBox="0 0 700 430" role="img" aria-labelledby="chartTitle">
       <title id="chartTitle">Payout against loss size</title>
     </svg>
     <p class="cl-cap">Loss along the bottom, what the insurer pays up the side. Both axes in euros.</p>
@@ -95,7 +97,7 @@
   </div>
 
   <div class="cl-chart" style="margin-top:12px">
-    <svg id="bike" viewBox="0 0 700 168" role="img" aria-labelledby="bikeTitle">
+    <svg id="bike" aria-label="Bicycle cover and claim amount" viewBox="0 0 700 168" role="img" aria-labelledby="bikeTitle">
       <title id="bikeTitle">Bicycle cover against the average Berlin bike loss</title>
     </svg>
     <p class="cl-cap">Bicycle theft away from the flat is a separate clause, and it is capped at a small share of the sum insured.</p>

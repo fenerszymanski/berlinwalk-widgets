@@ -1,10 +1,12 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bw-ui="guide">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Free Things to Do in Berlin: Map of 12 No-Cost Attractions | Walk of Berlin</title>
-  <link rel="stylesheet" href="../css/brand.css">
+  <style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
   <script defer src="../js/brand.js"></script>
 </head>
 <body>
@@ -28,7 +30,7 @@
     #bw-free-map .bw-wrap { border: 1px solid var(--bw-border); border-radius: 14px; background: var(--bw-white); overflow: hidden; box-shadow: 0 4px 16px rgba(0,0,0,0.04); }
     #bw-free-map .bw-head { background: var(--bw-green); padding: 14px 20px; display: flex; align-items: center; gap: 10px; }
     #bw-free-map .bw-head-icon { font-size: 18px; line-height: 1; }
-    #bw-free-map .bw-kicker { color: var(--bw-yellow); font-size: 11px; font-weight: 800; letter-spacing: 2.5px; text-transform: uppercase; }
+    #bw-free-map .bw-kicker { color: var(--bw-yellow); font-size: 12px; font-weight: 800; letter-spacing: 2.5px; text-transform: uppercase; }
     #bw-free-map .bw-body { background: #FAFAF5; padding: 16px 18px; }
     #bw-free-map .bw-hint { font-size: 13px; color: var(--bw-muted); margin: 0 0 14px; line-height: 1.55; }
     #bw-free-map .bw-map-container { width: 100%; height: 460px; border-radius: 10px; overflow: hidden; border: 1px solid var(--bw-border); background: #E8EEDC; position: relative; }
@@ -37,25 +39,25 @@
     #bw-free-map .leaflet-popup-content-wrapper { border-radius: 12px; padding: 0; box-shadow: 0 6px 20px rgba(0,0,0,0.15); border: 1px solid var(--bw-border); }
     #bw-free-map .leaflet-popup-content { margin: 0; width: 240px !important; font-family: inherit; }
     #bw-free-map .bw-popup-head { background: var(--bw-green); padding: 10px 14px; border-radius: 11px 11px 0 0; }
-    #bw-free-map .bw-popup-cat { color: var(--bw-yellow); font-size: 9px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; display: block; margin-bottom: 2px; }
+    #bw-free-map .bw-popup-cat { color: var(--bw-yellow); font-size: 12px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; display: block; margin-bottom: 2px; }
     #bw-free-map .bw-popup-name { color: var(--bw-white); font-size: 15px; font-weight: 800; line-height: 1.25; }
     #bw-free-map .bw-popup-body { padding: 12px 14px; font-size: 12.5px; color: var(--bw-text); line-height: 1.55; }
-    #bw-free-map .bw-popup-tip { margin-top: 8px; padding-top: 8px; border-top: 1px solid #E8EEDC; color: var(--bw-muted); font-size: 11.5px; font-style: italic; }
+    #bw-free-map .bw-popup-tip { margin-top: 8px; padding-top: 8px; border-top: 1px solid #E8EEDC; color: var(--bw-muted); font-size: 12px; font-style: italic; }
     #bw-free-map .bw-marker { width: 30px; height: 30px; background: var(--bw-green); border: 3px solid var(--bw-yellow); border-radius: 50% 50% 50% 0; transform: rotate(-45deg); display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 8px rgba(0,0,0,0.2); }
     #bw-free-map .bw-marker-inner { transform: rotate(45deg); color: var(--bw-yellow); font-size: 12px; font-weight: 800; line-height: 1; }
-    #bw-free-map .bw-count { font-size: 11px; color: var(--bw-muted); margin-top: 10px; text-align: center; }
+    #bw-free-map .bw-count { font-size: 12px; color: var(--bw-muted); margin-top: 10px; text-align: center; }
     #bw-free-map .bw-count strong { color: var(--bw-green); font-weight: 800; }
     @media (max-width: 520px) {
       #bw-free-map { margin: 22px 0; }
       #bw-free-map .bw-head { padding: 12px 16px; gap: 8px; }
       #bw-free-map .bw-head-icon { font-size: 16px; }
-      #bw-free-map .bw-kicker { font-size: 10px; letter-spacing: 2px; }
+      #bw-free-map .bw-kicker { font-size: 12px; letter-spacing: 2px; }
       #bw-free-map .bw-body { padding: 14px; }
-      #bw-free-map .bw-hint { font-size: 12px; margin-bottom: 12px; }
+      #bw-free-map .bw-hint { font-size: 13px; margin-bottom: 12px; }
       #bw-free-map .bw-map-container { height: 380px; }
       #bw-free-map .leaflet-popup-content { width: 210px !important; }
       #bw-free-map .bw-popup-name { font-size: 14px; }
-      #bw-free-map .bw-popup-body { font-size: 11.5px; }
+      #bw-free-map .bw-popup-body { font-size: 12px; }
     }
   </style>
 

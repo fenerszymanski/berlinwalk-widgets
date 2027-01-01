@@ -1,11 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="planner">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tropical Islands Cost Planner — what your group really pays | Walk of Berlin</title>
 <meta name="description" content="Build your group on an editable receipt and see what a Tropical Islands day from Berlin really costs: online vs door prices, sauna and evening tickets, the Family ticket crossover and the cheapest train option.">
-<link rel="stylesheet" href="../css/brand.css">
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   :root {
     --green: #1B5E20; --green-dark: #123D18; --yellow: #FFE600; --lime: #7CB342;
@@ -15,13 +17,13 @@
   body { margin: 0; font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--cream); color: var(--ink); }
   .ti-wrap { max-width: 680px; margin: 0 auto; padding: 18px 14px 30px; }
   .ti-head { text-align: center; margin-bottom: 14px; }
-  .ti-kicker { display: inline-block; font-size: 11px; letter-spacing: 2px; font-weight: 700; color: var(--green); text-transform: uppercase; margin-bottom: 6px; }
+  .ti-kicker { display: inline-block; font-size: 12px; letter-spacing: 2px; font-weight: 700; color: var(--green); text-transform: uppercase; margin-bottom: 6px; }
   .ti-title { font-size: 26px; line-height: 1.2; margin: 0 0 8px; color: var(--green-dark); font-weight: 800; }
   .ti-sub { font-size: 14px; line-height: 1.55; margin: 0 auto; max-width: 560px; color: #4a4a4a; }
 
   .ti-modes { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 16px 0 14px; }
   .ti-seg { display: flex; border: 2px solid var(--green); border-radius: 999px; overflow: hidden; background: #fff; }
-  .ti-seg button { border: 0; background: transparent; color: var(--green-dark); font: inherit; font-size: 12.5px; font-weight: 700; padding: 8px 13px; cursor: pointer; }
+  .ti-seg button { border: 0; background: transparent; color: var(--green-dark); font: inherit; font-size: 13px; font-weight: 700; padding: 8px 13px; cursor: pointer; }
   .ti-seg button[aria-pressed="true"] { background: var(--green); color: #fff; }
   .ti-seg button:focus-visible { outline: 3px solid var(--lime); outline-offset: -3px; }
 
@@ -42,12 +44,12 @@
   .ti-mono { font-family: 'IBM Plex Mono', 'Menlo', 'Courier New', monospace; }
   .ti-r-head { text-align: center; border-bottom: 2px dashed #b9c7b3; padding-bottom: 12px; margin-bottom: 12px; }
   .ti-r-shop { font-weight: 800; letter-spacing: 3px; font-size: 15px; color: var(--green-dark); }
-  .ti-r-meta { font-size: 11.5px; color: #5d6b58; margin-top: 4px; line-height: 1.6; }
-  .ti-section-label { font-size: 10.5px; letter-spacing: 1.8px; font-weight: 700; color: var(--green); text-transform: uppercase; margin: 14px 0 6px; }
+  .ti-r-meta { font-size: 12px; color: #5d6b58; margin-top: 4px; line-height: 1.6; }
+  .ti-section-label { font-size: 12px; letter-spacing: 1.8px; font-weight: 700; color: var(--green); text-transform: uppercase; margin: 14px 0 6px; }
 
   .ti-row { display: flex; align-items: center; gap: 8px; padding: 6px 0; font-size: 13.5px; }
   .ti-row .lbl { flex: 1 1 auto; min-width: 0; }
-  .ti-row .lbl small { display: block; color: #77826f; font-size: 10.5px; letter-spacing: .3px; }
+  .ti-row .lbl small { display: block; color: #60695a; font-size: 12px; letter-spacing: .3px; }
   .ti-stepper { display: flex; align-items: center; gap: 6px; }
   .ti-stepper button {
     width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--green);
@@ -58,16 +60,16 @@
   .ti-stepper button:focus-visible { outline: 3px solid var(--lime); }
   .ti-qty { min-width: 18px; text-align: center; font-weight: 800; font-size: 14px; }
   .ti-amt { min-width: 86px; text-align: right; font-size: 13px; color: var(--green-dark); font-weight: 700; }
-  .ti-amt .from { color: #77826f; font-weight: 600; font-size: 10.5px; margin-right: 2px; }
+  .ti-amt .from { color: #60695a; font-weight: 600; font-size: 12px; margin-right: 2px; }
 
   .ti-travel-tabs { display: flex; gap: 6px; margin: 4px 0 8px; flex-wrap: wrap; }
   .ti-travel-tabs button {
     border: 2px solid var(--green); background: #fff; color: var(--green-dark);
-    border-radius: 8px; font: inherit; font-size: 11.5px; font-weight: 700; padding: 6px 9px; cursor: pointer;
+    border-radius: 8px; font: inherit; font-size: 13px; font-weight: 700; padding: 6px 9px; cursor: pointer;
   }
   .ti-travel-tabs button[aria-pressed="true"] { background: var(--light-green); }
   .ti-travel-tabs button:focus-visible { outline: 3px solid var(--lime); }
-  .ti-travel-note { font-size: 11.5px; color: #5d6b58; line-height: 1.55; }
+  .ti-travel-note { font-size: 13px; color: #5d6b58; line-height: 1.55; }
 
   .ti-totals { border-top: 2px dashed #b9c7b3; margin-top: 14px; padding-top: 12px; }
   .ti-total-row { display: flex; justify-content: space-between; align-items: baseline; font-size: 13.5px; padding: 3px 0; }
@@ -84,7 +86,7 @@
   .ti-flags .dot { flex: 0 0 auto; font-weight: 800; }
 
   .ti-stars { text-align: center; letter-spacing: 6px; color: #9aa892; margin-top: 16px; font-size: 12px; }
-  .ti-smallprint { font-size: 11px; color: #77826f; line-height: 1.6; text-align: center; margin: 14px auto 0; max-width: 460px; }
+  .ti-smallprint { font-size: 12px; color: #60695a; line-height: 1.6; text-align: center; margin: 14px auto 0; max-width: 460px; }
   .ti-smallprint a { color: var(--green); }
 
   @media (max-width: 420px) {
@@ -92,13 +94,26 @@
     .ti-receipt { padding: 22px 14px 26px; }
     .ti-amt { min-width: 74px; }
   }
+  @media (max-width:350px) {
+    .ti-row {flex-wrap:wrap;justify-content:space-between;row-gap:5px;padding:10px 0}
+    .ti-row .lbl {flex-basis:100%}
+    .ti-amt {min-width:0;white-space:normal}
+    .ti-stepper button {width:38px;height:44px}
+  }
+  @media (max-width:760px), (pointer:coarse) {
+    .ti-stepper button {min-width:44px;width:auto;min-height:44px;flex-shrink:0}
+  }
+  @media(max-width:319px){
+    .ti-row:has(.ti-stepper) {flex-wrap:wrap}
+    .ti-row:has(.ti-stepper) .lbl {flex-basis:100%}
+  }
 </style>
 </head>
 <body>
 <div class="ti-wrap">
   <header class="ti-head">
     <span class="ti-kicker">Walk of Berlin · Day-trip money check</span>
-    <h1 class="ti-title">Tropical Islands Cost Planner</h1>
+    <h1 class="ti-title" data-bw-heading>Tropical Islands Cost Planner</h1>
     <p class="ti-sub">Build your group on the receipt below. It reprints itself with the official from-prices, warns you when the door price stings, and catches the Family-ticket and train-ticket crossovers.</p>
   </header>
 

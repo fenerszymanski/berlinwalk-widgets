@@ -1,12 +1,14 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bw-ui="planner">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Berlin Double Closure Weekend | BerlinWalk</title>
+  <title>Berlin Double Closure Weekend | Walk of Berlin</title>
   <meta name="description" content="A reversible weekend-commitment board for a Pyronale ticket, accommodation area and next-day pressure, based on the confirmed 2027 event dates.">
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="../css/brand.css">
+  <style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
   <script defer src="../js/brand.js"></script>
   <style>
     html, body { background: transparent; margin: 0; overflow-x: hidden; }
@@ -32,14 +34,14 @@
     #bw-pyronale-board *, #bw-pyronale-board *::before, #bw-pyronale-board *::after { box-sizing: border-box; }
     #bw-pyronale-board .shell { background: var(--cream); border: 1px solid var(--line); box-shadow: 0 17px 40px rgba(18, 61, 24, .11); }
     #bw-pyronale-board header { background: var(--paper); border-bottom: 1px solid var(--line); padding: 23px 24px 20px; }
-    #bw-pyronale-board .eyebrow { color: var(--green); font-size: 11px; font-weight: 900; letter-spacing: .13em; margin: 0 0 8px; text-transform: uppercase; }
+    #bw-pyronale-board .eyebrow { color: var(--green); font-size: 12px; font-weight: 900; letter-spacing: .13em; margin: 0 0 8px; text-transform: uppercase; }
     #bw-pyronale-board h1 { color: var(--forest); font-size: clamp(24px, 4.5vw, 35px); letter-spacing: -.045em; line-height: 1.04; margin: 0; max-width: 620px; }
     #bw-pyronale-board .lede { color: #425242; font-size: 13.5px; line-height: 1.55; margin: 11px 0 0; max-width: 630px; }
     #bw-pyronale-board .fact-ribbon { background: var(--forest); color: #fff; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
     #bw-pyronale-board .fact { border-right: 1px solid rgba(255,255,255,.2); min-height: 76px; padding: 13px 14px; }
     #bw-pyronale-board .fact:last-child { border-right: 0; }
     #bw-pyronale-board .fact b { color: var(--yellow); display: block; font-size: 14px; line-height: 1.18; }
-    #bw-pyronale-board .fact span { color: #D9E9D5; display: block; font-size: 10.5px; font-weight: 700; line-height: 1.34; margin-top: 4px; }
+    #bw-pyronale-board .fact span { color: #D9E9D5; display: block; font-size: 12px; font-weight: 700; line-height: 1.34; margin-top: 4px; }
     #bw-pyronale-board .body { padding: 19px 20px 22px; }
     #bw-pyronale-board .intro { color: var(--muted); font-size: 13px; line-height: 1.52; margin: 0 0 14px; }
     #bw-pyronale-board .ledger { display: grid; gap: 10px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -47,9 +49,9 @@
     #bw-pyronale-board .commitment::before { background: var(--lime); content: ''; height: 4px; left: 0; position: absolute; right: 0; top: 0; }
     #bw-pyronale-board .commitment:nth-child(2)::before { background: var(--yellow); }
     #bw-pyronale-board .commitment:nth-child(3)::before { background: var(--green); }
-    #bw-pyronale-board .commitment .number { color: var(--green); display: block; font-size: 10px; font-weight: 900; letter-spacing: .12em; margin: 3px 0 6px; text-transform: uppercase; }
+    #bw-pyronale-board .commitment .number { color: var(--green); display: block; font-size: 12px; font-weight: 900; letter-spacing: .12em; margin: 3px 0 6px; text-transform: uppercase; }
     #bw-pyronale-board .commitment h2 { color: var(--forest); font-size: 15px; line-height: 1.22; margin: 0 0 9px; }
-    #bw-pyronale-board .commitment p { color: var(--muted); font-size: 11.5px; line-height: 1.43; margin: 0 0 10px; }
+    #bw-pyronale-board .commitment p { color: var(--muted); font-size: 12px; line-height: 1.43; margin: 0 0 10px; }
     #bw-pyronale-board .choice-list { display: grid; gap: 6px; }
     #bw-pyronale-board .choice {
       appearance: none;
@@ -58,7 +60,7 @@
       color: #2C3C2D;
       cursor: pointer;
       font: inherit;
-      font-size: 11.5px;
+      font-size: 13px;
       font-weight: 800;
       line-height: 1.3;
       min-height: 42px;
@@ -72,17 +74,17 @@
     #bw-pyronale-board .board-result { background: var(--paper); border: 1px solid var(--line); border-left: 6px solid var(--yellow); margin-top: 14px; padding: 16px; }
     #bw-pyronale-board .board-result[data-state="watch"] { background: var(--red-wash); border-left-color: var(--red); }
     #bw-pyronale-board .board-result[data-state="ready"] { border-left-color: var(--green); }
-    #bw-pyronale-board .board-result .result-label { color: var(--green); font-size: 10.5px; font-weight: 900; letter-spacing: .12em; margin: 0 0 6px; text-transform: uppercase; }
+    #bw-pyronale-board .board-result .result-label { color: var(--green); font-size: 12px; font-weight: 900; letter-spacing: .12em; margin: 0 0 6px; text-transform: uppercase; }
     #bw-pyronale-board .board-result[data-state="watch"] .result-label { color: var(--red); }
     #bw-pyronale-board .board-result h2 { color: var(--forest); font-size: 18px; line-height: 1.22; margin: 0 0 7px; }
     #bw-pyronale-board .board-result p { color: #3E4B3F; font-size: 12.8px; line-height: 1.53; margin: 0; }
     #bw-pyronale-board .result-lines { display: grid; gap: 7px; margin-top: 13px; }
     #bw-pyronale-board .result-line { align-items: flex-start; border-top: 1px solid rgba(27,94,32,.14); display: grid; gap: 8px; grid-template-columns: 16px minmax(0, 1fr); padding-top: 7px; }
     #bw-pyronale-board .result-line::before { color: var(--green); content: '•'; font-size: 20px; font-weight: 900; line-height: .7; }
-    #bw-pyronale-board .result-line span { color: var(--muted); font-size: 11.5px; font-weight: 650; line-height: 1.42; }
+    #bw-pyronale-board .result-line span { color: var(--muted); font-size: 12px; font-weight: 650; line-height: 1.42; }
     #bw-pyronale-board .actions { display: flex; justify-content: flex-end; margin-top: 10px; }
-    #bw-pyronale-board .reset { appearance: none; background: transparent; border: 0; color: var(--green); cursor: pointer; font: 800 11.5px Montserrat, Arial, sans-serif; padding: 6px 0; text-decoration: underline; text-underline-offset: 3px; }
-    #bw-pyronale-board .source-note { border-top: 1px dashed var(--line); color: var(--muted); font-size: 11px; line-height: 1.5; margin: 15px 0 0; padding-top: 12px; }
+    #bw-pyronale-board .reset { appearance: none; background: transparent; border: 0; color: var(--green); cursor: pointer; font: 800 12px Montserrat, Arial, sans-serif; padding: 6px 0; text-decoration: underline; text-underline-offset: 3px; }
+    #bw-pyronale-board .source-note { border-top: 1px dashed var(--line); color: var(--muted); font-size: 12px; line-height: 1.5; margin: 15px 0 0; padding-top: 12px; }
     #bw-pyronale-board .source-note a { color: var(--green); font-weight: 800; text-decoration-thickness: 1px; text-underline-offset: 2px; }
     @media (max-width: 610px) {
       #bw-pyronale-board { padding: 8px; }
@@ -94,14 +96,17 @@
       #bw-pyronale-board .ledger { grid-template-columns: 1fr; }
     }
     @media (prefers-reduced-motion: reduce) { #bw-pyronale-board * { scroll-behavior: auto !important; transition: none !important; } }
-  </style>
+  @media (max-width:319px) {
+    span {overflow-wrap:anywhere}
+  }
+</style>
 </head>
 <body>
   <main id="bw-pyronale-board">
     <section class="shell" aria-labelledby="pyronale-title">
       <header>
         <p class="eyebrow">Pyronale Berlin · Friday 24 and Saturday 25 September 2027</p>
-        <h1 id="pyronale-title">Make one event night fit the rest of the weekend.</h1>
+        <h1 id="pyronale-title" data-bw-heading>Make one event night fit the rest of the weekend.</h1>
         <p class="lede">Set and change three commitments below. The board does not predict an exit time, a transit route or a fixed Sunday outcome.</p>
       </header>
       <div class="fact-ribbon" aria-label="Confirmed event facts">

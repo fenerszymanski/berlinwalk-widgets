@@ -1,18 +1,20 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="map">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Treehouse Border Pocket</title>
 <meta name="description" content="Slide from 1961 to today on a small map of Bethaniendamm in Berlin and watch a wedge of East Berlin land west of the Wall become Osman Kalın's garden.">
-<link rel="stylesheet" href="../css/brand.css">
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { overflow-x: hidden; }
   body { font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #FFFFFF; color: #20241d; padding: 12px; }
   .wg { border-radius: 16px; overflow: hidden; border: 1px solid #d8dfd0; background: #f4f6ef; }
   .wg-head { padding: 18px 18px 6px; }
-  .wg-kick { display: inline-block; font-size: 10.5px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #20241d; background: #FFE600; padding: 3px 8px; border-radius: 4px; }
+  .wg-kick { display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #20241d; background: #FFE600; padding: 3px 8px; border-radius: 4px; }
   .wg-head h1 { font-family: 'Merriweather', Georgia, serif; font-size: 21px; line-height: 1.3; margin-top: 9px; color: #1B5E20; }
   .wg-head p { font-size: 13px; line-height: 1.6; color: #43493f; margin-top: 7px; max-width: 760px; }
   .slider { margin: 10px 12px 0; background: #fff; border: 1px solid #dfe5d8; border-radius: 14px; padding: 12px 14px; }
@@ -22,21 +24,21 @@
   input[type=range]:focus-visible { outline: 3px solid #1B5E20; outline-offset: 3px; border-radius: 6px; }
   .ticks { display: flex; justify-content: space-between; font-size: 10.5px; color: #555c50; font-weight: 700; }
   .jump { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-  .jump button { font-family: inherit; font-size: 12px; font-weight: 800; color: #20241d; background: #fff; border: 2px solid #123D18; border-radius: 9px; min-height: 36px; padding: 0 10px; cursor: pointer; }
+  .jump button { font-family: inherit; font-size: 13px; font-weight: 800; color: #20241d; background: #fff; border: 2px solid #123D18; border-radius: 9px; min-height: 36px; padding: 0 10px; cursor: pointer; }
   .jump button:focus-visible { outline: 3px solid #1B5E20; outline-offset: 2px; }
   .jump button.on { background: #FFE600; }
   .grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 12px; padding: 12px; align-items: start; }
   .panel { background: #fff; border: 1px solid #dfe5d8; border-radius: 14px; padding: 12px; min-width: 0; }
-  .panel h2 { font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #1B5E20; margin-bottom: 8px; }
+  .panel h2 { font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #1B5E20; margin-bottom: 8px; }
   svg text { paint-order: stroke; stroke: #FBF8EC; stroke-width: 5px; stroke-linejoin: round; }
   svg { display: block; width: 100%; height: auto; border-radius: 10px; background: #FBF8EC; }
   .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: #20241d; margin-top: 8px; }
   .legend i { display: inline-block; width: 18px; height: 4px; border-radius: 2px; vertical-align: middle; margin-right: 5px; }
-  .cap { font-size: 11.5px; color: #43493f; padding-top: 6px; line-height: 1.45; }
+  .cap { font-size: 12px; color: #43493f; padding-top: 6px; line-height: 1.45; }
   .counts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
   .count { background: #f4f6ef; border-radius: 10px; padding: 8px 10px; }
   .count b { display: block; font-family: 'Merriweather', Georgia, serif; font-size: 22px; color: #123D18; line-height: 1.2; }
-  .count span { font-size: 11px; color: #43493f; line-height: 1.35; display: block; }
+  .count span { font-size: 12px; color: #43493f; line-height: 1.35; display: block; }
   .state { font-size: 13px; line-height: 1.6; padding: 8px 10px; border-left: 4px solid #1B5E20; background: #f4f6ef; border-radius: 0 8px 8px 0; margin-bottom: 10px; }
   .state b { color: #123D18; }
   #log { list-style: none; }
@@ -46,7 +48,7 @@
   #log .soft { color: #3a4036; font-style: italic; }
   #log li.new { background: #FFF9C4; border-radius: 6px; padding-left: 6px; margin-bottom: 3px; }
   .empty { font-size: 12.5px; color: #555c50; }
-  .foot { font-size: 11.5px; color: #43493f; padding: 0 18px 14px; line-height: 1.5; }
+  .foot { font-size: 13px; color: #43493f; padding: 0 18px 14px; line-height: 1.5; }
   @media (max-width: 760px) {
     .grid { grid-template-columns: minmax(0, 1fr); padding: 8px; }
     .slider { margin: 8px 8px 0; }
@@ -59,7 +61,7 @@
 <div class="wg">
   <div class="wg-head">
     <span class="wg-kick">Bethaniendamm · Kreuzberg / Mitte</span>
-    <h1>The treehouse border pocket</h1>
+    <h1 data-bw-heading>The treehouse border pocket</h1>
     <p>A wedge of East Berlin land ended up on the western side of the Wall. Slide through the years and watch what happened to it.</p>
   </div>
   <div class="slider">

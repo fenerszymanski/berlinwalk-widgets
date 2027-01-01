@@ -1,62 +1,68 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="planner">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Berlin Swim Badge Timeline: When Each Swimming Door Opens for Your Child</title>
 <meta name="description" content="Enter your child's birth date. The timeline shows when a Berliner Bäder Seepferdchen course becomes possible, when a club waitlist place could come, which school year is swimming year, and when the free holiday intensive courses open.">
-<link rel="stylesheet" href="../css/brand.css">
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #FFFFFF; color: #1d2a2a; padding: 12px; }
   .sw { border-radius: 18px; overflow: hidden; background: #f2f7f7; border: 1px solid #cfdede; }
   .sw-head { padding: 16px 16px 14px; background: #0f3d3e; color: #fff; }
-  .sw-eyebrow { font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #FFE600; }
+  .sw-eyebrow { font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #FFE600; }
   .sw-head h1 { font-size: 19px; line-height: 1.25; font-weight: 800; margin-top: 4px; }
   .sw-head p { font-size: 12.5px; line-height: 1.5; color: #cfe3e2; margin-top: 5px; }
   .sw-controls { padding: 14px 16px 4px; display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: flex-end; }
-  .sw-lab { display: block; font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #476060; margin-bottom: 6px; }
+  .sw-lab { display: block; font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #476060; margin-bottom: 6px; }
   .sw-in { font-family: inherit; font-size: 15px; font-weight: 700; padding: 9px 10px; border: 1.5px solid #b9cccc; border-radius: 10px; background: #fff; color: #1d2a2a; min-width: 180px; }
   .sw-in:focus-visible, .sw-step:focus-visible, .sw-nav:focus-visible { outline: 2px solid #c62828; outline-offset: 2px; }
   .sw-verdict { margin: 10px 16px 0; padding: 12px 14px; border-radius: 14px; background: #1B5E20; color: #fff; }
   .sw-verdict b { color: #FFE600; }
   .sw-verdict .v-main { font-size: 14.5px; font-weight: 800; line-height: 1.4; }
-  .sw-verdict .v-sub { font-size: 12.5px; line-height: 1.5; color: #e1eedd; margin-top: 4px; }
+  .sw-verdict .v-sub { font-size: 13px; line-height: 1.5; color: #e1eedd; margin-top: 4px; }
   .sw-board { padding: 12px 8px 2px; }
   .sw-board svg { display: block; width: 100%; max-width: 700px; margin: 0 auto; height: auto; }
   .lane-bg { fill: #ffffff; }
   .lane-on .lane-bg { fill: #fff8b8; }
   .t-lane { font-size: 12.5px; font-weight: 800; fill: #183535; }
-  .t-lane-sub { font-size: 10.5px; font-weight: 600; fill: #587070; }
+  .t-lane-sub { font-size: 12px; font-weight: 600; fill: #587070; }
   .t-axis { font-size: 11px; font-weight: 700; fill: #587070; }
-  .t-age { font-size: 11px; font-weight: 800; fill: #0f3d3e; }
-  .t-bar { font-size: 10.5px; font-weight: 800; fill: #ffffff; }
-  .t-bar-dark { font-size: 10.5px; font-weight: 800; fill: #123D18; }
-  .t-now { font-size: 10.5px; font-weight: 800; fill: #c62828; }
-  .sw-legend { padding: 4px 16px 0; font-size: 11.5px; line-height: 1.45; color: #476060; }
+  .t-age { font-size: 12px; font-weight: 800; fill: #0f3d3e; }
+  .t-bar { font-size: 12px; font-weight: 800; fill: #ffffff; }
+  .t-bar-dark { font-size: 12px; font-weight: 800; fill: #123D18; }
+  .t-now { font-size: 12px; font-weight: 800; fill: #c62828; }
+  .sw-legend { padding: 4px 16px 0; font-size: 12px; line-height: 1.45; color: #476060; }
   .sw-steps { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 16px 0; }
   .sw-step { font-family: inherit; font-size: 12.5px; font-weight: 700; padding: 7px 11px; border-radius: 999px; border: 1.5px solid #b9cccc; background: #fff; color: #23393a; cursor: pointer; }
   .sw-step.is-on { background: #FFE600; border-color: #d4c000; color: #123D18; }
   .sw-detail { margin: 10px 16px 14px; padding: 14px; background: #fff; border: 1px solid #cfdede; border-radius: 14px; }
-  .sw-detail .d-when { font-size: 12px; font-weight: 800; color: #0f6e70; text-transform: uppercase; letter-spacing: .05em; }
+  .sw-detail .d-when { font-size: 13px; font-weight: 800; color: #0f6e70; text-transform: uppercase; letter-spacing: .05em; }
   .sw-detail h2 { font-size: 16px; font-weight: 800; line-height: 1.3; color: #0f3d3e; margin-top: 3px; }
   .sw-detail p { font-size: 13.5px; line-height: 1.55; margin-top: 7px; }
   .sw-detail ul { margin: 8px 0 0 18px; font-size: 13px; line-height: 1.5; }
   .sw-detail li { margin-top: 3px; }
-  .sw-detail .d-move { margin-top: 10px; padding: 9px 11px; border-radius: 10px; background: #e6f2f1; font-size: 12.5px; line-height: 1.5; color: #173c3c; }
+  .sw-detail .d-move { margin-top: 10px; padding: 9px 11px; border-radius: 10px; background: #e6f2f1; font-size: 13px; line-height: 1.5; color: #173c3c; }
   .sw-navrow { display: flex; justify-content: space-between; gap: 8px; margin-top: 12px; }
   .sw-nav { font-family: inherit; font-size: 13px; font-weight: 800; padding: 8px 14px; border-radius: 10px; border: 0; background: #0f3d3e; color: #fff; cursor: pointer; }
   .sw-nav[disabled] { background: #c9d6d6; color: #5f7272; cursor: default; }
-  .sw-note { padding: 0 16px 14px; font-size: 11.5px; line-height: 1.5; color: #587070; }
-  @media (max-width: 560px) { .t-axis, .t-age, .t-bar, .t-bar-dark, .t-now { font-size: 11px; } .t-lane { font-size: 12.5px; } }
+  .sw-note { padding: 0 16px 14px; font-size: 13px; line-height: 1.5; color: #587070; }
+  @media (max-width: 560px) { .t-axis, .t-age, .t-bar, .t-bar-dark, .t-now { font-size: 12px; } .t-lane { font-size: 12.5px; } }
   .sw-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  @media (max-width:760px), (pointer:coarse) {
+    .sw-nav {min-height:44px !important}
+  }
 </style>
+  <script defer src="../js/tool-tabs.js"></script>
 </head>
 <body>
 <div class="sw" id="sw">
   <div class="sw-head">
     <div class="sw-eyebrow">Swimming lessons for kids in Berlin</div>
-    <h1>When does each swimming door open for your child?</h1>
+    <h1 data-bw-heading>When does each swimming door open for your child?</h1>
     <p>Enter the birth date. The timeline places the Berliner Bäder course age, a club waitlist joined today, the school swimming year and the free holiday courses on one line.</p>
   </div>
 

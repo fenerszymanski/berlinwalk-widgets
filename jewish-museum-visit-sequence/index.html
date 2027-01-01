@@ -1,12 +1,14 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bw-ui="planner">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Jewish Museum Visit Sequence | Walk of Berlin</title>
   <meta name="description" content="Set a 90 to 240 minute visit window and see a respectful, photo-led sequence through security, the axes, Garden of Exile, Holocaust Tower and the Jewish Museum Berlin core exhibition.">
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="../css/brand.css">
+  <style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
   <script defer src="../js/brand.js"></script>
 <script defer src="../js/holiday-note.js"></script>
 </head>
@@ -125,7 +127,7 @@
       align-items: center;
       color: var(--yellow);
       display: flex;
-      font-size: 10.5px;
+      font-size: 12px;
       font-weight: 900;
       gap: 9px;
       letter-spacing: 1.25px;
@@ -209,7 +211,7 @@
 
     #bw-jm-sequence .truth span {
       color: rgba(255, 255, 255, .84);
-      font-size: 10.5px;
+      font-size: 12px;
       font-weight: 650;
       line-height: 1.45;
     }
@@ -224,7 +226,7 @@
 
     #bw-jm-sequence .section-kicker {
       color: var(--green);
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 900;
       letter-spacing: 1.15px;
       margin-bottom: 7px;
@@ -342,7 +344,7 @@
     #bw-jm-sequence .range-labels {
       color: var(--muted);
       display: grid;
-      font-size: 9.5px;
+      font-size: 12px;
       font-weight: 750;
       grid-template-columns: 1fr 1fr 1fr;
       line-height: 1.35;
@@ -360,7 +362,7 @@
 
     #bw-jm-sequence .allocation-title {
       color: var(--muted);
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 850;
       letter-spacing: .55px;
       margin: 23px 0 8px;
@@ -450,7 +452,7 @@
       align-items: center;
       color: var(--muted);
       display: flex;
-      font-size: 9.5px;
+      font-size: 12px;
       font-weight: 700;
       gap: 6px;
       line-height: 1.35;
@@ -498,7 +500,7 @@
 
     #bw-jm-sequence .mode {
       color: var(--yellow);
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 900;
       letter-spacing: 1px;
       margin-bottom: 9px;
@@ -519,7 +521,7 @@
 
     #bw-jm-sequence .decision-panel > div > p {
       color: rgba(255, 255, 255, .82);
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 600;
       line-height: 1.58;
       margin-bottom: 17px;
@@ -545,7 +547,7 @@
 
     #bw-jm-sequence .turn-row span {
       color: rgba(255, 255, 255, .68);
-      font-size: 9.5px;
+      font-size: 12px;
       font-weight: 750;
       line-height: 1.35;
     }
@@ -558,11 +560,11 @@
       white-space: nowrap;
     }
 
-    #bw-jm-sequence .last-entry-warning {
-      background: rgba(255, 230, 0, .12);
+    #bw-jm-sequence .decision-panel > div > p.last-entry-warning {
+      background: #fff5ba;
       border-left: 3px solid var(--yellow);
-      color: #fff;
-      font-size: 9.5px;
+      color: #123d18;
+      font-size: 13px;
       font-weight: 700;
       line-height: 1.45;
       margin: 16px 0 0;
@@ -585,7 +587,7 @@
 
     #bw-jm-sequence .sequence-heading p {
       color: var(--muted);
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 600;
       line-height: 1.58;
       margin: 2px 0 0;
@@ -741,7 +743,7 @@
 
     #bw-jm-sequence .priority {
       color: var(--green);
-      font-size: 9.5px;
+      font-size: 12px;
       font-weight: 900;
       letter-spacing: .55px;
       line-height: 1.25;
@@ -769,7 +771,7 @@
 
     #bw-jm-sequence .stage-copy p {
       color: var(--muted);
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 600;
       line-height: 1.62;
       margin: 0 0 13px;
@@ -779,7 +781,7 @@
       background: #fff;
       border-left: 3px solid var(--lime);
       color: var(--text);
-      font-size: 9.5px;
+      font-size: 12px;
       font-weight: 700;
       line-height: 1.5;
       margin-top: auto;
@@ -805,7 +807,7 @@
 
     #bw-jm-sequence .time-window {
       color: var(--green);
-      font-size: 9.5px;
+      font-size: 12px;
       font-weight: 850;
       line-height: 1.35;
       margin-top: 8px;
@@ -856,7 +858,7 @@
       background: #fff;
       border: 1px solid var(--border);
       display: grid;
-      font-size: 10.5px;
+      font-size: 12px;
       font-weight: 650;
       gap: 10px;
       grid-template-columns: 25px minmax(0, 1fr);
@@ -875,7 +877,7 @@
       border-radius: 50%;
       color: var(--yellow);
       display: flex;
-      font-size: 9px;
+      font-size: 12px;
       font-weight: 950;
       height: 25px;
       justify-content: center;
@@ -899,7 +901,7 @@
 
     #bw-jm-sequence .access-card p {
       color: rgba(255, 255, 255, .84);
-      font-size: 10.5px;
+      font-size: 12px;
       font-weight: 600;
       line-height: 1.6;
       margin-bottom: 14px;
@@ -920,7 +922,7 @@
       background: #fff;
       border: 1px solid rgba(255, 255, 255, .52);
       color: var(--green-deep);
-      font-size: 9.5px;
+      font-size: 12px;
       font-weight: 850;
       line-height: 1.3;
       padding: 8px 10px;
@@ -949,7 +951,7 @@
 
     #bw-jm-sequence .footer-note {
       color: var(--muted);
-      font-size: 8.5px;
+      font-size: 12px;
       font-weight: 650;
       line-height: 1.4;
     }
@@ -963,7 +965,7 @@
       cursor: pointer;
       display: inline-flex;
       flex: 0 0 auto;
-      font-size: 9px;
+      font-size: 12px;
       font-weight: 900;
       gap: 6px;
       line-height: 1;
@@ -1025,7 +1027,7 @@
 
     #bw-jm-sequence .credits-list {
       color: var(--muted);
-      font-size: 9.5px;
+      font-size: 12px;
       line-height: 1.5;
       margin: 0;
       padding-left: 18px;
@@ -1100,7 +1102,7 @@
 
       #bw-jm-sequence .hero-note {
         bottom: 13px;
-        font-size: 9.5px;
+        font-size: 12px;
         left: 16px;
         right: 16px;
       }
@@ -1225,14 +1227,14 @@
       }
 
       #bw-jm-sequence .hero p {
-        font-size: 11px;
+        font-size: 12px;
         line-height: 1.42;
         margin-top: 11px;
       }
 
       #bw-jm-sequence .hero-note {
         bottom: 9px;
-        font-size: 8.5px;
+        font-size: 12px;
         left: 12px;
         padding: 7px 9px;
         right: 12px;
@@ -1243,11 +1245,11 @@
       }
 
       #bw-jm-sequence .truth b {
-        font-size: 10.5px;
+        font-size: 12px;
       }
 
       #bw-jm-sequence .truth span {
-        font-size: 9px;
+        font-size: 12px;
         line-height: 1.35;
       }
 
@@ -1281,7 +1283,7 @@
       }
 
       #bw-jm-sequence .key-item {
-        font-size: 8.5px;
+        font-size: 12px;
       }
 
       #bw-jm-sequence .decision-panel h3 {
@@ -1289,7 +1291,7 @@
       }
 
       #bw-jm-sequence .decision-panel > div > p {
-        font-size: 10.8px;
+        font-size: 12px;
         line-height: 1.45;
         margin-bottom: 12px;
       }
@@ -1305,7 +1307,7 @@
       }
 
       #bw-jm-sequence .sequence-heading p {
-        font-size: 10px;
+        font-size: 12px;
         line-height: 1.45;
       }
 
@@ -1333,13 +1335,13 @@
       }
 
       #bw-jm-sequence .stage-copy p {
-        font-size: 10.5px;
+        font-size: 12px;
         line-height: 1.46;
         margin-bottom: 9px;
       }
 
       #bw-jm-sequence .fixed-fact {
-        font-size: 8.9px;
+        font-size: 12px;
         line-height: 1.38;
         padding: 7px 8px;
       }
@@ -1349,7 +1351,7 @@
       }
 
       #bw-jm-sequence .time-window {
-        font-size: 8.5px;
+        font-size: 12px;
         margin-top: 6px;
       }
 
@@ -1368,7 +1370,7 @@
       }
 
       #bw-jm-sequence .fact-list li {
-        font-size: 9.8px;
+        font-size: 12px;
         gap: 8px;
         line-height: 1.4;
         padding: 8px 9px;
@@ -1379,7 +1381,7 @@
       }
 
       #bw-jm-sequence .access-card p {
-        font-size: 9.8px;
+        font-size: 12px;
         line-height: 1.48;
         margin-bottom: 11px;
       }
@@ -1404,7 +1406,7 @@
       <img src="assets/01-jewish-museum-berlin-cover.jpg" alt="Jewish Museum Berlin with the Baroque Kollegienhaus and the zinc-clad Libeskind building" width="1800" height="1012" fetchpriority="high" decoding="async">
       <div class="hero-copy">
         <div class="eyebrow">A visit measured in attention</div>
-        <h1 id="widget-title">Jewish Museum Visit Sequence</h1>
+        <h1 id="widget-title" data-bw-repeat data-bw-heading>Jewish Museum Visit Sequence</h1>
         <p>Set the time you really have. The path below protects the building's three axes, gives the 1,700-year core exhibition the longest block, and leaves room to pause when the day allows it.</p>
       </div>
       <div class="hero-note">Recommended starting point: 2 hours 30 minutes to 3 hours</div>

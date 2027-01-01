@@ -1,12 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="guide">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bierpinsel Tower Timeline &amp; Viewing Map | Walk of Berlin</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tools/controls.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/controls.css"></noscript>
 <style>
   :root {
     --green: #1A3A2A;
@@ -25,7 +24,7 @@
     padding: 0;
     background: transparent;
     color: var(--ink);
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
     line-height: 1.45;
     overflow-x: hidden;
   }
@@ -39,7 +38,7 @@
   }
   .kicker {
     font-family: 'IBM Plex Mono', monospace;
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -70,7 +69,7 @@
     color: var(--green);
     border-radius: 10px;
     padding: 7px 11px;
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 700;
     font-family: 'IBM Plex Mono', monospace;
     cursor: pointer;
@@ -106,7 +105,7 @@
   }
   .canvas-hint {
     margin: 7px 2px 0;
-    font-size: 11px;
+    font-size: 12px;
     color: var(--muted);
   }
   .info-col {
@@ -158,7 +157,7 @@
   }
   .sub-kicker {
     font-family: 'IBM Plex Mono', monospace;
-    font-size: 10.5px;
+    font-size: 12px;
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.06em;
@@ -178,7 +177,7 @@
     border-radius: 10px;
     padding: 8px 10px;
     cursor: pointer;
-    font-size: 12.5px;
+    font-size: 13px;
   }
   .lvl-btn[aria-pressed="true"] {
     border-color: var(--green);
@@ -193,7 +192,7 @@
     margin-top: 9px;
     padding-top: 9px;
     border-top: 1px solid var(--line);
-    font-size: 12.5px;
+    font-size: 13px;
     color: #2E3F35;
   }
   .view-bar {
@@ -217,7 +216,7 @@
   }
   .foot {
     margin-top: 10px;
-    font-size: 11px;
+    font-size: 12px;
     color: var(--muted);
   }
 </style>
@@ -225,7 +224,7 @@
 <body>
 <div class="wrap" id="app">
   <p class="kicker">Walk of Berlin · Bierpinsel Elevation &amp; Viewing Guide</p>
-  <h1>How the 47-metre Bierpinsel changed from 1972 to 2026</h1>
+  <h1 data-bw-heading>How the 47-metre Bierpinsel changed from 1972 to 2026</h1>
   <p class="lead">Choose an era to switch the tower's facade and street perimeter, and pick any structural level from the U9 station underneath to the roof deck to inspect how the Steglitz interchange stacks up.</p>
 
   <div class="era-bar" role="group" aria-label="Bierpinsel historical eras">

@@ -1,10 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="calculator">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Rundfunkbeitrag Check</title>
-<link rel="stylesheet" href="../css/brand.css">
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   :root {
     --green: #1B5E20;
@@ -24,22 +26,22 @@
   .rk-head p { margin: 0; font-size: .78rem; color: var(--muted); line-height: 1.55; }
 
   .rk-box { margin-top: 12px; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 11px 12px 13px; }
-  .rk-box h3 { font-size: .63rem; letter-spacing: .07em; text-transform: uppercase; color: var(--deep); margin: 0 0 9px; }
+  .rk-box h3 { font-size: .75rem; letter-spacing: .07em; text-transform: uppercase; color: var(--deep); margin: 0 0 9px; }
 
   .rk-fields { display: grid; grid-template-columns: 168px minmax(0, 1fr); gap: 10px 12px; align-items: end; }
   @media (max-width: 560px) { .rk-fields { grid-template-columns: 1fr; } }
-  .rk-f label { display: block; font-size: .68rem; font-weight: 600; color: var(--deep); margin-bottom: 4px; line-height: 1.35; }
+  .rk-f label { display: block; font-size: .75rem; font-weight: 600; color: var(--deep); margin-bottom: 4px; line-height: 1.35; }
   .rk-f input, .rk-f select {
     font-family: inherit; font-size: .82rem; width: 100%; padding: 8px 10px;
     border: 1px solid var(--green); border-radius: 8px; background: #fff; color: var(--ink);
   }
   .rk-f.wide { grid-column: 1 / -1; }
   input:focus-visible, select:focus-visible { outline: 3px solid var(--yellow); outline-offset: 1px; }
-  .rk-note { font-size: .66rem; color: var(--muted); line-height: 1.55; margin: 9px 0 0; }
+  .rk-note { font-size: .75rem; color: var(--muted); line-height: 1.55; margin: 9px 0 0; }
 
   .rk-plot { margin-top: 12px; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 11px 10px 9px; }
   .rk-plot canvas { display: block; width: 100%; height: 220px; }
-  .rk-key { display: flex; flex-wrap: wrap; gap: 5px 16px; margin-top: 8px; font-size: .64rem; color: var(--muted); }
+  .rk-key { display: flex; flex-wrap: wrap; gap: 5px 16px; margin-top: 8px; font-size: .75rem; color: var(--muted); }
   .rk-key i { display: inline-block; width: 11px; height: 11px; border-radius: 2px; vertical-align: -1px; margin-right: 5px; }
 
   .rk-out { margin-top: 12px; border-radius: 10px; background: var(--deep); color: #fff; padding: 13px 14px 14px; }
@@ -48,16 +50,16 @@
   .rk-cells { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 12px; padding-top: 11px; border-top: 1px solid rgba(255,255,255,.2); }
   .rk-cells .cell { min-width: 132px; }
   .rk-cells .v { font-size: 1rem; font-weight: 700; color: var(--yellow); }
-  .rk-cells .k { font-size: .64rem; color: rgba(255,255,255,.85); line-height: 1.45; margin-top: 2px; }
+  .rk-cells .k { font-size: .75rem; color: rgba(255,255,255,.85); line-height: 1.45; margin-top: 2px; }
   .rk-move { margin-top: 12px; padding: 11px 12px; border-radius: 9px; background: var(--yellow); color: var(--deep); font-size: .76rem; line-height: 1.55; font-weight: 600; }
-  .rk-foot { margin-top: 11px; font-size: .63rem; color: var(--muted); line-height: 1.55; }
+  .rk-foot { margin-top: 11px; font-size: .75rem; color: var(--muted); line-height: 1.55; }
   .rk-foot a { color: var(--green); }
 </style>
 </head>
 <body>
 <div class="rk">
   <div class="rk-head">
-    <h2>Rundfunkbeitrag check: what your Berlin address owes</h2>
+    <h2 data-bw-heading>Rundfunkbeitrag check: what your Berlin address owes</h2>
     <p>The contribution is charged on the flat, not on you and not on your devices. One flat owes 18.36 euro a month. Choose what is registered and the month these accounts and rates started. The chart estimates charges, so a second account shows up as a widening band.</p>
   </div>
 

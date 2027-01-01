@@ -1,14 +1,13 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bw-ui="planner">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Your Berlin Sunday: A Real Plan for the Day the Shops Are Shut</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231B5E20'/%3E%3Ccircle cx='32' cy='32' r='21' fill='%23FFE600'/%3E%3Cpath d='M18 20h28v27H18z' fill='%23FAFAF5'/%3E%3Cpath d='M22 25c7 1 9 15 20 16' fill='none' stroke='%23123D18' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="../css/brand.css" />
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   :root{
     --green:#1B5E20; --green-deep:#123D18; --lime:#7CB342; --soft:#C5E1A5;
@@ -21,14 +20,14 @@
   .wrap{max-width:940px;margin:0 auto;padding:4px}
   .card{background:var(--panel);border:1px solid #e7eee0;border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
   .head{background:linear-gradient(135deg,var(--green) 0%,#2e7d32 100%);color:#fff;padding:20px 22px}
-  .kick{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--yellow);font-weight:700;margin:0 0 6px;font-family:"IBM Plex Mono",monospace}
+  .kick{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--yellow);font-weight:700;margin:0 0 6px;font-family:"IBM Plex Mono",monospace}
   .head h1{margin:0;font-size:21px;font-weight:800;line-height:1.22}
   .head p{margin:8px 0 0;font-size:13.5px;color:#e7f3e2;max-width:680px}
 
   .controls{padding:16px 18px 6px}
   .ctrl{margin:0 0 14px}
-  .ctrl-label{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--green-deep);font-weight:700;font-family:"IBM Plex Mono",monospace;margin:0 0 8px;display:flex;align-items:center;gap:7px}
-  .ctrl-label .n{background:var(--green);color:#fff;width:18px;height:18px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:10px}
+  .ctrl-label{font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--green-deep);font-weight:700;font-family:"IBM Plex Mono",monospace;margin:0 0 8px;display:flex;align-items:center;gap:7px}
+  .ctrl-label .n{background:var(--green);color:#fff;width:18px;height:18px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:12px}
   .pills{display:flex;flex-wrap:wrap;gap:8px}
   .pill{border:1.5px solid var(--line);background:var(--bone);color:var(--green-deep);border-radius:999px;padding:9px 15px;font-size:13.5px;font-weight:600;cursor:pointer;font-family:inherit;transition:.15s;display:inline-flex;align-items:center;gap:7px}
   .pill:hover{border-color:var(--lime)}
@@ -42,7 +41,7 @@
   .plan{padding:16px 18px 6px}
   .plan-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 0 4px}
   .plan-h h2{margin:0;font-size:15px;color:var(--green-deep);font-weight:800}
-  .plan-h .sub{font-size:12px;color:#6f7d68}
+  .plan-h .sub{font-size:13px;color:#5e6a58}
 
   .timeline{position:relative;margin:14px 0 4px;padding-left:8px}
   .slot{position:relative;padding:0 0 18px 34px}
@@ -55,13 +54,13 @@
   .slot h3{margin:3px 0 3px;font-size:15.5px;font-weight:800;color:var(--ink)}
   .slot p{margin:0 0 7px;font-size:13.5px;color:#3f4a3c}
   .meta{display:flex;flex-wrap:wrap;gap:6px}
-  .tag{font-size:11.5px;font-weight:600;border-radius:8px;padding:4px 9px;display:inline-flex;align-items:center;gap:5px}
+  .tag{font-size:12px;font-weight:600;border-radius:8px;padding:4px 9px;display:inline-flex;align-items:center;gap:5px}
   .tag.open{background:#e6f4e0;color:#255c1f;border:1px solid #c7e6bd}
   .tag.trip{background:#eef3fb;color:#2c4a72;border:1px solid #d3e0f2}
   .tag.warn{background:#fdeceb;color:#a3271f;border:1px solid #f4cdca}
 
   .foot{padding:6px 18px 18px}
-  .note{font-size:12px;color:#6f7d68;margin:6px 0 0}
+  .note{font-size:13px;color:#5e6a58;margin:6px 0 0}
   .cta{display:inline-block;margin-top:10px;background:var(--yellow);color:#123D18;font-weight:800;text-decoration:none;padding:11px 16px;border-radius:10px;font-size:13.5px}
   .cta:hover{filter:brightness(.97)}
   a.inl{color:var(--green);font-weight:700;text-decoration:none;border-bottom:1.5px solid var(--soft)}
@@ -71,7 +70,7 @@
 <div class="wrap"><div class="card">
   <div class="head">
     <p class="kick">Walk of Berlin • Sunday Planner</p>
-    <h1>Build your Berlin Sunday</h1>
+    <h1 data-bw-heading>Build your Berlin Sunday</h1>
     <p>Most normal shops are shut, but Sunday is Berlin's best day if you know the rhythm. Tell me three things and I will lay out a real plan, with the places, the hours, and the Sunday traps.</p>
   </div>
 

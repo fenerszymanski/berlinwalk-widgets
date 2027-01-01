@@ -1,11 +1,13 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bw-ui="quiz">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Berlin Screen Mood Finder | BerlinWalk</title>
+  <title>Berlin Screen Mood Finder | Walk of Berlin</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231B5E20'/%3E%3Ccircle cx='32' cy='32' r='20' fill='%23FFE600'/%3E%3Cpath d='M24 20h16v24H24z' fill='%23123D18'/%3E%3Cpath d='M27 24h10M27 32h10M27 40h10' stroke='%23FFE600' stroke-width='3'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="../css/brand.css">
+  <style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
   <script defer src="../js/brand.js"></script>
 </head>
 <body>
@@ -78,7 +80,7 @@
       background: var(--green);
       color: var(--yellow);
       padding: 8px 12px;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 800;
       letter-spacing: 2.2px;
       text-transform: uppercase;
@@ -146,7 +148,7 @@
     #bw-screen-mood .bw-mood-note {
       display: block;
       margin-top: 3px;
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 600;
       opacity: 0.78;
       line-height: 1.35;
@@ -211,7 +213,7 @@
     #bw-screen-mood .bw-label {
       display: block;
       color: var(--muted);
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 800;
       letter-spacing: 1.6px;
       text-transform: uppercase;
@@ -345,13 +347,18 @@
       #bw-screen-mood .bw-credits-row { padding: 0 18px 18px; }
       #bw-screen-mood .bw-credits-dialog { padding: 16px; }
     }
-  </style>
+  @media (max-width:319px) {
+    #bw-screen-mood .bw-stage {grid-template-columns:minmax(0,1fr)}
+    #bw-screen-mood .bw-stage > * {min-width:0;overflow-wrap:anywhere}
+  }
+  @media(max-width:319px){#bw-screen-mood .bw-panel-inner,#bw-screen-mood .bw-grid {grid-template-columns:minmax(0,1fr);padding-inline:10px}#bw-screen-mood .bw-cta a {white-space:normal}}
+</style>
 
   <div class="bw-topline" aria-hidden="true"></div>
   <div class="bw-inner">
     <header class="bw-header">
       <span class="bw-kicker">Berlin Screen Mood Finder</span>
-      <h2 id="bw-screen-title">Choose your Berlin movie mood</h2>
+      <h2 id="bw-screen-title" data-bw-heading>Choose your Berlin movie mood</h2>
       <p class="bw-sub">Pick a screen mood and see which films or shows match it, what to notice in the city, and where Berlin's real history sits behind the image.</p>
     </header>
 
@@ -390,7 +397,7 @@
       <article class="bw-panel" aria-live="polite">
         <div class="bw-panel-inner">
           <span class="bw-scene" id="bw-scene">Scene 01</span>
-          <h3 class="bw-result-title" id="bw-title">Spy Berlin</h3>
+          <h3 class="bw-result-title" id="bw-title" data-bw-display>Spy Berlin</h3>
           <p class="bw-theme" id="bw-theme">Berlin works as a spy city because its history already feels layered with secrets: borders, stations, embassies, coded movements, and people watching people.</p>
           <div class="bw-grid">
             <div class="bw-card">

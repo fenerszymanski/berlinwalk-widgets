@@ -1,12 +1,14 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bw-ui="guide">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Berlin Mobility App Picker | Walk of Berlin</title>
   <meta name="description" content="Choose the right Berlin mobility app or transport mode: Jelbi, BVG, bike sharing, scooters, MILES car sharing or taxi apps.">
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="../css/brand.css">
+  <style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
   <script defer src="../js/brand.js"></script>
 </head>
 <body>
@@ -76,7 +78,7 @@
 
     #bw-mobility-picker .bw-kicker {
       color: var(--bw-yellow);
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 900;
       letter-spacing: 1.4px;
       line-height: 1.2;
@@ -183,7 +185,7 @@
       color: var(--bw-text);
       cursor: pointer;
       font: inherit;
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 900;
       line-height: 1.25;
       min-height: 48px;
@@ -288,7 +290,7 @@
 
     #bw-mobility-picker .bw-result-head span {
       color: var(--bw-muted);
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 900;
       letter-spacing: 0.8px;
       line-height: 1.2;
@@ -335,11 +337,11 @@
     #bw-mobility-picker .bw-app small,
     #bw-mobility-picker .bw-chip small {
       display: block;
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 900;
       letter-spacing: 0.7px;
       line-height: 1.2;
-      opacity: 0.78;
+      opacity: 1;
       text-transform: uppercase;
     }
 
@@ -403,7 +405,7 @@
     #bw-mobility-picker .bw-map-head span,
     #bw-mobility-picker .bw-links-head span {
       color: var(--bw-muted);
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 850;
       line-height: 1.3;
       text-align: right;
@@ -446,7 +448,7 @@
 
     #bw-mobility-picker .bw-zone p {
       color: var(--bw-muted);
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 700;
       line-height: 1.45;
       margin: 0;
@@ -470,7 +472,7 @@
       border-radius: 8px;
       color: var(--bw-green);
       display: flex;
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 950;
       justify-content: space-between;
       line-height: 1.25;
@@ -486,7 +488,7 @@
 
     #bw-mobility-picker .bw-note {
       color: var(--bw-muted);
-      font-size: 11.5px;
+      font-size: 13px;
       font-weight: 750;
       line-height: 1.5;
       margin: -4px 14px 14px;
@@ -541,7 +543,7 @@
     <div class="bw-hero">
       <div>
         <p class="bw-kicker">WALK OF BERLIN - TRANSPORT TOOL</p>
-        <h2 class="bw-title">Berlin Mobility App Picker</h2>
+        <h2 class="bw-title" data-bw-repeat data-bw-heading>Berlin Mobility App Picker</h2>
         <p class="bw-sub">Choose between BVG/Jelbi, bike sharing, e-scooters, MILES-style car sharing and taxi apps before opening five maps at once.</p>
       </div>
       <div class="bw-status-card" aria-live="polite">

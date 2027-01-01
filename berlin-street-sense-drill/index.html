@@ -1,11 +1,13 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bw-ui="guide">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Berlin Street Sense Drill | Walk of Berlin</title>
   <meta name="description" content="Practice calm first moves for common Berlin tourist pressure moments: street games, fake police, tickets, taxis, ATMs and crowded stations.">
-  <link rel="stylesheet" href="../css/brand.css">
+  <style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
   <style>
     :root {
       --bw-green: #1B5E20;
@@ -221,7 +223,7 @@
       border-radius: 999px;
       background: var(--bw-soft);
       color: var(--bw-green);
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 800;
     }
 
@@ -423,7 +425,7 @@
       <header class="bw-hero">
         <div>
           <p class="bw-kicker">Walk of Berlin tool</p>
-          <h1 id="tool-title">Berlin Street Sense Drill</h1>
+          <h1 id="tool-title" data-bw-repeat data-bw-heading>Berlin Street Sense Drill</h1>
           <p>Pick a common visitor pressure moment and get the calm first move: what to do, what to say, what not to hand over, and where to verify it.</p>
         </div>
         <div class="bw-score" aria-live="polite">
@@ -451,7 +453,7 @@
             <div class="bw-alert">
               <div class="bw-badge" id="badge">1</div>
               <div>
-                <h2 id="scenario-title">Street game near a sight</h2>
+                <h2 id="scenario-title" data-bw-display>Street game near a sight</h2>
                 <p id="scenario-context">A small crowd gathers around a cup, shell or card game and someone invites you to try once.</p>
               </div>
             </div>

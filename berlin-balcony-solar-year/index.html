@@ -1,10 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="calculator">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Berlin Balcony Solar Year</title>
-<link rel="stylesheet" href="../css/brand.css">
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   :root{
     --green:#1B5E20; --deep:#123D18; --yellow:#FFE600; --lime:#7CB342;
@@ -17,7 +19,7 @@
   .bsy-head p{font-size:.8rem;color:#4b5245;line-height:1.45}
   .bsy-card{background:#fff;border:1px solid #e2e5da;border-radius:12px;padding:14px 16px;margin-top:10px}
   .bsy-dialrow{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
-  .bsy-label{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--lime);font-weight:700}
+  .bsy-label{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:#3d6824;font-weight:700}
   .bsy-facing{font-size:1.45rem;font-weight:800;color:var(--deep);line-height:1.1}
   .bsy-facing small{font-size:.78rem;font-weight:700;color:#68705e;margin-left:6px}
   input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:26px;background:transparent;margin-top:8px;cursor:pointer}
@@ -27,30 +29,30 @@
   input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--yellow);border:3px solid var(--green)}
   input[type=range]:focus{outline:none}
   input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 4px rgba(27,94,32,.28)}
-  .bsy-ticks{display:flex;justify-content:space-between;font-size:.66rem;color:#7b8272;margin-top:-2px}
+  .bsy-ticks{display:flex;justify-content:space-between;font-size:.66rem;color:#62685b;margin-top:-2px}
   .bsy-opts{display:flex;flex-direction:column;gap:9px;margin-top:14px}
   .bsy-opt .bsy-label{display:block;margin-bottom:5px}
   .bsy-chips{display:flex;gap:6px;flex-wrap:wrap}
-  .bsy-chip{font-family:inherit;font-size:.74rem;font-weight:700;color:#4b5245;background:#fff;border:1.5px solid #e2e5da;border-radius:999px;padding:6px 11px;cursor:pointer;line-height:1.25}
+  .bsy-chip{font-family:inherit;font-size:.75rem;font-weight:700;color:#4b5245;background:#fff;border:1.5px solid #e2e5da;border-radius:999px;padding:6px 11px;cursor:pointer;line-height:1.25}
   .bsy-chip:hover{border-color:var(--lime)}
   .bsy-chip[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
-  .bsy-chip small{display:block;font-size:.62rem;font-weight:600;opacity:.8}
+  .bsy-chip small{display:block;font-size:.75rem;font-weight:600;opacity:.8}
   .bsy-panels{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:14px;align-items:start;margin-top:12px}
   svg{display:block;width:100%;height:auto}
   .bsy-stats{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
   .bsy-stat{flex:1 1 128px;background:#f4f7ee;border:1px solid #dde5cf;border-radius:10px;padding:9px 11px}
   .bsy-stat b{display:block;font-size:1.25rem;color:var(--deep);line-height:1.15}
-  .bsy-stat span{font-size:.68rem;color:#68705e;line-height:1.35;display:block}
+  .bsy-stat span{font-size:.75rem;color:#68705e;line-height:1.35;display:block}
   .bsy-verdict{background:var(--yellow);color:var(--deep);border-radius:10px;padding:11px 13px;font-size:.82rem;font-weight:600;line-height:1.5;margin-top:10px}
   .bsy-verdict b{font-weight:800}
-  .bsy-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.69rem;color:#4b5245;margin-top:6px}
+  .bsy-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.75rem;color:#4b5245;margin-top:6px}
   .bsy-legend span{display:inline-flex;align-items:center;gap:5px}
   .bsy-swatch{width:14px;height:10px;border-radius:3px;display:inline-block}
   .bsy-price{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;font-size:.75rem;color:#4b5245}
   .bsy-price label{font-weight:700}
   .bsy-price input{font-family:inherit;font-size:.85rem;font-weight:700;color:var(--deep);width:92px;padding:6px 8px;border:1.5px solid #e2e5da;border-radius:8px;background:#fff}
   .bsy-price input:focus{outline:none;border-color:var(--green)}
-  .bsy-foot{font-size:.68rem;color:#7b8272;line-height:1.5;margin-top:10px}
+  .bsy-foot{font-size:.75rem;color:#62685b;line-height:1.5;margin-top:10px}
   .bsy-foot a{color:var(--green)}
   @media (max-width:640px){
     .bsy-panels{grid-template-columns:minmax(0,1fr)}
@@ -62,7 +64,7 @@
 <body>
 <div class="bsy-wrap">
   <div class="bsy-head">
-    <h1>Berlin Balcony Solar Year</h1>
+    <h1 data-bw-heading>Berlin Balcony Solar Year</h1>
     <p>An 800 watt kit is sold on one number. What lands on your bill depends on which wall it hangs on, how it hangs, and how much your flat is drawing while the sun is up. Turn your balcony to its real direction and watch the year change.</p>
   </div>
 

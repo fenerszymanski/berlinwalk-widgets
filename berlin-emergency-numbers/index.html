@@ -1,20 +1,19 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bw-ui="guide">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Berlin Emergency Number Finder</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231B5E20'/%3E%3Ccircle cx='32' cy='32' r='19' fill='%23E63946'/%3E%3Crect x='28' y='19' width='8' height='26' rx='2' fill='%23fff'/%3E%3Crect x='19' y='28' width='26' height='8' rx='2' fill='%23fff'/%3E%3C/svg%3E" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="../css/brand.css" />
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   :root{
     --green:#1B5E20; --green-deep:#123D18; --lime:#7CB342; --soft:#C5E1A5;
     --yellow:#FFE600; --amber:#F0A500; --red:#D62839; --red-deep:#a81f2d;
     --ink:#1c2a1c; --panel:#ffffff; --bone:#f4f9ec; --line:#e3edd6;
-    --stone:#6d7b66; --shadow:0 10px 30px rgba(18,61,24,.14);
+    --stone:#54604e; --shadow:0 10px 30px rgba(18,61,24,.14);
   }
   *{box-sizing:border-box}
   [hidden]{display:none!important}
@@ -25,13 +24,13 @@
   .card{background:var(--panel);border:1px solid #e7eee0;border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
 
   .head{background:linear-gradient(135deg,var(--green) 0%,#2e7d32 100%);color:#fff;padding:18px 22px 17px}
-  .kick{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--yellow);font-weight:700;margin:0 0 6px;font-family:"IBM Plex Mono",monospace}
+  .kick{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--yellow);font-weight:700;margin:0 0 6px;font-family:"IBM Plex Mono",monospace}
   .head h1{margin:0;font-size:21px;font-weight:800;line-height:1.2}
   .head p{margin:8px 0 0;font-size:13.5px;color:#e7f3e2;max-width:760px}
 
   .body{padding:16px 18px 18px}
 
-  .lede{font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--stone);font-weight:700;font-family:"IBM Plex Mono",monospace;margin:2px 0 10px}
+  .lede{font-size:13px;letter-spacing:.13em;text-transform:uppercase;color:var(--stone);font-weight:700;font-family:"IBM Plex Mono",monospace;margin:2px 0 10px}
 
   /* Two headline dial cards */
   .dials{display:grid;grid-template-columns:1fr 1fr;gap:11px}
@@ -71,22 +70,22 @@
   .result .rt{flex:1;min-width:0}
   .result .rt h3{margin:0 0 5px;font-size:14px;font-weight:800;color:var(--ink)}
   .tags{display:flex;flex-wrap:wrap;gap:6px}
-  .tag{font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-family:"IBM Plex Mono",monospace;border-radius:999px;padding:3px 8px}
+  .tag{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-family:"IBM Plex Mono",monospace;border-radius:999px;padding:3px 8px}
   .tag.free{background:#e4f3d8;color:#33691e;border:1px solid #cfe6b7}
   .tag.pay{background:#fde7cf;color:#8a5a00;border:1px solid #f4d59a}
   .tag.online{background:#e2eefc;color:#1b4a86;border:1px solid #c4dbf6}
   .rows{padding:13px 16px 15px;display:grid;gap:11px}
-  .row .rl{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--stone);font-weight:700;font-family:"IBM Plex Mono",monospace;margin:0 0 3px}
+  .row .rl{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--stone);font-weight:700;font-family:"IBM Plex Mono",monospace;margin:0 0 3px}
   .row .rv{font-size:13.5px;color:var(--ink);line-height:1.5}
   .row .say{background:var(--bone);border:1px solid var(--line);border-radius:9px;padding:8px 11px}
   .row .say .de{font-weight:700;color:var(--green-deep)}
   .row a{color:var(--green);font-weight:700;text-decoration:none;border-bottom:1.5px solid var(--soft)}
   .row a:hover{border-bottom-color:var(--green)}
 
-  .foot{margin-top:14px;font-size:12px;color:var(--stone);text-align:center;line-height:1.5}
+  .foot{margin-top:14px;font-size:13px;color:var(--stone);text-align:center;line-height:1.5}
   .foot b{color:var(--red-deep)}
   details.credits{border-top:1px solid var(--line);margin-top:12px;padding-top:10px;position:relative}
-  details.credits summary{cursor:pointer;font-size:11.5px;color:var(--stone);font-weight:700;list-style:none;text-align:left}
+  details.credits summary{cursor:pointer;font-size:12px;color:var(--stone);font-weight:700;list-style:none;text-align:left}
   details.credits summary::-webkit-details-marker{display:none}
   details.credits summary::before{content:"▸ ";color:var(--lime)}
   details.credits[open] summary::before{content:"▾ "}
@@ -112,7 +111,7 @@
     .sits{grid-template-columns:1fr 1fr;gap:7px}
     .sit{min-height:72px;padding:8px 7px;gap:5px;flex-direction:column;align-items:flex-start}
     .sit .em{font-size:18px}
-    .sit .lb{font-size:11.2px;line-height:1.25}
+    .sit .lb{font-size:12px;line-height:1.25}
     .result .top{padding:13px 12px}
     .rows{padding:12px 12px 14px}
   }
@@ -124,7 +123,7 @@
   <div class="card">
     <div class="head">
       <p class="kick">Walk of Berlin • Berlin Safety</p>
-      <h1>Berlin Emergency Number Finder</h1>
+      <h1 data-bw-repeat data-bw-heading>Berlin Emergency Number Finder</h1>
       <p>Use 112 for medical or fire emergencies and 110 for immediate police danger. Tap the situation for a calm first step and follow the operator's questions.</p>
     </div>
 

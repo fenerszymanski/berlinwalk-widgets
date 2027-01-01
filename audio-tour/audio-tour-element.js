@@ -57,10 +57,10 @@
 
     _render(audioSrc) {
       const chapterList = CHAPTERS.map((c, i) => `
-        <li class="at-chapter" data-idx="${i}" data-t="${c.t}">
+        <li><button type="button" class="at-chapter" data-idx="${i}" data-t="${c.t}">
           <span class="at-chapter-time">${fmtTime(c.t)}</span>
           <span class="at-chapter-label">${this._esc(c.label)}</span>
-        </li>
+        </button></li>
       `).join('');
 
       return `
@@ -193,13 +193,26 @@
 
           bw-audio-tour .at-progress {
             position: relative;
-            height: 6px;
-            background: #E8EEDC;
-            border-radius: 999px;
+            height: 44px;
+            margin: -10px 0;
+            border-radius: 6px;
             cursor: pointer;
+            touch-action: pan-y;
+          }
+          bw-audio-tour .at-progress::before {
+            content: "";
+            position: absolute;
+            inset: 19px 0;
+            border-radius: 999px;
+            background: #e8eedc;
+          }
+          bw-audio-tour .at-chapter:focus-visible,
+          bw-audio-tour .at-progress:focus-visible {
+            outline: 3px solid #123d18;
+            outline-offset: 2px;
           }
           bw-audio-tour .at-progress-bar {
-            position: absolute; inset: 0;
+            position: absolute; inset: 19px 0;
             background: linear-gradient(90deg, var(--at-green) 0%, var(--at-lime) 80%, var(--at-yellow) 100%);
             border-radius: 999px;
             width: 0%;
@@ -210,7 +223,7 @@
             top: 50%;
             transform: translate(-50%, -50%);
             left: 0%;
-            width: 14px; height: 14px;
+            width: 18px; height: 18px;
             border-radius: 50%;
             background: var(--at-yellow);
             border: 2px solid var(--at-green);
@@ -257,6 +270,13 @@
           }
           bw-audio-tour .at-chapter {
             display: grid;
+            width: 100%;
+            min-height: 44px;
+            text-align: left;
+            background: transparent;
+            color: inherit;
+            border: 0;
+            font: inherit;
             grid-template-columns: 44px 1fr;
             gap: 8px;
             align-items: baseline;
@@ -389,7 +409,7 @@
                 <div class="at-progress-thumb"></div>
               </div>
 
-              <p class="at-hint"><b>Tip:</b> tap any chapter on the right to jump straight to that stop. Headphones recommended.</p>
+              <p class="at-hint">Choose a chapter to hear that stop. On the progress bar, the arrow keys move ten seconds at a time.</p>
               <div class="at-error" hidden></div>
             </div>
 
@@ -449,6 +469,7 @@
         thumb.style.left = pct + '%';
         currentEl.textContent = fmtTime(cur);
         track_.setAttribute('aria-valuenow', String(Math.round(cur)));
+        track_.setAttribute('aria-valuetext', fmtTime(cur) + ' of ' + fmtTime(this._duration));
 
         // Update current chapter
         let idx = 0;
@@ -458,7 +479,10 @@
         if (idx !== this._currentChapterIdx) {
           this._currentChapterIdx = idx;
           nowTitle.textContent = CHAPTERS[idx].label;
-          chapters.forEach((el, i) => el.classList.toggle('current', i === idx));
+          chapters.forEach((el, i) => {
+            el.classList.toggle('current', i === idx);
+            el.setAttribute('aria-current', String(i === idx));
+          });
         }
       });
 
@@ -495,12 +519,20 @@
       track_.addEventListener('click', seekFromEvent);
       track_.addEventListener('keydown', (ev) => {
         if (!this._duration) return;
-        if (ev.key === 'ArrowRight') { audio.currentTime = Math.min(this._duration, (audio.currentTime || 0) + 10); ev.preventDefault(); }
-        if (ev.key === 'ArrowLeft')  { audio.currentTime = Math.max(0, (audio.currentTime || 0) - 10); ev.preventDefault(); }
+        const current = audio.currentTime || 0;
+        const moves = {
+          ArrowRight: current + 10, ArrowUp: current + 10,
+          ArrowLeft: current - 10, ArrowDown: current - 10,
+          Home: 0, End: this._duration
+        };
+        if (!Object.prototype.hasOwnProperty.call(moves, ev.key)) return;
+        ev.preventDefault();
+        audio.currentTime = Math.max(0, Math.min(this._duration, moves[ev.key]));
       });
 
       // Chapter clicks
       chapters.forEach((el) => {
+        el.setAttribute('aria-current', String(el.dataset.idx === '0'));
         el.addEventListener('click', () => {
           const t = parseFloat(el.getAttribute('data-t')) || 0;
           const idx = parseInt(el.getAttribute('data-idx'), 10) || 0;

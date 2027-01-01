@@ -1,12 +1,14 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bw-ui="guide">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Berlin Bike Lane Reflex Checker | Walk of Berlin</title>
   <meta name="description" content="A quick Berlin tourist checker for bike lanes, sidewalks, crossings, e-scooters, bike rental and public transport.">
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="../css/brand.css">
+  <style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
   <script defer src="../js/brand.js"></script>
 </head>
 <body>
@@ -67,7 +69,7 @@
 
     #bw-bike-reflex .bw-kicker {
       color: var(--bw-yellow);
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 900;
       letter-spacing: 2px;
       line-height: 1.2;
@@ -125,7 +127,7 @@
     #bw-bike-reflex .bw-label {
       color: var(--bw-green);
       display: block;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 900;
       letter-spacing: 1.1px;
       line-height: 1.3;
@@ -191,7 +193,7 @@
     #bw-bike-reflex .bw-button-note {
       color: var(--bw-muted);
       display: block;
-      font-size: 11.5px;
+      font-size: 13px;
       font-weight: 650;
       line-height: 1.35;
       margin-top: 3px;
@@ -211,7 +213,7 @@
       align-items: center;
       border-radius: 999px;
       display: inline-flex;
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 900;
       letter-spacing: 1px;
       line-height: 1.2;
@@ -272,7 +274,7 @@
     #bw-bike-reflex .bw-mini strong {
       color: var(--bw-green);
       display: block;
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 900;
       letter-spacing: 1px;
       line-height: 1.2;
@@ -300,7 +302,7 @@
       border-radius: 999px;
       color: var(--bw-green);
       display: inline-flex;
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 900;
       line-height: 1.2;
       padding: 8px 10px;
@@ -311,7 +313,7 @@
       background: #F3F8EA;
       border-top: 1px solid var(--bw-border);
       color: var(--bw-muted);
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 650;
       line-height: 1.55;
       padding: 12px 20px;
@@ -366,7 +368,7 @@
   <div class="bw-shell">
     <header class="bw-head">
       <p class="bw-kicker">Walk of Berlin Tool</p>
-      <h2 class="bw-title">Berlin Bike Lane Reflex Checker</h2>
+      <h2 class="bw-title" data-bw-repeat data-bw-heading>Berlin Bike Lane Reflex Checker</h2>
       <p class="bw-sub">Pick what you are doing and what you see. The tool gives you the fast tourist move before the cyclist, scooter, car door or crossing does.</p>
     </header>
 

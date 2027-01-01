@@ -1,15 +1,14 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bw-ui="guide">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Jazzfest Berlin: Comparator Status</title>
   <link rel="icon" href="data:," />
   <meta name="description" content="Confirmed dates (28 to 31 October 2027) and a release checklist for Jazzfest Berlin 2027 before the programme is published." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Libre+Baskerville:wght@700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/brand.css" />
+  <style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
   <style>
     :root {
       --green: #1B5E20;
@@ -32,33 +31,33 @@
     button:focus-visible, a:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
     .jazz-tool { max-width: 720px; margin: 0 auto; padding: 6px; }
     .sheet { overflow: hidden; border: 1px solid var(--line); border-radius: 4px 4px 20px 20px; background: var(--cream); box-shadow: var(--shadow); }
-    .status-strip { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 16px; border-bottom: 1px solid #EDC4BA; background: var(--off-bg); color: var(--off); font-size: 10px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    .status-strip { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 16px; border-bottom: 1px solid #EDC4BA; background: var(--off-bg); color: var(--off); font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
     .status-dot { width: 8px; height: 8px; flex: 0 0 auto; border-radius: 50%; background: var(--off); box-shadow: 0 0 0 4px rgba(168, 74, 56, .12); }
     .title-area { padding: 21px 19px 18px; border-bottom: 1px solid var(--line); background: var(--paper); }
-    .eyebrow { margin: 0 0 7px; color: var(--green); font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
-    h1 { margin: 0; max-width: 570px; color: var(--green-deep); font-family: "Libre Baskerville", Georgia, serif; font-size: clamp(21px, 5vw, 29px); line-height: 1.22; }
+    .eyebrow { margin: 0 0 7px; color: var(--green); font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    h1 { margin: 0; max-width: 570px; color: var(--green-deep); font-family: "Merriweather", Georgia, serif; font-size: clamp(21px, 5vw, 29px); line-height: 1.22; }
     .title-area p { max-width: 610px; margin: 9px 0 0; color: var(--muted); font-size: 13px; }
-    .date-chip { display: inline-block; margin-top: 13px; padding: 6px 10px; border: 1px solid #BED5B5; border-radius: 999px; background: #F1F7EC; color: var(--green-deep); font-size: 11px; font-weight: 800; }
+    .date-chip { display: inline-block; margin-top: 13px; padding: 6px 10px; border: 1px solid #BED5B5; border-radius: 999px; background: #F1F7EC; color: var(--green-deep); font-size: 12px; font-weight: 800; }
     .main { padding: 18px 19px 20px; }
     .lock-message { padding: 13px 14px; border: 1px dashed #CFA79D; border-radius: 12px; background: var(--off-bg); color: #5B342B; font-size: 12px; line-height: 1.5; }
     .lock-message b { color: #7C2F22; }
     .switch-label { display: block; margin: 20px 0 8px; color: var(--green-deep); font-size: 13px; font-weight: 800; }
     .switch { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
-    .switch button { min-height: 58px; padding: 10px 11px; cursor: pointer; border: 1.5px solid var(--line); border-radius: 11px; background: var(--paper); color: var(--green-deep); font-size: 12px; font-weight: 800; text-align: left; transition: border-color .15s, background .15s, transform .15s; }
+    .switch button { min-height: 58px; padding: 10px 11px; cursor: pointer; border: 1.5px solid var(--line); border-radius: 11px; background: var(--paper); color: var(--green-deep); font-size: 13px; font-weight: 800; text-align: left; transition: border-color .15s, background .15s, transform .15s; }
     .switch button:hover { border-color: var(--lime); transform: translateY(-1px); }
     .switch button[aria-pressed="true"] { border-color: var(--green); background: #EAF4E4; box-shadow: inset 0 0 0 1px var(--green); }
-    .switch small { display: block; margin-top: 3px; color: var(--muted); font-size: 10px; font-weight: 600; line-height: 1.3; }
+    .switch small { display: block; margin-top: 3px; color: var(--muted); font-size: 12px; font-weight: 600; line-height: 1.3; }
     .brief { margin-top: 18px; border: 1px solid var(--line); border-radius: 13px; background: var(--paper); overflow: hidden; }
     .brief-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 11px 13px; background: var(--green); color: #fff; }
     .brief-head h3 { margin: 0; font-size: 14px; }
-    .brief-head span { color: var(--yellow); font-size: 10px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+    .brief-head span { color: var(--yellow); font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
     .brief-body { padding: 14px; }
     .brief-body p { margin: 0; color: #334033; font-size: 12.5px; }
     .checklist { display: grid; gap: 8px; margin: 13px 0 0; padding: 0; list-style: none; }
-    .checklist li { display: grid; grid-template-columns: 19px 1fr; gap: 9px; align-items: start; padding: 9px 10px; border: 1px solid var(--line); border-radius: 9px; background: #FCFDFB; color: #384638; font-size: 11.5px; }
+    .checklist li { display: grid; grid-template-columns: 19px 1fr; gap: 9px; align-items: start; padding: 9px 10px; border: 1px solid var(--line); border-radius: 9px; background: #FCFDFB; color: #384638; font-size: 12px; }
     .check { display: grid; place-items: center; width: 19px; height: 19px; border: 1.5px solid #A2B89A; border-radius: 50%; color: var(--green); font-size: 12px; font-weight: 800; }
-    .cannot { margin: 15px 0 0; padding: 11px 12px; border-left: 4px solid var(--yellow); background: #FFFCE5; color: #3C3B20; font-size: 11.5px; }
-    .source { margin: 16px 0 0; color: var(--muted); font-size: 11px; line-height: 1.5; }
+    .cannot { margin: 15px 0 0; padding: 11px 12px; border-left: 4px solid var(--yellow); background: #FFFCE5; color: #3C3B20; font-size: 12px; }
+    .source { margin: 16px 0 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
     .source a { color: var(--green); font-weight: 800; }
     @media (max-width: 460px) {
       .jazz-tool { padding: 0; }
@@ -74,7 +73,7 @@
       <div class="status-strip"><span><span class="status-dot" aria-hidden="true"></span> Comparator locked</span><span>programme data unavailable</span></div>
       <header class="title-area">
         <p class="eyebrow">Jazzfest Berlin 2027</p>
-        <h1 id="jazz-title">A room comparator needs rooms first.</h1>
+        <h1 id="jazz-title" data-bw-heading>A room comparator needs rooms first.</h1>
         <p>The festival dates are confirmed, but the 2027 programme is not published yet. A ranking now would invent the details that matter.</p>
         <span class="date-chip">28 to 31 October 2027</span>
       </header>

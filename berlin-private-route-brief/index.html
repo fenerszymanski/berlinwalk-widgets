@@ -1,12 +1,14 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bw-ui="map">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Berlin Private Route Brief | BerlinWalk</title>
+  <title>Berlin Private Route Brief | Walk of Berlin</title>
   <meta name="description" content="See the main stopping points on BerlinWalk's historic-centre route, then choose the pace and emphasis your group needs before you enquire.">
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="../css/brand.css">
+  <style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <script defer src="../js/brand.js"></script>
   <style>
@@ -29,11 +31,11 @@
     #bw-private-route-brief [hidden] { display: none !important; }
     .route-shell { overflow: hidden; border: 1px solid var(--route-line); border-radius: 22px; background: var(--route-paper); box-shadow: 0 20px 55px rgba(18, 61, 24, .13); }
     .route-head { padding: 25px 28px 22px; color: #fff; background: var(--route-green); }
-    .route-kicker { margin: 0 0 9px; color: var(--route-yellow); font-size: .69rem; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; }
+    .route-kicker { margin: 0 0 9px; color: var(--route-yellow); font-size: .75rem; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; }
     .route-head h1 { max-width: 760px; margin: 0; font-family: Merriweather, Georgia, serif; font-size: clamp(1.5rem, 3.8vw, 2.5rem); line-height: 1.1; letter-spacing: -.035em; }
     .route-head p { max-width: 730px; margin: 11px 0 0; color: #e8f2e7; font-size: .92rem; line-height: 1.58; }
     .route-facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 15px 0 0; padding: 0; list-style: none; }
-    .route-facts li { padding: 6px 10px; border: 1px solid rgba(255, 230, 0, .45); color: #fff; font-size: .69rem; font-weight: 800; letter-spacing: .02em; }
+    .route-facts li { padding: 6px 10px; border: 1px solid rgba(255, 230, 0, .45); color: #fff; font-size: .75rem; font-weight: 800; letter-spacing: .02em; }
     .route-facts li b { color: var(--route-yellow); font-weight: 900; }
     .route-body { padding: 21px; }
     .route-instruction { margin-bottom: 13px; }
@@ -43,7 +45,7 @@
     .route-version { padding: 11px 11px 10px; border: 1px solid #bed0b7; background: #f6f9ef; color: var(--route-green); font-size: .78rem; font-weight: 800; line-height: 1.25; text-align: left; cursor: pointer; transition: transform .15s ease, background .15s ease, border-color .15s ease; }
     .route-version:hover, .route-version:focus-visible { transform: translateY(-2px); border-color: var(--route-green); background: #fff; outline: 2px solid var(--route-green); outline-offset: 2px; }
     .route-version[aria-pressed="true"] { border-color: var(--route-green); background: var(--route-yellow); color: var(--route-green); }
-    .route-version small { display: block; margin-top: 4px; color: #5c6b5c; font-size: .64rem; font-weight: 600; line-height: 1.35; }
+    .route-version small { display: block; margin-top: 4px; color: #5c6b5c; font-size: .75rem; font-weight: 600; line-height: 1.35; }
     .route-version[aria-pressed="true"] small { color: #2d5433; }
     .route-map-wrap { position: relative; overflow: hidden; border: 1px solid #bdcdb8; background: #dfe8dc; }
     #route-map { width: 100%; height: 460px; }
@@ -54,26 +56,26 @@
     .route-marker.kept { background: var(--route-yellow); color: var(--route-green); box-shadow: 0 0 0 5px rgba(255, 230, 0, .3), 0 4px 12px rgba(18, 61, 24, .35); }
     .route-marker.dropped { opacity: .38; }
     .route-stops { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin-top: 12px; padding: 0; list-style: none; }
-    .route-stops li { display: flex; gap: 9px; align-items: flex-start; padding: 8px 9px; border: 1px solid #dfe6d6; background: #fbfdf6; color: #3d4c3f; font-size: .74rem; line-height: 1.35; transition: opacity .15s ease, border-color .15s ease, background .15s ease; }
-    .route-stops li b { display: grid; place-items: center; flex: 0 0 auto; width: 21px; height: 21px; border-radius: 50%; background: var(--route-mid); color: #fff; font-size: .64rem; font-weight: 900; }
+    .route-stops li { display: flex; gap: 9px; align-items: flex-start; padding: 8px 9px; border: 1px solid #dfe6d6; background: #fbfdf6; color: #3d4c3f; font-size: .75rem; line-height: 1.35; transition: opacity .15s ease, border-color .15s ease, background .15s ease; }
+    .route-stops li b { display: grid; place-items: center; flex: 0 0 auto; width: 21px; height: 21px; border-radius: 50%; background: var(--route-mid); color: #fff; font-size: .75rem; font-weight: 900; }
     .route-stops li.kept { border-color: #cbb800; background: #fffce0; color: var(--route-green); font-weight: 700; }
     .route-stops li.kept b { background: var(--route-yellow); color: var(--route-green); }
     .route-stops li.dropped { opacity: .5; }
     .route-brief { margin-top: 18px; padding: 18px; border-top: 6px solid var(--route-yellow); background: var(--route-cream); }
     .route-brief h2 { margin: 0; color: var(--route-green); font-size: 1.08rem; }
-    .route-brief h3 { margin: 15px 0 5px; color: var(--route-green); font-size: .72rem; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; }
+    .route-brief h3 { margin: 15px 0 5px; color: var(--route-green); font-size: .75rem; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; }
     .route-brief p { margin: 6px 0 0; color: #445347; font-size: .82rem; line-height: 1.6; }
     .route-brief strong { color: var(--route-green); }
     .route-verdict { margin-top: 11px; padding: 12px 14px; border-left: 4px solid var(--route-mid); background: #fff; }
     .route-cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
-    .route-cta { display: inline-flex; align-items: center; justify-content: center; min-height: 42px; padding: 10px 14px; background: var(--route-yellow); color: #123d18 !important; font-size: .73rem; font-weight: 900; text-decoration: none; }
+    .route-cta { display: inline-flex; align-items: center; justify-content: center; min-height: 42px; padding: 10px 14px; background: var(--route-yellow); color: #123d18 !important; font-size: .75rem; font-weight: 900; text-decoration: none; }
     .route-cta:hover, .route-cta:focus-visible { background: #f4da00; color: #123d18 !important; outline: 3px solid #123d18; outline-offset: 2px; }
     .route-cta.secondary { border: 1px solid #8faa87; background: transparent; color: var(--route-green) !important; }
     .route-cta.secondary:hover, .route-cta.secondary:focus-visible { background: #eef5e8; color: var(--route-green) !important; }
     .route-limit { margin-top: 16px; padding: 13px 15px; border: 1px dashed #9fb69a; background: #f4f8ee; }
-    .route-limit h3 { margin: 0 0 5px; color: var(--route-green); font-size: .72rem; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; }
+    .route-limit h3 { margin: 0 0 5px; color: var(--route-green); font-size: .75rem; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; }
     .route-limit p { margin: 0; color: #445347; font-size: .78rem; line-height: 1.6; }
-    .route-footnote { margin: 14px 0 0; color: #667266; font-size: .67rem; line-height: 1.5; }
+    .route-footnote { margin: 14px 0 0; color: #667266; font-size: .75rem; line-height: 1.5; }
     @media (max-width: 760px) {
       .route-head { padding: 21px 20px 19px; }
       .route-body { padding: 16px; }
@@ -90,13 +92,15 @@
       .route-map-note { position: static; max-width: none; border: 0; border-top: 1px solid #bdcdb8; background: #f4f8ee; box-shadow: none; }
     }
   </style>
+<link rel="stylesheet" href="../css/tools/map-groups.css">
+<script async src="../js/tool-map-groups.js"></script>
 </head>
 <body>
   <main id="bw-private-route-brief">
     <section class="route-shell">
       <header class="route-head">
         <p class="route-kicker">Berlin Private Route Brief</p>
-        <h1>The walk I actually lead, shaped around your group.</h1>
+        <h1 data-bw-heading>The walk I actually lead, shaped around your group.</h1>
         <p>A private walk can stay inside the historic-centre corridor from Alexanderplatz towards Hackescher Markt without repeating every public-tour stop in the same way. What changes is where the time goes. Pick the version your group needs and see which stopping points keep it.</p>
         <ul class="route-facts">
           <li><b>Central</b> route</li>
@@ -221,6 +225,7 @@
       var current = null;
       var markers = {};
       var map = L.map('route-map', { center: [52.5197, 13.4055], zoom: 15, scrollWheelZoom: false, tap: true });
+      (window.bwToolMaps = window.bwToolMaps || []).push(map);
       L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
         attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>',
         maxZoom: 18
@@ -240,7 +245,7 @@
 
       var stopList = document.getElementById('route-stops');
       stops.forEach(function (stop) {
-        var marker = L.marker([stop.lat, stop.lng], { icon: markerIcon('', stop.n), title: stop.name }).addTo(map);
+        var marker = L.marker([stop.lat, stop.lng], { bwPlace: true, icon: markerIcon('', stop.n), title: stop.n + '. ' + stop.name }).addTo(map);
         marker.bindTooltip(stop.n + '. ' + stop.name, { direction: 'top', offset: [0, -14] });
         markers[stop.n] = marker;
         var item = document.createElement('li');

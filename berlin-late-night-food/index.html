@@ -1,10 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="guide">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Berlin Late-Night Food Board</title>
-<link rel="stylesheet" href="../css/brand.css">
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   :root{
     --board:#0e1512;        /* dark station board */
@@ -32,7 +34,7 @@
   .ln-ask .pin{width:22px;height:22px;border-radius:50%;background:var(--green);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:.8rem;flex:0 0 22px}
   .ln-spots{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 14px}
   .ln-spot{cursor:pointer;border:1.5px solid #cdd8c4;background:#f6f9f0;border-radius:999px;padding:8px 13px;font-size:.82rem;font-weight:700;color:#40513a;font-family:inherit;transition:all .14s;line-height:1.2}
-  .ln-spot .sub{display:block;font-size:.68rem;font-weight:600;color:#8a978a;margin-top:1px}
+  .ln-spot .sub{display:block;font-size:.75rem;font-weight:600;color:#5f685f;margin-top:1px}
   .ln-spot:hover{border-color:var(--lime)}
   .ln-spot[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
   .ln-spot[aria-pressed="true"] .sub{color:#c9e0c0}
@@ -48,9 +50,9 @@
   /* the board */
   .board{background:linear-gradient(180deg,var(--board),var(--board-2));border-radius:16px;padding:14px 14px 16px;box-shadow:0 16px 34px rgba(10,20,14,.32);border:1px solid #05100a}
   .board-top{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px dashed rgba(255,230,0,.28);padding-bottom:9px;margin-bottom:10px}
-  .board-top .ttl{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:var(--led)}
+  .board-top .ttl{font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:var(--led)}
   .board-top .loc{font-size:.86rem;font-weight:800;color:#eafbe6;text-align:right;line-height:1.2}
-  .board-top .loc small{display:block;font-size:.66rem;font-weight:600;color:#9fc79a;letter-spacing:.04em}
+  .board-top .loc small{display:block;font-size:.75rem;font-weight:600;color:#9fc79a;letter-spacing:.04em}
 
   .row{display:grid;grid-template-columns:20px 1fr;gap:11px;padding:9px 2px;border-bottom:1px solid rgba(255,255,255,.06)}
   .row:last-child{border-bottom:0}
@@ -58,12 +60,12 @@
   .lamp.ok{background:var(--ok);box-shadow:0 0 8px 1px rgba(95,208,106,.6)}
   .lamp.warn{background:var(--warn);box-shadow:0 0 8px 1px rgba(255,176,56,.55)}
   .lamp.off{background:var(--off);box-shadow:0 0 6px 1px rgba(217,83,73,.4)}
-  .row .k{font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;font-weight:800;color:var(--led-dim);margin:0 0 2px}
+  .row .k{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;font-weight:800;color:var(--led-dim);margin:0 0 2px}
   .row .v{font-size:.86rem;line-height:1.45;color:#eafbe6;margin:0;font-weight:500}
   .row .v b{color:#fff;font-weight:800}
   .row.home .v b{color:var(--led)}
 
-  .board-note{margin-top:11px;font-size:.72rem;line-height:1.4;color:#a9c3a4;font-style:italic}
+  .board-note{margin-top:11px;font-size:.75rem;line-height:1.4;color:#a9c3a4;font-style:italic}
 
   .ln-empty{padding:18px 8px;text-align:center;color:#9fc79a;font-size:.86rem;line-height:1.5}
   .ln-empty b{color:var(--led)}

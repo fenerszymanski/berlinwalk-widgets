@@ -1,10 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="planner">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Berlin Notice Deadline</title>
-<link rel="stylesheet" href="../css/brand.css">
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   :root {
     --green: #1B5E20;
@@ -24,25 +26,25 @@
   .nd-head p { margin: 5px 0 0; font-size: .77rem; line-height: 1.55; color: #555; }
 
   .nd-block { margin: 13px 0 0; }
-  .nd-label { display: block; font-size: .63rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--deep); margin: 0 0 6px; }
+  .nd-label { display: block; font-size: .75rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--deep); margin: 0 0 6px; }
   .nd-row { display: flex; flex-wrap: wrap; gap: 6px; }
   .nd-row button {
     font: inherit; font-size: .76rem; font-weight: 700; color: var(--deep);
     padding: 8px 11px; border-radius: 9px; border: 2px solid var(--line);
     background: #fff; cursor: pointer; min-height: 40px; line-height: 1.2;
   }
-  .nd-row button small { display: block; font-size: .62rem; font-weight: 600; color: #6b7360; margin-top: 2px; }
+  .nd-row button small { display: block; font-size: .75rem; font-weight: 600; color: #6b7360; margin-top: 2px; }
   .nd-row button.on { border-color: var(--green); background: var(--yellow); color: var(--deep); }
   .nd-row button.on small { color: #3A4A2E; }
   .nd-row button:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
 
   .nd-steps { display: flex; gap: 6px; margin: 15px 0 0; }
   .nd-steps button {
-    flex: 1 1 0; font: inherit; font-size: .72rem; font-weight: 700; color: #6b7360;
+    flex: 1 1 0; font: inherit; font-size: .75rem; font-weight: 700; color: #6b7360;
     padding: 9px 6px; border-radius: 9px 9px 0 0; border: 2px solid var(--line); border-bottom: none;
     background: #fff; cursor: pointer; min-height: 42px; line-height: 1.25; text-align: left;
   }
-  .nd-steps button b { display: block; font-size: .62rem; letter-spacing: .05em; text-transform: uppercase; color: #9aa392; }
+  .nd-steps button b { display: block; font-size: .75rem; letter-spacing: .05em; text-transform: uppercase; color: #63685d; }
   .nd-steps button.on { background: var(--green); color: #fff; border-color: var(--green); }
   .nd-steps button.on b { color: var(--yellow); }
   .nd-steps button:focus-visible { outline: 3px solid var(--deep); outline-offset: 2px; }
@@ -67,16 +69,16 @@
   .nd-nav button.ghost { background: #fff; color: var(--green); }
   .nd-nav button:focus-visible { outline: 3px solid var(--deep); outline-offset: 2px; }
 
-  .nd-legend { display: flex; flex-wrap: wrap; gap: 9px; margin: 8px 3px 2px; font-size: .67rem; color: #555; }
+  .nd-legend { display: flex; flex-wrap: wrap; gap: 9px; margin: 8px 3px 2px; font-size: .75rem; color: #555; }
   .nd-legend span { display: inline-flex; align-items: center; gap: 5px; }
   .nd-swatch { width: 12px; height: 12px; border-radius: 3px; border: 1px solid rgba(0,0,0,.22); }
-  .nd-foot { margin: 11px 0 0; font-size: .68rem; line-height: 1.6; color: #777; }
+  .nd-foot { margin: 11px 0 0; font-size: .75rem; line-height: 1.6; color: #666666; }
 </style>
 </head>
 <body>
 <div class="nd">
   <div class="nd-head">
-    <h2>Berlin Notice Deadline</h2>
+    <h2 data-bw-heading>Berlin Notice Deadline</h2>
     <p>German law does not start counting when you post the letter. It counts back from the third working day of a month, and that day moves, because Saturdays count as working days and public holidays do not. Pick the month you want to be out of the flat and this walks the three dates that follow.</p>
   </div>
 

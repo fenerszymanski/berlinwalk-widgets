@@ -1,16 +1,18 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="guide">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Berlin Tour Group Size Viewer</title>
-<link rel="stylesheet" href="../css/brand.css">
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #FFFFFF; color: #1d231b; padding: 14px 12px 12px; }
   .gs-head h1 { font-size: 19px; line-height: 1.25; color: #1B5E20; }
   .gs-head p { font-size: 13px; line-height: 1.5; color: #475044; margin-top: 5px; }
-  .gs-label { font-size: 10.5px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: #1B5E20; margin: 14px 0 7px; }
+  .gs-label { font-size: 12px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: #1B5E20; margin: 14px 0 7px; }
 
   .gs-sizes { display: flex; flex-wrap: wrap; gap: 6px; }
   .gs-sizes button { font: inherit; font-size: 13px; font-weight: 800; min-width: 52px; border-radius: 999px; border: 1.5px solid #c9d4bf;
@@ -22,7 +24,7 @@
   .gs-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 10px; margin-top: 12px; }
   .gs-card { border: 1px solid #dfe6d6; border-radius: 14px; background: #fcfdf9; padding: 8px; }
   .gs-card h2 { font-size: 12.5px; color: #1B5E20; margin: 2px 4px 6px; }
-  .gs-card small { display: block; font-size: 11.5px; color: #596254; line-height: 1.45; margin: 6px 4px 2px; }
+  .gs-card small { display: block; font-size: 12px; color: #596254; line-height: 1.45; margin: 6px 4px 2px; }
   #gs-plan { display: block; width: 100%; height: auto; }
   #gs-plan .gs-person { cursor: pointer; }
   #gs-plan .gs-person:focus { outline: none; }
@@ -36,7 +38,7 @@
   .gs-read p + p { margin-top: 6px; font-size: 13px; }
 
   #gs-bars { display: block; width: 100%; max-width: 620px; height: auto; margin-top: 4px; }
-  .gs-foot { font-size: 11.5px; color: #596254; line-height: 1.5; margin-top: 12px; }
+  .gs-foot { font-size: 13px; color: #596254; line-height: 1.5; margin-top: 12px; }
 
   @media (max-width: 620px) {
     .gs-grid { grid-template-columns: 1fr; }
@@ -45,7 +47,7 @@
 </head>
 <body>
 <div class="gs-head">
-  <h1>How much of a walking tour reaches the back row?</h1>
+  <h1 data-bw-heading>How much of a walking tour reaches the back row?</h1>
   <p>Pick a group size and see the group standing around its guide, drawn to scale. Tap any person to stand there. The photo on the right shrinks to the size a hand-held archive print looks from that spot.</p>
 </div>
 
@@ -56,7 +58,7 @@
 <div class="gs-grid">
   <div class="gs-card">
     <h2>The group at one stop, seen from above</h2>
-    <svg id="gs-plan" viewBox="20 0 520 262" role="img" aria-label="Plan of a tour group standing in rows around the guide, with distance rings"></svg>
+    <svg id="gs-plan" viewBox="20 0 520 262" role="group" aria-label="Plan of a tour group standing in rows around the guide, with distance rings"></svg>
     <small>Rings every 2 m from the guide. Dark dot: the guide with the photo. Yellow dot: you.</small>
   </div>
   <div class="gs-card">

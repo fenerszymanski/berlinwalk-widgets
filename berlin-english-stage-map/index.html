@@ -1,10 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="map">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Berlin English Stage Map</title>
-<link rel="stylesheet" href="../css/brand.css">
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   :root {
     --green: #1B5E20;
@@ -55,14 +57,14 @@
     border-left: 6px solid var(--green);
   }
   .esm-detail .esm-kicker {
-    font-size: .66rem; letter-spacing: .12em; text-transform: uppercase;
+    font-size: .75rem; letter-spacing: .12em; text-transform: uppercase;
     font-weight: 800; margin-bottom: 4px;
   }
   .esm-detail .esm-kicker.nowords { color: var(--green); }
   .esm-detail .esm-kicker.surtitles { color: #558B2F; }
   .esm-detail .esm-kicker.english { color: #8a7400; }
   .esm-detail h2 { margin: 0 0 2px; font-size: 1.02rem; color: var(--deep); }
-  .esm-detail .esm-addr { font-size: .74rem; color: #666; margin-bottom: 8px; }
+  .esm-detail .esm-addr { font-size: .75rem; color: #666; margin-bottom: 8px; }
   .esm-detail .esm-now { font-size: .85rem; line-height: 1.55; margin: 0 0 8px; }
   .esm-detail .esm-lang { font-size: .85rem; line-height: 1.55; margin: 0 0 8px; }
   .esm-detail .esm-move {
@@ -71,13 +73,13 @@
   }
   .esm-detail .esm-move strong { color: var(--green); }
   .esm-dist {
-    display: inline-block; margin-left: 8px; font-size: .68rem; font-weight: 700;
+    display: inline-block; margin-left: 8px; font-size: .75rem; font-weight: 700;
     color: var(--deep); background: var(--lightgreen); border-radius: 999px;
     padding: 2px 9px; vertical-align: 2px;
   }
   .esm-list { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 7px; }
   .esm-venue {
-    font-family: inherit; font-size: .74rem; font-weight: 600;
+    font-family: inherit; font-size: .75rem; font-weight: 600;
     border-radius: 9px; padding: 6px 10px; cursor: pointer;
     background: #fff; border: 1.5px solid #d9d9cc; color: var(--ink);
   }
@@ -87,13 +89,13 @@
     margin-right: 6px;
   }
   .esm-venue.hiddenmode { display: none; }
-  .esm-foot { margin-top: 14px; font-size: .68rem; color: #777; line-height: 1.5; }
+  .esm-foot { margin-top: 14px; font-size: .75rem; color: #666666; line-height: 1.5; }
 </style>
 </head>
 <body>
 <div class="esm-wrap">
   <div class="esm-head">
-    <h1>Berlin English Stage Map</h1>
+    <h1 data-bw-heading>Berlin English Stage Map</h1>
     <p>Nine stages where you do not need German: shows with no words at all, German theatre with English surtitles, and rooms that simply play in English. Tap a dot or a name. The star is Hackescher Markt.</p>
   </div>
 

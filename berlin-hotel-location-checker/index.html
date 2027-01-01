@@ -1,11 +1,13 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bw-ui="planner">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Check whether a Berlin hotel location fits your sightseeing, transport, BER, nightlife and Berlin Then and Now meeting-point priorities.">
     <title>Berlin Hotel Location Checker | Walk of Berlin</title>
-    <link rel="stylesheet" href="../css/brand.css">
+    <style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" integrity="sha384-c6Rcwz4e4CITMbu/NBmnNS8yN2sC3cUElMEMfP3vqqKFp7GOYaaBBCqmaWBjmkjb" crossorigin="anonymous">
     <link rel="stylesheet" href="./styles.css">
     <link rel="icon" type="image/png" href="../tools-home/icons/berlin-hotel-location-checker-160.png">
@@ -15,7 +17,7 @@
       <section class="hero-panel" aria-labelledby="tool-title">
         <div class="hero-content">
           <div class="eyebrow">WALK OF BERLIN · STAY BASE DECISION</div>
-          <h1 id="tool-title">Will this Berlin hotel location work for my trip?</h1>
+          <h1 id="tool-title" data-bw-heading>Will this Berlin hotel location work for my trip?</h1>
           <p class="hero-copy">Enter a Berlin address or choose a point on the map. I will compare the location with the things you said matter, so you can judge the base before you book.</p>
           <div class="scope-callout" role="note">
             <span class="scope-mark" aria-hidden="true">◎</span>
@@ -34,7 +36,7 @@
         <div class="step-kicker">01 · PLACE</div>
         <div class="section-heading">
           <div>
-            <h2 id="location-heading">Where is the hotel?</h2>
+            <h2 id="location-heading" data-bw-display>Where is the hotel?</h2>
             <p>Search an address, or click the map when you are still comparing areas.</p>
           </div>
           <span class="step-status">No hotel name needed</span>
@@ -83,7 +85,7 @@
         <div class="step-kicker">02 · PRIORITIES</div>
         <div class="section-heading">
           <div>
-            <h2 id="priority-heading">What should your base make easier?</h2>
+            <h2 id="priority-heading" data-bw-display>What should your base make easier?</h2>
             <p>Choose one to three priorities. The total score averages only those priorities.</p>
           </div>
           <span id="priority-count" class="step-status">3 selected</span>

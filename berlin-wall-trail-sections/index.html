@@ -1,12 +1,14 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bw-ui="planner">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Berlin Wall Trail Section Finder | Walk of Berlin</title>
 <meta name="description" content="The Berlin Wall Trail is 160 km, but the Wall is not continuous. See the loop drawn to scale, shaded by surviving border history, then find the section that fits your time." />
 <link rel="icon" href="data:," />
-<link rel="stylesheet" href="../css/brand.css" />
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   :root {
     --bw-green: #1B5E20;
@@ -33,7 +35,7 @@
   }
   .wt { max-width: 900px; margin: 0 auto; padding: 18px 14px 26px; }
   .wt-kicker {
-    font-size: 11px; letter-spacing: .14em; font-weight: 700;
+    font-size: 12px; letter-spacing: .14em; font-weight: 700;
     color: var(--bw-green); text-transform: uppercase; margin: 0 0 6px;
   }
   .wt h1 { font-size: 23px; line-height: 1.2; margin: 0 0 8px; color: var(--bw-green-dark); }
@@ -46,10 +48,10 @@
     gap: 10px; margin: 0 0 7px; flex-wrap: wrap;
   }
   .wt-scaletitle {
-    font-size: 11.5px; font-weight: 700; letter-spacing: .09em;
+    font-size: 12px; font-weight: 700; letter-spacing: .09em;
     text-transform: uppercase; color: var(--bw-green);
   }
-  .wt-legend { display: flex; align-items: center; gap: 9px; font-size: 10.5px; color: #5d5a4e; flex-wrap: wrap; }
+  .wt-legend { display: flex; align-items: center; gap: 9px; font-size: 12px; color: #5d5a4e; flex-wrap: wrap; }
   .wt-legend b { font-weight: 700; color: #3d3a31; }
   .wt-swatch { display: inline-flex; align-items: center; gap: 4px; }
   .wt-swatch i { width: 13px; height: 11px; border-radius: 2px; display: block; border: 1px solid rgba(0,0,0,.13); }
@@ -107,27 +109,27 @@
 
   .wt-axis { position: relative; height: 17px; margin-top: 3px; }
   .wt-tick {
-    position: absolute; top: 0; font-size: 9.5px; color: #7a7668;
+    position: absolute; top: 0; font-size: 9.5px; color: #696559;
     transform: translateX(-50%); white-space: nowrap;
   }
   .wt-tick::before {
     content: ""; position: absolute; top: -3px; left: 50%; width: 1px; height: 4px;
     background: var(--rule);
   }
-  .wt-hint { font-size: 11.5px; color: #6b6759; margin: 9px 0 0; line-height: 1.45; }
+  .wt-hint { font-size: 13px; color: #6b6759; margin: 9px 0 0; line-height: 1.45; }
 
   /* ---------- controls ---------- */
   .wt-controls { margin: 22px 0 0; }
   .wt-ctrl + .wt-ctrl { margin-top: 14px; }
   .wt-label {
     display: flex; align-items: center; gap: 8px;
-    font-size: 11.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+    font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
     color: var(--bw-green); margin: 0 0 8px;
   }
   .wt-label .num {
     background: var(--bw-yellow); color: var(--bw-green-dark);
     width: 20px; height: 20px; border-radius: 50%; flex: none;
-    display: inline-flex; align-items: center; justify-content: center; font-size: 11px;
+    display: inline-flex; align-items: center; justify-content: center; font-size: 12px;
   }
   .wt-opts { display: flex; gap: 7px; flex-wrap: wrap; }
   .wt-opt {
@@ -160,13 +162,13 @@
     margin: 0 0 4px; font-size: 14.5px; color: var(--bw-green-dark); line-height: 1.3;
   }
   .wt-short .wt-meta {
-    font-size: 11.5px; color: #6b6759; margin: 0 0 7px; line-height: 1.45;
+    font-size: 12px; color: #6b6759; margin: 0 0 7px; line-height: 1.45;
   }
   .wt-short p { margin: 0; font-size: 13px; line-height: 1.55; }
   .wt-short.is-pick { border-color: var(--bw-green); }
   .wt-pickflag {
     display: inline-block; background: var(--bw-yellow); color: var(--bw-green-dark);
-    font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+    font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
     padding: 3px 8px; border-radius: 999px; margin: 0 0 6px;
   }
 
@@ -177,7 +179,7 @@
   }
   .wt-detail-top { display: flex; align-items: baseline; gap: 9px; flex-wrap: wrap; margin: 0 0 3px; }
   .wt-stagenum {
-    font-size: 10.5px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase;
+    font-size: 12px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase;
     color: var(--bw-green); flex: none;
   }
   .wt-detail h2 { margin: 0; font-size: 17px; line-height: 1.25; color: var(--bw-green-dark); }
@@ -186,7 +188,7 @@
   }
   .wt-fact {
     background: #F3F1E4; border-radius: 8px; padding: 7px 10px; min-width: 0;
-    font-size: 11.5px; line-height: 1.35; color: #4a4739;
+    font-size: 12px; line-height: 1.35; color: #4a4739;
   }
   .wt-fact b { display: block; font-size: 13px; color: var(--bw-green-dark); }
 
@@ -196,20 +198,20 @@
     border: 1px solid var(--rule); border-radius: 10px; padding: 9px 11px; min-width: 0;
   }
   .wt-end .wt-endlab {
-    font-size: 10px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase;
-    color: #7a7668; margin: 0 0 3px;
+    font-size: 12px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase;
+    color: #696559; margin: 0 0 3px;
   }
   .wt-end .wt-station { font-size: 13.5px; font-weight: 700; color: var(--bw-green-dark); line-height: 1.3; overflow-wrap: anywhere; }
   .wt-lines { display: flex; gap: 4px; flex-wrap: wrap; margin: 6px 0 0; }
   .wt-line {
-    font-size: 10.5px; font-weight: 700; padding: 2px 6px; border-radius: 4px;
+    font-size: 12px; font-weight: 700; padding: 2px 6px; border-radius: 4px;
     background: var(--bw-light); color: var(--bw-green-dark);
   }
   .wt-line.is-thin { background: #F6D9D9; color: #8E2C33; }
 
   .wt-block { margin: 14px 0 0; }
   .wt-block h4 {
-    margin: 0 0 6px; font-size: 11px; font-weight: 700; letter-spacing: .09em;
+    margin: 0 0 6px; font-size: 12px; font-weight: 700; letter-spacing: .09em;
     text-transform: uppercase; color: var(--bw-green);
   }
   .wt-block ul { margin: 0; padding-left: 18px; }
@@ -225,7 +227,7 @@
 
   .wt-foot {
     margin: 20px 0 0; padding-top: 13px; border-top: 1px solid var(--rule);
-    font-size: 11.5px; line-height: 1.6; color: #6b6759;
+    font-size: 13px; line-height: 1.6; color: #6b6759;
   }
   .wt-foot a { color: var(--bw-green); }
   .wt-sr {
@@ -236,15 +238,20 @@
   @media (max-width: 470px) {
     .wt h1 { font-size: 20px; }
     .wt-ribbon { height: 62px; }
-    .wt-band .wt-num { font-size: 9px; }
+    .wt-band .wt-num { font-size: 12px; }
     .wt-opt { padding: 6px 11px; font-size: 12px; }
   }
+  .wt-pan {overflow-x:auto;overscroll-behavior-x:contain;padding:7px 0}
+  .wt-scale {min-width:1436px}
+  .wt-band .wt-num,.wt-zone {font-size:13px}
+  .wt-pick {display:grid;gap:6px;min-width:0;font:inherit;font-weight:700;color:#123d18;margin:15px 0 8px}
+  .wt-pick select {display:block;width:100%;max-width:100%;font:inherit;font-weight:500;min-height:46px;color:inherit;background:#fff;border:1px solid #658462;border-radius:9px;padding:8px}
 </style>
 </head>
 <body>
 <div class="wt">
   <p class="wt-kicker">Walk of Berlin • Free Berlin tool</p>
-  <h1>Berlin Wall Trail: which section is actually worth your time</h1>
+  <h1 data-bw-heading>Berlin Wall Trail: which section is actually worth your time</h1>
   <p class="wt-lead">The Berliner Mauerweg is 160 km. The Wall you came to see survives in a small part of it. Below is the whole loop drawn to scale and shaded by how much border history is still standing, so you can see the problem before you plan around it.</p>
 
   <div class="wt-scalewrap">
@@ -258,10 +265,17 @@
         <span class="wt-swatch"><i style="background:var(--d3)"></i>dense</span>
       </span>
     </div>
+    <label class="wt-pick">Explore a section by name
+      <select id="wtPick"></select>
+    </label>
+    <div class="wt-pan" role="region" aria-label="Scroll along the 14 sections" tabindex="0">
+    <div class="wt-scale">
     <div class="wt-zones" id="wtZones" aria-hidden="true"></div>
     <div class="wt-ribbon" id="wtRibbon" role="group" aria-label="The 14 sections of the Berlin Wall Trail, drawn to scale"></div>
     <div class="wt-axis" id="wtAxis" aria-hidden="true"></div>
-    <p class="wt-hint">Each block is one of the Senate's 14 sections, sized by its real length. Tap a block for its stations, surface and what survives. Once you set your time below, a yellow bar marks the sections that fit and a fine hatch covers the ones that do not.</p>
+    </div>
+    </div>
+    <p class="wt-hint">Scroll sideways to see all 14 sections at their actual relative lengths. Choose a section to see the stations, surface and surviving traces below. A yellow bar marks sections that fit your time.</p>
   </div>
 
   <div class="wt-controls">
@@ -560,6 +574,15 @@
     return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   }
 
+  var pick = document.getElementById("wtPick");
+  STAGES.forEach(function (s) {
+    pick.add(new Option(s.n + ". " + s.name + " (" + s.km + " km)", String(s.n)));
+  });
+  pick.addEventListener("change", function () {
+    state.sel = Number(pick.value);
+    render();
+  });
+
   function buildRibbon() {
     elRibbon.innerHTML = "";
     STAGES.forEach(function (s) {
@@ -712,6 +735,7 @@
   }
 
   function render() {
+    pick.value = String(state.sel);
     buildOpts(elTime, TIMES, "time");
     buildOpts(elMode, MODES, "mode");
 
@@ -722,6 +746,14 @@
       b.classList.toggle("is-out", !ok);
       b.classList.toggle("is-fit", ok && state.time !== "more");
       b.classList.toggle("is-sel", n === state.sel);
+      b.setAttribute("aria-pressed", String(n === state.sel));
+      if (n === state.sel) {
+        var pan = elRibbon.closest(".wt-pan");
+        var rect = b.getBoundingClientRect(), view = pan.getBoundingClientRect();
+        if (rect.left < view.left || rect.right > view.right) {
+          pan.scrollLeft += (rect.left + rect.right - view.left - view.right) / 2;
+        }
+      }
     });
 
     renderVerdict();

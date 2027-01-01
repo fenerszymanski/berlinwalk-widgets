@@ -1,10 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="map">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Berlin Off-Leash Map</title>
-<link rel="stylesheet" href="../css/brand.css">
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   :root {
     --green: #1B5E20; --deep: #123D18; --yellow: #FFE600; --lime: #7CB342; --soft: #C5E1A5;
@@ -23,7 +25,7 @@
   .ol-station input:focus-visible { outline: 3px solid var(--yellow); outline-offset: 1px; }
   .ol-station button { font: inherit; font-size: .8rem; font-weight: 700; padding: 11px 16px; border-radius: 999px; border: 0; background: var(--yellow); color: var(--deep); cursor: pointer; }
   .ol-station button:hover { background: #f2d900; }
-  .ol-hint { font-size: .7rem; color: var(--muted); margin: 5px 0 0; min-height: 1em; }
+  .ol-hint { font-size: .75rem; color: var(--muted); margin: 5px 0 0; min-height: 1em; }
 
   .ol-map { margin-top: 10px; position: relative; background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
   .ol-map svg { display: block; width: 100%; height: auto; }
@@ -41,7 +43,7 @@
   .ol-map circle.ring { fill: none; stroke: var(--ink); stroke-width: 1.4; stroke-dasharray: 6 5; opacity: .55; }
   .ol-map text.ringl { font-size: 15px; fill: var(--ink); opacity: .7; pointer-events: none; }
   .ol-map .pin { fill: var(--ink); }
-  .ol-key { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: .66rem; color: var(--muted); margin-top: 7px; }
+  .ol-key { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: .75rem; color: var(--muted); margin-top: 7px; }
   .ol-key span { display: inline-flex; align-items: center; gap: 5px; }
   .ol-key i { display: inline-block; width: 12px; height: 12px; border-radius: 999px; }
   .ol-key i.f { background: rgba(124,179,66,.6); border: 1.5px solid var(--green); border-radius: 3px; }
@@ -50,11 +52,11 @@
   .ol-key i.b { background: transparent; border: 0; color: var(--red); font-style: normal; font-weight: 800; width: auto; }
 
   .ol-need { margin-top: 12px; }
-  .ol-need h3 { font-size: .68rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--deep); margin: 0 0 6px; }
-  .ol-need.is-waiting { opacity: .45; pointer-events: none; }
+  .ol-need h3 { font-size: .75rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--deep); margin: 0 0 6px; }
+  .ol-need.is-waiting { opacity: 1; pointer-events: none; }
   .ol-need .row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-  .ol-need button { font: inherit; font-size: .74rem; font-weight: 600; line-height: 1.3; padding: 9px 8px; border-radius: 10px; border: 1.5px solid var(--green); background: #fff; color: var(--deep); cursor: pointer; text-align: left; }
-  .ol-need button small { display: block; font-weight: 400; font-size: .64rem; color: var(--muted); margin-top: 2px; }
+  .ol-need button { font: inherit; font-size: .75rem; font-weight: 600; line-height: 1.3; padding: 9px 8px; border-radius: 10px; border: 1.5px solid var(--green); background: #fff; color: var(--deep); cursor: pointer; text-align: left; }
+  .ol-need button small { display: block; font-weight: 400; font-size: .75rem; color: var(--muted); margin-top: 2px; }
   .ol-need button.on { background: var(--green); color: #fff; }
   .ol-need button.on small { color: #d9ead3; }
   .ol-need button:focus-visible { outline: 3px solid var(--yellow); outline-offset: 1px; }
@@ -69,15 +71,15 @@
   .ol-list .n.r { background: var(--yellow); color: var(--deep); }
   .ol-list .n.o { background: #fff; border: 2px solid #b48f00; color: var(--deep); }
   .ol-list .t { font-size: .8rem; font-weight: 700; color: var(--deep); line-height: 1.3; }
-  .ol-list .s { font-size: .68rem; color: var(--muted); line-height: 1.4; margin-top: 2px; }
+  .ol-list .s { font-size: .75rem; color: var(--muted); line-height: 1.4; margin-top: 2px; }
   .ol-list .d { text-align: right; font-size: .78rem; font-weight: 800; color: var(--ink); white-space: nowrap; }
-  .ol-list .d small { display: block; font-weight: 400; font-size: .62rem; color: var(--muted); }
+  .ol-list .d small { display: block; font-weight: 400; font-size: .75rem; color: var(--muted); }
   .ol-list .bar { grid-column: 1 / -1; height: 4px; border-radius: 2px; background: #eef1e8; overflow: hidden; }
   .ol-list .bar i { display: block; height: 100%; background: var(--green); }
   .ol-empty { font-size: .78rem; color: var(--muted); margin-top: 8px; }
-  .ol-rules { margin-top: 12px; font-size: .7rem; color: var(--muted); line-height: 1.5; border-top: 1px solid var(--line); padding-top: 8px; }
+  .ol-rules { margin-top: 12px; font-size: .75rem; color: var(--muted); line-height: 1.5; border-top: 1px solid var(--line); padding-top: 8px; }
   .ol-rules b { color: var(--deep); }
-  .ol-src { margin-top: 6px; font-size: .62rem; color: var(--muted); line-height: 1.45; }
+  .ol-src { margin-top: 6px; font-size: .75rem; color: var(--muted); line-height: 1.45; }
   @media (max-width: 480px) {
     .ol-station { grid-template-columns: 1fr; }
     .ol-need .row { grid-template-columns: 1fr; }
@@ -90,7 +92,7 @@
 <body>
 <div class="ol" id="app">
   <div class="ol-top">
-    <h2>Where the leash comes off in Berlin</h2>
+    <h2 data-bw-heading>Where the leash comes off in Berlin</h2>
     <p>Twelve forest areas from Berliner Forsten, the fenced runs four districts publish as open data, and the runs mapped in the other eight. Type your station and the map measures how far each one is from there.</p>
   </div>
 

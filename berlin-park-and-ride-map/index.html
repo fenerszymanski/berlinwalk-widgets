@@ -1,10 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="map">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Berlin Park and Ride Map</title>
-<link rel="stylesheet" href="../css/brand.css">
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   :root {
     --green: #1B5E20;
@@ -22,7 +24,7 @@
   .pr { max-width: 760px; margin: 0 auto; padding: 14px 12px 12px; }
   .pr-head h2 { font-size: 1.08rem; margin: 0; color: var(--green); }
   .pr-head p { margin: 5px 0 0; font-size: .76rem; line-height: 1.55; color: #555; }
-  .pr-label { display: block; font-size: .66rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--deep); margin: 14px 0 6px; }
+  .pr-label { display: block; font-size: .75rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--deep); margin: 14px 0 6px; }
   .pr-dirs { display: flex; flex-wrap: wrap; gap: 6px; }
   .pr-dirs button {
     font: inherit; font-size: .76rem; font-weight: 700; cursor: pointer;
@@ -34,7 +36,7 @@
   @media (max-width: 660px) { .pr-stage { grid-template-columns: 1fr; } }
   .pr-mapwrap { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 6px; position: relative; }
   .pr-canvas { display: block; width: 100%; height: auto; border-radius: 8px; cursor: pointer; }
-  .pr-legend { display: flex; flex-wrap: wrap; gap: 10px; margin: 7px 2px 1px; font-size: .68rem; color: #555; }
+  .pr-legend { display: flex; flex-wrap: wrap; gap: 10px; margin: 7px 2px 1px; font-size: .75rem; color: #555; }
   .pr-legend span { display: inline-flex; align-items: center; gap: 5px; }
   .pr-dot { width: 11px; height: 11px; border-radius: 50%; border: 1px solid rgba(0,0,0,.25); }
   .pr-side { min-width: 0; }
@@ -51,19 +53,22 @@
   .pr-row1 { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
   .pr-name { font-weight: 700; color: var(--deep); }
   .pr-min { font-variant-numeric: tabular-nums; font-weight: 700; color: var(--green); white-space: nowrap; }
-  .pr-row2 { margin-top: 2px; font-size: .71rem; color: #666; line-height: 1.45; }
+  .pr-row2 { margin-top: 2px; font-size: .75rem; color: #666; line-height: 1.45; }
   .pr-detail { margin: 12px 0 0; padding: 12px 14px; border-radius: 10px; background: var(--yellow); color: var(--deep); }
   .pr-detail h3 { margin: 0 0 5px; font-size: .95rem; color: var(--deep); }
   .pr-detail p { margin: 0; font-size: .84rem; line-height: 1.55; color: var(--deep); }
   .pr-detail p + p { margin-top: 6px; }
   .pr-warn { margin: 10px 0 0; padding: 10px 12px; border-radius: 9px; background: #FDECEA; border: 1px solid #F3B9B3; color: #7F1D18; font-size: .78rem; line-height: 1.5; }
-  .pr-foot { margin: 11px 0 0; font-size: .68rem; line-height: 1.6; color: #777; }
+  .pr-foot { margin: 11px 0 0; font-size: .75rem; line-height: 1.6; color: #666666; }
+  @media (max-width:760px), (pointer:coarse) {
+    button[data-dir] {min-height:44px !important}
+  }
 </style>
 </head>
 <body>
 <div class="pr">
   <div class="pr-head">
-    <h2>Berlin Park and Ride Map</h2>
+    <h2 data-bw-heading>Berlin Park and Ride Map</h2>
     <p>Every public park and ride lot inside Berlin, drawn at its real position, sized by how many cars it holds and coloured by how full the city found it. Pick the side you are driving in from.</p>
   </div>
 
@@ -82,7 +87,7 @@
     </div>
     <div class="pr-side">
       <p class="pr-count" id="pr-count"></p>
-      <ul class="pr-list" id="pr-list"></ul>
+      <ul class="pr-list" tabindex="0" aria-label="Park and ride locations" id="pr-list"></ul>
     </div>
   </div>
 

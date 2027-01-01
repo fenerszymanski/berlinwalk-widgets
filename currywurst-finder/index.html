@@ -1,12 +1,16 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bw-ui="map">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Berlin Currywurst Finder | Walk of Berlin</title>
-  <link rel="stylesheet" href="../css/brand.css">
+  <style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
   <script defer src="../js/brand.js"></script>
 <script defer src="../js/holiday-note.js"></script>
+<link rel="stylesheet" href="../css/tools/map-groups.css">
+<script async src="../js/tool-map-groups.js"></script>
 </head>
 <body>
 <div id="bw-currywurst-finder">
@@ -55,7 +59,7 @@
     #bw-currywurst-finder .bw-kicker {
       color: var(--bw-yellow);
       display: block;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 900;
       letter-spacing: 2.2px;
       line-height: 1.2;
@@ -212,7 +216,7 @@
     #bw-currywurst-finder .bw-popup-rank {
       color: var(--bw-yellow);
       display: block;
-      font-size: 9px;
+      font-size: 12px;
       font-weight: 900;
       letter-spacing: 1.5px;
       margin-bottom: 3px;
@@ -243,7 +247,7 @@
       background: var(--bw-lime-soft);
       border-radius: 8px;
       color: var(--bw-green);
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 900;
       line-height: 1.25;
       padding: 7px 8px;
@@ -262,7 +266,7 @@
       border-radius: 6px;
       color: var(--bw-yellow);
       display: inline-flex;
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 900;
       justify-content: center;
       line-height: 1;
@@ -303,7 +307,7 @@
 
     #bw-currywurst-finder .bw-panel-note {
       color: var(--bw-muted);
-      font-size: 11px;
+      font-size: 12px;
       line-height: 1.45;
       margin: 4px 0 0;
     }
@@ -346,7 +350,7 @@
       border-radius: 50%;
       color: var(--bw-yellow);
       display: inline-flex;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 900;
       height: 28px;
       justify-content: center;
@@ -364,7 +368,7 @@
     #bw-currywurst-finder .bw-place-area {
       color: var(--bw-muted);
       display: block;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 700;
       line-height: 1.35;
       margin-top: 2px;
@@ -390,7 +394,7 @@
 
     #bw-currywurst-finder .bw-place-verdict {
       color: var(--bw-muted);
-      font-size: 11.5px;
+      font-size: 13px;
       line-height: 1.45;
       margin: 0;
     }
@@ -399,7 +403,7 @@
       background: var(--bw-white);
       border-top: 1px solid var(--bw-border);
       color: var(--bw-muted);
-      font-size: 11px;
+      font-size: 12px;
       line-height: 1.5;
       padding: 11px 18px;
     }
@@ -420,7 +424,7 @@
         justify-self: start;
       }
       #bw-currywurst-finder .bw-body { padding: 14px; }
-      #bw-currywurst-finder .bw-intro { font-size: 12.5px; }
+      #bw-currywurst-finder .bw-intro { font-size: 13px; }
       #bw-currywurst-finder .bw-filter {
         flex: 1 1 calc(50% - 8px);
         min-width: 136px;
@@ -451,7 +455,7 @@
     <div class="bw-head">
       <div>
         <span class="bw-kicker">Berlin Currywurst Finder</span>
-        <div class="bw-title">Pick the right currywurst stand for your Berlin day</div>
+        <div class="bw-title" data-bw-heading>Pick the right currywurst stand for your Berlin day</div>
       </div>
       <div class="bw-meta"><span class="bw-meta-dot" aria-hidden="true"></span>Ratings checked May 2026</div>
     </div>
@@ -648,6 +652,7 @@
         tap: true
       });
 
+      (window.bwToolMaps = window.bwToolMaps || []).push(map);
       L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
         attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
         maxZoom: 18
@@ -756,6 +761,7 @@
 
         visible.forEach(function (place, index) {
           var marker = L.marker([place.lat, place.lng], {
+            bwPlace: true, title: place.name,
             icon: iconFor(place, index)
           }).bindPopup(popup(place), {
             closeButton: true,

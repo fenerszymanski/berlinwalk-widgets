@@ -1,10 +1,12 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bw-ui="guide">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>The Death Strip, Layer by Layer | BerlinWalk</title>
-  <link rel="stylesheet" href="../css/brand.css">
+  <title>The Death Strip, Layer by Layer | Walk of Berlin</title>
+  <style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
   <script defer src="../js/brand.js"></script>
 </head>
 <body>
@@ -33,12 +35,12 @@
       display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0;
       box-shadow:0 1px 6px rgba(0,0,0,.45); transition:transform .12s ease;}
     .ds-pin:hover{transform:translate(-50%,-50%) scale(1.15);}
-    .ds-pin[aria-pressed="true"]{background:var(--bw-green); color:var(--bw-yellow); transform:translate(-50%,-50%) scale(1.2);}
+    .ds-pin.is-active{background:var(--bw-green); color:var(--bw-yellow); transform:translate(-50%,-50%);}
 
     .ds-body{padding:15px 16px 6px;}
     .ds-hint{font-size:.82rem; color:var(--bw-muted); margin:0 0 12px;}
     .ds-out{border:1px solid var(--bw-border); border-radius:14px; padding:14px 15px; background:var(--bw-lime-soft);}
-    .ds-num{font-size:.72rem; font-weight:800; letter-spacing:.6px; text-transform:uppercase;
+    .ds-num{font-size:.75rem; font-weight:800; letter-spacing:.6px; text-transform:uppercase;
       color:var(--bw-green); background:var(--bw-yellow); border-radius:6px; padding:3px 8px; display:inline-block;}
     .ds-name{margin:9px 0 3px; font-size:1.14rem; font-weight:800; line-height:1.2;}
     .ds-what{font-size:.95rem; line-height:1.55; margin:0;}
@@ -55,12 +57,21 @@
       .ds-pin{width:26px; height:26px; font-size:.78rem;}
       .ds-name{font-size:1.02rem;}
     }
-  </style>
+  @media (max-width:760px), (pointer:coarse) {
+    .ds-btn {min-height:44px}
+  }
+  .ds-photo .ds-pin {width:clamp(17px,6.65vw,34px);height:clamp(17px,6.65vw,34px);font-size:clamp(11px,3.8vw,15px);border-width:2px}
+  .ds-photo .ds-pin.is-active {z-index:2;box-shadow:0 0 0 2px #123d18,0 1px 5px #0006}
+  #ds-controls {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-bottom:12px}
+  #ds-controls button {font:700 16px/1 "Space Grotesk",sans-serif;min-height:44px;color:#123d18;background:#fafaf5;border:1px solid #aac19e;border-radius:10px;cursor:pointer}
+  #ds-controls button[aria-pressed="true"] {background:#123d18;color:#ffe600;border-color:#123d18}
+  @media (max-width:341px) {#ds-controls {grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
 
   <div class="ds-card">
     <div class="ds-head">
-      <h2>The death strip, layer by layer</h2>
-      <p>People picture one wall with graffiti. It was a system several layers deep. This is the preserved section at Bernauer Strasse, the only place in Berlin where the whole thing still stands. Tap a number.</p>
+      <h2 data-bw-repeat data-bw-heading>The death strip, layer by layer</h2>
+      <p>People picture one wall with graffiti. It was a system several layers deep. This is the preserved section at Bernauer Strasse, the only place in Berlin where the whole thing still stands. Choose a number on or below the photo.</p>
     </div>
 
     <div class="ds-photo" id="ds-photo">
@@ -68,10 +79,10 @@
     </div>
 
     <div class="ds-body">
-      <p class="ds-hint" id="ds-hint">Six numbered points sit on the photo above.</p>
+      <div id="ds-controls" role="group" aria-label="Choose a layer in the photo"></div>
       <div class="ds-out">
         <span class="ds-num" id="ds-num">Point 1</span>
-        <div class="ds-name" id="ds-name"></div>
+        <div class="ds-name" id="ds-name" aria-live="polite"></div>
         <p class="ds-what" id="ds-what"></p>
         <div class="ds-nav">
           <button class="ds-btn" id="ds-prev" type="button">‹ Previous</button>
@@ -107,24 +118,37 @@
     ];
 
     var photo=document.getElementById('ds-photo');
-    var idx=0, pins=[];
+    var idx=0, pins=[], buttons=[];
+    var controls=document.getElementById('ds-controls');
     POINTS.forEach(function(p,i){
       var b=document.createElement('button');
-      b.type='button'; b.className='ds-pin'; b.textContent=String(i+1);
-      b.style.left=p.x+'%'; b.style.top=p.y+'%';
+      b.type='button'; b.textContent=String(i+1);
+      var marker=document.createElement('span');
+      marker.className='ds-pin'; marker.textContent=String(i+1);
+      marker.setAttribute('aria-hidden','true');
+      marker.style.left=p.x+'%'; marker.style.top=p.y+'%';
+      marker.dataset.layer=String(i);
+      photo.appendChild(marker); pins.push(marker);
       b.setAttribute('aria-label','Layer '+(i+1)+': '+p.n);
       b.setAttribute('aria-pressed','false');
       b.addEventListener('click', function(){ show(i); });
-      photo.appendChild(b); pins.push(b);
+      controls.appendChild(b); buttons.push(b);
     });
 
+    photo.addEventListener('click',function(e) {
+      var mark=e.target.closest('.ds-pin');
+      if(mark) show(Number(mark.dataset.layer));
+    });
     function show(i){
       idx=(i+POINTS.length)%POINTS.length;
       var p=POINTS[idx];
       document.getElementById('ds-num').textContent='Point '+(idx+1)+' of '+POINTS.length;
       document.getElementById('ds-name').textContent=p.n;
       document.getElementById('ds-what').textContent=p.w;
-      pins.forEach(function(b,j){ b.setAttribute('aria-pressed', String(j===idx)); });
+      buttons.forEach(function(b,j) {
+        b.setAttribute('aria-pressed', String(j===idx));
+        pins[j].classList.toggle('is-active',j===idx);
+      });
     }
     document.getElementById('ds-next').addEventListener('click', function(){ show(idx+1); });
     document.getElementById('ds-prev').addEventListener('click', function(){ show(idx-1); });

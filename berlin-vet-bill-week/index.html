@@ -1,10 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="calculator">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Berlin Vet Bill Week</title>
-<link rel="stylesheet" href="../css/brand.css">
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   :root {
     --green: #1B5E20;
@@ -28,7 +30,7 @@
 
   .vb-controls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
   .vb-field { display: flex; flex-direction: column; gap: 4px; }
-  .vb-field label { font-size: .62rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--green); }
+  .vb-field label { font-size: .75rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--green); }
   .vb-field select { font-family: inherit; font-size: .8rem; font-weight: 600; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 8px 8px; width: 100%; }
   .vb-field select:focus-visible { outline: 3px solid var(--lime); outline-offset: 1px; }
 
@@ -36,7 +38,7 @@
   .vb-board svg { display: block; width: 100%; height: auto; }
   .vb-cell { cursor: pointer; }
   .vb-cell:focus { outline: none; }
-  .vb-legend { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; font-size: .68rem; color: var(--muted); }
+  .vb-legend { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; font-size: .75rem; color: var(--muted); }
   .vb-legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -2px; margin-right: 5px; }
 
   .vb-nav { display: grid; grid-template-columns: 44px 1fr 44px; gap: 8px; align-items: center; margin-top: 10px; }
@@ -45,21 +47,21 @@
   .vb-arrow:focus-visible, .vb-link:focus-visible, .vb-hol:focus-visible { outline: 3px solid var(--lime); outline-offset: 2px; }
   .vb-when { text-align: center; }
   .vb-when strong { display: block; font-size: 1.05rem; color: var(--deep); }
-  .vb-when span { display: block; font-size: .72rem; color: var(--muted); margin-top: 2px; }
+  .vb-when span { display: block; font-size: .75rem; color: var(--muted); margin-top: 2px; }
   .vb-row2 { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; justify-content: center; }
-  .vb-link { background: var(--yellow); color: var(--deep); font-size: .74rem; padding: 9px 12px; }
-  .vb-hol { background: var(--paper); color: var(--green); border: 1px solid var(--line); font-size: .74rem; padding: 8px 12px; }
+  .vb-link { background: var(--yellow); color: var(--deep); font-size: .75rem; padding: 9px 12px; }
+  .vb-hol { background: var(--paper); color: var(--green); border: 1px solid var(--line); font-size: .75rem; padding: 8px 12px; }
   .vb-hol[aria-pressed="true"] { background: var(--night); color: #fff; border-color: var(--night); }
 
   .vb-bill { margin-top: 12px; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
   .vb-bill h3 { margin: 0 0 2px; font-size: .9rem; color: var(--deep); }
-  .vb-bill .vb-sub { margin: 0 0 8px; font-size: .74rem; color: var(--muted); line-height: 1.5; }
-  .vb-lines { margin: 10px 0 0; padding: 0; list-style: none; font-size: .72rem; color: var(--ink); }
+  .vb-bill .vb-sub { margin: 0 0 8px; font-size: .75rem; color: var(--muted); line-height: 1.5; }
+  .vb-lines { margin: 10px 0 0; padding: 0; list-style: none; font-size: .75rem; color: var(--ink); }
   .vb-lines li { display: flex; justify-content: space-between; gap: 10px; padding: 4px 0; border-top: 1px dashed var(--line); }
   .vb-lines li b { font-weight: 700; white-space: nowrap; }
   .vb-verdict { margin-top: 10px; background: var(--deep); color: #fff; border-radius: 10px; padding: 10px 12px; font-size: .8rem; line-height: 1.55; }
   .vb-verdict strong { color: var(--yellow); }
-  .vb-warn { margin-top: 8px; font-size: .7rem; color: var(--muted); line-height: 1.5; }
+  .vb-warn { margin-top: 8px; font-size: .75rem; color: var(--muted); line-height: 1.5; }
   .vb-warn b { color: var(--deep); }
 
   @media (max-width: 560px) {
@@ -67,12 +69,15 @@
     .vb-controls { grid-template-columns: 1fr; }
     .vb-when strong { font-size: .95rem; }
   }
+  @media (max-width:760px), (pointer:coarse) {
+    #vb-jump {min-height:44px !important}
+  }
 </style>
 </head>
 <body>
 <div class="vb">
   <div class="vb-top">
-    <h2>Berlin vet bill week</h2>
+    <h2 data-bw-heading>Berlin vet bill week</h2>
     <p>Pick your animal and what it needs, then pick the hour it happens. The board shows when your own practice charges its normal fee and when the only option is the emergency service, and what the same visit costs at each.</p>
   </div>
 

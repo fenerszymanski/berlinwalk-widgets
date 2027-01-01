@@ -1,14 +1,17 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bw-ui="map">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Berlin Pride 2026 Parade Route Map | Walk of Berlin</title>
   <meta name="description" content="Map of the Berlin Pride / CSD 2026 parade route on July 25: from Leipziger Straße through Nollendorfplatz toward the Victory Column, with the Brandenburg Gate closing area, viewing spots, nearest U-Bahn, and the LGBTQ+ memorial.">
-  <link rel="stylesheet" href="../css/brand.css">
+  <style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
   <script defer src="../js/brand.js"></script>
 </head>
 <body>
+  <aside class="bw-edition"><strong>2026 archive</strong> This was the July 2026 route. Check the next parade map before choosing a viewing spot.</aside>
 <div id="bw-pride-route">
   <style>
     #bw-pride-route {
@@ -31,7 +34,7 @@
     #bw-pride-route .bw-wrap { border: 1px solid var(--bw-border); border-radius: 14px; background: var(--bw-white); overflow: hidden; box-shadow: 0 4px 16px rgba(0,0,0,0.04); }
     #bw-pride-route .bw-head { background: var(--bw-green); padding: 14px 20px; display: flex; align-items: center; gap: 10px; }
     #bw-pride-route .bw-head-icon { font-size: 18px; line-height: 1; }
-    #bw-pride-route .bw-kicker { color: var(--bw-yellow); font-size: 11px; font-weight: 800; letter-spacing: 2.5px; text-transform: uppercase; }
+    #bw-pride-route .bw-kicker { color: var(--bw-yellow); font-size: 12px; font-weight: 800; letter-spacing: 2.5px; text-transform: uppercase; }
 
     #bw-pride-route .bw-body { background: #FAFAF5; padding: 16px 18px; }
     #bw-pride-route .bw-ask { font-size: 12px; font-weight: 800; letter-spacing: 0.5px; text-transform: uppercase; color: var(--bw-green); margin: 0 0 10px; }
@@ -54,14 +57,14 @@
     #bw-pride-route .leaflet-popup-tip { box-shadow: 0 6px 20px rgba(0,0,0,0.15); }
 
     #bw-pride-route .bw-popup-head { background: var(--bw-green); padding: 10px 14px; border-radius: 11px 11px 0 0; }
-    #bw-pride-route .bw-popup-type { color: var(--bw-yellow); font-size: 9px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; display: block; margin-bottom: 2px; }
+    #bw-pride-route .bw-popup-type { color: var(--bw-yellow); font-size: 12px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; display: block; margin-bottom: 2px; }
     #bw-pride-route .bw-popup-name { color: var(--bw-white); font-size: 15px; font-weight: 800; line-height: 1.25; }
     #bw-pride-route .bw-popup-body { padding: 12px 14px; }
-    #bw-pride-route .bw-popup-note { font-size: 12px; color: var(--bw-text); line-height: 1.55; margin: 0 0 10px; }
+    #bw-pride-route .bw-popup-note { font-size: 13px; color: var(--bw-text); line-height: 1.55; margin: 0 0 10px; }
     #bw-pride-route .bw-popup-row { display: flex; align-items: flex-start; gap: 8px; font-size: 12px; color: var(--bw-text); line-height: 1.5; margin-bottom: 6px; }
     #bw-pride-route .bw-popup-row:last-of-type { margin-bottom: 0; }
-    #bw-pride-route .bw-popup-label { color: var(--bw-green); font-weight: 800; font-size: 10px; letter-spacing: 0.5px; text-transform: uppercase; min-width: 52px; padding-top: 1px; }
-    #bw-pride-route .bw-popup-link { display: inline-flex; align-items: center; gap: 4px; margin-top: 10px; padding: 8px 12px; background: var(--bw-yellow); color: var(--bw-green); font-weight: 800; font-size: 11px; text-decoration: none; border-radius: 8px; transition: background 0.15s ease; }
+    #bw-pride-route .bw-popup-label { color: var(--bw-green); font-weight: 800; font-size: 12px; letter-spacing: 0.5px; text-transform: uppercase; min-width: 52px; padding-top: 1px; }
+    #bw-pride-route .bw-popup-link { display: inline-flex; align-items: center; gap: 4px; margin-top: 10px; padding: 8px 12px; background: var(--bw-yellow); color: var(--bw-green); font-weight: 800; font-size: 12px; text-decoration: none; border-radius: 8px; transition: background 0.15s ease; }
     #bw-pride-route .bw-popup-link:hover { background: #FFEF33; }
 
     #bw-pride-route .bw-marker { width: 30px; height: 30px; background: var(--bw-green); border: 3px solid var(--bw-yellow); border-radius: 50% 50% 50% 0; transform: rotate(-45deg); display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 8px rgba(0,0,0,0.25); }
@@ -71,30 +74,30 @@
     #bw-pride-route .bw-marker.history { background: var(--bw-white); border-color: var(--bw-green); }
     #bw-pride-route .bw-marker.history .bw-marker-inner { color: var(--bw-green); }
 
-    #bw-pride-route .bw-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 12px; font-size: 11px; color: var(--bw-muted); line-height: 1.4; }
+    #bw-pride-route .bw-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 12px; font-size: 12px; color: var(--bw-muted); line-height: 1.4; }
     #bw-pride-route .bw-legend span { display: inline-flex; align-items: center; gap: 5px; }
     #bw-pride-route .bw-dot { width: 13px; height: 13px; border-radius: 50%; background: var(--bw-green); border: 2px solid var(--bw-yellow); flex: 0 0 auto; }
     #bw-pride-route .bw-dot.view { background: var(--bw-yellow); border-color: var(--bw-green); }
     #bw-pride-route .bw-dot.history { background: var(--bw-white); border-color: var(--bw-green); }
     #bw-pride-route .bw-dot.line { width: 16px; height: 0; border: none; border-top: 3px dashed var(--bw-lime); border-radius: 0; }
 
-    #bw-pride-route .bw-count { font-size: 11px; color: var(--bw-muted); margin-top: 10px; text-align: center; }
+    #bw-pride-route .bw-count { font-size: 12px; color: var(--bw-muted); margin-top: 10px; text-align: center; }
     #bw-pride-route .bw-count strong { color: var(--bw-green); font-weight: 800; }
 
-    #bw-pride-route .bw-tour-note { margin-top: 12px; padding: 11px 14px; background: var(--bw-lime-soft); border: 1px solid var(--bw-border); border-radius: 10px; font-size: 12px; line-height: 1.55; color: var(--bw-text); }
+    #bw-pride-route .bw-tour-note { margin-top: 12px; padding: 11px 14px; background: var(--bw-lime-soft); border: 1px solid var(--bw-border); border-radius: 10px; font-size: 13px; line-height: 1.55; color: var(--bw-text); }
     #bw-pride-route .bw-tour-note strong { color: var(--bw-green); font-weight: 800; }
 
     @media (max-width: 520px) {
       #bw-pride-route { margin: 22px 0; }
       #bw-pride-route .bw-head { padding: 12px 16px; gap: 8px; }
-      #bw-pride-route .bw-kicker { font-size: 10px; letter-spacing: 2px; }
+      #bw-pride-route .bw-kicker { font-size: 12px; letter-spacing: 2px; }
       #bw-pride-route .bw-body { padding: 14px; }
-      #bw-pride-route .bw-hint { font-size: 12px; margin-bottom: 12px; }
-      #bw-pride-route .bw-filter { font-size: 11px; padding: 7px 12px; }
+      #bw-pride-route .bw-hint { font-size: 13px; margin-bottom: 12px; }
+      #bw-pride-route .bw-filter { font-size: 12px; padding: 7px 12px; }
       #bw-pride-route .bw-map-container { height: 400px; }
       #bw-pride-route .leaflet-popup-content { width: 215px !important; }
       #bw-pride-route .bw-popup-name { font-size: 14px; }
-      #bw-pride-route .bw-popup-row { font-size: 11.5px; }
+      #bw-pride-route .bw-popup-row { font-size: 12px; }
     }
   </style>
 

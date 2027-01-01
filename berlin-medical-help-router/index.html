@@ -1,11 +1,13 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bw-ui="guide">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Berlin Medical Help Router | Walk of Berlin</title>
   <meta name="description" content="Choose the right first step for tourist medical help in Berlin: 112, 116117, pharmacy, doctor, hospital or insurance.">
-  <link rel="stylesheet" href="../css/brand.css">
+  <style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
   <style>
     :root {
       --bw-green: #1B5E20;
@@ -164,7 +166,7 @@
       display: block;
       margin-top: 2px;
       color: #5a655a;
-      font-size: 12px;
+      font-size: 13px;
     }
 
     .bw-result {
@@ -187,7 +189,7 @@
     .bw-verdict .label {
       margin: 0 0 7px;
       color: var(--bw-yellow);
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 800;
       letter-spacing: .04em;
       text-transform: uppercase;
@@ -308,7 +310,7 @@
     .bw-note {
       margin: 0;
       color: #5b655b;
-      font-size: 12px;
+      font-size: 13px;
     }
 
     @media (max-width: 760px) {
@@ -340,7 +342,7 @@
       <div class="bw-hero">
         <div>
           <p class="bw-kicker">Walk of Berlin Tourist Help Tool</p>
-          <h1 id="tool-title">Berlin Medical Help Router</h1>
+          <h1 id="tool-title" data-bw-repeat data-bw-heading>Berlin Medical Help Router</h1>
           <p>Choose the calm first step when you feel unwell in Berlin. This tool routes you to official help channels. It does not diagnose or treat medical problems.</p>
         </div>
         <div class="bw-emergency" aria-label="Emergency reminder">

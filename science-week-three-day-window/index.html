@@ -1,15 +1,14 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bw-ui="guide">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Berlin Science Week: Programme Release Desk</title>
   <link rel="icon" href="data:," />
   <meta name="description" content="A planning desk for Berlin Science Week 2027 (1 to 10 November). Choose an interest and get the individual-listing checks to use after the official programme is released." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/brand.css" />
+  <style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
   <style>
     :root {
       --green: #1B5E20;
@@ -23,7 +22,7 @@
       --line: #D8E5D1;
       --slate: #1F3522;
       --slate-soft: #EAF1E7;
-      --mono: "Space Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
       --shadow: 0 13px 30px rgba(18, 61, 24, .11);
     }
     * { box-sizing: border-box; }
@@ -34,37 +33,37 @@
     .science-tool { max-width: 760px; margin: 0 auto; padding: 6px; }
     .station { overflow: hidden; border: 1px solid var(--line); border-radius: 19px; background: var(--cream); box-shadow: var(--shadow); }
     .head { padding: 20px 19px 18px; background: var(--slate); color: #fff; }
-    .signal { display: inline-flex; align-items: center; gap: 7px; margin: 0 0 9px; color: var(--yellow); font-family: var(--mono); font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+    .signal { display: inline-flex; align-items: center; gap: 7px; margin: 0 0 9px; color: var(--yellow); font-family: var(--mono); font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
     .signal::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--yellow); box-shadow: 0 0 0 4px rgba(255, 230, 0, .16); }
     h1 { margin: 0; max-width: 600px; font-size: clamp(21px, 5.3vw, 30px); line-height: 1.13; letter-spacing: -.028em; }
     .head p { max-width: 650px; margin: 9px 0 0; color: #DCEBD8; font-size: 13px; }
     .fact-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; margin-top: 17px; }
     .fact { min-width: 0; padding: 9px 9px 8px; border: 1px solid rgba(255,255,255,.18); border-radius: 9px; background: rgba(255,255,255,.05); }
-    .fact b { display: block; color: var(--yellow); font-family: var(--mono); font-size: 11px; line-height: 1.2; }
-    .fact span { display: block; margin-top: 2px; color: #E8F2E5; font-size: 9.5px; font-weight: 700; line-height: 1.3; }
+    .fact b { display: block; color: var(--yellow); font-family: var(--mono); font-size: 12px; line-height: 1.2; }
+    .fact span { display: block; margin-top: 2px; color: #E8F2E5; font-size: 12px; font-weight: 700; line-height: 1.3; }
     .main { padding: 18px 19px 20px; }
     .notice { margin: 0; padding: 12px 13px; border: 1px solid #E2D771; border-radius: 11px; background: #FFFCE4; color: #3B3A21; font-size: 12px; line-height: 1.5; }
     .notice b { color: var(--green-deep); }
     .label { display: block; margin: 19px 0 8px; color: var(--green-deep); font-size: 13px; font-weight: 800; }
     .interest-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
     .interest {
-      min-height: 52px; padding: 10px; cursor: pointer; border: 1.5px solid var(--line); border-radius: 10px; background: var(--paper); color: var(--green-deep); font-size: 11.5px; font-weight: 800; text-align: left; transition: border-color .15s, transform .15s, background .15s;
+      min-height: 52px; padding: 10px; cursor: pointer; border: 1.5px solid var(--line); border-radius: 10px; background: var(--paper); color: var(--green-deep); font-size: 12px; font-weight: 800; text-align: left; transition: border-color .15s, transform .15s, background .15s;
     }
     .interest:hover { border-color: var(--lime); transform: translateY(-1px); }
     .interest[aria-pressed="true"] { border-color: var(--green); background: #EAF4E4; box-shadow: inset 0 0 0 1px var(--green); }
-    .interest small { display: block; margin-top: 2px; color: var(--muted); font-size: 9.5px; font-weight: 600; line-height: 1.25; }
+    .interest small { display: block; margin-top: 2px; color: var(--muted); font-size: 12px; font-weight: 600; line-height: 1.25; }
     .desk { margin-top: 18px; overflow: hidden; border: 1px solid var(--line); border-radius: 13px; background: var(--paper); }
     .desk-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 13px; background: var(--slate-soft); border-bottom: 1px solid var(--line); }
     .desk-top h3 { margin: 0; color: var(--green-deep); font-size: 14px; }
-    .desk-top span { color: var(--green); font-family: var(--mono); font-size: 9.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    .desk-top span { color: var(--green); font-family: var(--mono); font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
     .desk-body { padding: 14px; }
     .desk-body > p { margin: 0; color: #334033; font-size: 12.5px; }
     .steps { display: grid; gap: 8px; margin: 13px 0 0; padding: 0; list-style: none; counter-reset: release; }
-    .steps li { display: grid; grid-template-columns: 26px 1fr; gap: 9px; align-items: start; padding: 9px 10px; border: 1px solid var(--line); border-radius: 9px; background: #FCFDFB; color: #384638; font-size: 11.5px; }
-    .steps li::before { counter-increment: release; content: counter(release, decimal-leading-zero); display: grid; place-items: center; min-height: 21px; border-radius: 5px; background: var(--green); color: #fff; font-family: var(--mono); font-size: 9px; font-weight: 700; }
-    .boundary { margin: 16px 0 0; padding: 11px 12px; border-left: 4px solid var(--lime); background: #F2F8EE; color: #394A39; font-size: 11.5px; line-height: 1.5; }
+    .steps li { display: grid; grid-template-columns: 26px 1fr; gap: 9px; align-items: start; padding: 9px 10px; border: 1px solid var(--line); border-radius: 9px; background: #FCFDFB; color: #384638; font-size: 12px; }
+    .steps li::before { counter-increment: release; content: counter(release, decimal-leading-zero); display: grid; place-items: center; min-height: 21px; border-radius: 5px; background: var(--green); color: #fff; font-family: var(--mono); font-size: 12px; font-weight: 700; }
+    .boundary { margin: 16px 0 0; padding: 11px 12px; border-left: 4px solid var(--lime); background: #F2F8EE; color: #394A39; font-size: 12px; line-height: 1.5; }
     .boundary b { color: var(--green-deep); }
-    .source { margin: 16px 0 0; color: var(--muted); font-size: 11px; line-height: 1.5; }
+    .source { margin: 16px 0 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
     .source a { color: var(--green); font-weight: 800; }
     @media (max-width: 560px) {
       .science-tool { padding: 0; }
@@ -80,7 +79,7 @@
     <section class="station" aria-labelledby="science-title">
       <header class="head">
         <p class="signal">Programme release desk</p>
-        <h1 id="science-title">Choose an interest now. Choose dates later.</h1>
+        <h1 id="science-title" data-bw-heading>Choose an interest now. Choose dates later.</h1>
         <p>Berlin Science Week 2026 has ended. The next edition runs 1 to 10 November 2027, and its programme is not published yet.</p>
         <div class="fact-grid" aria-label="Confirmed Berlin Science Week context">
           <div class="fact"><b>1-10 Nov 2027</b><span>next edition</span></div>

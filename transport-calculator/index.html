@@ -1,12 +1,14 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bw-ui="calculator">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Berlin Transport Ticket Calculator | BerlinWalk</title>
+  <title>Berlin Transport Ticket Calculator | Walk of Berlin</title>
   <meta name="description" content="Compare Berlin public transport ticket options: single, short trip, 4-trip, 24-hour, group, reduced fares, bike add-ons and longer-stay choices.">
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="../css/brand.css">
+  <style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
   <script defer src="../js/brand.js"></script>
 </head>
 <body>
@@ -75,7 +77,7 @@
 
     #bw-ticket-calculator .bw-kicker {
       color: var(--bw-yellow);
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 900;
       letter-spacing: 1.2px;
       line-height: 1.2;
@@ -114,7 +116,7 @@
 
     #bw-ticket-calculator .bw-status-card small {
       color: var(--bw-muted);
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 900;
       letter-spacing: 0.8px;
       line-height: 1.2;
@@ -178,7 +180,7 @@
     #bw-ticket-calculator .bw-label {
       color: var(--bw-green);
       display: block;
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 950;
       line-height: 1.2;
       margin-bottom: 7px;
@@ -254,7 +256,7 @@
       color: var(--bw-text);
       cursor: pointer;
       font: inherit;
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 900;
       line-height: 1.25;
       min-height: 42px;
@@ -286,7 +288,7 @@
     #bw-ticket-calculator .bw-result-head span,
     #bw-ticket-calculator .bw-section-head span {
       color: var(--bw-muted);
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 900;
       letter-spacing: 0.8px;
       line-height: 1.2;
@@ -333,7 +335,7 @@
     #bw-ticket-calculator .bw-badge {
       color: var(--bw-green);
       display: block;
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 950;
       letter-spacing: 0.8px;
       line-height: 1.2;
@@ -351,7 +353,7 @@
 
     #bw-ticket-calculator .bw-ticket p {
       color: var(--bw-muted);
-      font-size: 11.8px;
+      font-size: 12px;
       font-weight: 700;
       line-height: 1.45;
       margin: 5px 0 0;
@@ -369,7 +371,7 @@
     #bw-ticket-calculator .bw-price small {
       color: var(--bw-muted);
       display: block;
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 850;
       line-height: 1.25;
       margin-top: 4px;
@@ -397,7 +399,7 @@
     #bw-ticket-calculator .bw-note-card small {
       color: var(--bw-muted);
       display: block;
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 900;
       letter-spacing: 0.6px;
       line-height: 1.2;
@@ -416,7 +418,7 @@
 
     #bw-ticket-calculator .bw-note-card p {
       color: var(--bw-muted);
-      font-size: 11.5px;
+      font-size: 13px;
       font-weight: 700;
       line-height: 1.45;
       margin: 5px 0 0;
@@ -435,7 +437,7 @@
       border-radius: 999px;
       color: var(--bw-white);
       display: inline-flex;
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 900;
       gap: 8px;
       line-height: 1.2;
@@ -451,7 +453,7 @@
 
     #bw-ticket-calculator .bw-source {
       color: var(--bw-muted);
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 750;
       line-height: 1.45;
       margin: 0;
@@ -503,71 +505,122 @@
       }
     }
 
-    /* Parent BerlinTools shell mode: keep the live answer and controls, remove
-       the widget's second narrative hero and long recirculation blocks. */
-    html[data-bw-surface="tool-page"] #bw-ticket-calculator {
-      margin: 0;
+    #bw-ticket-calculator .bw-hero {
+      background:#123d18;
+      grid-template-columns: minmax(0,1.1fr) minmax(250px,1fr);
+      align-items:center;
     }
-
-    html[data-bw-surface="tool-page"] #bw-ticket-calculator .bw-hero {
-      background: #FAFAF5;
-      border-bottom: 1px solid #D9E7C8;
-      border-radius: 0;
-      display: block;
-      padding: 12px 14px;
+    #bw-ticket-calculator .bw-status-card {
+      background:transparent;
+      border:0;
+      display:grid;
+      grid-template-columns:minmax(0,1fr) auto;
+      align-items:center;
+      gap:3px 14px;
+      padding:0;
+      max-width:none;
     }
-
-    html[data-bw-surface="tool-page"] #bw-ticket-calculator .bw-hero > div:first-child {
-      display: none;
+    #bw-ticket-calculator .bw-status-card small {
+      color:#e4eedf;
+      font-weight:650;
+      margin:0;
+      font-size:12px;
+      grid-column:1;
     }
-
-    html[data-bw-surface="tool-page"] #bw-ticket-calculator .bw-status-card {
-      align-items: baseline;
-      display: grid;
-      gap: 2px 10px;
-      grid-template-columns: auto auto minmax(0, 1fr);
-      margin: 0;
-      max-width: none;
-      padding: 0;
+    #bw-ticket-calculator .bw-status-card strong {
+      color:#ffe600;
+      font-weight:750;
+      font-size:clamp(28px,6.6vw,36px);
+      line-height:1.15;
+      grid-column:1;
     }
-
-    html[data-bw-surface="tool-page"] #bw-ticket-calculator .bw-status-card small {
-      grid-column: 1;
-      grid-row: 1;
+    #bw-ticket-calculator .bw-status-card span {
+      font-size:14px;
+      line-height:1.35;
+      color:#fff;
+      font-weight:600;
+      grid-column:1;
+      margin:0;
+      overflow-wrap:anywhere;
     }
-
-    html[data-bw-surface="tool-page"] #bw-ticket-calculator .bw-status-card strong {
-      grid-column: 2;
-      grid-row: 1;
+    #bw-ticket-calculator .bw-status-card button {
+      grid-column:2;
+      grid-row:1 / 4;
     }
-
-    html[data-bw-surface="tool-page"] #bw-ticket-calculator .bw-status-card span {
-      grid-column: 3;
-      grid-row: 1;
-      min-width: 0;
+    html[data-bw-host="tool"] #bw-ticket-calculator {margin:0}
+    html[data-bw-host="tool"] #bw-ticket-calculator .bw-hero {display:block;padding:18px}
+    html[data-bw-host="tool"] #bw-ticket-calculator .bw-hero > div:first-child {display:none}
+    #bw-ticket-calculator .bw-body {padding:14px;gap:14px}
+    #bw-ticket-calculator .bw-panel {gap:12px;padding:0;border:0;background:transparent;overflow:visible}
+    #bw-ticket-calculator .bw-field {background:white}
+    #bw-ticket-calculator .bw-label {font-size:13px;font-weight:700;line-height:1.32}
+    #bw-ticket-calculator .bw-range-meta .bw-label {margin:0}
+    #bw-ticket-calculator .bw-range-value {
+      display:inline-flex;align-items:center;justify-content:center;
+      color:#123d18;min-width:32px;min-height:28px;font-size:15px;
+      font-weight:750;padding:4px;
     }
-
-    html[data-bw-surface="tool-page"] #bw-ticket-calculator .bw-body {
-      padding: 12px 14px 14px;
+    #bw-ticket-calculator .bw-range-meta {margin:0;gap:5px}
+    #bw-ticket-calculator input[type="range"] {display:block;margin:2px 0 0;min-height:36px}
+    #bw-ticket-calculator select {font-weight:600}
+    #bw-ticket-calculator .bw-choice {min-height:44px;font-size:14px;font-weight:700}
+    #bw-ticket-calculator .bw-reset {
+      justify-self:start;
+      color:#1b5e20;
+      background:transparent;
+      padding:0 6px;
+      font:600 14px/1.35 Montserrat,Arial,sans-serif;
+      border:0;
+      min-height:44px;
+      text-decoration:underline;
+      text-underline-offset:3px;
     }
-
-    html[data-bw-surface="tool-page"] #bw-ticket-calculator .bw-coverage,
-    html[data-bw-surface="tool-page"] #bw-ticket-calculator .bw-notes {
-      display: none;
+    #bw-ticket-calculator :is(.bw-result,.bw-hero) {scroll-margin-top:130px}
+    #bw-ticket-calculator .bw-result-head h3,#bw-ticket-calculator .bw-section-head h3 {font-size:24px}
+    #bw-ticket-calculator .bw-source,#bw-ticket-calculator .bw-ticket p {font-size:14px;line-height:1.48}
+    #bw-ticket-calculator .bw-ticket {padding:14px}
+    #bw-ticket-calculator .bw-sub {font-size:15px;font-weight:500}
+    #bw-ticket-calculator details {background:white;border:1px solid var(--bw-border);border-radius:8px}
+    #bw-ticket-calculator summary {font-weight:700;padding:16px;font-size:15px;color:#123d18}
+    #bw-ticket-calculator details section {border:none}
+    @media (max-width:970px) {
+      #bw-ticket-calculator .bw-row {grid-template-columns:repeat(2,minmax(0,1fr))}
+      #bw-ticket-calculator .bw-hero {grid-template-columns:1fr}
     }
-  </style>
+    @media (max-width:600px) {
+      #bw-ticket-calculator .bw-row {display:contents}
+      #bw-ticket-calculator .bw-panel {grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+      #bw-ticket-calculator .bw-field:first-child:has(select),
+      #bw-ticket-calculator .bw-field:has(.bw-choice-row),
+      #bw-ticket-calculator .bw-reset {grid-column:1/-1}
+      #bw-ticket-calculator .bw-field {padding:10px 9px}
+      #bw-ticket-calculator .bw-label {font-size:13px}
+      #bw-ticket-calculator .bw-select-inner select {font-weight:600}
+    }
+    @media (max-width:339px) {
+      #bw-ticket-calculator .bw-body {padding:10px}
+      #bw-ticket-calculator .bw-field {padding:9px 7px}
+      #bw-ticket-calculator .bw-panel {gap:7px}
+      #bw-ticket-calculator .bw-range-meta {flex-wrap:wrap}
+      #bw-ticket-calculator .bw-select-inner select {padding-inline:6px 21px}
+    }
+  @media (max-width:760px), (pointer:coarse) {
+    #bw-ticket-calculator input[type="range"] {min-height:44px !important}
+  }
+</style>
 
   <section class="bw-shell" aria-label="Berlin Transport Ticket Calculator">
     <div class="bw-hero" data-bw-tool-header>
       <div>
-        <p class="bw-kicker">WALK OF BERLIN - TRANSPORT TOOL</p>
-        <h2 class="bw-title">Berlin Transport Ticket Calculator</h2>
-        <p class="bw-sub">Compare the visitor-relevant BVG/VBB choices plus current tourist passes: single tickets, short trips, 4-trip bundles, 24-hour tickets, group tickets, reduced fares, CityTourCard, EasyCityPass, WelcomeCard, joycard and QueerCityPass.</p>
+        <p class="bw-kicker">Public transport</p>
+        <h2 class="bw-title" data-bw-heading>Berlin Transport Ticket Calculator</h2>
+        <p class="bw-sub">Choose your zone and daily rides to compare single tickets, day passes and group fares.</p>
       </div>
-      <div class="bw-status-card" aria-live="polite">
-        <small>Best current answer</small>
+      <div class="bw-status-card" aria-live="polite" aria-atomic="true">
+        <small>Lowest estimate</small>
         <strong id="bwBestPrice">€0.00</strong>
         <span id="bwBestLabel">Set your trip details below.</span>
+        <button type="button" class="bw-jump" aria-controls="bwResults">Compare</button>
       </div>
     </div>
 
@@ -578,8 +631,8 @@
             <span class="bw-label">Fare zone</span>
             <span class="bw-select-inner">
               <select id="bwZone">
-                <option value="AB">AB - Berlin city</option>
-                <option value="ABC">ABC - BER Airport / Potsdam</option>
+                <option value="AB">AB (Berlin)</option>
+                <option value="ABC">ABC (BER or Potsdam)</option>
               </select>
             </span>
           </label>
@@ -602,7 +655,7 @@
 
           <label class="bw-field">
             <span class="bw-range-meta">
-              <span class="bw-label">Children 6-14</span>
+              <span class="bw-label">Ages 6 to 14</span>
               <span class="bw-range-value" id="bwChildrenOut">0</span>
             </span>
             <input id="bwChildren" type="range" min="0" max="5" value="0">
@@ -612,7 +665,7 @@
         <div class="bw-row">
           <label class="bw-field">
             <span class="bw-range-meta">
-              <span class="bw-label">Normal rides / day</span>
+              <span class="bw-label">Rides a day</span>
               <span class="bw-range-value" id="bwRidesOut">4</span>
             </span>
             <input id="bwRides" type="range" min="0" max="8" value="4">
@@ -620,7 +673,7 @@
 
           <label class="bw-field">
             <span class="bw-range-meta">
-              <span class="bw-label">Short trips / day</span>
+              <span class="bw-label">Short trips a day</span>
               <span class="bw-range-value" id="bwShortOut">0</span>
             </span>
             <input id="bwShort" type="range" min="0" max="4" value="0">
@@ -628,39 +681,42 @@
 
           <label class="bw-field">
             <span class="bw-range-meta">
-              <span class="bw-label">Bikes on transit</span>
+              <span class="bw-label">Bikes</span>
               <span class="bw-range-value" id="bwBikesOut">0</span>
             </span>
             <input id="bwBikes" type="range" min="0" max="3" value="0">
           </label>
 
           <div class="bw-field">
-            <span class="bw-label">Group movement</span>
-            <div class="bw-choice-row" role="group" aria-label="Group movement">
+            <span class="bw-label">Will you travel together?</span>
+            <div class="bw-choice-row" role="group" aria-label="Will you travel together?">
               <button class="bw-choice" type="button" data-together="yes" aria-pressed="true">Together</button>
               <button class="bw-choice" type="button" data-together="no" aria-pressed="false">Separate</button>
             </div>
           </div>
         </div>
+        <button type="button" class="bw-reset">Reset trip</button>
       </form>
 
-      <section class="bw-result" aria-live="polite">
+      <section class="bw-result" tabindex="-1" aria-labelledby="bwResultTitle">
         <div class="bw-result-head">
           <span>Ticket ranking</span>
-          <h3 id="bwResultTitle">Best value for this trip</h3>
+          <h3 id="bwResultTitle" data-bw-display>Best value for this trip</h3>
         </div>
         <div class="bw-result-list" id="bwResults"></div>
         <p class="bw-source">Calculations use VBB fares from 1 January 2027. Check tourist pass prices in the ticket app before buying.</p>
       </section>
 
+      <details>
+        <summary>Ticket types and conditions</summary>
       <section class="bw-coverage">
         <div class="bw-section-head">
-          <span>Now included</span>
-          <h3>Options the old widget missed</h3>
+          <span>Fares and passes</span>
+          <h3 data-bw-display>What the comparison includes</h3>
         </div>
         <div class="bw-coverage-grid">
           <div class="bw-chip"><small>Short trips</small><strong>Single short trip and 4-short-trip bundles</strong></div>
-          <div class="bw-chip"><small>Reduced fare</small><strong>Children 6-14 get reduced single, 4-trip and 24h fares</strong></div>
+          <div class="bw-chip"><small>Reduced fare</small><strong>Ages 6 to 14 get reduced single, 4-trip and 24h fares</strong></div>
           <div class="bw-chip"><small>Groups</small><strong>24-hour small group ticket for 2-5 people moving together</strong></div>
           <div class="bw-chip"><small>Longer stays</small><strong>Deutschland-Ticket caveat when it wins on paper</strong></div>
           <div class="bw-chip"><small>Bike add-on</small><strong>24-hour bicycle ticket estimate when taking bikes on trains</strong></div>
@@ -674,7 +730,7 @@
       <section class="bw-notes">
         <div class="bw-section-head">
           <span>Special cases</span>
-          <h3>Check these before buying</h3>
+          <h3 data-bw-display>Check these before buying</h3>
         </div>
         <div class="bw-note-grid" id="bwNotes"></div>
         <div class="bw-links">
@@ -685,6 +741,7 @@
           <a class="bw-link secondary" href="https://walkofberlin.com/tools/welcomecard-calculator" target="_blank" rel="noopener">WelcomeCard calculator</a>
         </div>
       </section>
+      </details>
     </div>
   </section>
 
@@ -1000,7 +1057,7 @@
       function renderOptions(options) {
         var best = options[0];
         byId('bwBestPrice').textContent = money(best.cost);
-        byId('bwBestLabel').textContent = best.name + (best.caveat ? ' - caveat first' : '');
+        byId('bwBestLabel').textContent = best.name + (best.caveat ? ' (check conditions)' : '');
         byId('bwResultTitle').textContent = best.caveat ? 'Cheapest on paper, with a caveat' : 'Best value for this trip';
 
         byId('bwResults').innerHTML = options.map(function (option, index) {
@@ -1058,6 +1115,18 @@
         });
       });
 
+      root.querySelector('.bw-jump').addEventListener('click', function () {
+        var ranking = root.querySelector('.bw-result');
+        ranking.focus({preventScroll:true});
+        ranking.scrollIntoView({block:'start'});
+      });
+      root.querySelector('.bw-reset').addEventListener('click', function () {
+        root.querySelector('form').reset();
+        root.querySelector('[data-together="yes"]').click();
+        byId('bwZone').focus({preventScroll:true});
+        root.querySelector('.bw-hero').scrollIntoView({block:'start'});
+      });
+      root.querySelector('form').addEventListener('submit', function (event) {event.preventDefault()});
       selectors.forEach(function (id) {
         var field = byId(id);
         field.addEventListener('input', update);

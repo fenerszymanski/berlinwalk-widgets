@@ -1,15 +1,19 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bw-ui="planner">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Berlin Christmas travel-band ledger | BerlinWalk</title>
+  <title>Berlin Christmas travel-band ledger | Walk of Berlin</title>
   <meta name="description" content="Compare fixed Berlin Christmas travel bands with four verified non-market winter-event windows, then check each organiser's current terms." />
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="../css/brand.css">
+  <style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
   <script defer src="../js/brand.js"></script>
 </head>
 <body>
+  <aside class="bw-edition" hidden data-bw-archive-from="2027-01-10T00:00:00+01:00"><strong>Winter 2026/27 archive</strong> These shows ran in winter 2026/27. Check new performance dates before booking.</aside>
+  <script defer src="../js/tool-edition.js"></script>
   <main id="bw-winter-ledger">
     <style>
       body { margin: 0; background: #153d1c; }
@@ -33,7 +37,7 @@
       #bw-winter-ledger * { box-sizing: border-box; }
       .wl-book { background: var(--cream); border: 8px solid var(--yellow); border-radius: 6px 18px 18px 6px; box-shadow: 0 7px 0 rgba(0, 0, 0, .19); overflow: hidden; }
       .wl-head { background: var(--deep); color: #fff; padding: 19px 20px 17px; }
-      .wl-kicker { color: var(--yellow); font-size: .72rem; font-weight: 850; letter-spacing: .13em; margin: 0 0 6px; text-transform: uppercase; }
+      .wl-kicker { color: var(--yellow); font-size: .75rem; font-weight: 850; letter-spacing: .13em; margin: 0 0 6px; text-transform: uppercase; }
       .wl-head h1 { font-size: clamp(1.22rem, 4.6vw, 1.75rem); line-height: 1.12; margin: 0; }
       .wl-head p { color: #dce9c8; font-size: .91rem; line-height: 1.5; margin: 8px 0 0; max-width: 60ch; }
       .wl-body { padding: 18px; }
@@ -46,7 +50,7 @@
       .wl-band input:checked + span { background: var(--yellow); border-color: var(--deep); border-left-color: var(--deep); color: var(--deep); }
       .wl-band input:focus-visible + span { outline: 3px solid var(--green); outline-offset: 2px; }
       .wl-result { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; margin-top: 17px; padding: 15px; }
-      .wl-status { color: var(--red); font-size: .74rem; font-weight: 850; letter-spacing: .1em; margin: 0 0 5px; text-transform: uppercase; }
+      .wl-status { color: var(--red); font-size: .75rem; font-weight: 850; letter-spacing: .1em; margin: 0 0 5px; text-transform: uppercase; }
       .wl-result h3 { font-size: 1.13rem; line-height: 1.28; margin: 0 0 7px; }
       .wl-result > p { font-size: .92rem; line-height: 1.48; margin: 0; }
       .wl-ledger { border-top: 2px solid var(--green); margin: 13px 0 0; }
@@ -72,13 +76,13 @@
     <section class="wl-book" aria-labelledby="wl-title">
       <header class="wl-head">
         <p class="wl-kicker">Berlin winter ledger</p>
-        <h1 id="wl-title">Which fixed travel band gives you which non-market runs?</h1>
-        <p>Choose one of five verified bands. There is no date-range picker here because the useful choice is the confirmed overlap, not a pretend ticket search.</p>
+        <h1 id="wl-title" data-bw-heading>Which winter shows fit your Berlin dates?</h1>
+        <p>Choose your travel dates to compare the light trail at Tierpark, two circuses and the Louis Lewandowski Festival.</p>
       </header>
 
       <div class="wl-body">
         <fieldset class="wl-question">
-          <legend>Choose your fixed Berlin travel band</legend>
+          <legend>When will you be in Berlin?</legend>
           <div class="wl-bands">
             <label class="wl-band"><input type="radio" name="wl-band" value="early"><span>20 November to 10 December 2026</span></label>
             <label class="wl-band"><input type="radio" name="wl-band" value="circus"><span>11 to 16 December 2026</span></label>
@@ -89,10 +93,10 @@
         </fieldset>
 
         <div class="wl-result" id="wl-result" aria-live="polite" aria-atomic="true">
-          <p class="wl-status">Choose a band</p>
-          <h3>The ledger starts with confirmed runs, not a booking promise.</h3>
-          <p>Pick one fixed band above to see the events whose verified date ranges overlap it.</p>
-          <p class="wl-caution">Exact session and access stays with the official organiser. This tool does not confirm tickets, venue entry, opening hours or programme detail.</p>
+          <p class="wl-status">Your dates</p>
+          <h3>Select your travel dates above.</h3>
+          <p>I’ll show which events overlap your visit.</p>
+          <p class="wl-caution">Check the organiser’s calendar for performances and tickets on your exact day.</p>
         </div>
 
         <footer class="wl-sources">
@@ -116,11 +120,11 @@
           lewandowski: { name: 'Louis Lewandowski Festival', run: '17 to 20 Dec 2026' }
         };
         var bands = {
-          early: { title: 'One confirmed run is in your band.', before: [], during: ['tierpark'], after: ['original', 'roncalli', 'lewandowski'] },
-          circus: { title: 'Two confirmed runs overlap your band.', before: [], during: ['tierpark', 'original'], after: ['roncalli', 'lewandowski'] },
-          full: { title: 'All four confirmed runs overlap your band.', before: [], during: ['tierpark', 'original', 'roncalli', 'lewandowski'], after: [] },
-          holiday: { title: 'Three confirmed runs overlap your band.', before: ['lewandowski'], during: ['tierpark', 'original', 'roncalli'], after: [] },
-          late: { title: 'One confirmed run remains in your band.', before: ['original', 'roncalli', 'lewandowski'], during: ['tierpark'], after: [] }
+          early: { title: 'One event overlaps your dates.', before: [], during: ['tierpark'], after: ['original', 'roncalli', 'lewandowski'] },
+          circus: { title: 'Two events overlap your dates.', before: [], during: ['tierpark', 'original'], after: ['roncalli', 'lewandowski'] },
+          full: { title: 'All four events overlap your dates.', before: [], during: ['tierpark', 'original', 'roncalli', 'lewandowski'], after: [] },
+          holiday: { title: 'Three events overlap your dates.', before: ['lewandowski'], during: ['tierpark', 'original', 'roncalli'], after: [] },
+          late: { title: 'One event overlaps your dates.', before: ['original', 'roncalli', 'lewandowski'], during: ['tierpark'], after: [] }
         };
 
         function add(parent, tag, text, className) {
@@ -134,9 +138,8 @@
         function render(value) {
           var band = bands[value];
           result.replaceChildren();
-          add(result, 'p', 'Confirmed-run ledger', 'wl-status');
+          add(result, 'p', 'Your dates', 'wl-status');
           add(result, 'h3', band.title);
-          add(result, 'p', 'The three sections keep runs that already ended, runs that overlap and runs that start later separate. Select a single event only after checking its current page.');
           var ledger = document.createElement('div');
           ledger.className = 'wl-ledger';
           function section(label, keys, emptyText) {
@@ -156,13 +159,20 @@
             }
             ledger.appendChild(group);
           }
-          section('Finished before this band', band.before, 'None of the four verified runs has already expired before this band.');
-          section('Runs in this band', band.during, 'No verified run overlaps this band.');
-          section('Starts after this band', band.after, 'None of the four verified runs begins after this band.');
+          section('During your visit', band.during, 'No events in this period.');
+          if (band.before.length) section('Already finished', band.before);
+          if (band.after.length) section('Starts later', band.after);
           result.appendChild(ledger);
-          add(result, 'p', 'Exact session and access stays with the official organiser. This tool does not confirm tickets, venue entry, opening hours or programme detail.', 'wl-caution');
+          add(result, 'p', 'Check the organiser’s calendar for performances and tickets on your exact day.', 'wl-caution');
         }
 
+        var visitDay = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Berlin', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+        if (visitDay >= '2026-11-20' && visitDay <= '2027-01-09') {
+          var pos = ['2026-12-10', '2026-12-16', '2026-12-20', '2027-01-03', '2027-01-09']
+            .findIndex(function (last) { return visitDay <= last; });
+          inputs[pos].checked = true;
+          render(inputs[pos].value);
+        }
         inputs.forEach(function (input) {
           input.addEventListener('change', function () { render(input.value); });
         });

@@ -1,12 +1,14 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bw-ui="guide">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <title>Berlin Reading Stop Line | BerlinWalk</title>
+  <title>Berlin Reading Stop Line | Walk of Berlin</title>
   <link rel="icon" type="image/png" href="../tools-home/icons/berlin-reading-stop-line-160.png">
-  <link rel="stylesheet" href="../css/brand.css">
+  <style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
   <style>
     :root { --ink: #123d18; --deep: #08250f; --paper: #f8f1e1; --cream: #fffdf8; --yellow: #ffe600; --brass: #b37b19; --moss: #5b7447; --muted: #536256; --line: rgba(18,61,24,.22); }
@@ -19,7 +21,7 @@
     .line-tool { max-width: 940px; margin: 0 auto; overflow: hidden; border: 1px solid var(--line); border-radius: 28px; background: var(--paper); box-shadow: 0 18px 52px rgba(18,61,24,.16); }
     .desk { position: relative; display: grid; grid-template-columns: minmax(0,1fr) 168px; gap: 28px; min-height: 278px; padding: 35px 36px 32px; overflow: hidden; background: radial-gradient(circle at 86% 18%, rgba(255,230,0,.22), transparent 24%), linear-gradient(130deg, #08250f, #123d18 62%, #315b37); color: #fff; }
     .desk::after { content: ''; position: absolute; right: -110px; bottom: -128px; width: 340px; height: 340px; border: 42px solid rgba(255,255,255,.055); border-radius: 50%; }
-    .eyebrow { position: relative; z-index: 1; margin: 0 0 13px; color: var(--yellow); font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+    .eyebrow { position: relative; z-index: 1; margin: 0 0 13px; color: var(--yellow); font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
     h1 { position: relative; z-index: 1; max-width: 620px; margin: 0; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(39px, 5.7vw, 66px); line-height: .94; letter-spacing: -.055em; }
     .hero-copy { position: relative; z-index: 1; max-width: 650px; margin: 17px 0 0; color: rgba(255,255,255,.91); font-size: 16px; line-height: 1.58; }
     .tool-icon { position: relative; z-index: 1; align-self: end; width: 160px; height: auto; border-radius: 28px; box-shadow: 0 20px 34px rgba(0,0,0,.28); }
@@ -42,7 +44,7 @@
     .bookmark:hover { transform: translateY(-2px); background: #fff8d9; box-shadow: 0 8px 18px rgba(18,61,24,.12); }
     .bookmark[aria-pressed="true"] { border-color: var(--deep); background: var(--yellow); box-shadow: inset 0 0 0 1px var(--deep); }
     .bookmark[aria-pressed="true"]::before { background: var(--deep); }
-    .bookmark small { display: block; margin-bottom: 6px; color: var(--muted); font-size: 10px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+    .bookmark small { display: block; margin-bottom: 6px; color: var(--muted); font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
     .bookmark[aria-pressed="true"] small { color: #27472c; }
     .bookmark strong { display: block; font-family: Georgia, 'Times New Roman', serif; font-size: 21px; line-height: .98; letter-spacing: -.035em; }
     .bookmark span { display: block; margin-top: 6px; font-size: 12px; line-height: 1.38; }
@@ -52,7 +54,7 @@
     .place-image.shakespeare { background-image: linear-gradient(135deg, #74272b, #315b37); }
     .place-image.curious { background-image: linear-gradient(135deg, #315b37, #84632d); }
     .place-detail { padding: 22px 23px 21px 0; }
-    .place-kicker { margin: 0 0 8px; color: #6e4b12; font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    .place-kicker { margin: 0 0 8px; color: #6e4b12; font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
     .place-detail h2 { margin: 0; font-family: Georgia, 'Times New Roman', serif; font-size: 32px; line-height: .98; letter-spacing: -.04em; }
     .place-address { margin: 8px 0 0; color: #586148; font-size: 13px; font-weight: 700; }
     .place-copy { margin: 14px 0 0; color: #3d4c3d; font-size: 14px; line-height: 1.58; }
@@ -76,7 +78,7 @@
     <section class="desk" aria-labelledby="tool-title">
       <div>
         <p class="eyebrow">Berlin bookshop orientation</p>
-        <h1 id="tool-title">Berlin Reading Stop Line</h1>
+        <h1 id="tool-title" data-bw-heading>Berlin Reading Stop Line</h1>
         <p class="hero-copy">Open one real stop on the map. The point is not to collect three shops; it is to choose the shelf that fits the part of Berlin you already have.</p>
       </div>
       <img class="tool-icon" src="../tools-home/icons/berlin-reading-stop-line.png" alt="" width="512" height="512">
@@ -103,7 +105,7 @@
         <div class="place-image dussmann" id="place-image" role="img" aria-label="Dussmann KulturKaufhaus exterior on Friedrichstraße"></div>
         <div class="place-detail">
           <p class="place-kicker" id="place-kicker">Mitte · wide English shelf</p>
-          <h2 id="place-title">Dussmann KulturKaufhaus</h2>
+          <h2 id="place-title" data-bw-display>Dussmann KulturKaufhaus</h2>
           <p class="place-address" id="place-address">Friedrichstraße 90 · 10117 Berlin</p>
           <p class="place-copy" id="place-copy">Start here when a particular title or a broad English-language browse is the actual job. Keep it with a central Berlin day rather than pulling it across town.</p>
           <p class="place-move" id="place-move"><strong>Useful move:</strong> choose a genre or author before you enter, then let the size work for you instead of trying to see every floor.</p>

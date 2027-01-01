@@ -1,11 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="planner">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Berlin Day Four Trade-off: what fits in the hours you actually have | Walk of Berlin</title>
 <meta name="description" content="Set the hours you can give your fourth day in Berlin and watch the reachable edge move. Seven real options plotted at their true compass bearing and their real door-to-door travel time from Alexanderplatz.">
-<link rel="stylesheet" href="../css/brand.css">
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   :root{
     --g:#1B5E20; --gd:#123D18; --lime:#7CB342; --lightg:#C5E1A5;
@@ -14,17 +16,17 @@
   *{box-sizing:border-box;}
   body{margin:0;font-family:'Montserrat',-apple-system,'Segoe UI',sans-serif;background:var(--cream);color:var(--ink);}
   .d4-wrap{max-width:920px;margin:0 auto;padding:16px 13px 24px;}
-  .d4-kick{font-size:11px;letter-spacing:.14em;font-weight:700;color:var(--lime);text-transform:uppercase;}
+  .d4-kick{font-size:12px;letter-spacing:.14em;font-weight:700;color:#3d6824;text-transform:uppercase;}
   h1{font-size:23px;line-height:1.2;margin:5px 0 7px;color:var(--gd);}
   .d4-lead{font-size:14px;line-height:1.55;margin:0 0 14px;max-width:660px;color:#3a4038;}
 
   .d4-dial-card{background:var(--gd);border-radius:16px;padding:12px 12px 8px;color:#fff;}
   .d4-dialhead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;padding:2px 4px 8px;}
-  .d4-dialhead .lab{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--lightg);font-weight:700;}
+  .d4-dialhead .lab{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--lightg);font-weight:700;}
   .d4-count{font-size:13px;font-weight:700;color:var(--yellow);}
   svg{display:block;width:100%;max-width:620px;margin:0 auto;height:auto;}
 
-  .d4-note{font-size:11px;line-height:1.5;color:#B9CBA9;margin:4px 4px 6px;text-align:center;}
+  .d4-note{font-size:12px;line-height:1.5;color:#B9CBA9;margin:4px 4px 6px;text-align:center;}
   .d4-slider{background:#fff;border:1.5px solid var(--lightg);border-radius:16px;padding:13px 15px 9px;margin:12px 0;}
   .d4-srow{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;}
   .d4-srow label{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--g);}
@@ -33,23 +35,23 @@
   input[type=range]{width:100%;margin:11px 0 3px;accent-color:var(--g);height:28px;}
   .d4-scale{display:flex;justify-content:space-between;font-size:11px;color:var(--mute);}
 
-  .d4-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--mute);margin:10px 2px 0;}
+  .d4-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mute);margin:10px 2px 0;}
   .d4-legend span{display:inline-flex;align-items:center;gap:6px;}
   .d4-dot{width:11px;height:11px;border-radius:50%;display:inline-block;}
 
   .d4-picker{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0 12px;}
-  .d4-picker button{font-family:inherit;font-size:12.5px;font-weight:700;cursor:pointer;border-radius:999px;
+  .d4-picker button{font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;border-radius:999px;
     border:1.5px solid var(--lightg);background:#fff;color:var(--gd);padding:7px 13px;line-height:1.15;}
   .d4-picker button[aria-pressed="true"]{background:var(--g);border-color:var(--g);color:#fff;}
   .d4-picker button:focus-visible{outline:3px solid var(--lime);outline-offset:2px;}
 
   .d4-card{background:#fff;border:1.5px solid var(--lightg);border-radius:16px;padding:15px 16px 16px;}
   .d4-card h2{margin:0 0 2px;font-size:19px;color:var(--gd);line-height:1.25;}
-  .d4-where{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--lime);font-weight:700;margin-bottom:10px;}
+  .d4-where{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#3d6824;font-weight:700;margin-bottom:10px;}
   .d4-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 12px;}
   .d4-num{background:#F1F6EA;border-radius:11px;padding:9px 10px;}
   .d4-num b{display:block;font-size:19px;color:var(--gd);line-height:1.1;}
-  .d4-num span{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);font-weight:700;}
+  .d4-num span{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);font-weight:700;}
   .d4-verdict{border-radius:11px;padding:10px 12px;font-size:13.5px;line-height:1.5;font-weight:600;margin-bottom:11px;}
   .d4-verdict.fits{background:#EAF4E2;color:#1B5E20;border-left:5px solid var(--lime);}
   .d4-verdict.tight{background:#FFF9CC;color:#4A3E00;border-left:5px solid var(--yellow);}
@@ -59,18 +61,18 @@
   .d4-card p.watch b{color:var(--gd);}
   .d4-line{font-size:12.5px;color:var(--mute);margin:0 0 10px;}
   .d4-line b{color:var(--gd);}
-  .d4-foot{font-size:11.5px;line-height:1.55;color:var(--mute);margin:14px 2px 0;}
+  .d4-foot{font-size:13px;line-height:1.55;color:var(--mute);margin:14px 2px 0;}
   @media (max-width:520px){
     h1{font-size:20px;}
     .d4-nums{grid-template-columns:1fr 1fr;}
-    .d4-picker button{font-size:12px;padding:6px 11px;}
+    .d4-picker button{font-size:13px;padding:6px 11px;}
   }
 </style>
 </head>
 <body>
 <div class="d4-wrap">
   <div class="d4-kick">Walk of Berlin · Berlin tools</div>
-  <h1>Berlin Day Four Trade-off</h1>
+  <h1 data-bw-heading>Berlin Day Four Trade-off</h1>
   <p class="d4-lead">Every option below sits at its real compass bearing from Alexanderplatz, and its distance from the middle is the real door-to-door travel time, not kilometres. Set the hours you can honestly give the day and watch which ones stay lit.</p>
 
   <div class="d4-slider">
@@ -87,7 +89,7 @@
       <span class="lab">Travel time from Alexanderplatz</span>
       <span class="d4-count" id="d4-count">7 of 7 fit</span>
     </div>
-    <svg id="d4-svg" viewBox="92 6 428 500" role="img" aria-labelledby="d4-svg-title">
+    <svg id="d4-svg" aria-label="Where to spend a fourth day in Berlin" viewBox="92 6 428 500" role="img" aria-labelledby="d4-svg-title">
       <title id="d4-svg-title">A radial map of seven day-four options around Alexanderplatz, placed at their true compass bearing and their real travel time in minutes.</title>
     </svg>
     <p class="d4-note">Each dot reads: minutes each way, then the least time worth staying.</p>

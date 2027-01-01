@@ -1,12 +1,14 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bw-ui="planner">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Berlin Booking Deadline Planner | Walk of Berlin</title>
   <meta name="description" content="Check what to book in advance in Berlin and what to keep flexible: Reichstag dome, TV Tower, museums, palaces, restaurants, events and transport.">
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="../css/brand.css">
+  <style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
   <style>
     :root {
       --bw-green: #1B5E20;
@@ -424,7 +426,7 @@
       <header class="bw-hero">
         <div>
           <p class="bw-kicker">Walk of Berlin booking radar</p>
-          <h1 id="plannerTitle">Berlin Booking Deadline Planner</h1>
+          <h1 id="plannerTitle" data-bw-repeat data-bw-heading>Berlin Booking Deadline Planner</h1>
           <p>Pick your trip window and the things you actually care about. The radar separates scarce reservations from normal Berlin plans you can keep flexible.</p>
         </div>
         <div class="bw-ticket-stack" aria-hidden="true">
@@ -484,7 +486,7 @@
           <div class="bw-recommendation">
             <div>
               <span class="bw-label" id="resultLabel">Anchor first</span>
-              <h2 id="resultTitle">Book the scarce slots, leave the city loose.</h2>
+              <h2 id="resultTitle" data-bw-display>Book the scarce slots, leave the city loose.</h2>
               <p id="resultText">Start with free or limited reservations, then keep normal food, transport and open-air sightseeing flexible.</p>
             </div>
             <div class="bw-score">

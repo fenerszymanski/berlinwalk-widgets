@@ -1,15 +1,14 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="guide">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Berlin Vintage District Router</title>
 <meta name="description" content="Pick one Berlin district and get a walkable second-hand plan: the character, the nearest station, the anchor shops worth your time, honest value, and what to do on a Sunday when the shops are shut." />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231B5E20'/%3E%3Ccircle cx='32' cy='32' r='20' fill='%23FFE600'/%3E%3Cpath d='M32 20a5 5 0 0 0-4 8l-9 9v8h26v-8l-9-9a5 5 0 0 0-4-8z' fill='%231B5E20'/%3E%3C/svg%3E" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="../css/brand.css" />
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   :root{
     --green:#1B5E20; --green-dark:#123D18; --green-mid:#2E7D32;
@@ -35,7 +34,7 @@
     color:#fff; padding:16px 18px 15px;
   }
   .kicker{
-    display:inline-block; font-size:11px; font-weight:800; letter-spacing:.12em;
+    display:inline-block; font-size:12px; font-weight:800; letter-spacing:.12em;
     text-transform:uppercase; color:var(--green-dark);
     background:var(--yellow); padding:3px 9px; border-radius:999px;
   }
@@ -57,7 +56,7 @@
   .tag.active{border-color:var(--green); background:#F1F7EC; box-shadow:0 3px 10px rgba(27,94,32,.12)}
   .tag.active::before{background:var(--yellow); box-shadow:inset 0 0 0 2px var(--green)}
   .tag .dn{display:block; font-size:13.5px; font-weight:800; color:var(--green); line-height:1.15}
-  .tag .dt{display:block; font-size:10px; font-weight:800; color:var(--muted); letter-spacing:.04em; text-transform:uppercase; margin-top:2px}
+  .tag .dt{display:block; font-size:12px; font-weight:800; color:var(--muted); letter-spacing:.04em; text-transform:uppercase; margin-top:2px}
 
   .panel{padding:6px 15px 2px}
   .verdict{
@@ -72,7 +71,7 @@
   .stations{margin:7px 0 0; font-size:12px; font-weight:700; color:var(--muted)}
   .stations b{color:var(--green-dark)}
 
-  .railhead{margin:13px 0 2px; font-size:11px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:var(--muted)}
+  .railhead{margin:13px 0 2px; font-size:12px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:var(--muted)}
   .shop{
     border:1px solid var(--line); border-radius:14px; background:#fff;
     padding:11px 13px; margin:8px 0;
@@ -106,16 +105,17 @@
   }
   .sunday b{color:var(--green-dark)}
 
-  .foot{padding:8px 15px 4px; font-size:11px; color:var(--muted); line-height:1.5}
+  .foot{padding:8px 15px 4px; font-size:12px; color:var(--muted); line-height:1.5}
   .foot b{color:var(--green-dark)}
 </style>
+  <script defer src="../js/tool-tabs.js"></script>
 </head>
 <body>
 <div class="wrap">
   <div class="card">
     <div class="head">
-      <span class="kicker">BerlinWalk • Vintage</span>
-      <h2>Which Berlin district for vintage?</h2>
+      <span class="kicker">Walk of Berlin • Vintage</span>
+      <h2 data-bw-heading>Which Berlin district for vintage?</h2>
       <p>Pick where you want to shop. Get the character, the station, the shops worth your time, and the honest value.</p>
     </div>
 

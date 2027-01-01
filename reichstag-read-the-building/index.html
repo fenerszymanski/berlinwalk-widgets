@@ -1,15 +1,14 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="guide">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Read the Reichstag: What Each Era Left on the Building</title>
 <meta name="description" content="Stand in front of the Reichstag and read its history off the stone. Tap each era to see what happened, whether a trace still survives today, and exactly what to look for." />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231B5E20'/%3E%3Crect x='12' y='30' width='40' height='22' rx='2' fill='%23C9CBD1'/%3E%3Crect x='16' y='34' width='4' height='18' fill='%23FAFAF5'/%3E%3Crect x='24' y='34' width='4' height='18' fill='%23FAFAF5'/%3E%3Crect x='32' y='34' width='4' height='18' fill='%23FAFAF5'/%3E%3Crect x='40' y='34' width='4' height='18' fill='%23FAFAF5'/%3E%3Cpath d='M20 30 L32 20 L44 30 Z' fill='%23B9873F'/%3E%3Cellipse cx='32' cy='17' rx='8' ry='7' fill='none' stroke='%237CB342' stroke-width='2.4'/%3E%3C/svg%3E" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="../css/brand.css" />
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   :root {
     --green: #1B5E20;
@@ -26,12 +25,12 @@
     --stone: #9AA0A6;
     --red: #C0392B;
     /* era accents */
-    --e-imperial: #B9873F;
+    --e-imperial: #895b21;
     --e-inscription: #7A5C2E;
     --e-fire: #C0392B;
     --e-battle: #6B7079;
     --e-divided: #4A5560;
-    --e-wrap: #A9AEB6;
+    --e-wrap: #586471;
     --e-dome: #2E7D32;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -59,7 +58,7 @@
     background: radial-gradient(circle at 50% 50%, rgba(124,179,66,0.28), transparent 66%);
   }
   .rb-kicker {
-    display: inline-block; font-size: 10.5px; font-weight: 700; letter-spacing: 0.14em;
+    display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 0.14em;
     color: var(--green-dark); background: var(--yellow); border-radius: 999px;
     padding: 4px 11px; margin-bottom: 11px; text-transform: uppercase;
   }
@@ -77,7 +76,7 @@
   /* Strata column */
   .rb-strata-wrap { position: sticky; top: 12px; }
   .rb-strata-label {
-    font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+    font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
     color: var(--muted); margin: 0 0 8px 2px;
   }
   .rb-strata {
@@ -93,7 +92,7 @@
   }
   .rb-band:hover { filter: brightness(1.06); }
   .rb-band .yr { font-size: 13px; font-weight: 800; letter-spacing: 0.01em; }
-  .rb-band .lbl { font-size: 10.5px; font-weight: 600; opacity: 0.92; line-height: 1.2; }
+  .rb-band .lbl { font-size: 12px; font-weight: 600; opacity: 1; line-height: 1.2; }
   .rb-band .tick {
     position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
     width: 15px; height: 15px; border-radius: 50%; background: rgba(255,255,255,0.22);
@@ -110,7 +109,7 @@
   .rb-detail { min-height: 260px; }
   .rb-card { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: #fff; }
   .rb-card-head { padding: 14px 15px 13px; color: #fff; position: relative; }
-  .rb-card-era { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.9; }
+  .rb-card-era { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; opacity: 1; }
   .rb-card-head h2 { font-size: 17px; font-weight: 800; line-height: 1.22; margin-top: 3px; }
   .rb-card-body { padding: 14px 15px 16px; }
   .rb-story { font-size: 13px; line-height: 1.62; color: #33372F; }
@@ -120,13 +119,13 @@
   .rb-status.here { background: #F1F7EC; border-color: #D3E6C2; }
   .rb-status.gone { background: #F5F5F2; border-color: #E3E3DD; }
   .rb-status-tag {
-    display: inline-flex; align-items: center; gap: 6px; font-size: 10.5px; font-weight: 800;
+    display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 800;
     letter-spacing: 0.05em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px;
   }
   .rb-status.here .rb-status-tag { background: var(--green); color: #fff; }
   .rb-status.gone .rb-status-tag { background: #C9CBD1; color: #3B3F37; }
   .rb-zone {
-    display: inline-block; font-size: 10.5px; font-weight: 700; color: var(--green-dark);
+    display: inline-block; font-size: 12px; font-weight: 700; color: var(--green-dark);
     background: var(--light); border-radius: 6px; padding: 2px 8px; margin: 9px 0 6px;
   }
   .rb-look { font-size: 12.5px; line-height: 1.55; color: #33372F; }
@@ -154,14 +153,14 @@
 
   .rb-foot { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 9px; }
   .rb-btn {
-    flex: 1 1 auto; text-align: center; text-decoration: none; font-weight: 700; font-size: 12.5px;
+    flex: 1 1 auto; text-align: center; text-decoration: none; font-weight: 700; font-size: 13px;
     padding: 11px 13px; border-radius: 10px; border: 1px solid var(--line); color: var(--green-dark); background: #fff;
     transition: background 0.12s ease; min-height: 44px; display: inline-flex; align-items: center; justify-content: center;
   }
   .rb-btn:hover { background: var(--panel); }
   .rb-btn.solid { background: var(--green); color: #fff; border-color: var(--green); }
   .rb-btn.solid:hover { background: var(--green-mid); }
-  .rb-note { font-size: 11.5px; line-height: 1.5; color: var(--muted); margin-top: 11px; }
+  .rb-note { font-size: 13px; line-height: 1.5; color: var(--muted); margin-top: 11px; }
   .rb-note a { color: var(--green); font-weight: 700; }
 
   @media (max-width: 560px) {
@@ -175,12 +174,13 @@
     .rb-head h1 { font-size: 19px; }
   }
 </style>
+  <script defer src="../js/tool-tabs.js"></script>
 </head>
 <body>
 <div class="rb">
   <div class="rb-head">
     <span class="rb-kicker">Before &amp; After • Berlin</span>
-    <h1>Read the Reichstag off its own stone</h1>
+    <h1 data-bw-repeat data-bw-heading>Read the Reichstag off its own stone</h1>
     <p>One building carries every chapter of modern German history. Tap an era to see what happened, whether a trace still survives, and exactly what to look for when you stand there.</p>
   </div>
   <div class="rb-body">

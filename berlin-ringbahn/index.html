@@ -1,11 +1,13 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bw-ui="map">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Berlin Ringbahn Explorer — Ride the S41/S42 Circle Line</title>
 <meta name="description" content="An interactive map of Berlin's Ringbahn, the S41/S42 circle line locals call the Hundekopf. Tap any of the 27 stations to see which neighbourhood it opens up, or follow the ring clockwise (S41) and anticlockwise (S42)." />
-<link rel="stylesheet" href="../css/brand.css" />
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <script defer src="../js/brand.js"></script>
 <style>
   .rbx {
@@ -24,7 +26,7 @@
     padding: 18px 20px 16px;
   }
   .rbx__kicker {
-    font-size: 11px; font-weight: 700; letter-spacing: .13em;
+    font-size: 12px; font-weight: 700; letter-spacing: .13em;
     text-transform: uppercase; color: var(--bw-yellow); margin: 0 0 6px;
   }
   .rbx__title { font-size: 22px; font-weight: 800; margin: 0 0 5px; line-height: 1.22; }
@@ -40,7 +42,7 @@
   .rbx__facts { display: flex; flex-wrap: wrap; gap: 6px; padding: 12px 14px 4px; }
   .rbx__fact {
     display: inline-flex; align-items: center; gap: 5px;
-    font-size: 11.5px; font-weight: 700; letter-spacing: .01em;
+    font-size: 12px; font-weight: 700; letter-spacing: .01em;
     padding: 5px 10px; border-radius: 999px;
     background: var(--bw-lime-soft); color: var(--bw-green); border: 1px solid var(--bw-border);
   }
@@ -52,7 +54,7 @@
     background: #fff; color: var(--bw-muted); transition: all .12s ease;
   }
   .rbx__dirbtn b { display: block; font-size: 14px; font-weight: 800; color: var(--bw-text); }
-  .rbx__dirbtn span { font-size: 11.5px; font-weight: 600; }
+  .rbx__dirbtn span { font-size: 12px; font-weight: 600; }
   .rbx__dirbtn.is-on { border-color: var(--bw-green); background: var(--bw-lime-soft); }
   .rbx__dirbtn.is-on b { color: var(--bw-green); }
   .rbx__dirbtn.is-on span { color: var(--bw-green); }
@@ -70,16 +72,16 @@
   .rbx__stn:hover .rbx__stn-dot { stroke: var(--bw-green); }
   .rbx__stn.is-corner .rbx__stn-dot { stroke-width: 3; stroke: var(--bw-green); }
   .rbx__stn.is-sel .rbx__stn-dot { fill: var(--bw-yellow); stroke: var(--bw-green); stroke-width: 3.5; }
-  .rbx__stn-lab { font-size: 10px; font-weight: 700; fill: var(--bw-muted); pointer-events: none; }
-  .rbx__stn.is-corner .rbx__stn-lab { fill: var(--bw-green); font-size: 10.5px; }
+  .rbx__stn-lab { font-size: 12px; font-weight: 700; fill: var(--bw-muted); pointer-events: none; }
+  .rbx__stn.is-corner .rbx__stn-lab { fill: var(--bw-green); font-size: 12px; }
   .rbx__stn.is-sel .rbx__stn-lab { fill: #123D18; }
   .rbx__train { fill: var(--bw-red); stroke: #fff; stroke-width: 2; }
-  .rbx__compass { font-size: 10px; font-weight: 800; letter-spacing: .1em; fill: #B9C6AC; }
-  .rbx__hub-note { font-size: 9.5px; font-weight: 700; fill: #123D18; text-anchor: middle; }
+  .rbx__compass { font-size: 12px; font-weight: 800; letter-spacing: .1em; fill: #B9C6AC; }
+  .rbx__hub-note { font-size: 12px; font-weight: 700; fill: #123D18; text-anchor: middle; }
   /* side chips */
   .rbx__sides { display: flex; flex-wrap: wrap; gap: 6px; padding: 6px 14px 2px; }
   .rbx__side {
-    font-family: inherit; cursor: pointer; font-size: 11.5px; font-weight: 700;
+    font-family: inherit; cursor: pointer; font-size: 12px; font-weight: 700;
     padding: 6px 11px; border-radius: 999px; border: 1.5px solid var(--bw-border);
     background: #fff; color: var(--bw-muted); transition: all .12s ease;
   }
@@ -93,15 +95,15 @@
   .rbx__sideline b { color: var(--bw-green); }
   /* detail card */
   .rbx__card { padding: 12px 15px 4px; border-top: 1px solid var(--bw-border); margin-top: 10px; }
-  .rbx__eyebrow { font-size: 11px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; margin: 0 0 3px; }
+  .rbx__eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; margin: 0 0 3px; }
   .rbx__stopname { font-size: 20px; font-weight: 800; margin: 0 0 6px; line-height: 1.2; }
   .rbx__meta { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 9px; }
-  .rbx__tag { font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px; background: var(--bw-lime-soft); color: var(--bw-green); border: 1px solid var(--bw-border); }
+  .rbx__tag { font-size: 12px; font-weight: 700; padding: 4px 9px; border-radius: 999px; background: var(--bw-lime-soft); color: var(--bw-green); border: 1px solid var(--bw-border); }
   .rbx__tag--yes { background: #FFF9CC; color: #123D18; border-color: #F2E27A; }
   .rbx__tag--skip { background: #F3F4F1; color: #6A756A; border-color: #E0E4DA; }
   .rbx__blurb { font-size: 14px; line-height: 1.58; margin: 0 0 10px; color: var(--bw-text); }
   .rbx__blurb b { color: var(--bw-green); }
-  .rbx__hint { font-size: 12px; font-weight: 600; color: var(--bw-muted); margin: 0 0 12px; }
+  .rbx__hint { font-size: 13px; font-weight: 600; color: var(--bw-muted); margin: 0 0 12px; }
   .rbx__hint b { color: var(--bw-green); }
   /* context box */
   .rbx__ctx { padding: 2px 15px 12px; }
@@ -117,13 +119,16 @@
     .rbx__stn-lab { display: none; }
     .rbx__stn.is-corner .rbx__stn-lab { display: block; }
   }
+  @media (max-width:760px), (pointer:coarse) {
+    button.rbx__side {min-height:44px !important}
+  }
 </style>
 </head>
 <body>
 <div class="rbx">
   <div class="rbx__head">
     <p class="rbx__kicker">Walk of Berlin • Berlin Ringbahn</p>
-    <h2 class="rbx__title">Berlin Ringbahn Explorer</h2>
+    <h2 class="rbx__title" data-bw-repeat data-bw-heading>Berlin Ringbahn Explorer</h2>
     <p class="rbx__sub">The S41/S42 circle line locals call the Hundekopf, the dog's head. Tap any of the 27 stations to see which side of Berlin it opens up, or follow the ring in either direction.</p>
   </div>
 
@@ -145,7 +150,7 @@
     </div>
 
     <div class="rbx__mapwrap">
-      <svg class="rbx__map" viewBox="0 0 400 400" role="img" aria-label="Circular map of the Berlin Ringbahn with 27 stations and four interchange corners">
+      <svg class="rbx__map" viewBox="0 0 400 400" role="group" aria-label="Circular map of the Berlin Ringbahn with 27 stations and four interchange corners">
         <g id="rbxArcs"></g>
         <g id="rbxStns"></g>
         <circle class="rbx__train" id="rbxTrain" r="5" cx="200" cy="55"></circle>

@@ -1,12 +1,14 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bw-ui="map">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Berlin Bauhaus Lineage Map | BerlinWalk</title>
+  <title>Berlin Bauhaus Lineage Map | Walk of Berlin</title>
   <meta name="description" content="Read Bauhaus and Mies van der Rohe connections in Berlin through an archive, a house and a public hall.">
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="../css/brand.css">
+  <style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 </head>
 <body>
@@ -17,7 +19,7 @@
         <div class="hero-wash"></div>
         <div class="hero-copy">
           <p class="eyebrow">Berlin modernism · three scales</p>
-          <h1 id="tool-title">Berlin Bauhaus Lineage Map</h1>
+          <h1 id="tool-title" data-bw-heading>Berlin Bauhaus Lineage Map</h1>
           <p>Read an archive, a house and a public hall as three different Berlin connections to Bauhaus ideas and Mies van der Rohe.</p>
           <div class="hero-key" aria-label="Tool scope">
             <span>Collection</span><span>Domestic space</span><span>Public hall</span>
@@ -32,7 +34,7 @@
       <section class="workspace" aria-label="Berlin Bauhaus map and selected place">
         <aside class="place-rail" aria-label="Choose a building scale">
           <p class="rail-label">Choose one lens</p>
-          <div class="place-buttons" role="list">
+          <div class="place-buttons" role="group" aria-label="Choose a Bauhaus site">
             <button class="place-button" type="button" data-place="archive" aria-pressed="true">
               <span class="number">01</span>
               <span><strong>Archive</strong><small>Objects and ideas</small></span>
@@ -69,7 +71,7 @@
         </div>
         <div class="reading-copy">
           <p id="place-label" class="section-kicker">01 · Collection</p>
-          <h2 id="place-name">Bauhaus-Archiv / Museum für Gestaltung</h2>
+          <h2 id="place-name" data-bw-display>Bauhaus-Archiv / Museum für Gestaltung</h2>
           <p id="place-address" class="address">Knesebeckstraße 1 · Charlottenburg</p>
           <p id="place-summary" class="summary">Use the temporary museum when you want the movement's ideas and objects before you start matching labels to buildings.</p>
           <div class="what-to-read">
@@ -84,7 +86,7 @@
       <section class="comparison" aria-labelledby="comparison-title">
         <div>
           <p class="section-kicker">Keep the distinction</p>
-          <h2 id="comparison-title">One thread, three different questions</h2>
+          <h2 id="comparison-title" data-bw-display>One thread, three different questions</h2>
         </div>
         <ol>
           <li><span>01</span><strong>Archive</strong><p>What did the movement want objects and rooms to do?</p></li>
@@ -148,13 +150,13 @@
     #bw-bauhaus-map .hero-image { object-fit: cover; object-position: center 46%; }
     #bw-bauhaus-map .hero-wash { z-index: 1; background: linear-gradient(92deg, rgba(10, 47, 17, .97) 0%, rgba(13, 61, 22, .89) 43%, rgba(16, 59, 20, .36) 100%); }
     #bw-bauhaus-map .hero-copy { position: relative; z-index: 2; max-width: 710px; padding: 32px; color: #fff; }
-    #bw-bauhaus-map .eyebrow, #bw-bauhaus-map .section-kicker, #bw-bauhaus-map .rail-label, #bw-bauhaus-map .what-label { margin: 0; font-size: 11px; font-weight: 900; letter-spacing: .09em; text-transform: uppercase; }
+    #bw-bauhaus-map .eyebrow, #bw-bauhaus-map .section-kicker, #bw-bauhaus-map .rail-label, #bw-bauhaus-map .what-label { margin: 0; font-size: 12px; font-weight: 900; letter-spacing: .09em; text-transform: uppercase; }
     #bw-bauhaus-map .eyebrow { color: var(--yellow); }
     #bw-bauhaus-map h1, #bw-bauhaus-map h2, #bw-bauhaus-map p { margin-top: 0; }
     #bw-bauhaus-map h1 { max-width: 660px; margin: 6px 0 11px; color: #fff; font-size: clamp(32px, 5vw, 52px); line-height: 1.04; letter-spacing: -.035em; }
     #bw-bauhaus-map .hero-copy > p:not(.eyebrow) { max-width: 615px; margin-bottom: 0; color: rgba(255,255,255,.92); font-size: 16px; }
     #bw-bauhaus-map .hero-key { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 19px; }
-    #bw-bauhaus-map .hero-key span { border: 1px solid rgba(255,255,255,.35); border-radius: 999px; padding: 5px 10px; background: rgba(255,255,255,.1); color: #fff; font-size: 11px; font-weight: 850; }
+    #bw-bauhaus-map .hero-key span { border: 1px solid rgba(255,255,255,.35); border-radius: 999px; padding: 5px 10px; background: rgba(255,255,255,.1); color: #fff; font-size: 12px; font-weight: 850; }
     #bw-bauhaus-map .intro { padding: 16px 32px; border-bottom: 1px solid var(--line); background: var(--cream); }
     #bw-bauhaus-map .intro p { max-width: 840px; margin: 0; color: var(--muted); font-size: 14px; }
     #bw-bauhaus-map .intro strong { color: var(--green); }
@@ -166,23 +168,23 @@
     #bw-bauhaus-map .place-button:hover { transform: translateY(-1px); border-color: rgba(18, 61, 24, .46); box-shadow: 0 8px 18px rgba(18, 61, 24, .09); }
     #bw-bauhaus-map .place-button:focus-visible, #bw-bauhaus-map .official-link:focus-visible, #bw-bauhaus-map .back-link:focus-visible, #bw-bauhaus-map .credits-toggle:focus-visible, #credits-dialog button:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
     #bw-bauhaus-map .place-button[aria-pressed="true"] { border-color: var(--green); background: var(--green); color: #fff; box-shadow: inset 4px 0 0 var(--yellow); }
-    #bw-bauhaus-map .number { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--yellow); color: var(--green); font-size: 11px; font-weight: 950; }
+    #bw-bauhaus-map .number { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--yellow); color: var(--green); font-size: 12px; font-weight: 950; }
     #bw-bauhaus-map .place-button strong, #bw-bauhaus-map .place-button small { display: block; }
     #bw-bauhaus-map .place-button strong { font-size: 13px; line-height: 1.15; }
-    #bw-bauhaus-map .place-button small { margin-top: 3px; color: var(--muted); font-size: 11px; font-weight: 700; }
+    #bw-bauhaus-map .place-button small { margin-top: 3px; color: var(--muted); font-size: 12px; font-weight: 700; }
     #bw-bauhaus-map .place-button[aria-pressed="true"] small { color: rgba(255,255,255,.8); }
-    #bw-bauhaus-map .rail-note { margin: 17px 3px 0; color: var(--muted); font-size: 12px; }
+    #bw-bauhaus-map .rail-note { margin: 17px 3px 0; color: var(--muted); font-size: 13px; }
     #bw-bauhaus-map .map-side { min-width: 0; background: #fff; }
     #bw-bauhaus-map .map-heading { display: flex; align-items: end; justify-content: space-between; gap: 16px; padding: 22px 24px 15px; }
     #bw-bauhaus-map .map-heading h2, #bw-bauhaus-map .reading-copy h2, #bw-bauhaus-map .comparison h2, #credits-dialog h2 { margin: 3px 0 0; color: var(--green); font-size: 22px; line-height: 1.14; letter-spacing: -.02em; }
-    #bw-bauhaus-map .seen-count { flex: 0 0 auto; border-radius: 999px; padding: 6px 10px; background: var(--paper); color: var(--green); font-size: 11px; font-weight: 900; }
+    #bw-bauhaus-map .seen-count { flex: 0 0 auto; border-radius: 999px; padding: 6px 10px; background: var(--paper); color: var(--green); font-size: 12px; font-weight: 900; }
     #bw-bauhaus-map #map { height: 430px; min-width: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); z-index: 0; }
     #bw-bauhaus-map .leaflet-control-attribution { font-size: 10px; }
     #bw-bauhaus-map .place-pin { display: grid; place-items: center; width: 32px; height: 32px; border: 3px solid #fff; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: var(--green); box-shadow: 0 4px 12px rgba(0,0,0,.25); }
     #bw-bauhaus-map .place-pin span { transform: rotate(45deg); color: var(--yellow); font-family: Arial, sans-serif; font-size: 12px; font-weight: 900; }
     #bw-bauhaus-map .place-pin.active { background: var(--yellow); }
     #bw-bauhaus-map .place-pin.active span { color: var(--green); }
-    #bw-bauhaus-map .map-note { margin: 0; padding: 10px 24px 12px; color: var(--muted); font-size: 11px; }
+    #bw-bauhaus-map .map-note { margin: 0; padding: 10px 24px 12px; color: var(--muted); font-size: 12px; }
     #bw-bauhaus-map .map-note a { color: var(--green); }
     #bw-bauhaus-map .reading-card { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: 0; border-bottom: 1px solid var(--line); background: #fff; }
     #bw-bauhaus-map .reading-photo-wrap { position: relative; min-height: 365px; background: var(--green); }
@@ -203,7 +205,7 @@
     #bw-bauhaus-map .comparison h2 { font-size: 25px; }
     #bw-bauhaus-map .comparison ol { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 0; padding: 0; list-style: none; }
     #bw-bauhaus-map .comparison li { border-top: 3px solid var(--green); padding: 9px 7px 0 0; }
-    #bw-bauhaus-map .comparison li span { display: block; color: var(--green-2); font-size: 11px; font-weight: 900; }
+    #bw-bauhaus-map .comparison li span { display: block; color: var(--green-2); font-size: 12px; font-weight: 900; }
     #bw-bauhaus-map .comparison li strong { display: block; margin-top: 3px; color: var(--ink); font-size: 14px; }
     #bw-bauhaus-map .comparison li p { margin: 5px 0 0; color: var(--muted); font-size: 12px; line-height: 1.42; }
     #bw-bauhaus-map .completion { margin: 18px 32px 0; border: 1px solid rgba(18,61,24,.25); border-radius: 12px; padding: 14px 16px; background: #f8ffeb; }
@@ -216,7 +218,7 @@
     #credits-dialog { width: min(590px, calc(100vw - 28px)); border: 0; border-radius: 16px; padding: 0; color: #212121; font-family: Montserrat, Arial, sans-serif; box-shadow: 0 26px 70px rgba(0,0,0,.3); }
     #credits-dialog::backdrop { background: rgba(9, 37, 13, .62); }
     #credits-dialog .dialog-top { display: flex; justify-content: space-between; gap: 16px; padding: 24px 24px 15px; border-bottom: 1px solid rgba(18,61,24,.15); }
-    #credits-dialog .section-kicker { margin: 0; color: #1B5E20; font-size: 10px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; }
+    #credits-dialog .section-kicker { margin: 0; color: #1B5E20; font-size: 12px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; }
     #credits-dialog h2 { margin: 3px 0 0; color: #123D18; font-size: 22px; }
     #credits-dialog .dialog-close { display: grid; place-items: center; flex: 0 0 auto; width: 34px; height: 34px; border: 1px solid rgba(18,61,24,.2); border-radius: 50%; background: #FAFAF5; color: #123D18; font-size: 25px; line-height: 1; cursor: pointer; }
     #credits-dialog ul { display: grid; gap: 12px; margin: 0; padding: 19px 25px 25px 43px; color: #526050; font-size: 13px; line-height: 1.45; }
@@ -234,8 +236,8 @@
       #bw-bauhaus-map .place-buttons { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
       #bw-bauhaus-map .place-button { grid-template-columns: 1fr; min-height: 110px; gap: 6px; padding: 9px; }
       #bw-bauhaus-map .place-button .number { width: 24px; height: 24px; }
-      #bw-bauhaus-map .place-button strong { font-size: 12px; }
-      #bw-bauhaus-map .place-button small { font-size: 10px; line-height: 1.25; }
+      #bw-bauhaus-map .place-button strong { font-size: 13px; }
+      #bw-bauhaus-map .place-button small { font-size: 12px; line-height: 1.25; }
       #bw-bauhaus-map .rail-note { margin-top: 13px; }
       #bw-bauhaus-map .map-heading { padding: 19px 18px 13px; align-items: start; }
       #bw-bauhaus-map .map-heading h2 { font-size: 20px; }

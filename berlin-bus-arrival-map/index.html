@@ -1,10 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="map">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Berlin Bus Arrival Map</title>
-<link rel="stylesheet" href="../css/brand.css">
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -61,7 +63,7 @@
     flex-wrap: wrap;
     gap: 6px 14px;
     padding: 6px 6px 8px;
-    font-size: 11px;
+    font-size: 12px;
     color: #555;
   }
   .bam-maplegend span { display: inline-flex; align-items: center; gap: 5px; }
@@ -74,7 +76,7 @@
     margin-bottom: 10px;
   }
   .bam-verdict .bam-kicker {
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -94,7 +96,7 @@
     margin-bottom: 10px;
   }
   .bam-fallback .bam-kicker {
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -103,7 +105,7 @@
   }
   .bam-fallback p { font-size: 13.5px; line-height: 1.55; color: #333; }
   .bam-foot {
-    font-size: 11.5px;
+    font-size: 13px;
     line-height: 1.5;
     color: #666;
     padding: 0 2px 6px;
@@ -117,7 +119,7 @@
 <body>
 <div class="bam-wrap">
   <div class="bam-head">
-    <h2>Berlin Bus Arrival Map</h2>
+    <h2 data-bw-heading>Berlin Bus Arrival Map</h2>
     <p>FlixBus and the other long-distance coaches call at nine stops in Berlin, and the right one depends on where you sleep. Pick your area: the map shows the stop to choose when your ride offers it, and the plan for when it only serves the ZOB.</p>
   </div>
   <div class="bam-control">

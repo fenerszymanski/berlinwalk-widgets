@@ -1,30 +1,29 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="map">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Tempelhofer Feld Gate Clock</title>
 <meta name="description" content="Tempelhofer Feld has ten public gates spread over 2.2 km, seasonal closing times, and only five gates you can still walk out of afterwards. Set the month and the hour and the map shows which gate to use." />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231B5E20'/%3E%3Cpath d='M10 40h44' stroke='%23FFE600' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M22 40V22h20v18' stroke='%23C5E1A5' stroke-width='4' fill='none'/%3E%3C/svg%3E" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="../css/brand.css" />
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   :root{
     --green:#1B5E20; --green-dark:#123D18; --green-mid:#2E7D32;
     --lime:#7CB342; --light:#C5E1A5; --yellow:#FFE600;
     --ink:#212121; --muted:#4b584b; --line:#E3E8DC; --panel:#F4F7F0;
-    --amber:#B87400; --shut:#8d8d8d;
+    --amber:#834f00; --shut:#8d8d8d;
   }
   *{box-sizing:border-box}
   html,body{margin:0;padding:0}
   body{font-family:'Montserrat',system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink);background:transparent;line-height:1.5}
   .wrap{max-width:760px;margin:0 auto;padding:4px 14px 20px}
-  .kicker{font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--green-mid);margin:0 0 6px}
+  .kicker{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--green-mid);margin:0 0 6px}
   h1{font-size:22px;font-weight:800;line-height:1.16;margin:0 0 8px;color:var(--green-dark)}
   .lede{font-size:14.5px;color:var(--muted);margin:0 0 16px}
-  .lbl{font-size:11px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--green-mid);margin:0 0 7px;display:block}
+  .lbl{font-size:12px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--green-mid);margin:0 0 7px;display:block}
 
   .deck{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 13px 14px;margin:0 0 12px}
   .months{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 14px}
@@ -49,7 +48,7 @@
 
   .stage{border:2px solid var(--green-dark);border-radius:14px;overflow:hidden;background:#EFF1E7;margin:0 0 8px;position:relative}
   canvas{display:block;width:100%;height:auto}
-  .mapcred{font-size:9.5px;color:#5c655c;padding:4px 8px 5px;background:#fff;border-top:1px solid var(--line);margin:0}
+  .mapcred{font-size:12px;color:#5c655c;padding:4px 8px 5px;background:#fff;border-top:1px solid var(--line);margin:0}
   .mapcred a{color:var(--green)}
 
   .goal{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 14px}
@@ -63,7 +62,7 @@
   .verdict h2{font-size:16.5px;font-weight:800;color:var(--green-dark);margin:0 0 3px}
   .vsub{font-size:13px;color:var(--green-mid);font-weight:700;margin:0 0 10px}
   .facts{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 11px}
-  .fact{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:5px 9px;font-size:11.5px;color:var(--muted)}
+  .fact{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:5px 9px;font-size:12px;color:var(--muted)}
   .fact b{color:var(--green-dark);font-family:'IBM Plex Mono',ui-monospace,monospace;font-weight:700}
   .verdict p{font-size:13.5px;margin:0 0 9px;color:var(--ink)}
   .callout{border-left:4px solid var(--yellow);background:#FFFDF0;padding:8px 11px;border-radius:0 9px 9px 0;font-size:12.5px;margin:0}
@@ -75,20 +74,23 @@
   .dot{flex:0 0 auto;width:12px;height:12px;border-radius:50%}
   .rmain{flex:1 1 auto;min-width:0}
   .rname{display:block;font-size:13px;font-weight:800;color:var(--green-dark);overflow-wrap:anywhere}
-  .rmeta{display:block;font-size:11.5px;color:var(--muted);margin-top:2px}
+  .rmeta{display:block;font-size:12px;color:var(--muted);margin-top:2px}
   .rdist{flex:0 0 auto;text-align:right}
   .rbig{display:block;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:15px;font-weight:700;line-height:1.1;color:var(--green-dark)}
-  .rsmall{display:block;font-size:9.5px;letter-spacing:.05em;text-transform:uppercase;font-weight:700;color:var(--muted)}
-  .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:11.5px;color:var(--muted);margin:0 0 14px}
+  .rsmall{display:block;font-size:12px;letter-spacing:.05em;text-transform:uppercase;font-weight:700;color:var(--muted)}
+  .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--muted);margin:0 0 14px}
   .legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
   .empty{font-size:13px;color:var(--muted);padding:14px;border:2px dashed var(--line);border-radius:12px}
   @media(max-width:420px){ h1{font-size:19.5px} .clockread{font-size:22px} .row{padding:7px 9px;gap:8px} }
+  @media (max-width:319px) {
+    .rmeta {overflow-wrap:anywhere}
+  }
 </style>
 </head>
 <body>
 <div class="wrap">
   <p class="kicker">Berlin Tools</p>
-  <h1>Tempelhofer Feld Gate Clock</h1>
+  <h1 data-bw-heading>Tempelhofer Feld Gate Clock</h1>
   <p class="lede">The old airfield is 2.2 km from the west fence to the east fence, it has ten public gates, and its closing time changes during the year. Set the month, drag the hour, say what you came for, and the map answers the only question that matters at the fence: which gate, and can you still get through it.</p>
 
   <div class="deck">
@@ -115,7 +117,7 @@
 
   <div class="legend">
     <span><i style="background:#2E7D32"></i>Open, walk in</span>
-    <span><i style="background:#B87400"></i>Turnstile, exit only</span>
+    <span><i style="background:#834f00"></i>Turnstile, exit only</span>
     <span><i style="background:#8d8d8d"></i>Locked</span>
     <span><i style="background:#123D18;border-radius:2px"></i>Station</span>
   </div>
@@ -139,7 +141,7 @@
   var verdictEl = document.getElementById('verdict');
   var rowsEl = document.getElementById('rows');
 
-  var COL = { open:'#2E7D32', exit:'#B87400', shut:'#8d8d8d' };
+  var COL = { open:'#2E7D32', exit:'#834f00', shut:'#8d8d8d' };
   var DATA = null, proj = null, mi = 8, goal = 'runway';
 
   function hhmm(min) {
@@ -305,7 +307,7 @@
     var isOpen = now >= hh.open && now < hh.close;
     readEl.textContent = hhmm(now);
     stateEl.textContent = isOpen ? 'Gates open' : 'Gates locked';
-    stateEl.style.color = isOpen ? '#2E7D32' : '#B87400';
+    stateEl.style.color = isOpen ? '#2E7D32' : '#834f00';
     hourEl.style.setProperty('--o', (hh.open / 1435 * 100) + '%');
     hourEl.style.setProperty('--c', (hh.close / 1435 * 100) + '%');
 

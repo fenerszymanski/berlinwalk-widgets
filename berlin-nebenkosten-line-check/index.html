@@ -1,10 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="calculator">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Berlin Nebenkosten Line Check</title>
-<link rel="stylesheet" href="../css/brand.css">
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   :root {
     --green: #1B5E20;
@@ -27,20 +29,20 @@
 
   .nk-stage { margin-top: 12px; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 11px 12px 12px; }
   .nk-stage[hidden] { display: none; }
-  .nk-stage h3 { font-size: .63rem; letter-spacing: .07em; text-transform: uppercase; color: var(--deep); margin: 0 0 8px; display: flex; align-items: center; gap: 7px; }
+  .nk-stage h3 { font-size: .75rem; letter-spacing: .07em; text-transform: uppercase; color: var(--deep); margin: 0 0 8px; display: flex; align-items: center; gap: 7px; }
   .nk-stage h3 .num { display: inline-flex; align-items: center; justify-content: center; width: 17px; height: 17px; border-radius: 999px; background: var(--green); color: #fff; font-size: .62rem; }
   .nk-stage.is-done h3 .num { background: var(--yellow); color: var(--deep); }
 
   .nk-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
   .nk-grid.two { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
   @media (max-width: 460px) { .nk-grid, .nk-grid.two { grid-template-columns: 1fr; } }
-  .nk-field label { display: block; font-size: .68rem; font-weight: 600; color: var(--deep); margin-bottom: 4px; }
+  .nk-field label { display: block; font-size: .75rem; font-weight: 600; color: var(--deep); margin-bottom: 4px; }
   .nk-field input, .nk-field select {
     font-family: inherit; font-size: .82rem; width: 100%; padding: 8px 10px;
     border: 1px solid var(--green); border-radius: 8px; background: #fff; color: var(--ink);
   }
   .nk-field input:focus-visible, .nk-field select:focus-visible, .nk-btn:focus-visible, .nk-x:focus-visible { outline: 3px solid var(--yellow); outline-offset: 1px; }
-  .nk-hint { font-size: .66rem; color: var(--muted); margin-top: 7px; line-height: 1.5; }
+  .nk-hint { font-size: .75rem; color: var(--muted); margin-top: 7px; line-height: 1.5; }
 
   .nk-btn { margin-top: 10px; font-family: inherit; font-weight: 700; font-size: .78rem; padding: 9px 14px; border-radius: 999px; border: 0; background: var(--green); color: #fff; cursor: pointer; }
   .nk-btn.y { background: var(--yellow); color: var(--deep); }
@@ -48,13 +50,13 @@
   .nk-btn.ghost { background: transparent; color: var(--green); border: 1px solid var(--green); }
 
   .nk-added { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
-  .nk-added li { display: inline-flex; align-items: center; gap: 6px; font-size: .68rem; background: var(--cream); border: 1px solid var(--line); border-radius: 999px; padding: 4px 6px 4px 10px; }
+  .nk-added li { display: inline-flex; align-items: center; gap: 6px; font-size: .75rem; background: var(--cream); border: 1px solid var(--line); border-radius: 999px; padding: 4px 6px 4px 10px; }
   .nk-added li b { color: var(--deep); }
-  .nk-x { width: 18px; height: 18px; border-radius: 999px; border: 0; background: var(--deep); color: #fff; font-size: .7rem; line-height: 18px; cursor: pointer; padding: 0; font-family: inherit; }
+  .nk-x { width: 18px; height: 18px; border-radius: 999px; border: 0; background: var(--deep); color: #fff; font-size: .75rem; line-height: 18px; cursor: pointer; padding: 0; font-family: inherit; }
 
   .nk-chart svg { display: block; width: 100%; height: auto; }
   .nk-chart text { font-family: 'Montserrat', -apple-system, sans-serif; }
-  .nk-key { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 8px; font-size: .64rem; color: var(--muted); }
+  .nk-key { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 8px; font-size: .75rem; color: var(--muted); }
   .nk-key i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -2px; margin-right: 4px; }
 
   .nk-out { margin-top: 12px; border-radius: 10px; background: var(--deep); color: #fff; padding: 13px 14px 14px; }
@@ -64,19 +66,22 @@
   .nk-cells { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 12px; padding-top: 11px; border-top: 1px solid rgba(255,255,255,.2); }
   .nk-cells .cell { min-width: 120px; }
   .nk-cells .v { font-size: 1rem; font-weight: 700; color: var(--yellow); }
-  .nk-cells .k { font-size: .65rem; color: rgba(255,255,255,.82); line-height: 1.4; margin-top: 2px; }
+  .nk-cells .k { font-size: .75rem; color: rgba(255,255,255,.82); line-height: 1.4; margin-top: 2px; }
   .nk-move { margin-top: 12px; padding: 10px 12px; border-radius: 8px; background: var(--yellow); color: var(--deep); font-size: .77rem; line-height: 1.5; font-weight: 600; }
-  .nk-move b { text-transform: uppercase; letter-spacing: .06em; font-size: .63rem; display: block; margin-bottom: 3px; }
-  .nk-flags { margin: 10px 0 0; padding: 0 0 0 16px; font-size: .74rem; line-height: 1.5; }
+  .nk-move b { text-transform: uppercase; letter-spacing: .06em; font-size: .75rem; display: block; margin-bottom: 3px; }
+  .nk-flags { margin: 10px 0 0; padding: 0 0 0 16px; font-size: .75rem; line-height: 1.5; }
   .nk-flags li { margin-bottom: 4px; }
-  .nk-note { margin-top: 10px; font-size: .66rem; color: var(--muted); line-height: 1.55; }
+  .nk-note { margin-top: 10px; font-size: .75rem; color: var(--muted); line-height: 1.55; }
   .nk-note a { color: var(--green); }
+  @media (max-width:760px), (pointer:coarse) {
+    .nk-btn {min-height:44px !important}
+  }
 </style>
 </head>
 <body>
 <div class="nk">
   <div class="nk-head">
-    <h2>Berlin Nebenkosten line check</h2>
+    <h2 data-bw-heading>Berlin Nebenkosten line check</h2>
     <p>Type the lines from your own Betriebskostenabrechnung and see each one land on the official Berlin range for the same cost, per square metre and month. The lines that fall outside the band are the ones worth a file review.</p>
   </div>
 

@@ -1,17 +1,19 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="calculator">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Berlin Zoo Annual Pass Planner</title>
-<link rel="stylesheet" href="../css/brand.css">
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #FFFFFF; color: #1d231b; padding: 14px 12px 12px; }
   .zp-head h1 { font-size: 19px; line-height: 1.25; color: #1B5E20; }
   .zp-head p { font-size: 13px; line-height: 1.5; color: #475044; margin-top: 5px; }
 
-  .zp-label { font-size: 10.5px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: #1B5E20; margin: 14px 0 7px; }
+  .zp-label { font-size: 12px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: #1B5E20; margin: 14px 0 7px; }
   .zp-house { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
   .zp-who { border: 1px solid #dfe6d6; border-radius: 12px; padding: 8px 10px; background: #fcfdf9; }
   .zp-who b { display: block; font-size: 12.5px; color: #10230f; }
@@ -22,19 +24,19 @@
   .zp-step output { font-size: 20px; font-weight: 800; min-width: 18px; text-align: center; font-variant-numeric: tabular-nums; }
 
   .zp-parks { display: flex; flex-wrap: wrap; gap: 6px; }
-  .zp-parks button, .zp-tools button { font: inherit; font-size: 12.5px; font-weight: 700; border-radius: 999px; border: 1.5px solid #c9d4bf; background: #fff; color: #243021; padding: 7px 12px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+  .zp-parks button, .zp-tools button { font: inherit; font-size: 13px; font-weight: 700; border-radius: 999px; border: 1.5px solid #c9d4bf; background: #fff; color: #243021; padding: 7px 12px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
   .zp-parks button i { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
   .zp-parks button[aria-pressed="true"] { border-color: #1B5E20; background: #1B5E20; color: #fff; }
   .zp-tools { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-  .zp-tools button { font-size: 12px; padding: 6px 11px; }
+  .zp-tools button { font-size: 13px; padding: 6px 11px; }
   .zp-tools button[aria-pressed="true"] { background: #FFE600; border-color: #d8c400; color: #123D18; }
 
   .zp-board { margin-top: 10px; border: 1px solid #dfe6d6; border-radius: 14px; background: #fcfdf9; padding: 8px 6px 6px; }
   .zp-board canvas { display: block; width: 100%; }
   #zp-year { cursor: pointer; }
   #zp-year:focus { outline: 2px solid #FFE600; outline-offset: 2px; border-radius: 8px; }
-  .zp-hint { font-size: 11.5px; color: #5d6758; padding: 4px 6px 2px; line-height: 1.45; }
-  .zp-legend { display: flex; flex-wrap: wrap; gap: 5px 13px; font-size: 11.5px; color: #475044; padding: 6px 6px 2px; }
+  .zp-hint { font-size: 13px; color: #5d6758; padding: 4px 6px 2px; line-height: 1.45; }
+  .zp-legend { display: flex; flex-wrap: wrap; gap: 5px 13px; font-size: 12px; color: #475044; padding: 6px 6px 2px; }
   .zp-legend i { display: inline-block; width: 16px; height: 4px; border-radius: 2px; vertical-align: 3px; margin-right: 5px; }
 
   .zp-verdict { margin-top: 12px; border-radius: 12px; background: #FFE600; color: #123D18; padding: 11px 13px; font-size: 14px; line-height: 1.5; }
@@ -45,21 +47,36 @@
   .zp-row h3 { font-size: 13.5px; color: #1B5E20; }
   .zp-row span.sum { font-size: 14px; font-weight: 800; color: #10230f; white-space: nowrap; font-variant-numeric: tabular-nums; }
   .zp-row p { grid-column: 1 / -1; font-size: 12px; line-height: 1.45; color: #3b4337; }
-  .zp-foot { font-size: 11.5px; color: #596254; line-height: 1.5; margin-top: 12px; }
+  .zp-foot { font-size: 13px; color: #596254; line-height: 1.5; margin-top: 12px; }
 
   @media (max-width: 520px) {
     .zp-house { grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
     .zp-who { padding: 7px 7px; }
-    .zp-who small { font-size: 10.5px; }
+    .zp-who small { font-size: 12px; }
     .zp-step { gap: 5px; }
     .zp-step button { width: 28px; height: 28px; font-size: 15px; }
     .zp-step output { font-size: 17px; }
+  }
+  .zp-step button{width:44px;height:44px;min-height:44px;padding:0;flex-shrink:0}
+  .zp-who {min-width:0}
+  .zp-house .zp-who small{font-size:12px}
+  @media(max-width:550px){
+    .zp-house{grid-template-columns:minmax(0,1fr);gap:5px}
+    .zp-who{display:grid;align-items:center;grid-template-columns:minmax(0,1fr) max-content;gap:0 6px}
+    .zp-who small,.zp-who b{grid-column:1;overflow-wrap:anywhere}
+    .zp-who b{font-size:14px}
+    .zp-step{grid-column:2;grid-row:1/3;gap:7px;margin:0}
+  }
+  @media(max-width:300px){
+    .zp-who{display:block}
+    .zp-step{margin-top:5px;justify-content:space-between}
+    .zp-parks button,.zp-tools button{max-width:100%}
   }
 </style>
 </head>
 <body>
 <div class="zp-head">
-  <h1>Zoo Annual Pass Planner</h1>
+  <h1 data-bw-heading>Zoo Annual Pass Planner</h1>
   <p>Put your household and the visits you would really make in the next twelve months on the year strip. The chart adds up what those visits cost on day tickets and on each annual card for Zoo, Aquarium and Tierpark Berlin, and shows the month a card starts paying for itself.</p>
 </div>
 

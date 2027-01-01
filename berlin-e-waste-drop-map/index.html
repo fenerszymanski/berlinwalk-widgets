@@ -1,21 +1,23 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="map">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Berlin E-Waste Drop Map: Which Door Takes It for Free</title>
-<link rel="stylesheet" href="../css/brand.css">
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #FFFFFF; color: #20241d; padding: 12px; }
   .ew { border-radius: 18px; overflow: hidden; border: 1px solid #dde3d5; background: #fbfcf8; }
   .ew-top { padding: 16px 16px 12px; background: #1B5E20; color: #fff; }
-  .ew-kick { font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #FFE600; }
+  .ew-kick { font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #FFE600; }
   .ew-top h1 { font-size: 19px; line-height: 1.25; font-weight: 800; margin-top: 4px; }
   .ew-top p { font-size: 12.5px; line-height: 1.5; color: #e4efe0; margin-top: 6px; }
   .ew-steps { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid #e1e7d9; background: #fff; }
-  .ew-steps button { font-family: inherit; border: 0; background: #fff; padding: 10px 8px; font-size: 11.5px; font-weight: 700; color: #6b7062; cursor: pointer; border-bottom: 3px solid transparent; text-align: left; line-height: 1.3; }
-  .ew-steps button span { display: block; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: #9a9e90; }
+  .ew-steps button { font-family: inherit; border: 0; background: #fff; padding: 10px 8px; font-size: 13px; font-weight: 700; color: #6b7062; cursor: pointer; border-bottom: 3px solid transparent; text-align: left; line-height: 1.3; }
+  .ew-steps button span { display: block; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #9a9e90; }
   .ew-steps button.is-on { color: #1a1d17; border-bottom-color: #FFE600; }
   .ew-steps button.is-on span { color: #1B5E20; }
   .ew-steps button:disabled { cursor: default; opacity: .55; }
@@ -24,7 +26,7 @@
   .ew-pane h2 { font-size: 13px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #1B5E20; margin-bottom: 10px; }
   .ew-items { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
   .ew-items button { font-family: inherit; text-align: left; padding: 10px 12px; border-radius: 12px; border: 1.5px solid #cfd7c5; background: #fff; color: #23271f; font-size: 13px; font-weight: 700; cursor: pointer; line-height: 1.3; }
-  .ew-items button small { display: block; font-size: 11px; font-weight: 600; color: #6b7062; margin-top: 3px; }
+  .ew-items button small { display: block; font-size: 12px; font-weight: 600; color: #6b7062; margin-top: 3px; }
   .ew-items button[aria-current="true"] { border-color: #1B5E20; background: #eef6ea; box-shadow: inset 0 0 0 1px #1B5E20; }
   .ew-ruler svg { display: block; width: 100%; height: auto; margin: 4px 0 12px; }
   .ew-check { list-style: none; display: grid; gap: 8px; }
@@ -37,19 +39,19 @@
   .ew-split { display: grid; grid-template-columns: 1.1fr 1fr; gap: 14px; align-items: start; }
   .ew-map { background: #fff; border: 1px solid #e1e7d9; border-radius: 14px; padding: 6px; }
   .ew-map svg { display: block; width: 100%; height: auto; }
-  .ew-legend { display: flex; flex-wrap: wrap; gap: 10px; padding: 6px 6px 2px; font-size: 11px; color: #4f5347; }
+  .ew-legend { display: flex; flex-wrap: wrap; gap: 10px; padding: 6px 6px 2px; font-size: 12px; color: #4f5347; }
   .ew-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; vertical-align: -1px; }
   .ew-doors { list-style: none; display: grid; gap: 8px; }
   .ew-doors li { padding: 10px 12px; border-radius: 12px; background: #fff; border: 1px solid #e1e7d9; }
   .ew-doors li:first-child { border-color: #1B5E20; background: #eef6ea; }
   .ew-doors .d-name { font-size: 13.5px; font-weight: 800; color: #1a1d17; }
-  .ew-doors .d-rank { display: inline-block; min-width: 20px; height: 20px; border-radius: 50%; background: #1B5E20; color: #fff; font-size: 11px; font-weight: 800; text-align: center; line-height: 20px; margin-right: 6px; }
-  .ew-doors .d-where { font-size: 11.5px; font-weight: 600; color: #5e6256; margin-top: 2px; }
+  .ew-doors .d-rank { display: inline-block; min-width: 20px; height: 20px; border-radius: 50%; background: #1B5E20; color: #fff; font-size: 12px; font-weight: 800; text-align: center; line-height: 20px; margin-right: 6px; }
+  .ew-doors .d-where { font-size: 12px; font-weight: 600; color: #5e6256; margin-top: 2px; }
   .ew-doors .d-rule { font-size: 12.5px; line-height: 1.5; color: #33372e; margin-top: 4px; }
   .ew-yard { margin-top: 10px; font-size: 12px; line-height: 1.5; color: #3f4337; min-height: 36px; }
   .ew-yard b { color: #1a1d17; }
-  .ew-foot { padding: 10px 16px 14px; font-size: 10.5px; color: #6b7062; line-height: 1.45; border-top: 1px solid #e1e7d9; }
-  .t-yard { font-size: 9px; font-weight: 700; fill: #33372e; }
+  .ew-foot { padding: 10px 16px 14px; font-size: 12px; color: #6b7062; line-height: 1.45; border-top: 1px solid #e1e7d9; }
+  .t-yard { font-size: 12px; font-weight: 700; fill: #33372e; }
   button:focus-visible { outline: 2px solid #c62828; outline-offset: 2px; }
   .ew-map circle.y-hit { cursor: pointer; }
   @media (max-width: 640px) {
@@ -58,12 +60,13 @@
     .ew-items { grid-template-columns: 1fr 1fr; }
   }
 </style>
+  <script defer src="../js/tool-tabs.js"></script>
 </head>
 <body>
 <div class="ew">
   <div class="ew-top">
     <div class="ew-kick">E-waste in Berlin</div>
-    <h1>The thing in your hand, and the nearest door that takes it for free</h1>
+    <h1 data-bw-heading>The thing in your hand, and the nearest door that takes it for free</h1>
     <p>Pick one device from the drawer. The tool walks you through what to do before it leaves the flat, then which door takes it at no cost, and which of the 14 recycling yards fits it on the map.</p>
   </div>
   <div class="ew-steps" role="tablist" aria-label="Steps">
@@ -115,6 +118,7 @@
     [1, 2, 3].forEach(function (i) {
       var tab = el('tab' + i);
       tab.classList.toggle('is-on', i === n);
+      tab.setAttribute('aria-controls', 'pane' + i);
       tab.setAttribute('aria-selected', i === n ? 'true' : 'false');
       tab.disabled = i > 1 && !picked;
       el('pane' + i).hidden = i !== n;
@@ -135,7 +139,7 @@
   function ruler(it) {
     var W = 560, H = 74, max = 60, x0 = 16, x1 = W - 16;
     var sx = function (cm) { return x0 + Math.min(cm, max) / max * (x1 - x0); };
-    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img">';
+    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Size in centimetres and the shop collection limit">';
     s += '<rect x="' + x0 + '" y="30" width="' + (x1 - x0) + '" height="14" rx="3" fill="#f3f6ee" stroke="#cfd7c5"/>';
     for (var c = 0; c <= max; c += 5) {
       var x = sx(c);
@@ -224,10 +228,11 @@
     }).join('');
     renderMap(picked);
     goStep(2);
+    el('tab2').focus({preventScroll:true});
   }
 
   [1, 2, 3].forEach(function (i) { el('tab' + i).addEventListener('click', function () { goStep(i); }); });
-  el('toDoors').addEventListener('click', function () { goStep(3); });
+  el('toDoors').addEventListener('click', function () { goStep(3); el('tab3').focus({preventScroll:true}); });
 
   fetch('data.json').then(function (r) { return r.json(); }).then(function (d) {
     DATA = d;

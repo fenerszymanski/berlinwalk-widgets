@@ -1,12 +1,14 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bw-ui="map">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Hohenzollern Berlin Footprint Map | Walk of Berlin</title>
   <meta name="description" content="Choose a practical Hohenzollern Berlin route from the palace site and Berliner Dom to Unter den Linden, Brandenburg Gate and Charlottenburg.">
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="../css/brand.css">
+  <style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
   <script defer src="../js/brand.js"></script>
 </head>
 <body>
@@ -124,7 +126,7 @@
       border-radius: 999px;
       color: var(--bw-white);
       display: inline-flex;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 900;
       letter-spacing: 0;
       line-height: 1.2;
@@ -181,7 +183,7 @@
 
     #bw-hohenzollern-map .bw-label {
       color: var(--bw-muted);
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 900;
       letter-spacing: 0;
       line-height: 1.3;
@@ -205,7 +207,7 @@
       border-radius: 8px;
       color: var(--bw-text);
       cursor: pointer;
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 850;
       line-height: 1.25;
       min-height: 40px;
@@ -239,7 +241,7 @@
       border: 1px solid rgba(124, 179, 66, .28);
       border-radius: 8px;
       color: var(--bw-muted);
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 650;
       line-height: 1.55;
       margin: 0;
@@ -352,7 +354,7 @@
     #bw-hohenzollern-map .bw-map-sublabel {
       fill: var(--bw-muted);
       font-family: Montserrat, Arial, sans-serif;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 700;
       letter-spacing: 0;
       pointer-events: none;
@@ -425,7 +427,7 @@
     #bw-hohenzollern-map .bw-fact span {
       color: var(--bw-muted);
       display: block;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 800;
       line-height: 1.25;
       margin-top: 4px;
@@ -487,7 +489,7 @@
       border-radius: 8px;
       color: var(--bw-white);
       display: inline-flex;
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 900;
       line-height: 1.2;
       min-height: 38px;
@@ -593,7 +595,7 @@
   <div class="bw-shell">
     <section class="bw-hero" aria-labelledby="bw-hz-title">
       <p class="bw-kicker">Walk of Berlin Tool</p>
-      <h1 id="bw-hz-title">Hohenzollern Berlin Footprint Map</h1>
+      <h1 id="bw-hz-title" data-bw-repeat data-bw-heading>Hohenzollern Berlin Footprint Map</h1>
       <p>Pick a realistic royal Berlin route before you start walking: palace site, cathedral crypt, Museum Island, Unter den Linden, Brandenburg Gate and the Charlottenburg add-on.</p>
       <div class="bw-hero-stats" aria-label="Tool highlights">
         <span class="bw-hero-stat">Core walk: 90 minutes outside</span>

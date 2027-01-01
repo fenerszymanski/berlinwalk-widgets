@@ -1,15 +1,14 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="guide">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Third Reich Berlin: What Survives</title>
 <meta name="description" content="Eleven Third Reich sites in Berlin plotted on two axes: how much of the original is still physically there, and how much the place explains itself when you arrive." />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23123D18'/%3E%3Cpath d='M14 50h36' stroke='%23FFE600' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M14 50V14' stroke='%23FFE600' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='24' cy='40' r='4' fill='%23C5E1A5'/%3E%3Ccircle cx='40' cy='24' r='6' fill='%237CB342'/%3E%3C/svg%3E" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="../css/brand.css" />
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   :root{
     --green:#1B5E20; --deep:#123D18; --lime:#7CB342; --light:#C5E1A5;
@@ -21,7 +20,7 @@
   .wrap{max-width:900px;margin:0 auto;padding:14px}
 
   .head{background:var(--deep);color:#fff;border-radius:14px;padding:16px 18px}
-  .kicker{font:700 11px/1.2 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--yellow)}
+  .kicker{font:700 12px/1.2 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--yellow)}
   h1{margin:8px 0 6px;font-size:21px;line-height:1.22;font-weight:800}
   .sub{margin:0;font-size:13.5px;line-height:1.5;color:#dbe7d6}
 
@@ -40,9 +39,9 @@
   .qbtn[aria-pressed="true"]{background:var(--deep);border-color:var(--deep)}
   .qbtn[aria-pressed="true"] .qname,.qbtn[aria-pressed="true"] .qcount{color:#fff}
   .qname{display:block;font-size:12.5px;font-weight:700;color:var(--deep);line-height:1.3}
-  .qcount{display:block;font:600 11px 'IBM Plex Mono',monospace;color:var(--muted);margin-top:2px}
+  .qcount{display:block;font:600 12px 'IBM Plex Mono',monospace;color:var(--muted);margin-top:2px}
 
-  .keyrow{display:flex;flex-wrap:wrap;gap:12px;margin:10px 2px 2px;font-size:11.5px;color:var(--muted);font-weight:600}
+  .keyrow{display:flex;flex-wrap:wrap;gap:12px;margin:10px 2px 2px;font-size:12px;color:var(--muted);font-weight:600}
   .keyrow span{display:inline-flex;align-items:center;gap:6px}
   .swatch{width:13px;height:13px;border-radius:50%;border:2px solid var(--deep);display:inline-block}
   .sw-free{background:var(--light)}
@@ -57,39 +56,39 @@
   .lrow:hover{border-color:var(--lime)}
   .lrow[aria-pressed="true"]{border-color:var(--deep);background:#F3F6EE}
   .lrow.dim{opacity:.38}
-  .lnum{flex:0 0 auto;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:700 11px 'IBM Plex Mono',monospace;color:var(--deep);border:2px solid var(--deep)}
+  .lnum{flex:0 0 auto;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:700 12px 'IBM Plex Mono',monospace;color:var(--deep);border:2px solid var(--deep)}
   .ln-free{background:var(--light)} .ln-paid{background:var(--yellow)} .ln-tour{background:#fff;border-style:dashed}
   .lname{font-size:12.5px;font-weight:700;color:var(--ink);line-height:1.25}
 
   .detail{margin-top:14px;border:2px solid var(--deep);border-radius:14px;overflow:hidden;background:#fff}
   .dhead{background:var(--deep);color:#fff;padding:12px 15px}
   .dtitle{margin:0;font-size:17px;font-weight:800;line-height:1.25}
-  .dwhere{margin:5px 0 0;font:600 11.5px 'IBM Plex Mono',monospace;color:var(--yellow);letter-spacing:.03em}
+  .dwhere{margin:5px 0 0;font:600 12px 'IBM Plex Mono',monospace;color:var(--yellow);letter-spacing:.03em}
   .dbody{padding:13px 15px 15px}
   .facts{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 11px}
-  .fact{font:700 11px 'IBM Plex Mono',monospace;letter-spacing:.04em;padding:5px 9px;border-radius:20px;background:#F3F6EE;color:var(--deep);border:1px solid var(--line)}
+  .fact{font:700 12px 'IBM Plex Mono',monospace;letter-spacing:.04em;padding:5px 9px;border-radius:20px;background:#F3F6EE;color:var(--deep);border:1px solid var(--line)}
   .fact.paid{background:var(--yellow);color:var(--deep);border-color:#d9c400}
   .dl{margin:0 0 10px}
-  .dl dt{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:3px}
+  .dl dt{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:3px}
   .dl dd{margin:0 0 10px;font-size:14px;line-height:1.55;color:var(--ink)}
   .verdict{background:#F3F6EE;border-left:5px solid var(--lime);border-radius:0 10px 10px 0;padding:11px 13px;font-size:14px;line-height:1.55;color:var(--ink)}
   .verdict b{color:var(--deep)}
   .bars{margin:11px 0 0}
   .bar{display:flex;align-items:center;gap:9px;margin-bottom:6px}
-  .blab{flex:0 0 132px;font:700 10.5px 'IBM Plex Mono',monospace;letter-spacing:.04em;color:var(--muted);text-transform:uppercase}
+  .blab{flex:0 0 132px;font:700 12px 'IBM Plex Mono',monospace;letter-spacing:.04em;color:var(--muted);text-transform:uppercase}
   .btrack{flex:1 1 auto;height:9px;border-radius:5px;background:var(--line);overflow:hidden}
   .bfill{height:100%;border-radius:5px;background:var(--lime)}
   .bfill.b2{background:var(--green)}
-  .bval{flex:0 0 auto;font:700 11px 'IBM Plex Mono',monospace;color:var(--deep);min-width:34px;text-align:right}
+  .bval{flex:0 0 auto;font:700 12px 'IBM Plex Mono',monospace;color:var(--deep);min-width:34px;text-align:right}
 
-  .foot{margin:14px 2px 2px;font-size:11.5px;line-height:1.6;color:var(--muted)}
+  .foot{margin:14px 2px 2px;font-size:13px;line-height:1.6;color:var(--muted)}
 
   @media (max-width:640px){
     .wrap{padding:11px}
     h1{font-size:19px}
     ol.legend{grid-template-columns:1fr}
     .qrow{grid-template-columns:1fr}
-    .blab{flex-basis:104px;font-size:9.5px}
+    .blab{flex-basis:104px;font-size:12px}
   }
 </style>
 </head>
@@ -98,13 +97,13 @@
 
   <div class="head">
     <div class="kicker">Berlin · eleven sites</div>
-    <h1>Third Reich Berlin: what is actually still there</h1>
+    <h1 data-bw-repeat data-bw-heading>Third Reich Berlin: what is actually still there</h1>
     <p class="sub">Two things decide whether a site is worth your afternoon, and they are independent. How much of the original is physically left, and how much the place explains itself once you are standing on it. Every site is already plotted. Tap one to read it.</p>
   </div>
 
   <div class="fieldcard">
     <div class="plotbox">
-      <svg class="plot" viewBox="0 0 430 392" role="img" aria-label="Eleven Third Reich sites in Berlin plotted by how much of the original survives, horizontally, against how much the site explains itself, vertically." id="plot"></svg>
+      <svg class="plot" viewBox="0 0 430 392" role="group" aria-label="Eleven Third Reich sites in Berlin plotted by how much of the original survives, horizontally, against how much the site explains itself, vertically." id="plot"></svg>
     </div>
 
     <div class="keyrow">

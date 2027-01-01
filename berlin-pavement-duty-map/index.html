@@ -1,10 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="map">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Berlin Pavement Duty Map</title>
-<link rel="stylesheet" href="../css/brand.css">
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   :root {
     --green: #1B5E20;
@@ -28,7 +30,7 @@
   .pd-head p { margin: 5px 0 0; font-size: .77rem; line-height: 1.55; color: #555; }
 
   .pd-search { margin: 13px 0 0; position: relative; }
-  .pd-search label { display: block; font-size: .62rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--deep); margin: 0 0 5px; }
+  .pd-search label { display: block; font-size: .75rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--deep); margin: 0 0 5px; }
   .pd-search input {
     font: inherit; font-size: .95rem; font-weight: 700; color: var(--deep);
     width: 100%; padding: 10px 12px; border-radius: 9px; border: 2px solid var(--line);
@@ -45,10 +47,10 @@
   .pd-hits button:hover { border-color: var(--green); }
   .pd-hits button:focus-visible { outline: 3px solid var(--deep); outline-offset: 2px; }
   .pd-hits b { font-size: .84rem; color: var(--deep); font-weight: 800; }
-  .pd-hits i { font-style: normal; font-size: .66rem; color: var(--muted); display: block; margin-top: 2px; font-weight: 600; }
-  .pd-hits span { flex: 0 0 auto; font-size: .6rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; padding: 4px 7px; border-radius: 6px; background: var(--soft); color: var(--deep); }
+  .pd-hits i { font-style: normal; font-size: .75rem; color: var(--muted); display: block; margin-top: 2px; font-weight: 600; }
+  .pd-hits span { flex: 0 0 auto; font-size: .75rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; padding: 4px 7px; border-radius: 6px; background: var(--soft); color: var(--deep); }
 
-  .pd-note { font-size: .7rem; color: var(--muted); margin: 8px 0 0; line-height: 1.55; }
+  .pd-note { font-size: .75rem; color: var(--muted); margin: 8px 0 0; line-height: 1.55; }
   .pd-note.bad { color: #B3261E; font-weight: 700; }
 
   .pd-mapwrap { margin: 12px 0 0; position: relative; background: #fff; border: 2px solid var(--green); border-radius: 12px; overflow: hidden; }
@@ -65,29 +67,29 @@
   .pd-maphint { position: absolute; left: 8px; bottom: 7px; font-size: .61rem; font-weight: 700; color: var(--deep); background: rgba(255,255,255,.9); padding: 3px 7px; border-radius: 6px; pointer-events: none; }
 
   .pd-key { display: flex; flex-wrap: wrap; gap: 5px 12px; margin: 9px 0 0; }
-  .pd-key span { display: flex; align-items: center; gap: 6px; font-size: .67rem; font-weight: 700; color: #444; }
+  .pd-key span { display: flex; align-items: center; gap: 6px; font-size: .75rem; font-weight: 700; color: #444; }
   .pd-key svg { flex: 0 0 auto; }
 
   .pd-mine { margin: 16px 0 0; }
   .pd-minehead { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin: 0 0 7px; }
   .pd-minehead h3 { margin: 0; font-size: .84rem; color: var(--green); }
-  .pd-clear { font: inherit; font-size: .68rem; font-weight: 700; color: var(--deep); background: none; border: none; border-bottom: 2px solid var(--soft); padding: 2px 0; cursor: pointer; }
+  .pd-clear { font: inherit; font-size: .75rem; font-weight: 700; color: var(--deep); background: none; border: none; border-bottom: 2px solid var(--soft); padding: 2px 0; cursor: pointer; }
   .pd-clear:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
   .pd-rows { list-style: none; margin: 0; padding: 0; }
   .pd-rows li { border: 2px solid var(--green); border-radius: 10px; background: #fff; margin: 0 0 7px; padding: 9px 10px; display: flex; gap: 9px; align-items: flex-start; }
-  .pd-num { flex: 0 0 auto; width: 26px; height: 26px; border-radius: 50%; background: var(--yellow); color: var(--deep); font-size: .74rem; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+  .pd-num { flex: 0 0 auto; width: 26px; height: 26px; border-radius: 50%; background: var(--yellow); color: var(--deep); font-size: .75rem; font-weight: 800; display: flex; align-items: center; justify-content: center; }
   .pd-body { flex: 1 1 auto; min-width: 0; }
   .pd-body b { display: block; font-size: .83rem; color: var(--deep); line-height: 1.35; }
-  .pd-body em { font-style: normal; display: block; font-size: .66rem; color: var(--muted); font-weight: 600; margin-top: 2px; }
+  .pd-body em { font-style: normal; display: block; font-size: .75rem; color: var(--muted); font-weight: 600; margin-top: 2px; }
   .pd-facts { list-style: none; margin: 7px 0 0; padding: 0; }
-  .pd-facts li { font-size: .74rem; line-height: 1.5; color: #333; padding-left: 15px; position: relative; margin: 0 0 3px; border: 0; background: none; display: block; }
+  .pd-facts li { font-size: .75rem; line-height: 1.5; color: #333; padding-left: 15px; position: relative; margin: 0 0 3px; border: 0; background: none; display: block; }
   .pd-facts li::before { content: ""; position: absolute; left: 0; top: .5em; width: 7px; height: 7px; border-radius: 2px; background: var(--soft); }
   .pd-facts li strong { color: var(--deep); }
   .pd-facts li a { color: var(--green); font-weight: 700; }
   .pd-drop { flex: 0 0 auto; font: inherit; width: 32px; height: 32px; border-radius: 8px; border: 2px solid var(--line); background: #fff; color: var(--muted); font-size: 1rem; font-weight: 800; line-height: 1; cursor: pointer; }
   .pd-drop:hover { border-color: #B3261E; color: #B3261E; }
   .pd-drop:focus-visible { outline: 3px solid var(--deep); outline-offset: 2px; }
-  .pd-empty { font-size: .74rem; color: var(--muted); line-height: 1.55; margin: 0; }
+  .pd-empty { font-size: .75rem; color: var(--muted); line-height: 1.55; margin: 0; }
 
   .pd-duty { margin: 16px 0 0; padding: 13px 14px; border-radius: 12px; background: var(--yellow); color: var(--deep); }
   .pd-duty h3 { margin: 0 0 7px; font-size: .84rem; color: var(--deep); }
@@ -96,7 +98,7 @@
   .pd-duty li::before { content: ""; position: absolute; left: 0; top: .52em; width: 7px; height: 7px; border-radius: 50%; background: var(--deep); }
   .pd-duty strong { font-weight: 800; }
 
-  .pd-src { font-size: .65rem; color: var(--muted); line-height: 1.55; margin: 14px 0 0; }
+  .pd-src { font-size: .75rem; color: var(--muted); line-height: 1.55; margin: 14px 0 0; }
   .pd-src a { color: var(--green); }
 
   @media (max-width: 430px) {
@@ -108,7 +110,7 @@
 <body>
 <div class="pd">
   <div class="pd-head">
-    <h2>Whose pavement is it when it snows</h2>
+    <h2 data-bw-heading>Whose pavement is it when it snows</h2>
     <p>Berlin's cleaning register splits every street into classes, and that class decides how wide a path you have to clear in front of your own door. Find your street, then tap the stretch you live on.</p>
   </div>
 

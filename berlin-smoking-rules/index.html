@@ -1,19 +1,18 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bw-ui="guide">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Berlin Smoking Rules Checker</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231B5E20'/%3E%3Ccircle cx='32' cy='32' r='20' fill='%23FFE600'/%3E%3C/svg%3E" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="../css/brand.css" />
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   :root{
     --green:#1B5E20; --green-deep:#123D18; --lime:#7CB342; --soft:#C5E1A5;
     --yellow:#FFE600; --amber:#F0A500; --red:#E63946; --ink:#1c2a1c; --panel:#ffffff;
-    --bone:#f4f9ec; --line:#e3edd6; --stone:#6d7b66; --shadow:0 10px 30px rgba(18,61,24,.14);
+    --bone:#f4f9ec; --line:#e3edd6; --stone:#54604e; --shadow:0 10px 30px rgba(18,61,24,.14);
   }
   *{box-sizing:border-box}
   [hidden]{display:none!important}
@@ -24,7 +23,7 @@
   .card{background:var(--panel);border:1px solid #e7eee0;border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
 
   .head{background:linear-gradient(135deg,var(--green) 0%,#2e7d32 100%);color:#fff;padding:18px 22px 16px}
-  .kick{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--yellow);font-weight:700;margin:0 0 6px;font-family:"IBM Plex Mono",monospace}
+  .kick{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--yellow);font-weight:700;margin:0 0 6px;font-family:"IBM Plex Mono",monospace}
   .head h1{margin:0;font-size:21px;font-weight:800;line-height:1.2}
   .head p{margin:8px 0 0;font-size:13.5px;color:#e7f3e2;max-width:760px}
 
@@ -39,7 +38,7 @@
   .chip:active{transform:translateY(1px)}
   .chip .flag{font-size:20px;line-height:1;display:block;margin-bottom:6px}
   .chip .t{font-size:13.5px;font-weight:800;color:var(--green-deep);line-height:1.2}
-  .chip .s{font-size:11.5px;color:var(--stone);font-weight:600;margin-top:3px;line-height:1.3}
+  .chip .s{font-size:13px;color:var(--stone);font-weight:600;margin-top:3px;line-height:1.3}
   .chip[aria-pressed="true"]{border-color:var(--green);background:#eef7e2;box-shadow:0 0 0 3px rgba(124,179,66,.18)}
 
   .places{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
@@ -49,12 +48,12 @@
 
   .cannabis-note{margin:13px 0 2px;border:1px solid #d8c7a0;border-radius:13px;background:#fbf6e9;padding:12px 14px;display:flex;gap:10px;line-height:1.5}
   .cannabis-note .ic{flex:none;font-size:18px}
-  .cannabis-note .t{font-size:12.5px;color:#5a4a1e;font-weight:600}
+  .cannabis-note .t{font-size:13px;color:#5a4a1e;font-weight:600}
   .cannabis-note .t b{color:#3f3410}
 
   .verdict{margin:15px 0 4px;border:1px solid var(--line);border-radius:14px;background:var(--bone);overflow:hidden}
   .verdict .vhead{padding:13px 15px;display:flex;align-items:center;gap:11px;border-bottom:1px solid var(--line)}
-  .badge{flex:none;font-family:"IBM Plex Mono",monospace;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:6px 11px;border-radius:999px}
+  .badge{flex:none;font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:6px 11px;border-radius:999px}
   .badge.ok{background:var(--green);color:#fff}
   .badge.no{background:var(--red);color:#fff}
   .badge.marked{background:var(--amber);color:#3a2a00}
@@ -74,23 +73,23 @@
   .reftoggle{margin:16px 0 0;border-top:1px solid var(--line);padding-top:12px;position:relative}
   .reftoggle summary{cursor:pointer;font-size:12.5px;font-weight:800;color:var(--green-deep);list-style:none;display:flex;align-items:center;gap:7px}
   .reftoggle summary::-webkit-details-marker{display:none}
-  .reftoggle summary .caret{transition:transform .15s;font-size:11px}
+  .reftoggle summary .caret{transition:transform .15s;font-size:12px}
   .reftoggle[open] summary .caret{transform:rotate(90deg)}
   .reftoggle>div{position:absolute;z-index:20;left:0;right:0;bottom:calc(100% + 8px);background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px;box-shadow:var(--shadow);max-height:min(430px,65vh);overflow:auto}
-  .reftable{width:100%;border-collapse:collapse;margin-top:11px;font-size:11.5px}
+  .reftable{width:100%;border-collapse:collapse;margin-top:11px;font-size:12px}
   .reftable th,.reftable td{text-align:left;padding:7px 8px;border-bottom:1px solid #e6efd9;vertical-align:top}
-  .reftable th{color:var(--green-deep);font-weight:800;font-size:10.5px;text-transform:uppercase;letter-spacing:.04em}
-  .reftable tbody th{text-transform:none;letter-spacing:0;font-size:11px}
+  .reftable th{color:var(--green-deep);font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+  .reftable tbody th{text-transform:none;letter-spacing:0;font-size:12px}
   .reftable td b{font-weight:800}
-  .tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:9.5px;font-weight:700;padding:2px 6px;border-radius:6px}
+  .tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:700;padding:2px 6px;border-radius:6px}
   .tag.ok{background:#e2f2d3;color:#2c5218}.tag.no{background:#fbdcdf;color:#8a1a25}
   .tag.marked{background:#fbe6bf;color:#6a4a00}.tag.depends{background:#fff2ad;color:#6a5a00}
 
   .foot{padding:12px 18px 16px}
-  .disc{font-size:11.5px;color:var(--stone);line-height:1.5;margin:0}
+  .disc{font-size:12px;color:var(--stone);line-height:1.5;margin:0}
   .disc b{color:var(--green-deep)}
   details.credits{border-top:1px solid var(--line);margin-top:12px;padding-top:10px;position:relative}
-  details.credits summary{cursor:pointer;font-size:11.5px;color:var(--stone);font-weight:700;list-style:none}
+  details.credits summary{cursor:pointer;font-size:12px;color:var(--stone);font-weight:700;list-style:none}
   details.credits summary::-webkit-details-marker{display:none}
   details.credits summary::before{content:"▸ ";color:var(--lime)}
   details.credits[open] summary::before{content:"▾ "}
@@ -114,8 +113,8 @@
     .subs,.places{grid-template-columns:1fr 1fr;gap:7px}
     .chip,.places .chip{padding:9px 8px 10px}
     .chip .flag,.places .flag{font-size:18px;margin-bottom:5px}
-    .chip .t,.places .t{font-size:11.4px;line-height:1.25}
-    .chip .s{font-size:10.3px;line-height:1.3}
+    .chip .t,.places .t{font-size:12px;line-height:1.25}
+    .chip .s{font-size:12px;line-height:1.3}
     .cannabis-note{padding:10px;gap:7px}
     .verdict .vhead{padding:12px;align-items:flex-start;flex-direction:column;gap:7px}
     .rows{padding:4px 11px 12px}
@@ -130,7 +129,7 @@
   <div class="card">
     <div class="head">
       <p class="kick">Walk of Berlin • Berlin smoking rules 2026</p>
-      <h1>Can I smoke here? Check the Berlin rule before you light up</h1>
+      <h1 data-bw-heading>Can I smoke here? Check the Berlin rule before you light up</h1>
       <p>Berlin lets you smoke in some places many visitors do not expect, while transport and cannabis rules stay strict. Pick what you are using and where you are for practical, current guidance.</p>
     </div>
 

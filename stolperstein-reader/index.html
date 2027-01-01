@@ -1,15 +1,14 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bw-ui="guide">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Stolperstein Reader: Read the Brass Stones Under Your Feet</title>
 <meta name="description" content="Berlin's sidewalks hold thousands of small brass memorials. Walk through a real inscription line by line and learn to read any Stolperstein you pass, in German and English." />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231B5E20'/%3E%3Crect x='16' y='16' width='32' height='32' rx='3' fill='%23FFE600'/%3E%3C/svg%3E" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Spectral:wght@500;600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="../css/brand.css" />
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   :root{
     --green:#1B5E20; --green-deep:#123D18; --lime:#7CB342; --soft:#C5E1A5;
@@ -27,7 +26,7 @@
   .sr-wrap{max-width:860px;margin:0 auto;padding:14px 12px 26px}
 
   .sr-head{margin:2px 2px 14px}
-  .sr-kicker{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--lime);margin:0 0 6px}
+  .sr-kicker{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#3d6824;margin:0 0 6px}
   .sr-head h1{font-size:clamp(21px,4.6vw,29px);line-height:1.15;margin:0 0 8px;color:var(--green-deep);font-weight:800}
   .sr-head p{font-size:14.5px;line-height:1.65;margin:0;max-width:640px}
 
@@ -55,7 +54,7 @@
     box-shadow:inset 0 1px 0 rgba(255,255,255,.5), 0 3px 8px rgba(0,0,0,.35);
     opacity:.62;transform:translateY(0);transition:opacity .15s, transform .15s;
   }
-  .sr-stonetab span{display:block;font-weight:500;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase}
+  .sr-stonetab span{display:block;font-weight:500;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
   .sr-stonetab[aria-pressed="true"]{opacity:1;transform:translateY(-2px);outline:2px solid var(--yellow);outline-offset:2px}
   .sr-stonetab:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
 
@@ -75,7 +74,7 @@
   }
   .sr-line{
     display:block;width:100%;appearance:none;background:transparent;border:0;cursor:pointer;
-    font-family:'Spectral',Georgia,serif;font-weight:700;
+    font-family:'Merriweather',Georgia,serif;font-weight:700;
     color:var(--brass-ink);
     text-align:center;letter-spacing:.09em;
     font-size:clamp(15px,4.2vw,21px);line-height:1.45;
@@ -95,12 +94,12 @@
   }
   .sr-panel[data-empty="true"]{display:flex;align-items:center;justify-content:center}
   .sr-panel[data-empty="true"] .sr-empty{color:#5c665a;font-size:13.5px;text-align:center;margin:0;line-height:1.6}
-  .sr-de{font-family:'Spectral',Georgia,serif;font-weight:700;font-size:17px;letter-spacing:.06em;color:var(--green-deep);margin:0 0 2px}
-  .sr-en{font-size:13px;font-weight:700;color:var(--lime);margin:0 0 10px;text-transform:uppercase;letter-spacing:.08em}
+  .sr-de{font-family:'Merriweather',Georgia,serif;font-weight:700;font-size:17px;letter-spacing:.06em;color:var(--green-deep);margin:0 0 2px}
+  .sr-en{font-size:13px;font-weight:700;color:#3d6824;margin:0 0 10px;text-transform:uppercase;letter-spacing:.08em}
   .sr-why{font-size:14px;line-height:1.68;margin:0}
   .sr-why b{color:var(--green-deep)}
   .sr-step{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-top:12px}
-  .sr-progress{font-size:11.5px;font-weight:700;color:#748070;letter-spacing:.06em;text-transform:uppercase}
+  .sr-progress{font-size:12px;font-weight:700;color:#748070;letter-spacing:.06em;text-transform:uppercase}
   .sr-next{
     appearance:none;border:0;cursor:pointer;border-radius:999px;
     background:var(--yellow);color:var(--green-deep);
@@ -119,19 +118,19 @@
   .sr-vlist li{
     background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;
   }
-  .sr-vlist .de{display:block;font-family:'Spectral',Georgia,serif;font-weight:700;font-size:14px;letter-spacing:.05em;color:var(--brass-lo)}
+  .sr-vlist .de{display:block;font-family:'Merriweather',Georgia,serif;font-weight:700;font-size:14px;letter-spacing:.05em;color:var(--brass-lo)}
   .sr-vlist .en{display:block;font-size:12.5px;line-height:1.5;color:#3c4438;margin-top:2px}
   @media (max-width:560px){ .sr-vlist{grid-template-columns:1fr} }
 
-  .sr-foot{margin-top:18px;font-size:12.5px;line-height:1.6;color:#5c665a}
+  .sr-foot{margin-top:18px;font-size:13px;line-height:1.6;color:#5c665a}
   .sr-foot a{color:var(--green);font-weight:700}
 </style>
 </head>
 <body>
 <main class="sr-wrap" data-widget="stolperstein-reader">
   <header class="sr-head">
-    <p class="sr-kicker">BerlinWalk &bull; Berlin History</p>
-    <h1>Read the stone under your feet</h1>
+    <p class="sr-kicker">Walk of Berlin &bull; Berlin History</p>
+    <h1 data-bw-heading>Read the stone under your feet</h1>
     <p>Every Stolperstein uses the same compact formula, and once you can read one you can read all of them. Tap each line of the stone the way your eye meets it on the street, top to bottom.</p>
   </header>
 

@@ -1,10 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="calculator">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Berlin Broadband Speed Claim</title>
-<link rel="stylesheet" href="../css/brand.css">
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   :root {
     --green: #1B5E20;
@@ -34,34 +36,34 @@
   .bsc-verdict h3 { margin: 0; font-size: .92rem; line-height: 1.35; }
   .bsc-verdict p { margin: 6px 0 0; font-size: .78rem; line-height: 1.55; }
   .bsc-crit { list-style: none; margin: 9px 0 0; padding: 0; display: grid; gap: 6px; }
-  .bsc-crit li { display: flex; gap: 8px; align-items: flex-start; font-size: .745rem; line-height: 1.45; }
-  .bsc-crit .mark { flex: 0 0 auto; width: 19px; height: 19px; border-radius: 50%; display: grid; place-items: center; font-size: .66rem; font-weight: 800; color: #fff; background: #98A38C; }
+  .bsc-crit li { display: flex; gap: 8px; align-items: flex-start; font-size: .75rem; line-height: 1.45; }
+  .bsc-crit .mark { flex: 0 0 auto; width: 19px; height: 19px; border-radius: 50%; display: grid; place-items: center; font-size: .75rem; font-weight: 800; color: #fff; background: #98A38C; }
   .bsc-crit li.hit .mark { background: var(--red); }
   .bsc-crit li.hit b { color: var(--deep); }
 
   .bsc-money { margin: 9px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
   .bsc-money div { flex: 1 1 150px; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; }
-  .bsc-money span { display: block; font-size: .6rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+  .bsc-money span { display: block; font-size: .75rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
   .bsc-money b { display: block; font-size: 1.02rem; color: var(--deep); margin-top: 2px; }
-  .bsc-money i { display: block; font-style: normal; font-size: .67rem; color: var(--muted); margin-top: 2px; line-height: 1.4; }
+  .bsc-money i { display: block; font-style: normal; font-size: .75rem; color: var(--muted); margin-top: 2px; line-height: 1.4; }
 
   .bsc-steps { display: flex; gap: 6px; margin: 14px 0 0; }
   .bsc-steps button {
-    flex: 1 1 0; font: inherit; font-size: .71rem; font-weight: 700; color: var(--muted);
+    flex: 1 1 0; font: inherit; font-size: .75rem; font-weight: 700; color: var(--muted);
     padding: 9px 8px; border-radius: 9px 9px 0 0; border: 2px solid var(--line); border-bottom: none;
     background: #fff; cursor: pointer; min-height: 46px; line-height: 1.25; text-align: left;
   }
-  .bsc-steps button b { display: block; font-size: .6rem; letter-spacing: .05em; text-transform: uppercase; color: #9aa392; font-weight: 800; }
+  .bsc-steps button b { display: block; font-size: .75rem; letter-spacing: .05em; text-transform: uppercase; color: #63685d; font-weight: 800; }
   .bsc-steps button.on { background: var(--green); color: #fff; border-color: var(--green); }
   .bsc-steps button.on b { color: var(--yellow); }
   .bsc-steps button:focus-visible { outline: 3px solid var(--deep); outline-offset: 2px; }
 
   .bsc-panel { background: #fff; border: 2px solid var(--green); border-radius: 0 0 12px 12px; padding: 12px 11px; }
-  .bsc-panel p.hint { margin: 0 0 10px; font-size: .74rem; line-height: 1.55; color: var(--muted); }
+  .bsc-panel p.hint { margin: 0 0 10px; font-size: .75rem; line-height: 1.55; color: var(--muted); }
   .bsc-grid { display: flex; flex-wrap: wrap; gap: 9px; align-items: end; }
   .bsc-f { flex: 1 1 150px; min-width: 130px; }
-  .bsc-f label { display: block; font-size: .61rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--deep); }
-  .bsc-f em { display: block; font-style: normal; font-size: .64rem; color: var(--muted); margin: 2px 0 4px; line-height: 1.35; min-height: 2.1em; }
+  .bsc-f label { display: block; font-size: .75rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--deep); }
+  .bsc-f em { display: block; font-style: normal; font-size: .75rem; color: var(--muted); margin: 2px 0 4px; line-height: 1.35; min-height: 2.1em; }
   .bsc-f input {
     width: 100%; font: inherit; font-size: .88rem; font-weight: 700; padding: 9px 10px;
     border: 2px solid var(--line); border-radius: 9px; background: #fff; color: var(--ink); min-height: 44px;
@@ -71,20 +73,21 @@
   .bsc-day { display: flex; gap: 9px; align-items: flex-end; margin: 0 0 9px; }
   .bsc-day > span { flex: 0 0 52px; font-size: .64rem; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; color: var(--deep); padding-bottom: 12px; }
 
-  .bsc-note { margin: 10px 0 0; font-size: .7rem; line-height: 1.5; color: var(--muted); }
+  .bsc-note { margin: 10px 0 0; font-size: .75rem; line-height: 1.5; color: var(--muted); }
   .bsc-note a { color: var(--green); }
 
   @media (max-width: 430px) {
-    .bsc-steps button { font-size: .65rem; padding: 8px 6px; }
+    .bsc-steps button { font-size: .75rem; padding: 8px 6px; }
     .bsc-day { flex-wrap: wrap; }
     .bsc-day > span { flex: 1 1 100%; padding-bottom: 0; }
   }
 </style>
+  <script defer src="../js/tool-tabs.js"></script>
 </head>
 <body>
 <div class="bsc">
   <div class="bsc-head">
-    <h2>Is your line slow enough to cut the bill?</h2>
+    <h2 data-bw-repeat data-bw-heading>Is your line slow enough to cut the bill?</h2>
     <p>Germany lets you reduce a broadband bill when the measured speed misses the contract badly enough. You can cancel without notice only if your provider misses a reasonable deadline you set to fix the problem. Three rules decide it, and only one of them has to be met. Put your own numbers in and see which ones you are already hitting.</p>
   </div>
 

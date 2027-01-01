@@ -1,10 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="map">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Berlin Cold Night Help Map</title>
-<link rel="stylesheet" href="../css/brand.css">
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #FFFFFF; color: #1c2219; padding: 12px; }
@@ -14,7 +16,7 @@
   .cn-top p { font-size: 12.5px; line-height: 1.5; color: #b9c8b0; margin-top: 4px; }
 
   .cn-when { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 0 14px 10px; }
-  .cn-when label { font-size: 10.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #9fb595; }
+  .cn-when label { font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #9fb595; }
   .cn-when input[type=date] { font-family: inherit; font-size: 14px; font-weight: 700; color: #123D18; background: #FFE600; border: 0; border-radius: 9px; padding: 7px 9px; }
   .cn-step { display: flex; align-items: center; gap: 6px; margin-left: auto; }
   .cn-step button { font-family: inherit; width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid #3f5a39; background: #183019; color: #e8efe2; font-size: 17px; font-weight: 800; cursor: pointer; }
@@ -22,7 +24,7 @@
   .cn-clock { min-width: 64px; text-align: center; font-size: 22px; font-weight: 800; color: #FFE600; font-variant-numeric: tabular-nums; }
 
   .cn-hours { display: grid; grid-template-columns: repeat(20, minmax(0, 1fr)); gap: 2px; padding: 0 14px 12px; }
-  .cn-hours button { font-family: inherit; border: 0; border-radius: 4px; padding: 6px 0; background: #1d3420; color: #9fb595; font-size: 9.5px; font-weight: 700; cursor: pointer; font-variant-numeric: tabular-nums; }
+  .cn-hours button { font-family: inherit; border: 0; border-radius: 4px; padding: 6px 0; background: #1d3420; color: #9fb595; font-size: 12px; font-weight: 700; cursor: pointer; font-variant-numeric: tabular-nums; }
   .cn-hours button.is-on { background: #FFE600; color: #123D18; }
 
   .cn-sum { margin: 0 14px; padding: 10px 12px; border-radius: 12px; background: #183019; font-size: 13.5px; line-height: 1.5; }
@@ -30,12 +32,12 @@
   .cn-warn { margin: 8px 14px 0; padding: 8px 11px; border-radius: 10px; background: #FFE600; color: #123D18; font-size: 12px; line-height: 1.45; font-weight: 600; }
 
   .cn-filter { display: flex; flex-wrap: wrap; gap: 6px; padding: 12px 14px 8px; }
-  .cn-filter button { font-family: inherit; font-size: 12px; font-weight: 700; border-radius: 999px; padding: 6px 11px; border: 1.5px solid #3f5a39; background: transparent; color: #cbd8c3; cursor: pointer; }
+  .cn-filter button { font-family: inherit; font-size: 13px; font-weight: 700; border-radius: 999px; padding: 6px 11px; border: 1.5px solid #3f5a39; background: transparent; color: #cbd8c3; cursor: pointer; }
   .cn-filter button[aria-pressed=true] { background: #e8efe2; color: #10230f; border-color: #e8efe2; }
   .cn-filter i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; vertical-align: 0; }
 
   .cn-zoom { display: flex; gap: 6px; padding: 0 14px 8px; }
-  .cn-zoom button { font-family: inherit; font-size: 11.5px; font-weight: 700; border: 0; border-radius: 8px; padding: 6px 10px; background: #1d3420; color: #b9c8b0; cursor: pointer; }
+  .cn-zoom button { font-family: inherit; font-size: 13px; font-weight: 700; border: 0; border-radius: 8px; padding: 6px 10px; background: #1d3420; color: #b9c8b0; cursor: pointer; }
   .cn-zoom button[aria-pressed=true] { background: #FFE600; color: #123D18; }
   .cn-map { position: relative; }
   .cn-map svg { display: block; width: 100%; height: auto; touch-action: manipulation; }
@@ -55,17 +57,17 @@
   .cn-card { margin: 10px 14px 0; padding: 12px; border-radius: 12px; background: #e8efe2; color: #1c2219; }
   .cn-card h2 { font-size: 15.5px; line-height: 1.3; color: #1B5E20; }
   .cn-card .meta { font-size: 12.5px; color: #4c5747; margin-top: 3px; line-height: 1.45; }
-  .cn-card .state { display: inline-block; margin-top: 8px; font-size: 11px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; border-radius: 6px; padding: 4px 8px; }
+  .cn-card .state { display: inline-block; margin-top: 8px; font-size: 12px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; border-radius: 6px; padding: 4px 8px; }
   .cn-card .state.open { background: #1B5E20; color: #ffffff; }
   .cn-card .state.closed { background: #cfd9c6; color: #2c3628; }
   .cn-card p { font-size: 12.5px; line-height: 1.5; margin-top: 7px; }
   .cn-card a { color: #1B5E20; font-weight: 800; }
 
   .cn-lines { padding: 14px 14px 6px; }
-  .cn-lines h3 { font-size: 10.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #9fb595; margin-bottom: 6px; }
+  .cn-lines h3 { font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #9fb595; margin-bottom: 6px; }
   .cn-lines svg { display: block; width: 100%; height: auto; }
   .cn-ln-name { font-size: 12px; font-weight: 700; fill: #e8efe2; }
-  .cn-ln-sub { font-size: 10px; fill: #8fa486; }
+  .cn-ln-sub { font-size: 12px; fill: #8fa486; }
   .cn-ln-track { fill: #1a2e1c; }
   .cn-ln-bar { fill: #3f6b37; }
   .cn-ln-bar.is-live { fill: #FFE600; }
@@ -73,18 +75,27 @@
   .cn-calls { list-style: none; padding: 4px 14px 14px; display: grid; gap: 6px; }
   .cn-calls li { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; font-size: 12.5px; line-height: 1.4; border-top: 1px solid #22391f; padding-top: 6px; }
   .cn-calls a { color: #FFE600; font-weight: 800; white-space: nowrap; text-decoration: none; }
-  .cn-calls .off { color: #6f8768; }
-  .cn-foot { padding: 10px 14px 14px; font-size: 11px; line-height: 1.5; color: #8fa486; border-top: 1px solid #22391f; }
+  .cn-calls .off { color: #aec8a7; }
+  .cn-foot { padding: 10px 14px 14px; font-size: 12px; line-height: 1.5; color: #8fa486; border-top: 1px solid #22391f; }
   @media (max-width: 480px) {
     .cn-hours { grid-template-columns: repeat(10, minmax(0, 1fr)); }
     .cn-step { margin-left: 0; }
+  }
+  @media (max-width:760px), (pointer:coarse) {
+    #cnPrev,#cnNext {min-width:44px;width:auto;min-height:44px;flex-shrink:0}
+  }
+  @media (max-width:760px), (pointer:coarse) {
+    .cn-hours {grid-template-columns:repeat(10,minmax(0,1fr));gap:4px} .cn-hours button {min-height:44px}
+  }
+  @media (max-width:509px) {
+    .cn-hours {grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
   }
 </style>
 </head>
 <body>
 <div class="cn">
   <div class="cn-top">
-    <h1>Berlin Cold Night Help Map</h1>
+    <h1 data-bw-heading>Berlin Cold Night Help Map</h1>
     <p>Pick a night and an hour. The map lights up the emergency shelters on the Kältehilfe list that are open then, and the strip below shows which help lines are answering.</p>
   </div>
   <div class="cn-when">
@@ -101,7 +112,7 @@
   <div class="cn-warn" id="cnWarn" hidden></div>
   <div class="cn-filter" id="cnFilter" role="group" aria-label="Who the shelter takes"></div>
   <div class="cn-zoom" id="cnZoom" role="group" aria-label="Map view"><button type="button" data-z="city" aria-pressed="true">Whole city</button><button type="button" data-z="inner" aria-pressed="false">Inner city close-up</button></div>
-  <div class="cn-map"><svg id="cnMap" viewBox="0 0 913 748" role="img" aria-label="Map of Berlin districts with the emergency shelters on the Kältehilfe list"></svg></div>
+  <div class="cn-map"><svg id="cnMap" viewBox="0 0 913 748" role="group" aria-label="Map of Berlin districts with the emergency shelters on the Kältehilfe list"></svg></div>
   <div class="cn-card" id="cnCard"></div>
   <div class="cn-lines">
     <h3>Who answers the phone at this hour</h3>

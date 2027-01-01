@@ -1,12 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="map">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Grunewald Trail &amp; Gate Finder | Walk of Berlin</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tools/controls.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/controls.css"></noscript>
 <style>
   :root {
     --green: #1A3A2A;
@@ -28,7 +27,7 @@
     padding: 0;
     background: transparent;
     color: var(--ink);
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
     line-height: 1.45;
     overflow-x: hidden;
   }
@@ -42,7 +41,7 @@
   }
   .kicker {
     font-family: 'IBM Plex Mono', monospace;
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -142,7 +141,7 @@
     flex-wrap: wrap;
     gap: 10px;
     margin-top: 8px;
-    font-size: 11px;
+    font-size: 12px;
     color: var(--muted);
   }
   .legend span {
@@ -225,7 +224,7 @@
     margin-top: 6px;
   }
   .badge {
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 600;
     padding: 2px 7px;
     border-radius: 6px;
@@ -249,7 +248,7 @@
     grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
     gap: 8px;
     margin-top: 8px;
-    font-size: 12px;
+    font-size: 13px;
   }
   .detail-cell {
     background: var(--cream);
@@ -274,7 +273,7 @@
   }
   .foot {
     margin-top: 10px;
-    font-size: 11px;
+    font-size: 12px;
     color: var(--muted);
   }
 </style>
@@ -282,7 +281,7 @@
 <body>
 <div class="wrap" id="app">
   <p class="kicker">Walk of Berlin · Grunewald Trail &amp; Gate Finder</p>
-  <h1>Pick your Grunewald entry gate and walk distance</h1>
+  <h1 data-bw-heading>Pick your Grunewald entry gate and walk distance</h1>
   <p class="lead">Filter six real Grunewald walks by S-Bahn, U-Bahn or Bus 218 gate, maximum kilometres, and whether you want to walk inside or outside the ~810 ha off-leash dog zone.</p>
 
   <div class="controls">
@@ -331,26 +330,26 @@
 
         <!-- Lakes -->
         <ellipse cx="268" cy="96" rx="22" ry="11" fill="#8CC0DC" stroke="#4E8BAE" stroke-width="1.5"/>
-        <text x="268" y="80" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#1D4A64">Teufelssee</text>
+        <text x="268" y="80" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="10" font-weight="600" fill="#1D4A64">Teufelssee</text>
 
         <path d="M402,160 C414,158 424,185 415,220 C406,245 384,242 382,216 C380,188 390,162 402,160 Z" fill="#8CC0DC" stroke="#4E8BAE" stroke-width="1.5"/>
-        <text x="403" y="255" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#1D4A64">Grunewaldsee</text>
+        <text x="403" y="255" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="10" font-weight="600" fill="#1D4A64">Grunewaldsee</text>
 
         <ellipse cx="478" cy="146" rx="16" ry="8" fill="#8CC0DC" stroke="#4E8BAE" stroke-width="1.5"/>
-        <text x="480" y="133" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#1D4A64">Hundekehlesee</text>
+        <text x="480" y="133" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="9.5" fill="#1D4A64">Hundekehlesee</text>
 
         <path d="M358,312 C378,300 416,302 424,316 C432,330 398,342 368,334 C354,330 348,318 358,312 Z" fill="#8CC0DC" stroke="#4E8BAE" stroke-width="1.5"/>
-        <text x="394" y="352" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#1D4A64">Krumme Lanke</text>
+        <text x="394" y="352" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="10" font-weight="600" fill="#1D4A64">Krumme Lanke</text>
 
         <path d="M210,364 C244,342 308,334 344,344 C355,348 345,362 318,366 C276,374 235,388 210,378 C202,374 202,368 210,364 Z" fill="#8CC0DC" stroke="#4E8BAE" stroke-width="1.5"/>
-        <text x="282" y="390" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#1D4A64">Schlachtensee</text>
+        <text x="282" y="390" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="10" font-weight="600" fill="#1D4A64">Schlachtensee</text>
 
         <!-- Landmarks -->
         <rect x="424" y="200" width="10" height="10" rx="2" fill="#7D4F2D" stroke="#FFFFFF" stroke-width="1.5"/>
-        <text x="440" y="209" font-family="Inter, sans-serif" font-size="9.5" font-weight="600" fill="#4B2F1B">Jagdschloss (1542)</text>
+        <text x="440" y="209" font-family="Space Grotesk, sans-serif" font-size="9.5" font-weight="600" fill="#4B2F1B">Jagdschloss (1542)</text>
 
         <polygon points="123,165 129.5,149 136,165" fill="#A63A2B" stroke="#FFFFFF" stroke-width="1.5"/>
-        <text x="142" y="169" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#7A2419">Grunewaldturm (55 m)</text>
+        <text x="142" y="169" font-family="Space Grotesk, sans-serif" font-size="10" font-weight="700" fill="#7A2419">Grunewaldturm (55 m)</text>
 
         <!-- Route polylines layer (populated by JS) -->
         <g id="routePaths"></g>
@@ -577,7 +576,7 @@
       var ly = g.y > 390 ? g.y + 18 : g.y - 11;
       var txt = svgEl('text', {
         x: lx, y: ly, 'text-anchor': anchor,
-        'font-family': 'Inter, sans-serif', 'font-size': 10.5,
+        'font-family': 'Space Grotesk, sans-serif', 'font-size': 10.5,
         'font-weight': (isStartOrEnd || isChosen) ? 700 : 600,
         fill: '#1A3A2A'
       });

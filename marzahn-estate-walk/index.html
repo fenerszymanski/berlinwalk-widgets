@@ -1,17 +1,19 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="planner">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Marzahn Estate Walk: Plan a Day Out in Marzahn, Stop by Stop</title>
-<link rel="stylesheet" href="../css/brand.css">
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { overflow-x: hidden; }
   body { font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #FFFFFF; color: #22261f; padding: 12px; }
   .mw { border-radius: 16px; overflow: hidden; border: 1px solid #d9e2d2; background: #f6f8f2; }
   .mw-head { padding: 18px 18px 6px; }
-  .mw-kick { display: inline-block; font-size: 10.5px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #123D18; background: #FFE600; padding: 3px 8px; border-radius: 4px; }
+  .mw-kick { display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #123D18; background: #FFE600; padding: 3px 8px; border-radius: 4px; }
   .mw-head h1 { font-family: 'Merriweather', Georgia, serif; font-size: 21px; line-height: 1.3; margin-top: 9px; color: #1B5E20; }
   .mw-head p { font-size: 13px; line-height: 1.6; color: #444b40; margin-top: 7px; max-width: 760px; }
   .plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 10px 12px 4px; }
@@ -19,29 +21,29 @@
   .plan input { position: absolute; opacity: 0; width: 1px; height: 1px; }
   .plan span { display: block; height: 100%; padding: 10px 12px; border-radius: 12px; border: 2px solid #d3dccb; background: #fff; }
   .plan b { display: block; font-size: 13px; color: #123D18; }
-  .plan small { display: block; font-size: 11.5px; line-height: 1.45; color: #555c50; margin-top: 3px; }
+  .plan small { display: block; font-size: 12px; line-height: 1.45; color: #555c50; margin-top: 3px; }
   .plan input:checked + span { border-color: #1B5E20; background: #eef5e8; box-shadow: inset 0 0 0 1px #1B5E20; }
   .plan input:focus-visible + span, .step-btn:focus-visible { outline: 3px solid #FFE600; outline-offset: 2px; }
   .mw-body { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 12px; padding: 12px; align-items: start; }
   .mapbox { background: #fff; border: 1px solid #dfe6d8; border-radius: 14px; padding: 8px; min-width: 0; }
   #map { display: block; width: 100%; height: auto; border-radius: 10px; }
-  .legend { display: flex; flex-wrap: wrap; gap: 10px; font-size: 11px; color: #555c50; padding: 6px 4px 2px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 10px; font-size: 12px; color: #555c50; padding: 6px 4px 2px; }
   .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; vertical-align: -1px; }
   .stop { background: #fff; border: 1px solid #dfe6d8; border-radius: 14px; padding: 14px; min-width: 0; display: flex; flex-direction: column; }
-  .stop .count { font-size: 10.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #6a7262; }
+  .stop .count { font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #6a7262; }
   .stop h2 { font-family: 'Merriweather', Georgia, serif; font-size: 17px; line-height: 1.35; color: #123D18; margin-top: 6px; }
   .stop .what { font-size: 13px; line-height: 1.6; color: #343a30; margin-top: 8px; }
   .stop .tip { font-size: 12.5px; line-height: 1.55; color: #1B5E20; background: #eef5e8; border-radius: 10px; padding: 8px 10px; margin-top: 10px; }
   .totals { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 12px; }
   .totals div { background: #123D18; color: #fff; border-radius: 10px; padding: 8px; text-align: center; }
   .totals b { display: block; font-size: 17px; color: #FFE600; }
-  .totals small { font-size: 10.5px; color: #d6e4d2; }
+  .totals small { font-size: 12px; color: #d6e4d2; }
   .nav { display: flex; gap: 8px; margin-top: 14px; }
   .step-btn { flex: 1; min-height: 42px; border: 0; border-radius: 999px; font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer; }
   .step-btn.next { background: #FFE600; color: #123D18; }
   .step-btn.back { background: #e7ede1; color: #123D18; }
   .step-btn:disabled { cursor: default; background: #e7ede1; color: #5f675a; }
-  .mw-foot { padding: 4px 16px 16px; font-size: 11.5px; line-height: 1.55; color: #5a6155; }
+  .mw-foot { padding: 4px 16px 16px; font-size: 13px; line-height: 1.55; color: #5a6155; }
   @media (max-width: 640px) {
     .plans { grid-template-columns: 1fr; }
     .mw-body { grid-template-columns: 1fr; }
@@ -53,7 +55,7 @@
 <div class="mw">
   <div class="mw-head">
     <span class="mw-kick">Marzahn Estate Walk</span>
-    <h1>Walk Marzahn one stop at a time</h1>
+    <h1 data-bw-heading>Walk Marzahn one stop at a time</h1>
     <p>Most people only see Marzahn from the S7. Pick a day, then step through it: the map draws the walk so far and the counter adds up how far you have gone on foot.</p>
   </div>
   <div class="plans" role="radiogroup" aria-label="Choose a day out">

@@ -1,12 +1,14 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bw-ui="guide">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Inspect three visitor signals to decide whether Berlin's German Spy Museum is the right Potsdamer Platz stop.">
   <title>Berlin Spy Museum Mission Match | Walk of Berlin</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="../css/brand.css">
+  <style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 </head>
 <body>
   <main id="bw-spy-mission-match">
@@ -14,7 +16,7 @@
       <header class="hero">
         <div class="hero-copy">
           <p class="eyebrow">Potsdamer Platz · indoor decision</p>
-          <h1 id="tool-title">Berlin Spy Museum<br>Mission Match</h1>
+          <h1 id="tool-title" data-bw-heading>Berlin Spy Museum<br>Mission Match</h1>
           <p>Open three small files. The briefing will tell you whether this is the kind of museum your next Berlin hours are asking for.</p>
         </div>
         <div class="hero-object" aria-hidden="true">
@@ -104,7 +106,7 @@
           <div id="briefing-symbol" class="briefing-symbol" aria-hidden="true">?</div>
           <div class="briefing-main">
             <p id="briefing-kicker" class="briefing-kicker">Mission status</p>
-            <h3 id="briefing-title-text">Open the three files first</h3>
+            <h3 id="briefing-title-text" data-bw-display>Open the three files first</h3>
             <p id="briefing-copy">Mark the experience, company and time signals. The result will not give you a score. It will give you one clearer type of Berlin stop.</p>
           </div>
           <div id="briefing-rule" class="briefing-rule"><strong>Field rule</strong><p>Do not let a central location decide the day for you.</p></div>
@@ -151,7 +153,7 @@
     #bw-spy-mission-match .hero { position: relative; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(260px, .8fr); min-height: 324px; overflow: hidden; background: radial-gradient(circle at 81% 22%, #346b34 0 3%, transparent 3.2%), radial-gradient(circle at 89% 72%, rgba(217,239,134,.18) 0 3%, transparent 3.2%), linear-gradient(135deg, #15491e 0%, #0c3314 50%, #07220b 100%); color: #fff; }
     #bw-spy-mission-match .hero::before { position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px); background-size: 22px 22px; content: ''; mask-image: linear-gradient(90deg, #000, transparent 76%); }
     #bw-spy-mission-match .hero-copy { position: relative; z-index: 1; display: flex; flex-direction: column; justify-content: center; padding: 39px 44px; }
-    #bw-spy-mission-match .eyebrow { margin: 0; color: var(--yellow); font-size: 10px; font-weight: 950; letter-spacing: .15em; text-transform: uppercase; }
+    #bw-spy-mission-match .eyebrow { margin: 0; color: var(--yellow); font-size: 12px; font-weight: 950; letter-spacing: .15em; text-transform: uppercase; }
     #bw-spy-mission-match .eyebrow.dark { color: var(--green-light); }
     #bw-spy-mission-match h1 { margin: 9px 0 13px; color: #fff; font-size: clamp(34px, 4.7vw, 59px); line-height: .96; letter-spacing: -.06em; }
     #bw-spy-mission-match .hero-copy > p:not(.eyebrow) { max-width: 530px; margin-bottom: 0; color: rgba(255,255,255,.87); font-size: 14px; line-height: 1.68; }
@@ -174,7 +176,7 @@
     #bw-spy-mission-match .mission-file.is-locked { opacity: .48; }
     #bw-spy-mission-match .mission-file.is-complete { border-color: var(--green); box-shadow: inset 4px 0 0 var(--lime); }
     #bw-spy-mission-match .file-tab { display: grid; grid-template-columns: 82px minmax(0, 1fr) 24px; align-items: center; min-height: 48px; padding: 0 16px; background: #edf3e5; color: var(--green); }
-    #bw-spy-mission-match .file-tab span { font-size: 10px; font-weight: 950; letter-spacing: .09em; }
+    #bw-spy-mission-match .file-tab span { font-size: 12px; font-weight: 950; letter-spacing: .09em; }
     #bw-spy-mission-match .file-tab strong { font-size: 13px; }
     #bw-spy-mission-match .file-tab i { color: var(--green); font-size: 17px; font-style: normal; text-align: right; }
     #bw-spy-mission-match .file-content { padding: 17px 17px 18px; }
@@ -184,10 +186,10 @@
     #bw-spy-mission-match .signal { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 10px; min-height: 82px; border: 1px solid rgba(18,61,24,.24); border-radius: 12px; padding: 11px; background: #fff; color: var(--green); text-align: left; cursor: pointer; transition: background .16s ease, border-color .16s ease, box-shadow .16s ease, transform .16s ease; }
     #bw-spy-mission-match .signal:not(:disabled):hover { border-color: var(--green); box-shadow: 0 7px 16px rgba(18,61,24,.1); transform: translateY(-1px); }
     #bw-spy-mission-match .signal:disabled { cursor: not-allowed; }
-    #bw-spy-mission-match .signal-mark { display: grid; width: 28px; height: 28px; border: 1px solid currentColor; border-radius: 50%; place-items: center; color: var(--green); font-size: 11px; font-weight: 950; }
+    #bw-spy-mission-match .signal-mark { display: grid; width: 28px; height: 28px; border: 1px solid currentColor; border-radius: 50%; place-items: center; color: var(--green); font-size: 12px; font-weight: 950; }
     #bw-spy-mission-match .signal b, #bw-spy-mission-match .signal small { display: block; }
     #bw-spy-mission-match .signal b { font-size: 13px; line-height: 1.24; }
-    #bw-spy-mission-match .signal small { margin-top: 4px; color: var(--muted); font-size: 10px; line-height: 1.36; }
+    #bw-spy-mission-match .signal small { margin-top: 4px; color: var(--muted); font-size: 12px; line-height: 1.36; }
     #bw-spy-mission-match .signal.is-active { border-color: var(--green); background: #eff8d4; box-shadow: inset 0 0 0 2px rgba(217,239,134,.76); }
     #bw-spy-mission-match .signal.is-active .signal-mark { border-color: var(--green); background: var(--green); color: var(--yellow); }
     #bw-spy-mission-match .briefing-zone { padding: 34px 43px 38px; background: linear-gradient(136deg, #153e1a, #09270f); color: #fff; }
@@ -195,11 +197,11 @@
     #bw-spy-mission-match .briefing-status { flex: 0 0 auto; border: 1px solid rgba(255,255,255,.27); border-radius: 999px; padding: 7px 11px; color: #f3ffeb; font-size: 11px; font-weight: 900; white-space: nowrap; }
     #bw-spy-mission-match .briefing { position: relative; display: grid; grid-template-columns: 86px minmax(0, 1fr); column-gap: 20px; margin-top: 24px; overflow: hidden; border: 1px solid rgba(18,61,24,.25); border-radius: 18px; padding: 25px; background: var(--paper); color: var(--ink); box-shadow: 0 18px 28px rgba(0,0,0,.17); }
     #bw-spy-mission-match .briefing::after { position: absolute; right: -73px; bottom: -94px; width: 240px; height: 240px; border: 1px solid rgba(18,61,24,.12); border-radius: 50%; content: ''; }
-    #bw-spy-mission-match .briefing-topline { grid-column: 1 / -1; display: flex; justify-content: space-between; gap: 12px; margin-bottom: 19px; color: var(--green); font-size: 9px; font-weight: 950; letter-spacing: .12em; }
+    #bw-spy-mission-match .briefing-topline { grid-column: 1 / -1; display: flex; justify-content: space-between; gap: 12px; margin-bottom: 19px; color: var(--green); font-size: 12px; font-weight: 950; letter-spacing: .12em; }
     #bw-spy-mission-match .briefing-symbol { position: relative; z-index: 1; display: grid; width: 74px; height: 74px; border: 2px solid rgba(18,61,24,.35); border-radius: 50%; place-items: center; align-self: start; color: rgba(18,61,24,.6); font-size: 31px; font-weight: 900; transition: background .2s ease, color .2s ease, transform .2s ease; }
     #bw-spy-mission-match .briefing.is-ready .briefing-symbol { background: var(--lime); border-color: var(--green); color: var(--green); transform: rotate(-10deg); }
     #bw-spy-mission-match .briefing-main { position: relative; z-index: 1; min-width: 0; }
-    #bw-spy-mission-match .briefing-kicker { margin-bottom: 5px; color: var(--green-light); font-size: 10px; font-weight: 950; letter-spacing: .11em; text-transform: uppercase; }
+    #bw-spy-mission-match .briefing-kicker { margin-bottom: 5px; color: var(--green-light); font-size: 12px; font-weight: 950; letter-spacing: .11em; text-transform: uppercase; }
     #bw-spy-mission-match .briefing h3 { margin: 0 0 9px; color: var(--green); font-size: clamp(25px, 3.5vw, 42px); line-height: 1.02; letter-spacing: -.05em; }
     #bw-spy-mission-match .briefing-main > p:last-child { max-width: 700px; margin-bottom: 0; color: #405741; font-size: 14px; line-height: 1.65; }
     #bw-spy-mission-match .briefing-rule { position: relative; z-index: 1; grid-column: 1 / -1; display: grid; grid-template-columns: 117px minmax(0, 1fr); gap: 14px; margin-top: 20px; border-top: 1px solid var(--line); padding-top: 15px; }
@@ -259,7 +261,7 @@
       #bw-spy-mission-match .signal { grid-template-columns: 28px minmax(0, 1fr); gap: 8px; min-height: 68px; padding: 8px; }
       #bw-spy-mission-match .signal-mark { width: 24px; height: 24px; }
       #bw-spy-mission-match .signal b { font-size: 12px; }
-      #bw-spy-mission-match .signal small { margin-top: 2px; font-size: 9px; line-height: 1.27; }
+      #bw-spy-mission-match .signal small { margin-top: 2px; font-size: 12px; line-height: 1.27; }
       #bw-spy-mission-match .briefing { padding: 16px 13px; }
       #bw-spy-mission-match .briefing-symbol { width: 60px; height: 60px; margin-bottom: 10px; font-size: 26px; }
       #bw-spy-mission-match .briefing-rule { margin-top: 14px; padding-top: 12px; }
@@ -285,18 +287,21 @@
       const rule = document.querySelector('#briefing-rule p');
       const actions = document.querySelector('#briefing-actions');
       const resizeRoot = document.querySelector('#bw-spy-mission-match');
-      let resizeQueued = false;
+      let resizeQueued = false, lastHeight = 0;
 
       function reportHeight() {
         resizeQueued = false;
-        const box = resizeRoot ? resizeRoot.getBoundingClientRect() : null;
-        const styles = resizeRoot ? window.getComputedStyle(resizeRoot) : null;
-        const margin = styles
-          ? (Number.parseFloat(styles.marginTop) || 0) + (Number.parseFloat(styles.marginBottom) || 0)
-          : 0;
-        const height = Math.ceil((box ? box.height : document.body.scrollHeight) + margin);
-        if (height > 0 && window.parent) {
+        // A date-specific note may sit above the tool. Measure the bottom
+        // edge of the complete content, including that note and body padding.
+        if (!resizeRoot || window.parent === window) return;
+        const box = resizeRoot.getBoundingClientRect();
+        const styles = getComputedStyle(resizeRoot);
+        const height = Math.ceil(box.bottom + window.scrollY +
+          (parseFloat(styles.marginBottom) || 0) +
+          (parseFloat(getComputedStyle(document.body).paddingBottom) || 0) + 2);
+        if (height > 0 && height !== lastHeight) {
           window.parent.postMessage({ type: 'bw-resize', height }, '*');
+          lastHeight = height;
         }
       }
 
@@ -307,7 +312,9 @@
       }
 
       if (resizeRoot && 'ResizeObserver' in window) {
-        new ResizeObserver(scheduleHeightReport).observe(resizeRoot);
+        const observer = new ResizeObserver(scheduleHeightReport);
+        observer.observe(resizeRoot);
+        observer.observe(document.body);
       }
       window.addEventListener('load', scheduleHeightReport, { once: true });
       window.addEventListener('resize', scheduleHeightReport);

@@ -1,23 +1,25 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="map">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Berlin Lantern Walk Map: Public St. Martin Walks by Evening</title>
-<link rel="stylesheet" href="../css/brand.css">
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #FFFFFF; color: #1c2119; padding: 12px; }
   .lw { border-radius: 18px; overflow: hidden; background: #10180f; color: #f3f1e6; border: 1px solid #253322; }
   .lw-head { padding: 18px 18px 14px; background: radial-gradient(120% 140% at 85% 0%, #2f4a20 0%, #142012 55%, #10180f 100%); }
-  .lw-kick { font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #FFE600; }
+  .lw-kick { font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #FFE600; }
   .lw-head h1 { font-size: 20px; line-height: 1.25; font-weight: 800; margin-top: 5px; color: #fff; }
   .lw-head p { font-size: 12.5px; line-height: 1.55; color: #cfd8c4; margin-top: 7px; max-width: 640px; }
   .lw-nights { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; padding: 12px 14px 4px; }
   .lw-nights button { font-family: inherit; border: 1.5px solid #3a4a33; background: #182316; color: #b9c4ae; border-radius: 12px; padding: 8px 4px 7px; cursor: pointer; text-align: center; line-height: 1.15; }
   .lw-nights button b { display: block; font-size: 15px; font-weight: 800; color: #e9eadf; }
-  .lw-nights button span { display: block; font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
-  .lw-nights button i { display: block; font-style: normal; font-size: 10.5px; font-weight: 700; margin-top: 3px; color: #8f9b85; }
+  .lw-nights button span { display: block; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+  .lw-nights button i { display: block; font-style: normal; font-size: 12px; font-weight: 700; margin-top: 3px; color: #8f9b85; }
   .lw-nights button[aria-pressed="true"] { background: #FFE600; border-color: #FFE600; color: #123D18; }
   .lw-nights button[aria-pressed="true"] b, .lw-nights button[aria-pressed="true"] i { color: #123D18; }
   .lw-opts { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 8px 16px 10px; font-size: 12px; color: #c8d1bd; }
@@ -28,41 +30,46 @@
   .lw-map { background: #0b120a; border: 1px solid #253322; border-radius: 14px; padding: 4px; position: relative; }
   .lw-map svg { display: block; width: 100%; height: auto; }
   .lw-map .w-hit { cursor: pointer; }
-  .lw-legend { display: flex; flex-wrap: wrap; gap: 12px; padding: 6px 8px 4px; font-size: 10.5px; color: #aeb8a3; }
+  .lw-legend { display: flex; flex-wrap: wrap; gap: 12px; padding: 6px 8px 4px; font-size: 12px; color: #aeb8a3; }
   .lw-legend em { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
   .lw-card { background: #182316; border: 1px solid #2c3b27; border-radius: 14px; padding: 14px; min-height: 220px; }
-  .lw-card .c-when { font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #FFE600; }
+  .lw-card .c-when { font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #FFE600; }
   .lw-card .c-when.is-usual { color: #C5E1A5; }
   .lw-card h2 { font-size: 16px; line-height: 1.3; color: #fff; margin-top: 4px; }
   .lw-card .c-row { font-size: 12.5px; line-height: 1.5; color: #d6ddcc; margin-top: 8px; }
   .lw-card .c-row b { color: #fff; }
   .lw-card .c-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-  .lw-card .c-tags span { font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px; background: #243321; color: #dfe7d4; border: 1px solid #34472e; }
+  .lw-card .c-tags span { font-size: 12px; font-weight: 700; padding: 4px 9px; border-radius: 999px; background: #243321; color: #dfe7d4; border: 1px solid #34472e; }
   .lw-card a { color: #FFE600; font-weight: 700; font-size: 12px; }
-  .lw-card .c-hint { font-size: 12.5px; line-height: 1.55; color: #b9c4ae; }
+  .lw-card .c-hint { font-size: 13px; line-height: 1.55; color: #b9c4ae; }
   .lw-list { list-style: none; margin-top: 10px; display: grid; gap: 6px; max-height: 260px; overflow-y: auto; }
-  .lw-list button { width: 100%; font-family: inherit; text-align: left; border: 1px solid #2c3b27; background: #121b11; color: #dfe7d4; border-radius: 10px; padding: 8px 10px; font-size: 12px; cursor: pointer; line-height: 1.35; }
+  .lw-list button { width: 100%; font-family: inherit; text-align: left; border: 1px solid #2c3b27; background: #121b11; color: #dfe7d4; border-radius: 10px; padding: 8px 10px; font-size: 13px; cursor: pointer; line-height: 1.35; }
   .lw-list button b { color: #FFE600; margin-right: 6px; }
   .lw-list button.is-usual b { color: #C5E1A5; }
   .lw-list button[aria-current="true"] { border-color: #FFE600; background: #1f2d1b; }
   .lw-dusk { margin: 0 14px 14px; background: #0b120a; border: 1px solid #253322; border-radius: 14px; padding: 10px 10px 6px; }
-  .lw-dusk h3 { font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #C5E1A5; padding: 0 4px 4px; }
+  .lw-dusk h3 { font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #C5E1A5; padding: 0 4px 4px; }
   .lw-dusk svg { display: block; width: 100%; height: auto; }
-  .lw-foot { padding: 0 16px 14px; font-size: 10.5px; line-height: 1.5; color: #8f9b85; }
+  .lw-foot { padding: 0 16px 14px; font-size: 12px; line-height: 1.5; color: #8f9b85; }
   button:focus-visible, input:focus-visible { outline: 2px solid #FFE600; outline-offset: 2px; }
   @media (max-width: 640px) {
     .lw-body { grid-template-columns: 1fr; }
     .lw-head h1 { font-size: 17px; }
     .lw-count { margin-left: 0; width: 100%; }
   }
+  @media (pointer:coarse),(max-width:760px) {
+    .lw-opts label {display:inline-flex;align-items:center;min-height:44px;cursor:pointer;line-height:1.4;font-size:14px}
+    .lw-opts label input[type="checkbox"] {height:21px;width:21px;flex-shrink:0;cursor:pointer}
+  }
 </style>
 </head>
 <body>
+  <aside class="bw-edition"><strong>2026 archive</strong> Use these meeting points to find local organisers. A walk may start elsewhere next November.</aside>
 <div class="lw">
   <div class="lw-head">
     <div class="lw-kick">St. Martin in Berlin</div>
-    <h1>Public lantern walks in November, by evening and by Kiez</h1>
-    <p id="lead">Pick the evenings you can do. Yellow lanterns have a confirmed date for November 2026; pale rings are walks that ran before and have not announced this year's date yet. Tap a lantern for the meeting point.</p>
+    <h1 data-bw-heading>Public lantern walks in November, by evening and by Kiez</h1>
+    <p id="lead">Choose a November evening. Yellow lanterns mark confirmed 2026 walks. Pale rings show earlier walks with no 2026 date on file. Select a lantern for its meeting point.</p>
   </div>
   <div class="lw-nights" id="nights" aria-label="Evenings"></div>
   <div class="lw-opts">
@@ -72,7 +79,7 @@
   <div class="lw-body">
     <div>
       <div class="lw-map" id="map"></div>
-      <div class="lw-legend"><span><em style="background:#FFE600;box-shadow:0 0 6px #FFE600"></em>Confirmed this year</span><span><em style="border:2px dashed #C5E1A5"></em>Ran before, date to come</span><span><em style="background:#3a4a33"></em>Other evening</span></div>
+      <div class="lw-legend"><span><em style="background:#FFE600;box-shadow:0 0 6px #FFE600"></em>Confirmed for 2026</span><span><em style="border:2px dashed #C5E1A5"></em>Earlier walks</span><span><em style="background:#3a4a33"></em>Other evening</span></div>
     </div>
     <div class="lw-card" id="card">
       <div class="c-hint" id="hint"></div>
@@ -181,7 +188,7 @@
     current = DATA.walks.filter(function (w) { return w.id === id; })[0] || null;
     if (!current) return;
     var w = current, conf = w.status === 'confirmed-2026';
-    var h = '<div class="c-when' + (conf ? '' : ' is-usual') + '">' + (conf ? 'Confirmed: ' + dayLabel(w.date) : 'Last held ' + yearLabel(w.lastKnownDate) + ', this year\'s date not out yet') + '</div>';
+    var h = '<div class="c-when' + (conf ? '' : ' is-usual') + '">' + (conf ? 'Confirmed: ' + dayLabel(w.date) : 'Last held ' + yearLabel(w.lastKnownDate) + ', no 2026 date on file') + '</div>';
     h += '<h2>' + esc(w.name) + '</h2>';
     var times = [];
     if (w.serviceStart) times.push('service ' + w.serviceStart);

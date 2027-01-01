@@ -1,11 +1,13 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bw-ui="planner">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Olympiastadion Berlin: Plan Your Visit. Match Day or Open Day?</title>
 <meta name="description" content="Plan a visit to Berlin's Olympiastadion. Flip between a normal open day and a Hertha home game or major event day, then pick how you want to see it: a self-guided walk-in, a guided tour, the Glockenturm bell tower, or a match. See price, time and what you actually reach." />
-<link rel="stylesheet" href="../css/brand.css" />
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   .op {
     font-family: 'Montserrat', system-ui, sans-serif;
@@ -23,7 +25,7 @@
     padding: 18px 20px 16px;
   }
   .op__kicker {
-    font-size: 11px; font-weight: 700; letter-spacing: .12em;
+    font-size: 12px; font-weight: 700; letter-spacing: .12em;
     text-transform: uppercase; color: var(--bw-yellow); margin: 0 0 6px;
   }
   .op__title { font-size: 21px; font-weight: 800; margin: 0 0 5px; line-height: 1.22; }
@@ -49,7 +51,7 @@
     background: transparent; color: var(--bw-muted); line-height: 1.25;
     transition: background .15s, color .15s;
   }
-  .op__day small { display: block; font-weight: 500; font-size: 10.5px; letter-spacing: .02em; margin-top: 2px; opacity: .85; }
+  .op__day small { display: block; font-weight: 500; font-size: 12px; letter-spacing: .02em; margin-top: 2px; opacity: .85; }
   .op__day[aria-pressed="true"] { background: var(--bw-green); color: #fff; }
   .op__day.op__day--event[aria-pressed="true"] { background: #8a1a1a; color: #fff; }
 
@@ -57,7 +59,7 @@
   .op__mapwrap { margin: 0 0 6px; }
   .op__map { width: 100%; height: auto; display: block; border-radius: 12px; }
   .op__maphint {
-    text-align: center; font-size: 11.5px; color: var(--bw-muted);
+    text-align: center; font-size: 12px; color: var(--bw-muted);
     margin: 4px 0 12px; font-style: italic;
   }
 
@@ -65,7 +67,7 @@
   .zone { transition: fill .18s, opacity .18s; }
   .zone-off { opacity: .32; }
   .zone-lbl { font: 700 12px Montserrat, sans-serif; fill: #fff; }
-  .zone-lbl-dark { font: 700 11px Montserrat, sans-serif; fill: var(--bw-green-dark); }
+  .zone-lbl-dark { font: 700 12px Montserrat, sans-serif; fill: var(--bw-green-dark); }
 
   /* Mode chips */
   .op__modes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 0 0 14px; }
@@ -78,7 +80,7 @@
   .op__mode[aria-pressed="true"] { border-color: var(--bw-green); box-shadow: 0 3px 10px rgba(27,94,32,.14); }
   .op__mode-t { display: flex; align-items: center; gap: 7px; font-weight: 800; font-size: 13.5px; color: var(--bw-green-dark); }
   .op__mode-ic { font-size: 16px; line-height: 1; }
-  .op__mode-p { font-size: 11.5px; color: var(--bw-muted); margin: 3px 0 0; font-weight: 600; }
+  .op__mode-p { font-size: 12px; color: var(--bw-muted); margin: 3px 0 0; font-weight: 600; }
 
   /* Detail card */
   .op__card {
@@ -87,7 +89,7 @@
   }
   .op__card--closed { border-left-color: #8a1a1a; }
   .op__card-h { font-size: 16px; font-weight: 800; margin: 0 0 3px; color: var(--bw-text); }
-  .op__card-tag { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--bw-lime); margin: 0 0 8px; }
+  .op__card-tag { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #3d6824; margin: 0 0 8px; }
   .op__card--closed .op__card-tag { color: #8a1a1a; }
   .op__facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 10px; }
   .op__fact { background: var(--bw-lime-soft); border-radius: 8px; padding: 6px 10px; font-size: 12px; font-weight: 700; color: var(--bw-green-dark); }
@@ -96,7 +98,7 @@
   .op__verdict { font-size: 13px; line-height: 1.5; margin: 10px 0 0; padding: 9px 11px; background: var(--bw-cream); border-radius: 8px; }
   .op__verdict b { color: var(--bw-green-dark); }
 
-  .op__foot { font-size: 11.5px; color: var(--bw-muted); text-align: center; margin: 12px 4px 0; line-height: 1.5; }
+  .op__foot { font-size: 13px; color: var(--bw-muted); text-align: center; margin: 12px 4px 0; line-height: 1.5; }
 
   @media (max-width: 460px) {
     .op__modes { grid-template-columns: 1fr; }
@@ -109,7 +111,7 @@
 <div class="op" id="op">
   <div class="op__head">
     <p class="op__kicker">WALK OF BERLIN • BERLIN HISTORY</p>
-    <h2 class="op__title">Olympiastadion: is it even open, and how should you see it?</h2>
+    <h2 class="op__title" data-bw-heading>Olympiastadion: is it even open, and how should you see it?</h2>
     <p class="op__sub">The catch nobody warns you about: on Hertha home games and big events the visitor centre shuts and you cannot just walk in. Set the day, then pick how you want to visit.</p>
   </div>
 

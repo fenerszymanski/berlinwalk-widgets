@@ -1,12 +1,14 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bw-ui="guide">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Berlin Night Transport Timeline | BerlinWalk</title>
+  <title>Berlin Night Transport Timeline | Walk of Berlin</title>
   <meta name="description" content="A visual Berlin night transport timeline for tourists: weekday train gap, weekend all-night service, night buses, trams, tickets and taxi fallback.">
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="../css/brand.css">
+  <style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
   <script defer src="../js/brand.js"></script>
 </head>
 <body>
@@ -32,7 +34,7 @@
       --bw-text: #212121;
       --bw-muted: #4E5A4E;
       --bw-border: #D9E7C8;
-      --bw-red: #E63946;
+      --bw-red: #b62436;
       color: var(--bw-text);
       font-family: Montserrat, Arial, sans-serif;
       margin: 22px 0;
@@ -76,7 +78,7 @@
 
     #bw-night-timeline .bw-kicker {
       color: var(--bw-yellow);
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 900;
       letter-spacing: 1.6px;
       line-height: 1.2;
@@ -168,7 +170,7 @@
 
     #bw-night-timeline .bw-section-head span {
       color: var(--bw-muted);
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 800;
       line-height: 1.3;
       text-align: right;
@@ -190,7 +192,7 @@
 
     #bw-night-timeline .bw-hours span {
       color: var(--bw-muted);
-      font-size: 10.5px;
+      font-size: 12px;
       font-weight: 900;
       line-height: 1.2;
       text-align: center;
@@ -218,7 +220,7 @@
     #bw-night-timeline .bw-row-label small {
       color: var(--bw-muted);
       display: block;
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 800;
       line-height: 1.3;
       margin-top: 3px;
@@ -260,7 +262,7 @@
       font-weight: 800;
       line-height: 1.15;
       margin-top: 2px;
-      opacity: 0.92;
+      opacity: 1;
     }
 
     #bw-night-timeline .train {
@@ -274,7 +276,7 @@
     }
 
     #bw-night-timeline .tram {
-      background: var(--bw-lime);
+      background: #3e6b24;
       color: var(--bw-white);
     }
 
@@ -299,7 +301,7 @@
       align-items: center;
       color: var(--bw-muted);
       display: inline-flex;
-      font-size: 10.5px;
+      font-size: 12px;
       font-weight: 850;
       gap: 5px;
       line-height: 1.2;
@@ -327,7 +329,7 @@
       border-radius: 999px;
       color: var(--bw-white);
       display: inline-flex;
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 950;
       letter-spacing: 0.7px;
       line-height: 1.2;
@@ -342,7 +344,7 @@
     }
 
     #bw-night-timeline .bw-action-card:nth-child(3) .bw-time-pill {
-      background: var(--bw-lime);
+      background: #3e6b24;
     }
 
     #bw-night-timeline .bw-action-card:nth-child(4) .bw-time-pill {
@@ -359,7 +361,7 @@
 
     #bw-night-timeline .bw-action-card p {
       color: var(--bw-muted);
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 700;
       line-height: 1.45;
       margin: 0;
@@ -409,7 +411,7 @@
     #bw-night-timeline .bw-note-card p,
     #bw-night-timeline .bw-note-card li {
       color: var(--bw-muted);
-      font-size: 11.8px;
+      font-size: 13px;
       font-weight: 700;
       line-height: 1.45;
     }
@@ -439,7 +441,7 @@
       border-radius: 8px;
       color: var(--bw-white);
       display: inline-flex;
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 900;
       justify-content: center;
       line-height: 1.2;
@@ -455,7 +457,7 @@
 
     #bw-night-timeline .bw-source {
       color: var(--bw-muted);
-      font-size: 10.8px;
+      font-size: 12px;
       font-weight: 700;
       line-height: 1.45;
       margin: 12px 0 0;
@@ -549,27 +551,31 @@
       }
 
       #bw-night-timeline .bw-action-card h4 {
-        font-size: 12.2px;
+        font-size: 13px;
       }
 
       #bw-night-timeline .bw-action-card p,
       #bw-night-timeline .bw-zone span,
       #bw-night-timeline .bw-note-card p,
       #bw-night-timeline .bw-note-card li {
-        font-size: 11px;
+        font-size: 12px;
       }
 
       #bw-night-timeline .bw-link {
         width: 100%;
       }
     }
-  </style>
+  @media (max-width:280px) {
+    #bw-night-timeline .bw-body {padding-inline:8px}
+    #bw-night-timeline span {letter-spacing:0}
+  }
+</style>
 
   <section class="bw-shell" aria-labelledby="bw-night-title">
     <div class="bw-hero">
       <div>
         <p class="bw-kicker">Berlin night transport timeline</p>
-        <h2 class="bw-title" id="bw-night-title">What Runs After Midnight?</h2>
+        <h2 class="bw-title" id="bw-night-title" data-bw-heading>What Runs After Midnight?</h2>
         <p class="bw-sub">Use this as the quick visual rule before you leave a bar, restaurant, concert, club or late arrival. It does not replace live routing; it tells you what to search for first.</p>
       </div>
       <aside class="bw-rule-card" aria-label="Main Berlin night transport rule">

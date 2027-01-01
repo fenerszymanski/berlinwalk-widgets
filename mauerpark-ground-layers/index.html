@@ -1,64 +1,68 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="map">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mauerpark Ground Layers</title>
 <meta name="description" content="Step through the ground under Mauerpark in Berlin on a real map: the freight railway yard, the Wall border strip, the 1994 park, its 2020 extension and what you find there on a Sunday today.">
-<link rel="stylesheet" href="../css/brand.css">
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { overflow-x: hidden; }
   body { font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #FFFFFF; color: #20241d; padding: 12px; }
   .mg { border-radius: 16px; overflow: hidden; border: 1px solid #d9dccf; background: #f6f4ec; }
   .mg-head { padding: 18px 18px 8px; }
-  .mg-kick { display: inline-block; font-size: 10.5px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #20241d; background: #FFE600; padding: 3px 8px; border-radius: 4px; }
+  .mg-kick { display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #20241d; background: #FFE600; padding: 3px 8px; border-radius: 4px; }
   .mg-head h1 { font-family: 'Merriweather', Georgia, serif; font-size: 21px; line-height: 1.3; margin-top: 9px; color: #1B5E20; }
   .mg-head p { font-size: 13px; line-height: 1.6; color: #43493f; margin-top: 7px; max-width: 760px; }
   .eras { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; padding: 8px 12px 0; }
   .eras button { font-family: inherit; text-align: left; background: #fff; border: 2px solid #c9ceb9; border-radius: 10px; padding: 7px 8px; min-height: 52px; cursor: pointer; color: #20241d; }
   .eras button b { display: block; font-size: 13px; font-weight: 800; color: #123D18; }
-  .eras button span { display: block; font-size: 11px; line-height: 1.3; color: #4a5045; margin-top: 2px; }
+  .eras button span { display: block; font-size: 12px; line-height: 1.3; color: #4a5045; margin-top: 2px; }
   .eras button[aria-current="step"] { background: #FFE600; border-color: #20241d; }
   .eras button[aria-current="step"] b, .eras button[aria-current="step"] span { color: #20241d; }
   .eras button:focus-visible, .nav button:focus-visible { outline: 3px solid #1B5E20; outline-offset: 2px; }
   .grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 12px; padding: 12px; align-items: start; }
   .panel { background: #fff; border: 1px solid #e0e2d6; border-radius: 14px; padding: 12px; min-width: 0; }
-  .panel h2 { font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #1B5E20; margin-bottom: 8px; }
+  .panel h2 { font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #1B5E20; margin-bottom: 8px; }
   .stage { position: relative; width: 100%; border-radius: 10px; overflow: hidden; background: #f3efe2; }
   .stage canvas { display: block; width: 100%; height: auto; }
   .stage svg { position: absolute; inset: 0; width: 100%; height: 100%; }
   .stage svg text { font-family: Montserrat, sans-serif; font-weight: 800; paint-order: stroke; stroke: #fff; stroke-width: 5px; stroke-linejoin: round; }
-  .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 11.5px; color: #20241d; margin-top: 8px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: #20241d; margin-top: 8px; }
   .legend i { display: inline-block; width: 16px; height: 8px; border-radius: 2px; vertical-align: middle; margin-right: 5px; }
   .nav { display: grid; grid-template-columns: auto 1fr auto; gap: 8px; align-items: center; margin-bottom: 10px; }
   .nav button { font-family: inherit; font-size: 13px; font-weight: 800; color: #20241d; background: #FFE600; border: 2px solid #20241d; border-radius: 10px; min-height: 44px; padding: 0 12px; cursor: pointer; }
   .nav button:disabled { background: #eceee6; border-color: #c9ceb9; color: #6b7066; cursor: default; }
-  .nav .pos { text-align: center; font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #43493f; }
+  .nav .pos { text-align: center; font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #43493f; }
   .era-years { font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #6a4b14; }
   .era-title { font-family: 'Merriweather', Georgia, serif; font-size: 19px; line-height: 1.35; color: #1B5E20; margin: 3px 0 8px; }
   .era-text { font-size: 13.5px; line-height: 1.65; color: #2c3128; }
   .look { list-style: none; margin-top: 10px; }
   .look li { display: grid; grid-template-columns: 26px 1fr; gap: 8px; font-size: 12.5px; line-height: 1.5; padding: 7px 0; border-top: 1px solid #e7e9df; }
-  .look li i { font-style: normal; width: 22px; height: 22px; border-radius: 50%; background: #1B5E20; color: #fff; font-size: 11px; font-weight: 800; display: grid; place-items: center; }
+  .look li i { font-style: normal; width: 22px; height: 22px; border-radius: 50%; background: #1B5E20; color: #fff; font-size: 12px; font-weight: 800; display: grid; place-items: center; }
   .look li b { color: #123D18; }
   .move { margin-top: 10px; font-size: 13px; line-height: 1.6; padding: 8px 10px; border-left: 4px solid #20241d; background: #FFF9C4; border-radius: 0 8px 8px 0; color: #20241d; }
-  .foot { font-size: 11.5px; color: #43493f; padding: 0 18px 14px; line-height: 1.5; }
+  .foot { font-size: 13px; color: #43493f; padding: 0 18px 14px; line-height: 1.5; }
   @media (max-width: 760px) {
     .grid { grid-template-columns: minmax(0, 1fr); padding: 8px; }
     .eras { grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 8px 8px 0; gap: 4px; }
     .eras button { padding: 6px 4px; min-height: 46px; text-align: center; }
     .eras button span { display: none; }
-    .eras button b { font-size: 12px; }
+    .eras button b { font-size: 13px; }
     .mg-head h1 { font-size: 18px; }
   }
+
+  @media(max-width:430px){.eras{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.eras button{min-height:44px}.eras button b{font-size:13px}}
 </style>
 </head>
 <body>
 <div class="mg">
   <div class="mg-head">
     <span class="mg-kick">Mauerpark · Prenzlauer Berg</span>
-    <h1>Walk the ground under Mauerpark, one era at a time</h1>
+    <h1 data-bw-heading>Walk the ground under Mauerpark, one era at a time</h1>
     <p>The map is drawn from real map data. Step from the railway yard to the border strip to the park, and see what each layer left behind that you can still find on a Sunday walk.</p>
   </div>
   <div class="eras" id="eras" role="group" aria-label="Choose an era"></div>

@@ -1,17 +1,19 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="map">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Berlin Aerial Photo Finder: Every Old Flight Over Your Street</title>
-<meta name="description" content="Type a Berlin address and slide from 1928 to today through the city's own aerial photos of the ground around it.">
-<link rel="stylesheet" href="../css/brand.css">
+<meta name="description" content="Type a Berlin address and slide from 1928 to 2026 through the city's own aerial photos of the ground around it.">
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: Montserrat, Arial, sans-serif; background: #FFFFFF; color: #212121; padding: 12px; }
   .af { border: 1px solid #DCE8C8; border-radius: 18px; overflow: hidden; background: #FAFAF5; max-width: 760px; margin: 0 auto; }
   .af-head { padding: 18px 18px 12px; }
-  .af-kick { display: inline-block; font-size: 10.5px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #123D18; background: #FFE600; padding: 3px 8px; border-radius: 4px; }
+  .af-kick { display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #123D18; background: #FFE600; padding: 3px 8px; border-radius: 4px; }
   .af-head h1 { font-family: Merriweather, Georgia, serif; font-size: 21px; line-height: 1.3; color: #123D18; margin-top: 9px; }
   .af-head p { font-size: 13px; line-height: 1.6; color: #4E5A4E; margin-top: 7px; }
 
@@ -33,9 +35,9 @@
   .af-buy { display: grid; grid-template-columns: 64px 1fr auto; align-items: center; gap: 12px; margin-top: 10px; padding: 10px 12px; border: 2px solid #1B5E20; border-radius: 14px; background: #FFFFFF; box-shadow: 0 2px 8px rgba(18,61,24,.12); }
   .af-buy[hidden] { display: none; }
   .af-buy img { display: block; width: 64px; height: 85px; object-fit: cover; border-radius: 6px; background: #E9EFE1; box-shadow: 0 1px 4px rgba(0,0,0,.25); }
-  .af-buy-kick { display: block; font-size: 10px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #4E5A4E; }
+  .af-buy-kick { display: block; font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #4E5A4E; }
   .af-buy-line { font-family: Merriweather, Georgia, serif; font-size: 15px; font-weight: 700; line-height: 1.35; color: #123D18; margin-top: 3px; overflow-wrap: anywhere; }
-  .af-buy-sub { font-size: 11.5px; line-height: 1.45; color: #4E5A4E; margin-top: 4px; }
+  .af-buy-sub { font-size: 13px; line-height: 1.45; color: #4E5A4E; margin-top: 4px; }
   .af-buy-btn { display: inline-block; font-size: 14px; font-weight: 800; line-height: 1.2; text-align: center; text-decoration: none; padding: 11px 16px; border-radius: 12px; border: 2px solid #1B5E20; background: #FFE600; color: #123D18; white-space: nowrap; }
   .af-buy-btn:hover, .af-buy-btn:focus, .af-buy-btn:active { color: #123D18; background: #FFF06A; }
   .af-buy-btn:focus-visible { outline: 3px solid #7CB342; outline-offset: 2px; }
@@ -78,10 +80,10 @@
   .af-tick span { font-size: 11.5px; font-weight: 800; }
   .af-tick em { font-style: normal; font-size: 9.5px; font-weight: 700; color: #4E5A4E; line-height: 1; min-height: 10px; }
   .af-tick.is-loading s { background: #C5E1A5; }
-  .af-tick.is-none { color: #9AA39A; }
+  .af-tick.is-none { color: #636863; }
   .af-tick.is-none s { background: #CDD3CC; }
   .af-tick.is-none span { text-decoration: line-through; }
-  .af-tick.is-error { color: #9AA39A; }
+  .af-tick.is-error { color: #636863; }
   .af-tick.is-error s { background: #CDD3CC; }
   .af-tick.is-near span { background: #FFE600; color: #123D18; border-radius: 4px; padding: 0 3px; }
 
@@ -90,7 +92,7 @@
   .af-cover { margin: 7px 18px 0; font-size: 12px; line-height: 1.5; color: #4E5A4E; }
   .af-links { display: flex; flex-wrap: wrap; gap: 8px 16px; padding: 12px 18px 4px; }
   .af-links a { font-size: 12.5px; font-weight: 800; color: #1B5E20; text-decoration: underline; text-underline-offset: 3px; }
-  .af-credit { padding: 6px 18px 16px; font-size: 10.5px; line-height: 1.5; color: #4E5A4E; }
+  .af-credit { padding: 6px 18px 16px; font-size: 12px; line-height: 1.5; color: #4E5A4E; }
   @media (max-width: 560px) {
     body { padding: 8px; }
     .af-head h1 { font-size: 18px; }
@@ -99,13 +101,22 @@
     .af-tick em { font-size: 9px; }
   }
   @media (prefers-reduced-motion: reduce) { .af-stage img { transition: none; } .af-spin { animation-duration: 3s; } }
+  .af-tick {min-width:44px;min-height:44px}
+  .af-tick span,.af-tick em {font-size:12px}
+  .af-ticks {height:50px}
+  @media (max-width:339px) {
+    .af-ticks {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));height:auto;gap:6px;margin:6px 0}
+    .af-tick {position:static;transform:none;padding:3px;border:1px solid #d3ddce;border-radius:8px;justify-content:center}
+    .af-tick s {display:none}
+    .af-tick.is-near {border-color:#123d18}
+  }
 </style>
 </head>
 <body>
 <div class="af">
   <div class="af-head">
     <span class="af-kick">Aerial photo finder</span>
-    <h1>Find your spot, then drag the year from 1928 to today.</h1>
+    <h1 data-bw-heading>Find your spot in Berlin from 1928 to 2026.</h1>
     <p>The city photographed Berlin from a plane in 1928 and kept flying. Type your street or tap a place, then drag slowly. Watch for the block that changes. That is usually where your street's story is. A crossed-out year did not photograph that spot.</p>
   </div>
 
@@ -178,7 +189,7 @@
     { y: 2015, svc: 'dop_2015', layer: 'dop_2015_rgb', scale: 'colour orthophoto',
       note: '<b>2015.</b> The step in between. If a building is here but not in 2004, it went up in those eleven years.' },
     { y: 2026, svc: 'truedop_2026', layer: 'truedop_2026', scale: 'true orthophoto',
-      note: '<b>2026.</b> Today, photographed straight down, so towers do not lean over the street next to them.' }
+      note: '<b>2026.</b> Photographed straight down, so towers do not lean over the street next to them.' }
   ];
   var SEG = 100;
   var SPOTS = [

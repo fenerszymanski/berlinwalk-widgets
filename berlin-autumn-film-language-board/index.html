@@ -1,12 +1,14 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bw-ui="guide">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Berlin Autumn Film Language Board | BerlinWalk</title>
+  <title>Berlin Autumn Film Language Board | Walk of Berlin</title>
   <meta name="description" content="A six-date Berlin autumn film-festival board that keeps screening language, venue and ticket checks at individual-listing level.">
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="../css/brand.css">
+  <style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
   <script defer src="../js/brand.js"></script>
   <style>
     html, body { background: transparent; margin: 0; overflow-x: hidden; }
@@ -30,7 +32,7 @@
     #bw-film-language-board *, #bw-film-language-board *::before, #bw-film-language-board *::after { box-sizing: border-box; }
     #bw-film-language-board .shell { background: var(--paper); border: 1px solid var(--line); box-shadow: 0 16px 34px rgba(18, 61, 24, .10); }
     #bw-film-language-board .masthead { background: var(--pine); color: #fff; padding: 23px 24px 21px; }
-    #bw-film-language-board .eyebrow { color: var(--yellow); font-size: 11px; font-weight: 900; letter-spacing: .14em; margin: 0 0 8px; text-transform: uppercase; }
+    #bw-film-language-board .eyebrow { color: var(--yellow); font-size: 12px; font-weight: 900; letter-spacing: .14em; margin: 0 0 8px; text-transform: uppercase; }
     #bw-film-language-board h1 { color: #fff; font-size: clamp(24px, 4.5vw, 36px); letter-spacing: -.035em; line-height: 1.03; margin: 0; max-width: 620px; }
     #bw-film-language-board .masthead p:last-child { color: #D9E9D5; font-size: 14px; line-height: 1.55; margin: 12px 0 0; max-width: 620px; }
     #bw-film-language-board .rule { background: var(--yellow); height: 5px; }
@@ -60,7 +62,7 @@
     #bw-film-language-board .festival-row[aria-expanded="true"] { background: var(--wash); }
     #bw-film-language-board .date { color: var(--green); font-size: 12px; font-weight: 900; letter-spacing: .04em; line-height: 1.25; text-transform: uppercase; }
     #bw-film-language-board .festival-name { color: var(--pine); font-size: 15px; font-weight: 850; line-height: 1.24; }
-    #bw-film-language-board .festival-note { color: var(--muted); display: block; font-size: 11.5px; font-weight: 600; line-height: 1.35; margin-top: 3px; }
+    #bw-film-language-board .festival-note { color: var(--muted); display: block; font-size: 13px; font-weight: 600; line-height: 1.35; margin-top: 3px; }
     #bw-film-language-board .row-mark { align-items: center; background: var(--yellow); border-radius: 50%; color: var(--pine); display: inline-flex; font-size: 19px; font-weight: 900; height: 28px; justify-content: center; line-height: 1; width: 28px; }
     #bw-film-language-board .festival-row[aria-expanded="true"] .row-mark { background: var(--green); color: #fff; }
     #bw-film-language-board .detail {
@@ -70,13 +72,13 @@
     }
     #bw-film-language-board .detail h2 { color: var(--pine); font-size: 16px; line-height: 1.25; margin: 0 0 7px; }
     #bw-film-language-board .detail p { color: #344334; font-size: 13px; line-height: 1.55; margin: 0; }
-    #bw-film-language-board .detail .listing-rule { align-items: flex-start; background: #FFFBE0; border-left: 4px solid var(--yellow); color: #384138; display: flex; font-size: 12px; font-weight: 700; gap: 8px; line-height: 1.45; margin-top: 12px; padding: 9px 10px; }
+    #bw-film-language-board .detail .listing-rule { align-items: flex-start; background: #FFFBE0; border-left: 4px solid var(--yellow); color: #384138; display: flex; font-size: 13px; font-weight: 700; gap: 8px; line-height: 1.45; margin-top: 12px; padding: 9px 10px; }
     #bw-film-language-board .listing-rule b { color: var(--pine); }
     #bw-film-language-board .checklist { background: #F6F9F2; border: 1px solid var(--line); margin-top: 18px; padding: 14px 15px; }
     #bw-film-language-board .checklist h2 { color: var(--pine); font-size: 15px; line-height: 1.25; margin: 0 0 7px; }
     #bw-film-language-board .checklist ul { color: #3F4D3F; font-size: 12.5px; line-height: 1.5; margin: 0; padding-left: 18px; }
     #bw-film-language-board .checklist li + li { margin-top: 4px; }
-    #bw-film-language-board .sources { border-top: 1px dashed var(--line); color: var(--muted); font-size: 11px; line-height: 1.5; margin: 18px 0 0; padding-top: 13px; }
+    #bw-film-language-board .sources { border-top: 1px dashed var(--line); color: var(--muted); font-size: 12px; line-height: 1.5; margin: 18px 0 0; padding-top: 13px; }
     #bw-film-language-board .sources a { color: var(--green); font-weight: 800; text-decoration-thickness: 1px; text-underline-offset: 2px; }
     #bw-film-language-board .sources a:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
     @media (max-width: 500px) {
@@ -84,9 +86,9 @@
       #bw-film-language-board .masthead { padding: 20px 17px 18px; }
       #bw-film-language-board .body { padding: 16px 13px 18px; }
       #bw-film-language-board .festival-row { gap: 9px; grid-template-columns: 74px minmax(0, 1fr) 25px; min-height: 74px; }
-      #bw-film-language-board .date { font-size: 10.5px; }
+      #bw-film-language-board .date { font-size: 12px; }
       #bw-film-language-board .festival-name { font-size: 13px; }
-      #bw-film-language-board .festival-note { font-size: 10.5px; }
+      #bw-film-language-board .festival-note { font-size: 12px; }
       #bw-film-language-board .row-mark { height: 25px; width: 25px; }
       #bw-film-language-board .detail { padding: 13px; }
     }
@@ -94,11 +96,12 @@
   </style>
 </head>
 <body>
+  <aside class="bw-edition"><strong>2026 archive</strong> These were the autumn festival dates. Check the language and subtitles on each new screening listing.</aside>
   <main id="bw-film-language-board">
     <section class="shell" aria-labelledby="film-board-title">
       <header class="masthead">
         <p class="eyebrow">Berlin autumn 2026</p>
-        <h1 id="film-board-title">Six festival windows. One screening-level check.</h1>
+        <h1 id="film-board-title" data-bw-heading>Six festival windows. One screening-level check.</h1>
         <p>Open one row to keep the calendar decision separate from the details that only an individual screening can answer.</p>
       </header>
       <div class="rule" aria-hidden="true"></div>

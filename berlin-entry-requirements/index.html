@@ -1,19 +1,18 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bw-ui="calculator">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Berlin Entry Checker and Schengen 90/180 Day Counter</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231B5E20'/%3E%3Ccircle cx='32' cy='32' r='20' fill='%23FFE600'/%3E%3C/svg%3E" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="../css/brand.css" />
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   :root{
     --green:#1B5E20; --green-deep:#123D18; --lime:#7CB342; --soft:#C5E1A5;
     --yellow:#FFE600; --amber:#F0A500; --red:#E63946; --ink:#1c2a1c; --panel:#ffffff;
-    --bone:#f4f9ec; --line:#e3edd6; --stone:#6d7b66; --shadow:0 10px 30px rgba(18,61,24,.14);
+    --bone:#f4f9ec; --line:#e3edd6; --stone:#54604e; --shadow:0 10px 30px rgba(18,61,24,.14);
   }
   *{box-sizing:border-box}
   [hidden]{display:none!important}
@@ -23,7 +22,7 @@
   .card{background:var(--panel);border:1px solid #e7eee0;border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
 
   .head{background:linear-gradient(135deg,var(--green) 0%,#2e7d32 100%);color:#fff;padding:18px 22px 16px}
-  .kick{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--yellow);font-weight:700;margin:0 0 6px;font-family:"IBM Plex Mono",monospace}
+  .kick{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--yellow);font-weight:700;margin:0 0 6px;font-family:"IBM Plex Mono",monospace}
   .head h1{margin:0;font-size:21px;font-weight:800;line-height:1.2}
   .head p{margin:8px 0 0;font-size:13.5px;color:#e7f3e2;max-width:760px}
 
@@ -38,12 +37,12 @@
   .chip:active{transform:translateY(1px)}
   .chip .flag{font-size:20px;line-height:1;display:block;margin-bottom:6px}
   .chip .t{font-size:13.5px;font-weight:800;color:var(--green-deep);line-height:1.2}
-  .chip .s{font-size:11.5px;color:var(--stone);font-weight:600;margin-top:3px;line-height:1.3}
+  .chip .s{font-size:13px;color:var(--stone);font-weight:600;margin-top:3px;line-height:1.3}
   .chip[aria-pressed="true"]{border-color:var(--green);background:#eef7e2;box-shadow:0 0 0 3px rgba(124,179,66,.18)}
 
   .verdict{margin:14px 0 4px;border:1px solid var(--line);border-radius:14px;background:var(--bone);padding:0;overflow:hidden}
   .verdict .vhead{padding:12px 15px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line)}
-  .badge{flex:none;font-family:"IBM Plex Mono",monospace;font-size:10.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;padding:5px 10px;border-radius:999px}
+  .badge{flex:none;font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;padding:5px 10px;border-radius:999px}
   .badge.ok{background:var(--green);color:#fff}
   .badge.warn{background:var(--yellow);color:var(--green-deep)}
   .badge.act{background:var(--amber);color:#3a2a00}
@@ -58,23 +57,23 @@
   .divide{height:1px;background:var(--line);margin:16px 18px 0}
 
   .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  .field label{display:block;font-size:11.5px;font-weight:700;color:var(--green-deep);text-transform:uppercase;letter-spacing:.05em;margin:0 0 5px}
+  .field label{display:block;font-size:12px;font-weight:700;color:var(--green-deep);text-transform:uppercase;letter-spacing:.05em;margin:0 0 5px}
   .field input{width:100%;border:1.5px solid var(--line);border-radius:11px;padding:11px 12px;font-size:14px;font-family:Montserrat,sans-serif;color:var(--ink);background:#fff}
   .field input:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(124,179,66,.18)}
   .field.full{grid-column:1 / -1}
-  .hint{font-size:11.5px;color:var(--stone);font-weight:600;margin:5px 0 0}
+  .hint{font-size:13px;color:var(--stone);font-weight:600;margin:5px 0 0}
   .history{margin-top:14px;border:1px solid var(--line);border-radius:14px;background:var(--bone);padding:13px}
   .history-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
   .history-head h3{margin:0;color:var(--green-deep);font-size:13.5px;font-weight:800}
-  .history-head p{margin:4px 0 0;color:var(--stone);font-size:11.5px;font-weight:600;line-height:1.45;max-width:650px}
-  .add-stay{flex:none;border:1px solid #d5c300;border-radius:999px;background:var(--yellow);color:var(--green-deep);padding:8px 12px;font:800 11.5px Montserrat,sans-serif;cursor:pointer}
+  .history-head p{margin:4px 0 0;color:var(--stone);font-size:12px;font-weight:600;line-height:1.45;max-width:650px}
+  .add-stay{flex:none;border:1px solid #d5c300;border-radius:999px;background:var(--yellow);color:var(--green-deep);padding:8px 12px;font:800 12px Montserrat,sans-serif;cursor:pointer}
   .add-stay:hover,.add-stay:focus-visible{background:#f5dc00;outline:2px solid var(--green-deep);outline-offset:2px}
   .stays{display:grid;gap:9px;margin-top:11px}
   .stay-row{display:grid;grid-template-columns:1fr 1fr auto;gap:9px;align-items:end;padding:10px;border:1px solid #dce7cf;border-radius:11px;background:#fff}
-  .stay-row .field label{font-size:10.5px}
-  .remove-stay{width:72px;height:42px;border:1px solid #e7c9cc;border-radius:10px;background:#fff6f7;color:#8a1a25;font:800 11.5px Montserrat,sans-serif;cursor:pointer}
+  .stay-row .field label{font-size:12px}
+  .remove-stay{width:72px;height:42px;border:1px solid #e7c9cc;border-radius:10px;background:#fff6f7;color:#8a1a25;font:800 12px Montserrat,sans-serif;cursor:pointer}
   .remove-stay:hover,.remove-stay:focus-visible{background:#fdeaec;outline:2px solid #8a1a25;outline-offset:2px}
-  .history-error{margin:9px 0 0;color:#8a1a25;font-size:11.5px;font-weight:700;line-height:1.4}
+  .history-error{margin:9px 0 0;color:#8a1a25;font-size:12px;font-weight:700;line-height:1.4}
 
   .meterwrap{margin:15px 0 2px;border:1px solid var(--line);border-radius:14px;background:#fff;padding:14px 15px}
   .mnums{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin:0 0 9px}
@@ -85,8 +84,8 @@
   .bar .fillPrior{position:absolute;left:0;top:0;bottom:0;background:#c5d8ac}
   .bar .fillTrip{position:absolute;top:0;bottom:0;background:linear-gradient(90deg,var(--lime),var(--green))}
   .bar.over .fillTrip{background:linear-gradient(90deg,#f0a500,var(--red))}
-  .barlabels{display:flex;justify-content:space-between;font-size:10.5px;color:var(--stone);font-weight:700;margin-top:6px;font-family:"IBM Plex Mono",monospace}
-  .mlegend{display:flex;flex-wrap:wrap;gap:12px;margin-top:7px;color:var(--stone);font-size:10.5px;font-weight:700}
+  .barlabels{display:flex;justify-content:space-between;font-size:12px;color:var(--stone);font-weight:700;margin-top:6px;font-family:"IBM Plex Mono",monospace}
+  .mlegend{display:flex;flex-wrap:wrap;gap:12px;margin-top:7px;color:var(--stone);font-size:12px;font-weight:700}
   .mlegend span{display:inline-flex;align-items:center;gap:5px}.mlegend i{width:9px;height:9px;border-radius:3px;display:inline-block}
   .mlegend .prior i{background:#c5d8ac}.mlegend .trip i{background:var(--green)}
   .vline{font-size:13px;font-weight:800;margin:12px 0 0;padding:10px 12px;border-radius:11px;line-height:1.45}
@@ -96,7 +95,7 @@
   .naNote{font-size:12.5px;color:var(--stone);font-weight:600;background:#f1f6ea;border:1px dashed #cfdcc2;border-radius:11px;padding:11px 13px;margin:15px 0 2px;line-height:1.5}
 
   .foot{padding:12px 18px 16px}
-  .disc{font-size:11.5px;color:var(--stone);line-height:1.5;margin:0}
+  .disc{font-size:12px;color:var(--stone);line-height:1.5;margin:0}
   .disc b{color:var(--green-deep)}
   a.src{color:var(--green);font-weight:700;text-decoration:none;border-bottom:1.5px solid var(--soft)}
   a.src:hover{border-color:var(--green)}
@@ -120,6 +119,16 @@
     .head h1{font-size:19px}
     .mnums .big{font-size:26px}
   }
+
+  .stay-row,.stay-row .field,.grid2 .field {min-width:0}
+  .stay-row {grid-template-columns:repeat(2,minmax(0,1fr)) auto}
+  .stay-row .field input, .grid2 .field input {max-width:100%; min-width:0; width:100%}
+  .stay-row .remove-stay, .add-stay {min-height:44px}
+  @media (max-width:600px) {
+    .stay-row {grid-template-columns:minmax(0,1fr)}
+    .stay-row .remove-stay {width:100%;grid-column:1}
+    .grid2 {grid-template-columns:minmax(0,1fr)}
+  }
 </style>
 </head>
 <body>
@@ -127,7 +136,7 @@
   <div class="card">
     <div class="head">
       <p class="kick">Walk of Berlin • Berlin entry rules</p>
-      <h1>Do you need a visa for Berlin? Check your passport, then count your days</h1>
+      <h1 data-bw-heading>Do you need a visa for Berlin? Check your passport, then count your days</h1>
       <p>Two quick steps. First see the usual short-stay starting point for your passport, including EES and ETIAS. Then add exact previous travel dates and check every day of this trip against the rolling Schengen 90-days-in-180 rule.</p>
     </div>
 

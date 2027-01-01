@@ -1,10 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="planner">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Berlin Herbstferien Cover Planner</title>
-<link rel="stylesheet" href="../css/brand.css">
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #FFFFFF; color: #1d231b; padding: 14px 12px 12px; }
@@ -13,10 +15,10 @@
 
   .hf-set { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 10px; margin-top: 12px; }
   .hf-box { border: 1px solid #dfe6d6; border-radius: 14px; background: #f7f9f2; padding: 10px 11px; }
-  .hf-label { font-size: 10.5px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: #1B5E20; margin: 0 0 7px; }
+  .hf-label { font-size: 12px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: #1B5E20; margin: 0 0 7px; }
   .hf-care { display: grid; gap: 5px; }
-  .hf-care button { font: inherit; text-align: left; font-size: 12px; line-height: 1.35; border: 1.5px solid #c9d4bf; background: #fff; color: #243021; border-radius: 10px; padding: 6px 9px; cursor: pointer; }
-  .hf-care button small { display: block; font-size: 11px; color: #5d6758; font-weight: 500; }
+  .hf-care button { font: inherit; text-align: left; font-size: 13px; line-height: 1.35; border: 1.5px solid #c9d4bf; background: #fff; color: #243021; border-radius: 10px; padding: 6px 9px; cursor: pointer; }
+  .hf-care button small { display: block; font-size: 12px; color: #5d6758; font-weight: 500; }
   .hf-care button[aria-current="true"] { border-color: #1B5E20; box-shadow: inset 4px 0 0 #1B5E20; font-weight: 700; }
   .hf-step { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 6px; padding: 5px 0; border-bottom: 1px dashed #d6dfcc; }
   .hf-step:last-of-type { border-bottom: 0; }
@@ -31,7 +33,7 @@
 
   .hf-days { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 4px; margin-top: 12px; }
   .hf-days button { font: inherit; border: 1.5px solid #c9d4bf; background: #fff; border-radius: 9px; padding: 5px 2px 6px; cursor: pointer; text-align: center; color: #243021; }
-  .hf-days button b { display: block; font-size: 10px; letter-spacing: .04em; text-transform: uppercase; color: #5d6758; }
+  .hf-days button b { display: block; font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: #5d6758; }
   .hf-days button span { display: block; font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums; }
   .hf-days button i { display: block; height: 5px; border-radius: 3px; margin: 4px 5px 0; background: #eceee8; }
   .hf-days button.is-now { border-color: #1B5E20; box-shadow: 0 0 0 2px #FFE600; }
@@ -40,49 +42,56 @@
   .hf-pick h2 { font-size: 14px; color: #10230f; }
   .hf-pick h2 small { font-size: 12px; font-weight: 600; color: #5d6758; }
   .hf-opts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-  .hf-opts button { font: inherit; font-size: 12px; font-weight: 700; border-radius: 999px; border: 1.5px solid #c9d4bf; background: #fff; color: #243021; padding: 6px 11px 6px 9px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+  .hf-opts button { font: inherit; font-size: 13px; font-weight: 700; border-radius: 999px; border: 1.5px solid #c9d4bf; background: #fff; color: #243021; padding: 6px 11px 6px 9px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
   .hf-opts button:hover:not(:disabled) { border-color: #1B5E20; }
   .hf-opts button:disabled { opacity: .35; cursor: default; }
   .hf-opts button i { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
   .hf-nav { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
-  .hf-nav button { font: inherit; font-size: 12px; font-weight: 700; border-radius: 10px; border: 1.5px solid #1B5E20; background: #fff; color: #1B5E20; padding: 6px 11px; cursor: pointer; }
+  .hf-nav button { font: inherit; font-size: 13px; font-weight: 700; border-radius: 10px; border: 1.5px solid #1B5E20; background: #fff; color: #1B5E20; padding: 6px 11px; cursor: pointer; }
   .hf-nav button:disabled { opacity: .35; cursor: default; }
   .hf-nav button.fill { background: #FFE600; border-color: #FFE600; color: #123D18; }
 
   .hf-chart { margin-top: 12px; border: 1px solid #dfe6d6; border-radius: 14px; background: #fff; overflow: hidden; }
   .hf-chart svg { display: block; width: 100%; height: auto; }
-  .hf-chart .ax { font-size: 10px; fill: #7a8570; font-weight: 700; }
-  .hf-chart .dl { font-size: 11px; fill: #243021; font-weight: 700; }
+  .hf-chart .ax { font-size: 12px; fill: #7a8570; font-weight: 700; }
+  .hf-chart .dl { font-size: 12px; fill: #243021; font-weight: 700; }
   .hf-chart .gl { stroke: #eceee8; stroke-width: 1; }
   .hf-chart .need { fill: none; stroke: #1B5E20; stroke-width: 1.5; stroke-dasharray: 4 3; }
-  .hf-chart .gapt { font-size: 10.5px; font-weight: 800; fill: #b3261e; }
-  .hf-chart .okt { font-size: 10.5px; font-weight: 800; fill: #1B5E20; }
-  .hf-chart .note { font-size: 10.5px; fill: #5d6758; font-weight: 600; }
+  .hf-chart .gapt { font-size: 12px; font-weight: 800; fill: #b3261e; }
+  .hf-chart .okt { font-size: 12px; font-weight: 800; fill: #1B5E20; }
+  .hf-chart .note { font-size: 12px; fill: #5d6758; font-weight: 600; }
   .hf-chart .now { fill: #FFE600; opacity: .35; }
-  .hf-key { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 11.5px; color: #475044; padding: 7px 10px 9px; border-top: 1px solid #eceee8; }
+  .hf-key { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 12px; color: #475044; padding: 7px 10px 9px; border-top: 1px solid #eceee8; }
   .hf-key i { display: inline-block; width: 13px; height: 8px; border-radius: 3px; margin-right: 5px; }
 
   .hf-sum { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; margin-top: 10px; }
   .hf-sum div { border: 1px solid #dfe6d6; border-radius: 12px; padding: 8px 9px; background: #fcfdf9; }
   .hf-sum b { display: block; font-size: 20px; color: #10230f; font-variant-numeric: tabular-nums; }
-  .hf-sum span { font-size: 11px; color: #5d6758; line-height: 1.3; display: block; }
+  .hf-sum span { font-size: 12px; color: #5d6758; line-height: 1.3; display: block; }
   .hf-sum div.warn b { color: #b3261e; }
   .hf-verdict { margin-top: 10px; border-radius: 12px; background: #FFE600; color: #123D18; padding: 11px 13px; font-size: 14px; line-height: 1.5; }
   .hf-verdict strong { color: #10230f; }
   .hf-free { margin-top: 10px; font-size: 12px; line-height: 1.5; color: #3b4337; }
   .hf-free li { margin: 3px 0 0 18px; }
-  .hf-foot { font-size: 11.5px; color: #596254; line-height: 1.5; margin-top: 10px; }
+  .hf-foot { font-size: 13px; color: #596254; line-height: 1.5; margin-top: 10px; }
 
   @media (max-width: 620px) {
     .hf-set { grid-template-columns: 1fr; }
     .hf-days { grid-template-columns: repeat(5, minmax(0, 1fr)); }
     .hf-sum { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
+  @media (max-width:760px), (pointer:coarse) {
+    .hf-step .pm button {min-width:44px;width:auto;min-height:44px;flex-shrink:0}
+  }
+  @media (max-width:760px), (pointer:coarse) {
+    #hf-two {min-height:44px}
+  }
+  #hf-fill {min-height:44px}
 </style>
 </head>
 <body>
 <div class="hf-head">
-  <h1>Berlin Herbstferien Cover Planner</h1>
+  <h1 data-bw-heading>Berlin Herbstferien Cover Planner</h1>
   <p>Berlin&rsquo;s autumn school holidays run from Monday 11 to Saturday 23 October 2027, so ten working days need an answer. Set your child&rsquo;s Hort hours and your working day, then go through the two weeks one day at a time. The chart shows every hour of your working day that nobody is covering.</p>
 </div>
 

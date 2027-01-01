@@ -1,17 +1,19 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="calculator">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Berlin Sport Pass Month Map</title>
-<link rel="stylesheet" href="../css/brand.css">
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #FFFFFF; color: #1d231b; padding: 14px 12px 12px; }
   .sp-head h1 { font-size: 19px; line-height: 1.25; color: #1B5E20; }
   .sp-head p { font-size: 13px; line-height: 1.5; color: #475044; margin-top: 5px; }
   .sp-term { display: inline-flex; margin-top: 10px; border: 1.5px solid #1B5E20; border-radius: 999px; overflow: hidden; }
-  .sp-term button { font: inherit; font-size: 12px; font-weight: 700; border: 0; background: #fff; color: #1B5E20; padding: 7px 13px; cursor: pointer; }
+  .sp-term button { font: inherit; font-size: 13px; font-weight: 700; border: 0; background: #fff; color: #1B5E20; padding: 7px 13px; cursor: pointer; }
   .sp-term button[aria-current="true"] { background: #1B5E20; color: #fff; }
 
   .sp-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 12px; margin-top: 12px; align-items: start; }
@@ -19,8 +21,8 @@
   .sp-map svg { display: block; width: 100%; height: auto; }
   .sp-map .dist { fill: #eef2e6; stroke: #c7d1bb; stroke-width: 1; }
   .sp-map .ring { fill: none; stroke: #8a9a7e; stroke-width: 2; stroke-dasharray: 6 5; }
-  .sp-map .ringlbl { font-size: 11px; fill: #6d7a63; font-weight: 700; }
-  .sp-map .dlbl { font-size: 10px; fill: #98a38d; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+  .sp-map .ringlbl { font-size: 12px; fill: #6d7a63; font-weight: 700; }
+  .sp-map .dlbl { font-size: 12px; fill: #98a38d; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
   .sp-map .pin { cursor: pointer; }
   .sp-map .pin circle.halo { fill: #FFE600; opacity: .55; }
   .sp-map .pin circle.dot { fill: #1B5E20; stroke: #fff; stroke-width: 2.5; }
@@ -28,20 +30,20 @@
   .sp-map .pin text.lbl { font-size: 11.5px; font-weight: 700; fill: #10230f; paint-order: stroke; stroke: #f7f9f2; stroke-width: 4px; stroke-linejoin: round; pointer-events: none; }
   .sp-map .pin:focus { outline: none; }
   .sp-map .pin:focus circle.dot { stroke: #FFE600; stroke-width: 4; }
-  .sp-maphint { font-size: 11.5px; color: #5d6758; padding: 6px 10px 8px; line-height: 1.4; }
+  .sp-maphint { font-size: 12px; color: #5d6758; padding: 6px 10px 8px; line-height: 1.4; }
 
-  .sp-label { font-size: 10.5px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: #1B5E20; margin: 0 0 7px; }
+  .sp-label { font-size: 12px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: #1B5E20; margin: 0 0 7px; }
   .sp-venues { display: grid; gap: 7px; }
   .sp-v { border: 1px solid #dfe6d6; border-radius: 12px; padding: 8px 10px; background: #fcfdf9; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 8px; align-items: center; }
   .sp-v b { font-size: 12.5px; color: #10230f; }
-  .sp-v small { grid-column: 1 / 2; font-size: 11px; color: #5d6758; line-height: 1.35; }
+  .sp-v small { grid-column: 1 / 2; font-size: 12px; color: #5d6758; line-height: 1.35; }
   .sp-v .cnt { grid-row: 1 / 3; grid-column: 2; display: flex; align-items: center; gap: 6px; }
   .sp-v .cnt button { font: inherit; font-size: 16px; font-weight: 800; width: 30px; height: 30px; border-radius: 50%; border: 1.5px solid #1B5E20; background: #fff; color: #1B5E20; cursor: pointer; line-height: 1; }
   .sp-v .cnt button:disabled { opacity: .3; cursor: default; }
   .sp-v .cnt output { font-size: 18px; font-weight: 800; min-width: 20px; text-align: center; font-variant-numeric: tabular-nums; }
   .sp-v.over { border-color: #b8860b; box-shadow: inset 4px 0 0 #FFE600; }
   .sp-presets { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
-  .sp-presets button { font: inherit; font-size: 12px; font-weight: 700; border-radius: 999px; border: 1.5px solid #c9d4bf; background: #fff; color: #243021; padding: 6px 11px; cursor: pointer; }
+  .sp-presets button { font: inherit; font-size: 13px; font-weight: 700; border-radius: 999px; border: 1.5px solid #c9d4bf; background: #fff; color: #243021; padding: 6px 11px; cursor: pointer; }
   .sp-presets button:hover { border-color: #1B5E20; }
 
   .sp-verdict { margin-top: 12px; border-radius: 12px; background: #FFE600; color: #123D18; padding: 11px 13px; font-size: 14px; line-height: 1.5; }
@@ -56,19 +58,26 @@
   .sp-bar .track i { display: block; height: 100%; }
   .sp-bar .track i.fee { background: #1B5E20; }
   .sp-bar .track i.extra { background: #e0a800; }
-  .sp-bar p { font-size: 11.5px; line-height: 1.45; color: #3b4337; margin-top: 5px; }
-  .sp-key { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 11.5px; color: #475044; margin-top: 8px; }
+  .sp-bar p { font-size: 12px; line-height: 1.45; color: #3b4337; margin-top: 5px; }
+  .sp-key { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; color: #475044; margin-top: 8px; }
   .sp-key i { display: inline-block; width: 14px; height: 8px; border-radius: 3px; margin-right: 5px; vertical-align: 0; }
-  .sp-foot { font-size: 11.5px; color: #596254; line-height: 1.5; margin-top: 12px; }
+  .sp-foot { font-size: 13px; color: #596254; line-height: 1.5; margin-top: 12px; }
 
   @media (max-width: 620px) {
     .sp-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width:760px), (pointer:coarse) {
+    .sp-v .cnt button {min-width:44px;width:auto;min-height:44px;flex-shrink:0}
+  }
+  @media (max-width:330px) {
+    .sp-v {grid-template-columns:minmax(0,1fr)}
+    .sp-v .cnt {grid-column:1;grid-row:auto;margin-top:5px}
   }
 </style>
 </head>
 <body>
 <div class="sp-head">
-  <h1>Berlin Sport Pass Month Map</h1>
+  <h1 data-bw-heading>Berlin Sport Pass Month Map</h1>
   <p>Build one normal month of training at five real Berlin venues. Tap a pin or press + for each visit, and the board prices that month with each Urban Sports Club plan and without one, using every venue&rsquo;s own visit limit.</p>
   <div class="sp-term" role="group" aria-label="Contract length">
     <button type="button" data-term="month" aria-current="true">Cancel any month</button>
@@ -78,7 +87,7 @@
 
 <div class="sp-grid">
   <div class="sp-map">
-    <svg id="sp-svg" viewBox="0 0 600 380" role="img" aria-label="Map of the five venues inside and around the Berlin Ringbahn"></svg>
+    <svg id="sp-svg" viewBox="0 0 600 380" role="group" aria-label="Map of the five venues inside and around the Berlin Ringbahn"></svg>
     <p class="sp-maphint">Dashed line: the S-Bahn Ring. A pin grows with every visit you add; a yellow halo means you passed that venue&rsquo;s cheapest-plan limit.</p>
   </div>
   <div>

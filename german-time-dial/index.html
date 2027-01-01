@@ -1,15 +1,14 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="guide">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>German Time Dial: Turn the Clock, See How Berlin Says It</title>
 <meta name="description" content="Move the minute hand and read the time the way Berlin says it out loud. See where halb, viertel and dreiviertel jump you into the next hour, and what the same time looks like on a 24-hour board." />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23123D18'/%3E%3Ccircle cx='32' cy='32' r='21' fill='%23FAFAF5'/%3E%3Ccircle cx='32' cy='32' r='21' fill='none' stroke='%237CB342' stroke-width='2.5'/%3E%3Crect x='30.6' y='17' width='2.8' height='16' rx='1.4' fill='%23212121'/%3E%3Crect x='32' y='30.6' width='14' height='2.8' rx='1.4' fill='%23C0392B'/%3E%3Ccircle cx='32' cy='32' r='3' fill='%23FFE600'/%3E%3C/svg%3E" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="../css/brand.css" />
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   :root {
     --green: #1B5E20;
@@ -52,7 +51,7 @@
     background: radial-gradient(circle at 50% 50%, rgba(124,179,66,0.30), transparent 66%);
   }
   .gt-kicker {
-    display: inline-block; font-size: 10.5px; font-weight: 700; letter-spacing: 0.14em;
+    display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 0.14em;
     color: var(--green-dark); background: var(--yellow); border-radius: 999px;
     padding: 4px 11px; margin-bottom: 11px; text-transform: uppercase;
   }
@@ -79,13 +78,13 @@
   .dial:active { cursor: grabbing; }
   .dial:focus-visible { outline: 3px solid var(--lime); outline-offset: 3px; }
   .hint {
-    margin-top: 8px; font-size: 11px; line-height: 1.5; color: var(--muted); text-align: center;
+    margin-top: 8px; font-size: 12px; line-height: 1.5; color: var(--muted); text-align: center;
   }
   .hint b { color: var(--green-dark); }
 
   .nudge { display: flex; gap: 6px; margin-top: 9px; }
   .nudge button {
-    flex: 1 1 0; font-family: inherit; font-size: 11.5px; font-weight: 700;
+    flex: 1 1 0; font-family: inherit; font-size: 13px; font-weight: 700;
     background: var(--panel); color: var(--green-dark); border: 1px solid var(--line);
     border-radius: 9px; padding: 9px 4px; cursor: pointer; min-height: 44px;
   }
@@ -98,7 +97,7 @@
     border: 1px solid var(--board-line);
   }
   .board-top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
-  .board-label { font-size: 9.5px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #7E9478; }
+  .board-label { font-size: 12px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #7E9478; }
   .board-24 {
     font-family: 'IBM Plex Mono', ui-monospace, monospace; font-weight: 700;
     font-size: 30px; color: var(--yellow); letter-spacing: 0.02em; line-height: 1;
@@ -115,7 +114,7 @@
   }
   .board-said .spoken {
     margin-top: 6px; font-family: 'IBM Plex Mono', ui-monospace, monospace;
-    font-size: 11.5px; color: var(--light);
+    font-size: 12px; color: var(--light);
   }
 
   /* ---------- Alt / east forms ---------- */
@@ -131,7 +130,7 @@
   .alt.east .alt-tag { background: var(--lime); color: var(--green-dark); }
   .alt-text { font-size: 12.5px; line-height: 1.5; }
   .alt-text b { color: var(--green-dark); }
-  .alt-note { display: block; color: var(--muted); font-size: 11.5px; margin-top: 2px; }
+  .alt-note { display: block; color: var(--muted); font-size: 13px; margin-top: 2px; }
 
   /* ---------- Trap strip ---------- */
   .trap {
@@ -140,36 +139,36 @@
   }
   .trap.on { display: block; }
   .trap-h {
-    font-size: 9.5px; font-weight: 800; letter-spacing: 0.13em; text-transform: uppercase;
+    font-size: 12px; font-weight: 800; letter-spacing: 0.13em; text-transform: uppercase;
     color: var(--green-dark); margin-bottom: 3px;
   }
   .trap-t { font-size: 12.5px; line-height: 1.5; color: #212121; font-weight: 600; }
 
   /* ---------- Presets ---------- */
   .presets { margin-top: 16px; border-top: 1px solid var(--line); padding-top: 14px; }
-  .presets h2 { font-size: 11px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--green-dark); margin-bottom: 9px; }
+  .presets h2 { font-size: 12px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--green-dark); margin-bottom: 9px; }
   .chips { display: flex; flex-wrap: wrap; gap: 7px; }
   .chip {
-    font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer;
+    font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer;
     background: #fff; color: var(--green-dark); border: 1.5px solid var(--line);
     border-radius: 999px; padding: 9px 13px; min-height: 44px;
   }
   .chip:hover { border-color: var(--lime); background: var(--panel); }
   .chip.on { background: var(--green-dark); border-color: var(--green-dark); color: #fff; }
   .chip:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
-  .chip .cw { display: block; font-size: 9.5px; font-weight: 600; letter-spacing: 0.06em; opacity: 0.72; margin-top: 1px; }
+  .chip .cw { display: block; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; opacity: 0.72; margin-top: 1px; }
 
   /* ---------- Daypart switch ---------- */
   .daypart { display: flex; gap: 6px; margin-top: 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 11px; padding: 4px; }
   .daypart button {
-    flex: 1 1 0; font-family: inherit; font-size: 11.5px; font-weight: 700; cursor: pointer;
+    flex: 1 1 0; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer;
     background: transparent; border: none; border-radius: 8px; padding: 9px 6px; color: var(--muted); min-height: 44px;
   }
   .daypart button.on { background: var(--green-dark); color: #fff; }
   .daypart button:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
 
   .footnote {
-    margin-top: 15px; font-size: 11.5px; line-height: 1.6; color: var(--muted);
+    margin-top: 15px; font-size: 13px; line-height: 1.6; color: var(--muted);
     border-top: 1px solid var(--line); padding-top: 12px;
   }
   .footnote b { color: var(--green-dark); }
@@ -182,13 +181,16 @@
     .board-24 { font-size: 27px; }
     .board-said .said { font-size: 22px; }
   }
+  @media (max-width:319px) {
+    .alt-note {overflow-wrap:anywhere}
+  }
 </style>
 </head>
 <body>
 <div class="gt">
   <div class="gt-head">
     <span class="gt-kicker">Walk of Berlin &bull; German Language</span>
-    <h1>Turn the dial, hear how Berlin says the time</h1>
+    <h1 data-bw-heading>Turn the dial, hear how Berlin says the time</h1>
     <p>Move the minute hand. The board shows the time the way it is written in Berlin, and the line below shows what somebody would actually say to you.</p>
   </div>
 

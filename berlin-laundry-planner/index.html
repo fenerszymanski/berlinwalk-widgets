@@ -1,10 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="planner">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Berlin Laundry Cost Planner</title>
-<link rel="stylesheet" href="../css/brand.css">
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -30,7 +32,7 @@
   .blp-kg:focus { outline: 3px solid #C5E1A5; }
   .blp-presets { display: flex; flex-wrap: wrap; gap: 7px; }
   .blp-preset {
-    font-family: inherit; font-size: 12.5px; font-weight: 600; color: #1B5E20;
+    font-family: inherit; font-size: 13px; font-weight: 600; color: #1B5E20;
     background: #F1F6EC; border: 1.5px solid #C5E1A5; border-radius: 999px;
     padding: 6px 11px; cursor: pointer;
   }
@@ -67,13 +69,13 @@
     background: #FFE600; color: #123D18; border-radius: 10px;
     font-size: 13.5px; font-weight: 600; line-height: 1.5; padding: 10px 12px;
   }
-  .blp-note { font-size: 11.5px; color: #777; line-height: 1.5; padding: 8px 2px 2px; }
+  .blp-note { font-size: 13px; color: #666666; line-height: 1.5; padding: 8px 2px 2px; }
 </style>
 </head>
 <body>
 <div class="blp-wrap">
   <div class="blp-head">
-    <h2>Berlin Laundry Cost Planner</h2>
+    <h2 data-bw-heading>Berlin Laundry Cost Planner</h2>
     <p>Type how many kilograms of dirty clothes you are carrying and compare what the same load costs at a Berlin self-service Waschsalon versus handing it over as a wash-and-fold service. Prices are the salons&rsquo; own posted tariffs, checked on 31 August 2026. Freddy Leck in Moabit is temporarily closed for renovation. Eco-Express self-service salons remain open daily.</p>
   </div>
   <div class="blp-input-row">

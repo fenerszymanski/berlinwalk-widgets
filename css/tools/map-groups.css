@@ -1,0 +1,70 @@
+/* The ungrouped markers are the fallback when the script is unavailable. */
+html[data-bw-ui] .leaflet-marker-icon[data-bw-covered] {
+  visibility:hidden !important;
+  pointer-events:none !important;
+}
+html[data-bw-ui] .leaflet-marker-icon.bw-place-stack {
+  background:#123d18;
+  border:2px solid #fff;
+  border-radius:13px;
+  box-shadow:0 2px 6px #123d1859, 3px 3px 0 #83b86d;
+  box-sizing:border-box;
+  color:#ffe600;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font:750 15px/1 Montserrat,Arial,sans-serif;
+  letter-spacing:-.03em;
+}
+html[data-bw-ui] .leaflet-marker-icon.bw-place-stack:is(:hover,:focus-visible) {
+  background:#ffe600;
+  color:#123d18;
+  border-color:#123d18;
+}
+html[data-bw-ui] .bw-place-popup .leaflet-popup-content {
+  margin:12px 14px;
+}
+html[data-bw-ui] .bw-place-menu {
+  font:600 14px/1.35 Montserrat,Arial,sans-serif;
+  color:#123d18;
+  text-align:left;
+}
+html[data-bw-ui] .bw-place-menu strong {
+  display:block;
+  padding:0 15px 6px 2px;
+}
+html[data-bw-ui] .bw-place-list {
+  overflow:auto;
+  max-height:172px;
+  overscroll-behavior:contain;
+  padding:5px;
+}
+html[data-bw-ui] .bw-place-list button {
+  display:block;
+  width:100%;
+  min-height:44px;
+  margin:0;
+  padding:9px;
+  border:0;
+  border-top:1px solid #c9dbc6;
+  background:#f2f7eb;
+  color:#123d18;
+  font:inherit;
+  text-align:left;
+  white-space:normal;
+  overflow-wrap:anywhere;
+  cursor:pointer;
+}
+html[data-bw-ui] .bw-place-list button:is(:hover,:focus-visible) {background:#ffe600;color:#123d18}
+html[data-bw-ui] .bw-place-list button span {display:block;font-size:12px;margin-top:3px}
+html[data-bw-ui] .bw-place-popup a.leaflet-popup-close-button {
+  background:#fff;
+  border-radius:50%;
+  color:#123d18;
+  top:-5px;
+  right:-5px;
+  height:36px;
+  width:36px;
+  line-height:36px;
+  font-size:24px;
+}

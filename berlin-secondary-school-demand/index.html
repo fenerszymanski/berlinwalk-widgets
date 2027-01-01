@@ -1,11 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="planner">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Berlin Secondary School Demand Chart</title>
 <meta name="description" content="220 public secondary schools in Berlin on one chart: how many first choices each got per 100 places in 2026. Put three on a list and see whether it would have held.">
-<link rel="stylesheet" href="../css/brand.css">
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { overflow-x: hidden; }
@@ -44,7 +46,7 @@
   .st { font-weight: 700; }
   .st.no { color: #A3270C; } .st.ok { color: #1B5E20; }
   .act { display: flex; gap: 4px; }
-  .act button { min-height: 44px; min-width: 44px; border: 1px solid #b9c5b4; border-radius: 8px; background: #fff; color: #123D18; font-size: 12.5px; font-weight: 600; padding: 0 9px; }
+  .act button { min-height: 44px; min-width: 44px; border: 1px solid #b9c5b4; border-radius: 8px; background: #fff; color: #123D18; font-size: 13px; font-weight: 600; padding: 0 9px; }
   .sum { margin: 6px 20px 18px; padding: 14px 16px; background: #123D18; color: #fff; border-radius: 10px; font-size: 14.5px; line-height: 1.6; }
   .fine { padding: 0 20px 18px; font-size: 12px; line-height: 1.65; color: #44504a; }
   .fine a { color: #1B5E20; }
@@ -63,7 +65,7 @@
 <body>
 <main class="sd">
   <header class="top">
-    <h1>Would your three schools have held?</h1>
+    <h1 data-bw-heading>Would your three schools have held?</h1>
     <p>Every mark is one of 220 public secondary schools. The further right it sits, the more families named it first for each place it had in 2026. Tap one, or search by name, and build a list of three.</p>
   </header>
   <div class="bar">

@@ -1,10 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="planner">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Berlin Flu Wave Timer</title>
-<link rel="stylesheet" href="../css/brand.css">
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   :root {
     --green: #1B5E20;
@@ -30,12 +32,12 @@
   .fw-step:disabled { background: rgba(255,255,255,.18); color: rgba(255,255,255,.5); cursor: default; }
   .fw-step:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
   .fw-now { text-align: center; }
-  .fw-now small { display: block; font-size: .6rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--soft); }
+  .fw-now small { display: block; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--soft); }
   .fw-now strong { display: block; font-size: 1.28rem; margin: 3px 0 2px; letter-spacing: .01em; }
-  .fw-now span { display: block; font-size: .74rem; color: rgba(255,255,255,.82); }
+  .fw-now span { display: block; font-size: .75rem; color: rgba(255,255,255,.82); }
 
   .fw-ages { margin-top: 10px; display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
-  .fw-ages em { font-style: normal; font-size: .64rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--deep); margin-right: 4px; }
+  .fw-ages em { font-style: normal; font-size: .75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--deep); margin-right: 4px; }
   .fw-age { font-family: inherit; font-size: .76rem; font-weight: 700; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--green); cursor: pointer; }
   .fw-age[aria-pressed="true"] { background: var(--green); color: #fff; border-color: var(--green); }
   .fw-age:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
@@ -43,26 +45,26 @@
   .fw-board { margin-top: 10px; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 8px 6px 4px; }
   .fw-board svg { display: block; width: 100%; height: auto; }
   .fw-key { display: flex; flex-wrap: wrap; gap: 4px 14px; padding: 6px 8px 4px; }
-  .fw-key span { display: inline-flex; align-items: center; gap: 6px; font-size: .64rem; color: var(--muted); }
+  .fw-key span { display: inline-flex; align-items: center; gap: 6px; font-size: .75rem; color: var(--muted); }
   .fw-key i { width: 14px; height: 10px; border-radius: 2px; display: inline-block; }
 
   .fw-read { margin-top: 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   @media (max-width: 520px) { .fw-read { grid-template-columns: 1fr; } }
   .fw-card { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
-  .fw-card b { display: block; font-size: .61rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--deep); margin-bottom: 4px; }
+  .fw-card b { display: block; font-size: .75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--deep); margin-bottom: 4px; }
   .fw-card p { margin: 0; font-size: .84rem; line-height: 1.55; }
   .fw-card p strong { color: var(--green); }
   .fw-move { grid-column: 1 / -1; background: var(--yellow); border-color: rgba(0,0,0,.14); }
   .fw-move b, .fw-move p, .fw-move p strong { color: var(--deep); }
 
-  .fw-foot { margin: 10px 2px 0; font-size: .64rem; color: var(--muted); line-height: 1.6; }
+  .fw-foot { margin: 10px 2px 0; font-size: .75rem; color: var(--muted); line-height: 1.6; }
   .fw-foot a { color: var(--green); }
 </style>
 </head>
 <body>
 <div class="fw">
   <div class="fw-head">
-    <h2>The week your flu shot has to beat</h2>
+    <h2 data-bw-heading>The week your flu shot has to beat</h2>
     <p>A flu shot needs about two weeks before it protects you, and Berlin's flu wave does not arrive on the same date every winter. Step through the calendar to the week you could actually book, and the four real Berlin winters below show how much of each wave would have reached you after you were covered.</p>
   </div>
 

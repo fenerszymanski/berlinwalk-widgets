@@ -1,10 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="planner">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Berlin Therme Soak Timeline</title>
-<link rel="stylesheet" href="../css/brand.css">
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #FFFFFF; color: #1d231b; padding: 14px 12px 12px; }
@@ -13,16 +15,16 @@
 
   .st-controls { margin-top: 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .st-ctl { border: 1.5px solid #1B5E20; border-radius: 12px; padding: 10px 12px 8px; background: #fbfcf8; }
-  .st-ctl label { display: block; font-size: 10.5px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: #1B5E20; }
+  .st-ctl label { display: block; font-size: 12px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: #1B5E20; }
   .st-ctl output { display: block; font-size: 24px; font-weight: 800; color: #10230f; margin-top: 2px; font-variant-numeric: tabular-nums; }
   .st-ctl output small { font-size: 12px; font-weight: 600; color: #596254; margin-left: 4px; }
   .st-ctl input[type=range] { width: 100%; margin-top: 6px; accent-color: #1B5E20; height: 28px; }
-  .st-ctl .st-hint { font-size: 11.5px; color: #596254; line-height: 1.4; }
+  .st-ctl .st-hint { font-size: 13px; color: #596254; line-height: 1.4; }
 
-  .st-label { font-size: 10.5px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: #1B5E20; margin: 16px 0 7px; }
+  .st-label { font-size: 12px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: #1B5E20; margin: 16px 0 7px; }
   .st-chart { border: 1px solid #dfe6d6; border-radius: 12px; background: #fcfdf9; padding: 6px 4px 4px; }
   .st-chart canvas { display: block; width: 100%; }
-  .st-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 11.5px; color: #475044; margin-top: 7px; padding: 0 4px; }
+  .st-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: #475044; margin-top: 7px; padding: 0 4px; }
   .st-legend i { display: inline-block; width: 18px; height: 9px; border-radius: 3px; vertical-align: -1px; margin-right: 5px; }
 
   .st-verdict { margin-top: 12px; border-radius: 12px; background: #FFE600; color: #123D18; padding: 11px 13px; font-size: 14px; line-height: 1.5; }
@@ -39,7 +41,7 @@
 
   .st-mapwrap { border: 1px solid #dfe6d6; border-radius: 12px; background: #f4f7ef; overflow: hidden; }
   .st-mapwrap canvas { display: block; width: 100%; }
-  .st-foot { font-size: 11.5px; color: #596254; line-height: 1.5; margin-top: 12px; }
+  .st-foot { font-size: 13px; color: #596254; line-height: 1.5; margin-top: 12px; }
 
   @media (max-width: 520px) {
     .st-controls { grid-template-columns: 1fr; }
@@ -49,7 +51,7 @@
 </head>
 <body>
 <div class="st-head">
-  <h1>Therme Soak Timeline</h1>
+  <h1 data-bw-heading>Therme Soak Timeline</h1>
   <p>Six thermal baths within a regional-ticket ride of Berlin, run on the real Saturday timetable from Berlin Hauptbahnhof. Move the two sliders and see how much of your day ends up in the water, what the ticket costs, and when you are back in town.</p>
 </div>
 

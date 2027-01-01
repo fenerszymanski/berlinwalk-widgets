@@ -1,11 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="map">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Berlin Run Loop Map — where to run in Berlin | BerlinWalk</title>
+<title>Berlin Run Loop Map — where to run in Berlin | Walk of Berlin</title>
 <meta name="description" content="Six real Berlin running loops on one map: Tiergarten, Tempelhofer Feld, the Landwehrkanal, Museum Island, Treptower Park and Volkspark Friedrichshain, matched to your distance and time of day.">
-<link rel="stylesheet" href="../css/brand.css">
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   :root {
     --bw-green: #1B5E20;
@@ -20,11 +22,11 @@
   * { box-sizing: border-box; }
   body { margin: 0; font-family: 'Montserrat', -apple-system, 'Segoe UI', sans-serif; background: var(--bw-cream); color: var(--bw-ink); }
   .rlm-wrap { max-width: 960px; margin: 0 auto; padding: 18px 14px 26px; }
-  .rlm-kicker { font-size: 11px; letter-spacing: 0.14em; font-weight: 700; color: var(--bw-lime); text-transform: uppercase; }
+  .rlm-kicker { font-size: 12px; letter-spacing: 0.14em; font-weight: 700; color: #3d6824; text-transform: uppercase; }
   h1 { font-size: 24px; line-height: 1.2; margin: 6px 0 8px; color: var(--bw-dark); }
   .rlm-lead { font-size: 14px; line-height: 1.55; margin: 0 0 14px; max-width: 660px; }
   .rlm-controls { display: flex; flex-wrap: wrap; gap: 14px 26px; margin-bottom: 12px; }
-  .rlm-group-label { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--bw-green); margin: 0 0 6px; }
+  .rlm-group-label { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--bw-green); margin: 0 0 6px; }
   .rlm-btnrow { display: flex; flex-wrap: wrap; gap: 6px; }
   .rlm-btn { border: 1.5px solid var(--bw-green); background: #fff; color: var(--bw-green); font: inherit; font-size: 13px; font-weight: 600; padding: 7px 12px; border-radius: 999px; cursor: pointer; }
   .rlm-btn[aria-pressed="true"] { background: var(--bw-green); color: #fff; }
@@ -39,14 +41,14 @@
   .rlm-card { background: #fff; border: 1.5px solid var(--bw-light); border-radius: 14px; padding: 16px; }
   .rlm-card h2 { margin: 0 0 2px; font-size: 18px; color: var(--bw-dark); }
   .rlm-km { display: inline-block; background: var(--bw-yellow); color: var(--bw-dark); font-weight: 700; font-size: 12.5px; border-radius: 999px; padding: 3px 10px; margin: 6px 6px 10px 0; }
-  .rlm-chip { display: inline-block; background: var(--bw-light); color: var(--bw-dark); font-weight: 600; font-size: 12px; border-radius: 999px; padding: 3px 10px; margin: 0 6px 10px 0; }
+  .rlm-chip { display: inline-block; background: var(--bw-light); color: var(--bw-dark); font-weight: 600; font-size: 13px; border-radius: 999px; padding: 3px 10px; margin: 0 6px 10px 0; }
   .rlm-card p { font-size: 13.5px; line-height: 1.55; margin: 6px 0; }
   .rlm-fact { display: grid; grid-template-columns: 92px 1fr; gap: 2px 10px; font-size: 13px; line-height: 1.5; margin-top: 10px; }
   .rlm-fact dt { font-weight: 700; color: var(--bw-green); }
   .rlm-fact dd { margin: 0; }
   .rlm-note { border-left: 3px solid var(--bw-lime); padding: 6px 10px; background: #F4F8EE; border-radius: 0 8px 8px 0; margin-top: 10px; font-size: 13px; line-height: 1.5; }
   .rlm-note.closed { border-left-color: var(--bw-red); background: #FBEFEF; }
-  .rlm-foot { font-size: 11.5px; color: #5c6157; line-height: 1.5; margin-top: 12px; }
+  .rlm-foot { font-size: 13px; color: #5c6157; line-height: 1.5; margin-top: 12px; }
   @media (max-width: 480px) {
     h1 { font-size: 20px; }
     .rlm-controls { gap: 10px 16px; }
@@ -57,7 +59,7 @@
 <body>
 <div class="rlm-wrap">
   <div class="rlm-kicker">Berlin Tools · Free</div>
-  <h1>Berlin Run Loop Map</h1>
+  <h1 data-bw-heading>Berlin Run Loop Map</h1>
   <p class="rlm-lead">Six loops I actually send running guests to, drawn on one map. Pick how far you want to go and when, and the map shows which loop carries that run naturally, which needs a lap or a turnaround, and which to skip today.</p>
 
   <div class="rlm-controls">

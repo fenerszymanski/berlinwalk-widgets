@@ -1,10 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="map">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Berlin Bezirk Finder: Which District You Are In, and Whose Errand It Is</title>
-<link rel="stylesheet" href="../css/brand.css">
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -12,17 +14,17 @@
   body { font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #FFFFFF; color: #24211b; padding: 12px; }
   .bz { border-radius: 16px; overflow: hidden; border: 1px solid #d8cdb4; background: #f6efdf; }
   .bz-head { padding: 18px 18px 6px; }
-  .bz-kick { display: inline-block; font-size: 10.5px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #123D18; background: #FFE600; padding: 3px 8px; border-radius: 4px; }
+  .bz-kick { display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #123D18; background: #FFE600; padding: 3px 8px; border-radius: 4px; }
   .bz-head h1 { font-family: 'Merriweather', Georgia, serif; font-size: 21px; line-height: 1.3; margin-top: 9px; color: #1B5E20; }
   .bz-head p { font-size: 13px; line-height: 1.6; color: #4d463a; margin-top: 7px; max-width: 760px; }
   .bz-box { margin: 12px 12px 0; background: #fffdf6; border: 1px solid #e3d8c0; border-radius: 14px; padding: 12px 14px; }
-  .bz-step { font-size: 10.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #6b604c; margin-bottom: 7px; }
+  .bz-step { font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #6b604c; margin-bottom: 7px; }
   .bz-find { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
   .bz-find input { flex: 1 1 220px; min-width: 0; font-family: inherit; font-size: 16px; font-weight: 600; padding: 10px 12px; border: 2px solid #1B5E20; border-radius: 10px; background: #fff; color: #1f1c17; }
   .bz-find input:focus-visible, .bz-err button:focus-visible, .bz-tog:focus-visible { outline: 3px solid #FFE600; outline-offset: 1px; }
-  .bz-hint { font-size: 11.5px; color: #6b604c; margin-top: 6px; line-height: 1.45; }
+  .bz-hint { font-size: 13px; color: #6b604c; margin-top: 6px; line-height: 1.45; }
   .bz-sugg { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-  .bz-sugg button { font-family: inherit; font-size: 12px; font-weight: 700; padding: 6px 10px; border-radius: 999px; border: 1.5px solid #c9bc9f; background: #fff; color: #3b352b; cursor: pointer; }
+  .bz-sugg button { font-family: inherit; font-size: 13px; font-weight: 700; padding: 6px 10px; border-radius: 999px; border: 1.5px solid #c9bc9f; background: #fff; color: #3b352b; cursor: pointer; }
   .bz-sugg button:hover, .bz-sugg button:focus-visible { border-color: #1B5E20; color: #1B5E20; outline: none; }
   .bz-map { position: relative; margin: 12px 12px 0; background: #fffdf6; border: 1px solid #e3d8c0; border-radius: 14px; padding: 10px; }
   #map { height: 430px; border-radius: 10px; border: 1px solid #d8cdb4; z-index: 0; background: #f2ecdd; }
@@ -37,7 +39,7 @@
   .bz-tools { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; justify-content: space-between; margin: 8px 2px 0; }
   .bz-tog { font-family: inherit; font-size: 12px; font-weight: 800; padding: 6px 12px; border-radius: 999px; border: 2px solid #8a2b2b; background: #fff; color: #8a2b2b; cursor: pointer; }
   .bz-tog[aria-pressed=true] { background: #8a2b2b; color: #fff; }
-  .bz-legend { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 11px; color: #4d463a; }
+  .bz-legend { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 12px; color: #4d463a; }
   .bz-legend span { display: inline-flex; align-items: center; gap: 6px; }
   .bz-legend i { display: inline-block; width: 18px; height: 0; border-top: 3px solid #123D18; }
   .bz-legend i.d { border-top: 3px dashed #8a2b2b; }
@@ -45,23 +47,23 @@
   .bz-you b { color: #FFE600; }
   .bz-you .big { font-family: 'Merriweather', Georgia, serif; font-size: 19px; font-weight: 700; color: #fff; display: block; margin-bottom: 3px; }
   .bz-err { display: flex; flex-wrap: wrap; gap: 6px; }
-  .bz-err button { font-family: inherit; font-size: 12.5px; font-weight: 700; padding: 8px 11px; border-radius: 10px; border: 2px solid #c9bc9f; background: #fff; color: #3b352b; cursor: pointer; text-align: left; }
+  .bz-err button { font-family: inherit; font-size: 13px; font-weight: 700; padding: 8px 11px; border-radius: 10px; border: 2px solid #c9bc9f; background: #fff; color: #3b352b; cursor: pointer; text-align: left; }
   .bz-err button[aria-pressed=true] { background: #1B5E20; border-color: #1B5E20; color: #fff; }
   .bz-verdict { margin: 12px 12px 0; padding: 13px 15px; border-radius: 14px; background: #fff; border: 2px solid #1B5E20; font-size: 13px; line-height: 1.6; color: #2f2a22; min-height: 60px; }
-  .bz-verdict .who { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; margin-bottom: 7px; }
+  .bz-verdict .who { display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; margin-bottom: 7px; }
   .w-res { background: #FFE600; color: #123D18; }
   .w-any { background: #E8F5E9; color: #123D18; border: 1px solid #9CCC65; }
   .w-where { background: #FFF6BF; color: #4a3b00; border: 1px solid #e0c64c; }
   .w-state { background: #f3dede; color: #6d1f1f; border: 1px solid #d9a5a5; }
   .bz-verdict p + p { margin-top: 6px; }
   .bz-verdict a, .bz-foot a { color: #1B5E20; font-weight: 700; }
-  .bz-foot { padding: 12px 16px 16px; font-size: 11px; line-height: 1.55; color: #6b604c; }
+  .bz-foot { padding: 12px 16px 16px; font-size: 12px; line-height: 1.55; color: #6b604c; }
   @media (max-width: 640px) {
     body { padding: 6px; }
     .bz-head h1 { font-size: 18px; }
     #map { height: 360px; }
-    .bz-lab, .bz-olab { font-size: 9.5px; }
-    .bz-err button { font-size: 12px; padding: 7px 9px; }
+    .bz-lab, .bz-olab { font-size: 12px; }
+    .bz-err button { font-size: 13px; padding: 7px 9px; }
   }
 </style>
 </head>
@@ -69,7 +71,7 @@
 <div class="bz" id="app">
   <div class="bz-head">
     <span class="bz-kick">Berlin Tool</span>
-    <h1>Bezirk Finder: which district you live in, and whether this errand is theirs</h1>
+    <h1 data-bw-heading>Bezirk Finder: which district you live in, and whether this errand is theirs</h1>
     <p>Berlin has had twelve districts since 2001, made out of twenty-three. Find your Ortsteil, see which Bezirk runs it and which old district it used to be, then pick the thing you are trying to sort out.</p>
   </div>
 

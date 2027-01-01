@@ -1,12 +1,14 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bw-ui="guide">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Berlin Crosswalk Standoff | BerlinWalk</title>
+<title>Berlin Crosswalk Standoff | Walk of Berlin</title>
 <meta name="description" content="Four real Berlin corners, one red light each time. Wait or cross, then see what actually happens and find out your patience score.">
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="../css/brand.css">
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <script defer src="../js/brand.js"></script>
 </head>
 <body>
@@ -57,7 +59,7 @@
   }
 
   #bw-crosswalk .bw-kicker {
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 700;
     letter-spacing: 1.6px;
     text-transform: uppercase;
@@ -169,7 +171,7 @@
   #bw-crosswalk .bw-corner-tag {
     background: rgba(0,0,0,0.55);
     color: var(--bw-white);
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 700;
     letter-spacing: 0.4px;
     padding: 5px 9px;
@@ -207,7 +209,7 @@
   }
 
   #bw-crosswalk .bw-timer {
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 700;
     color: var(--bw-white);
     background: rgba(0,0,0,0.5);
@@ -242,7 +244,7 @@
   }
 
   #bw-crosswalk .bw-timer-note {
-    font-size: 10.5px;
+    font-size: 12px;
     color: var(--bw-muted);
     text-align: center;
     margin: 0 0 10px;
@@ -276,7 +278,7 @@
 
   #bw-crosswalk .bw-outcome-tag {
     display: inline-block;
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 800;
     letter-spacing: 0.5px;
     text-transform: uppercase;
@@ -352,7 +354,7 @@
 <div class="bw-shell">
   <div class="bw-head">
     <p class="bw-kicker">Berlin Crosswalk Standoff</p>
-    <p class="bw-title">Wait, or go?</p>
+    <p class="bw-title" data-bw-heading>Wait, or go?</p>
     <p class="bw-sub">Four real corners from my walking route. Same red light every time. Your call.</p>
   </div>
 

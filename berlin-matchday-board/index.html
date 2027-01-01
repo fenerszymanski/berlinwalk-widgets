@@ -1,20 +1,19 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bw-ui="planner">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Berlin Matchday Board: Is There a Game While You Are Here?</title>
 <meta name="description" content="Home league games for Union Berlin, Hertha BSC and Union Berlin Frauen in 2026/27. Set your dates in Berlin and see which games fall inside them, which kickoff times are actually fixed, and what it would take to get in." />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231B5E20'/%3E%3Ccircle cx='32' cy='32' r='15' fill='%23FFE600'/%3E%3C/svg%3E" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="../css/brand.css" />
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   :root{
     --green:#1B5E20; --green-deep:#123D18; --lime:#7CB342; --soft:#C5E1A5;
     --yellow:#FFE600; --ink:#1c2a1c; --cream:#FAFAF5;
-    --line:#dfe9d4; --stone:#66735f; --dim:#9aa694;
+    --line:#dfe9d4; --stone:#525f4a; --dim:#9aa694;
     --union:#9c3122; --union-soft:#f7e7e3;
     --hertha:#1d4f7c; --hertha-soft:#e2ecf5;
     --frauen:#5a7d2a; --frauen-soft:#eaf2dd;
@@ -28,25 +27,25 @@
   .card{position:relative;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
 
   .head{background:linear-gradient(135deg,var(--green) 0%,#2e7d32 100%);color:#fff;padding:18px 22px 16px}
-  .head .kicker{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--yellow);margin:0 0 6px}
+  .head .kicker{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--yellow);margin:0 0 6px}
   .head h1{margin:0 0 6px;font-size:clamp(19px,3.4vw,25px);line-height:1.2;font-weight:800}
   .head p{margin:0;font-size:13.5px;color:#e6f0e2;max-width:680px}
 
   /* ---- date window picker ---- */
   .when{padding:15px 18px 13px;background:var(--cream);border-bottom:1px solid var(--line);display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end}
   .fld{flex:1 1 150px;min-width:135px}
-  .lab{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--stone);margin:0 0 6px;display:block}
+  .lab{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--stone);margin:0 0 6px;display:block}
   .fld input{width:100%;min-height:44px;border:1.5px solid var(--line);border-radius:11px;padding:8px 11px;font-family:'IBM Plex Mono',monospace;font-size:14px;color:var(--ink);background:#fff}
   .fld input:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(27,94,32,.12)}
   .whole{flex:0 0 auto}
-  .whole button{min-height:44px;border:1.5px solid var(--line);background:#fff;border-radius:11px;padding:8px 14px;cursor:pointer;font-family:inherit;font-size:12.5px;font-weight:700;color:var(--green);transition:.16s}
+  .whole button{min-height:44px;border:1.5px solid var(--line);background:#fff;border-radius:11px;padding:8px 14px;cursor:pointer;font-family:inherit;font-size:13px;font-weight:700;color:var(--green);transition:.16s}
   .whole button:hover{border-color:var(--green);background:#f2f8ee}
 
   /* ---- season rail ---- */
   .railWrap{padding:16px 18px 4px}
   .railHead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:9px}
   .railHead h2{margin:0;font-size:13px;letter-spacing:.09em;text-transform:uppercase;color:var(--stone);font-weight:700}
-  .keys{display:flex;gap:11px;flex-wrap:wrap;font-size:10.5px;color:var(--stone)}
+  .keys{display:flex;gap:11px;flex-wrap:wrap;font-size:12px;color:var(--stone)}
   .key{display:flex;align-items:center;gap:5px;font-weight:600}
   .key i{width:10px;height:10px;border-radius:3px;display:block}
   .key.union i{background:var(--union)} .key.hertha i{background:var(--hertha)} .key.frauen i{background:var(--frauen)}
@@ -54,17 +53,15 @@
   .railScroll{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;padding-bottom:6px}
   .rail{position:relative;min-width:720px;border:1px solid var(--line);border-radius:13px;background:#f6f9f2;padding:26px 0 0}
   .months{display:flex;position:absolute;inset:0 0 auto 0;height:24px;border-bottom:1px solid var(--line)}
-  .mo{flex:1 1 0;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--stone);text-align:center;line-height:24px;border-right:1px solid #e8efe0}
+  .mo{flex:1 1 0;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--stone);text-align:center;line-height:24px;border-right:1px solid #e8efe0}
   .mo:last-child{border-right:0}
   .lanes{position:relative;padding:6px 0 10px}
   .laneBlock{margin:0 0 6px}
   .laneBlock:last-child{margin-bottom:0}
   /* Sits above the travel-window band so the band lines do not cut the label text. */
-  .laneName{position:relative;z-index:2;display:inline-block;margin:0 0 2px 10px;padding:0 4px;background:#f6f9f2;font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--stone);font-weight:600}
+  .laneName{position:relative;z-index:2;display:inline-block;margin:0 0 2px 10px;padding:0 4px;background:#f6f9f2;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--stone);font-weight:600}
   .lane{position:relative;height:34px}
-  /* The pip stays small so the season stays readable, but its tap area fills the
-     lane height. Horizontally it is capped by how close two matchdays sit. */
-  .pip::before{content:"";position:absolute;left:-8px;right:-8px;top:-11px;bottom:-11px}
+  /* Keep each date on the same axis. Nearby fixtures use separate rows. */
   .pip{position:absolute;top:50%;transform:translate(-50%,-50%);width:15px;height:15px;border-radius:5px;border:1.5px solid #fff;cursor:pointer;transition:.16s;padding:0}
   .pip:hover,.pip:focus-visible{transform:translate(-50%,-50%) scale(1.35);z-index:3;outline:none}
   .pip.union{background:var(--union)} .pip.hertha{background:var(--hertha)} .pip.frauen{background:var(--frauen)}
@@ -72,14 +69,14 @@
   .pip.fixed::after{content:"";position:absolute;inset:3.5px;border-radius:2px;background:var(--yellow)}
   .pip.sing{background:var(--yellow);border-color:var(--green);border-radius:50%}
   .band{position:absolute;top:0;bottom:0;background:rgba(27,94,32,.09);border-left:2px solid var(--green);border-right:2px solid var(--green);pointer-events:none;z-index:0}
-  .railNote{font-size:11px;color:var(--stone);margin:8px 2px 0;line-height:1.55}
+  .railNote{font-size:12px;color:var(--stone);margin:8px 2px 0;line-height:1.55}
   .railNote b{color:var(--green-deep)}
 
   /* ---- results ---- */
   .results{padding:6px 18px 18px}
   .verdict{background:var(--green);color:#fff;border-radius:13px;padding:13px 16px;margin-bottom:13px}
   .verdict b{display:block;font-size:clamp(16px,3vw,19px);line-height:1.25;margin-bottom:4px}
-  .verdict span{font-size:12.5px;color:#dcebd6;display:block;line-height:1.5}
+  .verdict span{font-size:13px;color:#dcebd6;display:block;line-height:1.5}
   .verdict.none{background:#eef2ea;color:var(--ink)}
   .verdict.none span{color:var(--stone)}
 
@@ -88,18 +85,18 @@
   .game.union > .top{background:var(--union-soft)} .game.hertha > .top{background:var(--hertha-soft)} .game.frauen > .top{background:var(--frauen-soft)}
   .when2{flex:0 0 78px;text-align:center;font-family:'IBM Plex Mono',monospace}
   .when2 b{display:block;font-size:17px;font-weight:700;line-height:1.1;color:var(--green-deep)}
-  .when2 span{display:block;font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:var(--stone);margin-top:3px}
+  .when2 span{display:block;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--stone);margin-top:3px}
   .when2 em{display:block;font-style:normal;font-size:12px;font-weight:700;margin-top:4px;color:var(--ink)}
   .who{flex:1 1 auto;min-width:0}
   .who b{display:block;font-size:14.5px;font-weight:700;line-height:1.25}
-  .who span{display:block;font-size:11.5px;color:var(--stone);margin-top:3px}
-  .who span.flag{display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:.07em;text-transform:uppercase;font-weight:700;padding:3px 7px;border-radius:6px;margin-top:6px}
+  .who span{display:block;font-size:12px;color:var(--stone);margin-top:3px}
+  .who span.flag{display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.07em;text-transform:uppercase;font-weight:700;padding:3px 7px;border-radius:6px;margin-top:6px}
   .who span.flag.fixed{background:var(--green);color:var(--yellow)}
   .who span.flag.open{background:#fff5cc;color:#7a5c00;border:1px solid #e8d488}
   .body2{padding:11px 14px 13px;border-top:1px solid var(--line)}
   .row{display:flex;gap:9px;font-size:12.5px;line-height:1.55;margin-bottom:7px}
   .row:last-child{margin-bottom:0}
-  .row i{flex:0 0 74px;font-style:normal;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:var(--dim);padding-top:2px}
+  .row i{flex:0 0 74px;font-style:normal;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--dim);padding-top:2px}
   .row p{margin:0;flex:1 1 auto}
   .row a{color:var(--green);font-weight:700}
   .warn{background:#fdf1ef;border:1px solid #f0cfc8;border-radius:9px;padding:8px 10px;font-size:12px;line-height:1.5;color:#7d2a1a;margin-top:9px}
@@ -107,7 +104,7 @@
   .extra{border:1px dashed var(--line);border-radius:13px;padding:12px 14px;background:var(--cream);font-size:12.5px;line-height:1.6;margin-top:2px}
   .extra b{color:var(--green-deep)}
 
-  .foot{padding:11px 18px 15px;border-top:1px solid var(--line);background:var(--cream);font-size:11px;color:var(--stone);line-height:1.6}
+  .foot{padding:11px 18px 15px;border-top:1px solid var(--line);background:var(--cream);font-size:12px;color:var(--stone);line-height:1.6}
   .foot b{color:var(--green-deep)}
   @media (max-width:520px){
     .head{padding:15px 15px 13px}
@@ -118,6 +115,15 @@
     .when2{flex:0 0 64px}
     .row i{flex:0 0 62px}
   }
+
+  .key span, .legend span {color:#4b6044}
+  .railScroll {padding:5px 23px 8px}
+  .rail .pip {width:44px;height:44px;box-sizing:border-box;border:11px solid transparent;background-clip:padding-box;padding:0;border-radius:10px}
+  .rail .pip:hover,.rail .pip:focus-visible {transform:translate(-50%,-50%) scale(1.05)}
+  .rail .pip.fixed::after {inset:6px}
+  .rail .pip.sing {border:2px solid #123d18;border-radius:50%;width:21px;height:21px}
+  .rail .pip.dim {opacity:.48}
+  .rail .pip.dim:is(:hover,:focus-visible) {opacity:1}
 </style>
 </head>
 <body>
@@ -125,7 +131,7 @@
   <div class="card">
     <div class="head">
       <p class="kicker">WALK OF BERLIN • BERLIN MATCHDAY BOARD</p>
-      <h1>Is there a game while you are in Berlin?</h1>
+      <h1 data-bw-heading>Is there a game while you are in Berlin?</h1>
       <p>Home league games for Union Berlin, Hertha BSC and Union Berlin Frauen in 2026/27. Cup matches are not included. Put in the days you are here and see what falls inside them, which kickoff times are actually fixed, and what it would take to get through the turnstile.</p>
     </div>
 
@@ -150,7 +156,7 @@
           <span class="key frauen"><i></i>Union Frauen</span>
         </div>
       </div>
-      <div class="railScroll">
+      <div class="railScroll" tabindex="0" role="region" aria-label="Scroll the season by month">
         <div class="rail" id="rail">
           <div class="months" id="months"></div>
           <div class="lanes" id="lanes"></div>
@@ -223,7 +229,7 @@
       pip.className = 'pip ' + key + (f.time ? ' fixed' : '');
       pip.style.left = pct(f.from) + '%';
       pip.setAttribute('aria-label', D.teams[key].label + ' vs ' + f.opp + ', ' + fmtWindow(f));
-      pip.title = D.teams[key].label + ' vs ' + f.opp + ' — ' + fmtWindow(f);
+      pip.title = D.teams[key].label + ' vs ' + f.opp + ', ' + fmtWindow(f);
       pip.addEventListener('click', function () {
         elFrom.value = f.from;
         elTo.value = f.to;
@@ -242,6 +248,15 @@
     }
     block.appendChild(lane);
     elLanes.appendChild(block);
+    var occupied = [];
+    Array.from(lane.children).forEach(function (pip) {
+      var at = parseFloat(pip.style.left) * 7.18; // minimum track is 718 CSS px
+      var row = 0;
+      while (occupied[row] && occupied[row].some(function (x) { return Math.abs(x - at) < 49; })) row++;
+      (occupied[row] || (occupied[row] = [])).push(at);
+      pip.style.top = (24 + 49 * row) + 'px';
+    });
+    lane.style.height = (49 * occupied.length) + 'px';
   });
 
   // ---------- output ----------

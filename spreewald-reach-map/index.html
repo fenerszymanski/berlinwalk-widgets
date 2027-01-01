@@ -1,15 +1,14 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bw-ui="map">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Spreewald Reach Map: How Far Each Boat Choice Takes You</title>
 <meta name="description" content="Pick how you get onto the water in Lübbenau: a 2 or 3 hour punt, the long Wotschofska forest punt, a rented kayak, or your own feet. The map shows how deep into the Spreewald that choice really takes you, with 2026 prices." />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231B5E20'/%3E%3Cpath d='M10 40 Q22 34 32 40 T54 40' fill='none' stroke='%23FFE600' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M18 30 Q30 24 40 30 T58 30' fill='none' stroke='%237CB342' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="../css/brand.css" />
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   :root{
     --green:#1B5E20; --green-deep:#123D18; --lime:#7CB342; --soft:#C5E1A5;
@@ -26,7 +25,7 @@
   .card{position:relative;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
 
   .head{background:linear-gradient(135deg,var(--green) 0%,#2e7d32 100%);color:#fff;padding:18px 22px 16px}
-  .head .kicker{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--yellow);margin:0 0 6px}
+  .head .kicker{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--yellow);margin:0 0 6px}
   .head h1{margin:0 0 6px;font-size:clamp(19px,3.4vw,25px);line-height:1.2;font-weight:800}
   .head p{margin:0;font-size:13.5px;color:#e6f0e2;max-width:640px}
 
@@ -46,9 +45,9 @@
   .node.hit{fill:var(--yellow);stroke:var(--green-deep)}
   .lbl{font-family:'IBM Plex Mono',monospace;font-size:14px;font-weight:600;fill:var(--ink)}
   .lbl.dim{fill:#8b9884}
-  .lbl-sub{font-family:Montserrat,sans-serif;font-size:11px;fill:var(--stone)}
-  .legend{font-family:'IBM Plex Mono',monospace;font-size:11px;fill:var(--stone)}
-  .maphint{display:none;font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--stone);margin:0;padding:2px 10px 8px}
+  .lbl-sub{font-family:Montserrat,sans-serif;font-size:12px;fill:var(--stone)}
+  .legend{font-family:'IBM Plex Mono',monospace;font-size:12px;fill:var(--stone)}
+  .maphint{display:none;font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--stone);margin:0;padding:2px 10px 8px}
 
   .modes{display:flex;flex-wrap:wrap;gap:8px;padding:14px 16px 4px;background:#fff}
   .mode{appearance:none;border:1.5px solid var(--line);background:var(--cream);color:var(--ink);
@@ -58,7 +57,7 @@
   .mode:hover{border-color:var(--lime)}
   .mode:active{transform:scale(.98)}
   .mode[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
-  .mode small{font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:10.5px;color:var(--stone)}
+  .mode small{font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:12px;color:var(--stone)}
   .mode[aria-pressed="true"] small{color:var(--soft)}
 
   .verdict{padding:12px 16px 16px;background:#fff}
@@ -68,11 +67,11 @@
   .price{font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;background:var(--yellow);color:var(--green-deep);border-radius:7px;padding:2px 8px}
   .vcard .reach{margin:0 0 8px;font-size:13.5px}
   .vcard .reach strong{color:var(--green-deep)}
-  .daymath{font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:#3d4a3a;background:#fff;border:1px dashed var(--line);border-radius:8px;padding:7px 10px;margin:0 0 8px;line-height:1.55}
+  .daymath{font-family:'IBM Plex Mono',monospace;font-size:12px;color:#3d4a3a;background:#fff;border:1px dashed var(--line);border-radius:8px;padding:7px 10px;margin:0 0 8px;line-height:1.55}
   .note{margin:0;font-size:13px;color:#33402f}
   .note b{color:var(--green-deep)}
   .foot{padding:0 16px 14px;background:#fff}
-  .foot p{margin:0;font-size:11px;color:var(--stone);line-height:1.5}
+  .foot p{margin:0;font-size:12px;color:var(--stone);line-height:1.5}
   .creditsbar{display:flex;justify-content:flex-end;padding:2px 16px 15px;background:#fff}
   .creditsTrigger{border:1px solid #d5c300;border-radius:999px;background:var(--yellow);color:var(--green-deep);padding:8px 13px;font:800 12px Montserrat,sans-serif;cursor:pointer}
   .creditsTrigger:hover{background:#f5dc00}
@@ -82,9 +81,9 @@
   .creditsDialog{width:min(680px,100%);max-height:430px;overflow:auto;overscroll-behavior:contain;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 18px 55px rgba(0,0,0,.32)}
   .creditsTop{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
   .creditsTop h3{margin:0;color:var(--green-deep);font-size:17px;font-weight:800}
-  .creditsIntro{margin:5px 0 12px;color:var(--stone);font-size:11.5px;line-height:1.5}
+  .creditsIntro{margin:5px 0 12px;color:var(--stone);font-size:12px;line-height:1.5}
   .creditsClose{flex:0 0 auto;width:32px;height:32px;border:1px solid var(--line);border-radius:50%;background:var(--cream);color:var(--green-deep);font:800 20px/1 Montserrat,sans-serif;cursor:pointer}
-  .creditsList{margin:0;padding-left:20px;color:var(--ink);font-size:11.5px;line-height:1.55}
+  .creditsList{margin:0;padding-left:20px;color:var(--ink);font-size:12px;line-height:1.55}
   .creditsList li+li{margin-top:8px}
   .creditsList a,.creditsList a:visited{color:var(--green-deep);font-weight:700;text-underline-offset:2px}
   @media (max-width:480px){
@@ -104,11 +103,11 @@
   <div class="card">
     <div class="head">
       <p class="kicker">Lübbenau · Spreewald · Season Apr-Oct</p>
-      <h1>How deep into the Spreewald will your choice take you?</h1>
+      <h1 data-bw-repeat data-bw-heading>How deep into the Spreewald will your choice take you?</h1>
       <p>Around 300 channels run through the wetland, but a day tripper only ever sees the slice their boat can reach. Pick how you get onto the water at Lübbenau and the map shows what that really covers, at the operators' published 2026 prices.</p>
     </div>
 
-    <div class="mapwrap">
+    <div class="mapwrap" tabindex="0" role="region" aria-label="Spreewald travel times">
       <svg viewBox="0 0 960 430" role="img" aria-label="Stylized map of the Spreewald waterways around Lübbenau, showing which villages each boat or walking choice reaches">
         <!-- rail from Berlin -->
         <path class="rail" d="M28 356 L128 356" />

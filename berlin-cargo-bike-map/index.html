@@ -1,10 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="map">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Berlin Free Cargo Bike Map</title>
-<link rel="stylesheet" href="../css/brand.css">
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -14,7 +16,7 @@
   .cb-top { border-left: 5px solid #FFE600; padding: 2px 0 2px 11px; }
   .cb-top h1 { font-size: 19px; line-height: 1.25; color: #1B5E20; }
   .cb-top p { font-size: 13px; line-height: 1.5; color: #434b40; margin-top: 5px; }
-  .cb-step { font-size: 10.5px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase;
+  .cb-step { font-size: 12px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase;
     color: #1B5E20; margin: 15px 0 7px; }
   .cb-week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
   .cb-day { font-family: inherit; border: 1.5px solid #d9e2cf; background: #fff; border-radius: 9px;
@@ -23,7 +25,7 @@
   .cb-day b { font-size: 12px; }
   .cb-day .cb-bar { width: 12px; height: 34px; background: #eef2e8; border-radius: 3px; position: relative; overflow: hidden; }
   .cb-day .cb-bar i { position: absolute; left: 0; right: 0; bottom: 0; background: #7CB342; border-radius: 3px; }
-  .cb-day em { font-style: normal; font-size: 10.5px; color: #5d6758; font-weight: 700; }
+  .cb-day em { font-style: normal; font-size: 12px; color: #5d6758; font-weight: 700; }
   .cb-day[aria-pressed="true"] { background: #1B5E20; border-color: #1B5E20; color: #fff; }
   .cb-day[aria-pressed="true"] .cb-bar { background: rgba(255,255,255,.18); }
   .cb-day[aria-pressed="true"] .cb-bar i { background: #FFE600; }
@@ -36,7 +38,7 @@
   .cb-count strong { color: #1B5E20; }
   .cb-map { margin-top: 9px; border: 1px solid #dfe6d6; border-radius: 12px; overflow: hidden; background: #f5f8f0; position: relative; }
   .cb-map svg { display: block; width: 100%; height: auto; touch-action: manipulation; }
-  .cb-key { display: flex; flex-wrap: wrap; gap: 12px; font-size: 11px; color: #4d5649; padding: 7px 10px;
+  .cb-key { display: flex; flex-wrap: wrap; gap: 12px; font-size: 12px; color: #4d5649; padding: 7px 10px;
     border-top: 1px solid #dfe6d6; background: #fbfcf8; }
   .cb-key span { display: inline-flex; align-items: center; gap: 5px; }
   .cb-key i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; }
@@ -49,7 +51,7 @@
   .cb-bike-head { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
   .cb-bike-head b { font-size: 13.5px; }
   .cb-bike-head a { font-size: 11.5px; font-weight: 700; color: #1B5E20; white-space: nowrap; }
-  .cb-bike p { font-size: 11.5px; color: #4d5649; margin-top: 2px; line-height: 1.4; }
+  .cb-bike p { font-size: 12px; color: #4d5649; margin-top: 2px; line-height: 1.4; }
   .cb-strip { display: grid; grid-template-columns: repeat(15, 1fr); gap: 2px; margin-top: 6px; }
   .cb-strip span { height: 16px; border-radius: 3px; font-size: 8.5px; line-height: 16px; text-align: center; color: #fff; font-weight: 700; }
   .cb-strip .B { background: #c0392b; }
@@ -57,26 +59,29 @@
   .cb-strip .C { background: #d4d9cd; color: #6a7365; }
   .cb-strip .X { background: #8d8d8d; }
   .cb-strip .sel { outline: 2px solid #FFE600; outline-offset: 1px; }
-  .cb-dates { display: grid; grid-template-columns: repeat(15, 1fr); gap: 2px; margin-top: 2px; font-size: 8.5px; color: #7a8475; text-align: center; }
+  .cb-dates { display: grid; grid-template-columns: repeat(15, 1fr); gap: 2px; margin-top: 2px; font-size: 12px; color: #60685c; text-align: center; }
   .cb-empty { font-size: 12.5px; color: #4d5649; margin-top: 8px; line-height: 1.5; }
   .cb-charts { margin-top: 14px; border-top: 2px solid #1B5E20; padding-top: 10px; }
   .cb-charts h3 { font-size: 13.5px; color: #1B5E20; line-height: 1.35; }
-  .cb-charts .cb-sub { font-size: 11.5px; color: #5d6758; margin-top: 3px; line-height: 1.45; }
+  .cb-charts .cb-sub { font-size: 13px; color: #5d6758; margin-top: 3px; line-height: 1.45; }
   .cb-chart { margin-top: 8px; }
   .cb-chart svg { display: block; width: 100%; height: auto; }
-  .cb-src { font-size: 10.5px; color: #7a8475; margin-top: 10px; line-height: 1.5; }
+  .cb-src { font-size: 12px; color: #60685c; margin-top: 10px; line-height: 1.5; }
   @media (max-width: 420px) {
     body { padding: 12px 9px 8px; }
     .cb-top h1 { font-size: 17px; }
     .cb-day { min-height: 66px; }
-    .cb-day b { font-size: 11px; }
-    .cb-job { font-size: 11.5px; padding: 6px 9px; }
+    .cb-day b { font-size: 12px; }
+    .cb-job { font-size: 12px; padding: 6px 9px; }
+  }
+  @media (max-width:362px) {
+    .cb-week {gap:2px}
   }
 </style>
 </head>
 <body>
 <div class="cb-top">
-  <h1>Berlin Free Cargo Bike Map</h1>
+  <h1 data-bw-heading>Berlin Free Cargo Bike Map</h1>
   <p>Every free fLotte cargo bike in Berlin and the belt around it, placed at its real pickup point. Pick the day you want to collect it and what it has to carry, then tap a dot to see the hand-over hours and how booked each bike was in a sample fortnight from 22 September 2026.</p>
 </div>
 
@@ -89,7 +94,7 @@
 <div class="cb-count" id="cbCount" aria-live="polite"></div>
 
 <div class="cb-map">
-  <svg id="cbSvg" viewBox="0 0 720 600" role="img" aria-label="Map of Berlin with every fLotte cargo bike pickup point, lit when a matching bike can be collected on the chosen day"></svg>
+  <svg id="cbSvg" viewBox="0 0 720 600" role="group" aria-label="Map of Berlin with every fLotte cargo bike pickup point, lit when a matching bike can be collected on the chosen day"></svg>
   <div class="cb-key">
     <span><i style="background:#1B5E20"></i>Hands over a matching bike that day</span>
     <span><i style="background:#c9d1bf"></i>Closed that day or no match</span>
@@ -229,7 +234,7 @@
       '<p class="cb-hours"><strong>Hand-over hours:</strong> ' + esc(l.hours || 'see the bike page') + '</p>';
     l.bikes.forEach(function (b) {
       var ok = fits(b);
-      html += '<div class="cb-bike"><div class="cb-bike-head"><b>' + esc(b.name) + (ok ? '' : ' <span style="font-weight:600;color:#7a8475;font-size:11px">(not a match)</span>') + '</b>' +
+      html += '<div class="cb-bike"><div class="cb-bike-head"><b>' + esc(b.name) + (ok ? '' : ' <span style="font-weight:600;color:#60685c;font-size:11px">(not a match)</span>') + '</b>' +
         '<a href="' + esc(b.link) + '" target="_blank" rel="noopener">Booking page</a></div><p>' + esc(b.desc) + '</p>' +
         '<div class="cb-strip">' + b.days.split('').map(function (c, i) {
           var wd = (new Date(D.dates[i] + 'T12:00:00Z').getUTCDay() + 6) % 7;

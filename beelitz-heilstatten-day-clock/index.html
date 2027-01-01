@@ -1,40 +1,42 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="planner">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Beelitz-Heilstätten Day Clock: What Is Open on Your Date</title>
-<link rel="stylesheet" href="../css/brand.css">
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #FFFFFF; color: #1f231c; padding: 12px; }
   .bh { border-radius: 18px; overflow: hidden; border: 1px solid #d9e0d1; background: #fbfcf8; }
   .bh-head { padding: 16px 16px 14px; background: #123D18; color: #fff; }
-  .bh-kick { font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #FFE600; }
+  .bh-kick { font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #FFE600; }
   .bh-head h1 { font-size: 19px; line-height: 1.25; font-weight: 800; margin-top: 4px; }
   .bh-head p { font-size: 12.5px; line-height: 1.5; color: #dfeadb; margin-top: 6px; max-width: 640px; }
   .bh-sec { padding: 14px 16px 4px; }
-  .bh-label { font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #1B5E20; margin-bottom: 8px; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .bh-label { font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #1B5E20; margin-bottom: 8px; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
   .bh-label span { color: #5d6255; letter-spacing: .02em; text-transform: none; font-weight: 600; }
   .bh-strip { background: #fff; border: 1px solid #e1e7d9; border-radius: 14px; padding: 8px 6px 4px; }
   .bh-strip svg { display: block; width: 100%; height: auto; touch-action: pan-y; }
   .bh-strip rect.d-hit { cursor: pointer; }
   .bh-pick { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 12px 0 2px; font-size: 12.5px; font-weight: 700; color: #22261e; }
   .bh-pick input { font-family: inherit; font-size: 14px; font-weight: 700; padding: 7px 10px; border-radius: 10px; border: 1.5px solid #1B5E20; color: #123D18; background: #fff; }
-  .bh-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 11px; color: #4b5044; padding: 6px 4px 2px; }
+  .bh-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: #4b5044; padding: 6px 4px 2px; }
   .bh-legend i { display: inline-block; width: 12px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
   .bh-date { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin: 8px 0 2px; }
   .bh-date b { font-size: 20px; font-weight: 800; color: #123D18; }
-  .bh-badge { font-size: 11px; font-weight: 800; padding: 4px 9px; border-radius: 999px; background: #FFE600; color: #123D18; }
+  .bh-badge { font-size: 12px; font-weight: 800; padding: 4px 9px; border-radius: 999px; background: #FFE600; color: #123D18; }
   .bh-badge.is-closed { background: #ececec; color: #3b3b3b; }
   .bh-badge.is-eve { background: #123D18; color: #FFE600; }
   .bh-badge.is-unsure { background: #fff3cd; color: #5b4500; }
   .bh-nav { display: flex; gap: 6px; margin-left: auto; }
-  .bh-nav button { font-family: inherit; border: 1.5px solid #cfd7c5; background: #fff; border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 700; color: #22261e; cursor: pointer; }
+  .bh-nav button { font-family: inherit; border: 1.5px solid #cfd7c5; background: #fff; border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 700; color: #22261e; cursor: pointer; }
   .bh-day { background: #fff; border: 1px solid #e1e7d9; border-radius: 14px; padding: 6px; margin-top: 8px; }
   .bh-day svg { display: block; width: 100%; height: auto; }
   .bh-party { display: flex; flex-wrap: wrap; gap: 6px; }
-  .bh-party button { font-family: inherit; border: 1.5px solid #cfd7c5; background: #fff; border-radius: 999px; padding: 7px 12px; font-size: 12.5px; font-weight: 700; color: #22261e; cursor: pointer; }
+  .bh-party button { font-family: inherit; border: 1.5px solid #cfd7c5; background: #fff; border-radius: 999px; padding: 7px 12px; font-size: 13px; font-weight: 700; color: #22261e; cursor: pointer; }
   .bh-party button[aria-pressed="true"] { border-color: #1B5E20; background: #eef6ea; box-shadow: inset 0 0 0 1px #1B5E20; }
   .bh-plan { margin: 12px 0 4px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 12px; }
   .bh-card { background: #fff; border: 1px solid #e1e7d9; border-radius: 14px; padding: 12px 14px; }
@@ -43,15 +45,15 @@
   .bh-card ul { list-style: none; display: grid; gap: 7px; }
   .bh-card li { padding-left: 14px; position: relative; }
   .bh-card li::before { content: ''; position: absolute; left: 0; top: 8px; width: 7px; height: 7px; border-radius: 50%; background: #7CB342; }
-  .bh-card li.no { color: #8a8e83; }
+  .bh-card li.no { color: #63665e; }
   .bh-card li.no::before { background: #cfcfcf; }
   .bh-card .bh-move { font-size: 13px; line-height: 1.55; margin-top: 10px; padding: 10px 12px; border-radius: 12px; background: #fffbe0; border: 1px solid #f0e38a; color: #22261e; }
   .bh-card .bh-move b { color: #123D18; }
   .bh-price { font-size: 13px; line-height: 1.55; color: #2c3027; margin-top: 8px; }
-  .bh-foot { padding: 10px 16px 14px; font-size: 10.5px; color: #656a5d; line-height: 1.45; border-top: 1px solid #e1e7d9; margin-top: 10px; }
-  .t-ax { font-size: 9px; fill: #6b7062; }
-  .t-ax-b { font-size: 9.5px; fill: #33372e; font-weight: 700; }
-  .t-lab { font-size: 10px; font-weight: 700; fill: #22261e; }
+  .bh-foot { padding: 10px 16px 14px; font-size: 12px; color: #656a5d; line-height: 1.45; border-top: 1px solid #e1e7d9; margin-top: 10px; }
+  .t-ax { font-size: 12px; fill: #6b7062; }
+  .t-ax-b { font-size: 12px; fill: #33372e; font-weight: 700; }
+  .t-lab { font-size: 12px; font-weight: 700; fill: #22261e; }
   button:focus-visible, input:focus-visible { outline: 2px solid #c62828; outline-offset: 2px; }
   @media (max-width: 640px) {
     .bh-plan { grid-template-columns: 1fr; }
@@ -64,7 +66,7 @@
 <div class="bh">
   <div class="bh-head">
     <div class="bh-kick">Beelitz-Heilstätten from Berlin</div>
-    <h1>Pick your date. See what is open, when it gets dark, and which train gets you there.</h1>
+    <h1 data-bw-heading>Pick your date. See what is open, when it gets dark, and which train gets you there.</h1>
     <p>The treetop walk over the old sanatorium changes its hours almost every week this winter, shuts for whole stretches in November and January, and turns into an evening light trail from 27 November. Pick your day on the strip or in the date field.</p>
   </div>
 

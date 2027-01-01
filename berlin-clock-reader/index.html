@@ -1,10 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="guide">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Berlin Clock Reader: Learn the Mengenlehreuhr on a Working Model</title>
-<link rel="stylesheet" href="../css/brand.css">
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #FFFFFF; color: #f5efe2; padding: 12px; }
@@ -42,7 +44,7 @@
   .bc-test .go { background: #FFE600; border-color: #FFE600; color: #16130f; }
   .bc-res { font-size: 13.5px; line-height: 1.5; color: #f5efe2; margin-top: 8px; min-height: 20px; }
   .bc-score { font-size: 12.5px; color: #cfc6b3; margin-top: 4px; }
-  .bc-src { font-size: 11.5px; line-height: 1.5; color: #a99f8c; padding: 10px 18px 16px; }
+  .bc-src { font-size: 12px; line-height: 1.5; color: #a99f8c; padding: 10px 18px 16px; }
   button:focus-visible, input:focus-visible, .lamp:focus-visible { outline: 3px solid #C5E1A5; outline-offset: 2px; }
   @media (max-width: 620px) {
     body { padding: 6px; }
@@ -61,7 +63,7 @@
 <body>
 <div class="bc">
   <div class="bc-head">
-    <h1>Berlin Clock Reader</h1>
+    <h1 data-bw-heading>Berlin Clock Reader</h1>
     <p>This is the Berlin clock running on Berlin time. Drag the time, or tap a lamp, and watch how the lamps add up. Then try reading it with the answer hidden.</p>
   </div>
   <div class="bc-modes" role="group" aria-label="Mode">
@@ -69,7 +71,7 @@
     <button type="button" id="mTest" aria-pressed="false">Read it yourself</button>
   </div>
   <div class="bc-stage">
-    <svg id="clock" viewBox="0 0 300 420" role="img" aria-label="Berlin clock lamps"></svg>
+    <svg id="clock" viewBox="0 0 300 420" role="group" aria-label="Berlin clock lamps"></svg>
     <div class="bc-side">
       <div class="bc-big" id="big" aria-live="polite">00:00</div>
       <p class="bc-note" id="note"></p>

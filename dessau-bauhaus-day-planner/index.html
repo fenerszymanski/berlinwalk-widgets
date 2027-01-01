@@ -1,65 +1,75 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="planner">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Dessau Bauhaus Day Planner: Your Day Trip from Berlin on One Timeline</title>
-<link rel="stylesheet" href="../css/brand.css">
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #FFFFFF; color: #20241d; padding: 12px; }
   .dp { border-radius: 18px; overflow: hidden; border: 1px solid #dde3d5; background: #fcfdf9; }
   .dp-top { padding: 16px 16px 14px; background: #1B5E20; color: #fff; }
-  .dp-kick { font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #FFE600; }
+  .dp-kick { font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #FFE600; }
   .dp-top h1 { font-size: 19px; line-height: 1.25; font-weight: 800; margin-top: 4px; }
   .dp-top p { font-size: 12.5px; line-height: 1.5; color: #e3eedd; margin-top: 6px; }
   .dp-cal { padding: 14px 16px 6px; border-bottom: 1px solid #e3e8dc; }
-  .dp-lab { display: block; font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #1B5E20; margin-bottom: 6px; }
-  .dp-calwrap { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 4px; max-width: 650px; }
-  .dp-wd { display: grid; grid-template-rows: 14px repeat(7, 1fr); align-self: stretch; gap: 2px; font-size: 9px; font-weight: 700; color: #6a6e60; }
-  .dp-wd span { display: flex; align-items: center; }
-  .dp-grid { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); grid-template-rows: 14px repeat(7, auto); gap: 2px; max-width: 620px; min-width: 0; }
-  .dp-mon { font-size: 9px; font-weight: 800; color: #1B5E20; white-space: nowrap; overflow: visible; }
-  .dp-cell { width: 100%; aspect-ratio: 1 / 1; min-height: 11px; border: 0; border-radius: 3px; cursor: pointer; padding: 0; font-family: inherit; font-size: 8px; font-weight: 800; color: transparent; }
-  .dp-cell.s3 { background: #1B5E20; }
-  .dp-cell.s2 { background: #9cc47e; }
-  .dp-cell.s0 { background: repeating-linear-gradient(45deg, #f3ddd5, #f3ddd5 3px, #e6b9aa 3px, #e6b9aa 5px); }
-  .dp-cell.en { box-shadow: inset 0 0 0 2.5px #FFE600; }
-  .dp-cell.past { background: #eef0ea; cursor: default; }
-  .dp-cell[aria-pressed="true"] { outline: 2.5px solid #c62828; outline-offset: 1px; }
-  .dp-key { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 8px; font-size: 10.5px; color: #4b5043; }
+  .dp-lab { display: block; font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #1B5E20; margin-bottom: 6px; }
+  .dp-calwrap {max-width:520px;margin:12px auto}
+  .dp-month-nav {display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:12px;align-items:center;margin-bottom:12px}
+  .dp-month-nav button,.dp-month-nav select {box-sizing:border-box;font:700 16px/1.3 Montserrat,Arial,sans-serif;min-height:44px;border:1px solid #769773;border-radius:8px;color:#123d18;background:#fff}
+  .dp-month-nav select {width:100%;padding:7px 8px;text-align:center;text-align-last:center}
+  .dp-month-nav button {font-size:21px}
+  .dp-month-nav button:disabled {background:#f3f5ef;color:#627860;border-color:#b4bfaf}
+  .dp-wd,.dp-grid {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+  .dp-wd {font-size:12px;text-align:center;font-weight:650;color:#425940;margin:6px 0}
+  .dp-cell {min-width:0;min-height:44px;border:0;border-radius:6px;cursor:pointer;padding:0;font:700 15px/1.3 Montserrat,Arial,sans-serif;font-variant-numeric:tabular-nums}
+  .dp-cell.s3 {background:#1b5e20;color:#fff}
+  .dp-cell.s2 {background:#b4d79a;color:#153a19}
+  .dp-cell.s0 {color:#612a21;background:repeating-linear-gradient(45deg,#f6e8e4,#f6e8e4 4px,#f2d6cd 4px,#f2d6cd 7px)}
+  .dp-cell.en {box-shadow:inset 0 0 0 3px #ffe600}
+  .dp-cell[aria-pressed="true"] {outline:3px solid #123d18;outline-offset:0;text-decoration:underline;text-underline-offset:3px}
+  .dp-cell:focus-visible {position:relative;z-index:1}
+  .dp-past {background:#f2f4ef;border-radius:6px;display:grid;place-items:center;min-height:44px;font:500 14px Montserrat,Arial,sans-serif;color:#596258}
+  @media(max-width:349px) {.dp-wd,.dp-grid{gap:4px}.dp-cal{padding-inline:9px}.dp-month-nav{gap:6px}}
+  .dp-key { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 8px; font-size: 12px; color: #4b5043; }
   .dp-key i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; vertical-align: -1px; margin-right: 4px; }
   .dp-picked { margin-top: 8px; font-size: 14px; font-weight: 800; color: #1a1d17; }
   .dp-picked small { font-weight: 600; color: #565b4e; font-size: 12px; }
   .dp-trains { padding: 10px 16px 4px; }
   .dp-tlist { display: flex; flex-wrap: wrap; gap: 6px; }
-  .dp-tlist button { font-family: inherit; font-size: 12px; font-weight: 700; padding: 7px 10px; border-radius: 10px; border: 1.5px solid #c6cfbb; background: #fff; color: #2c3027; cursor: pointer; font-variant-numeric: tabular-nums; }
+  .dp-tlist button { font-family: inherit; font-size: 13px; font-weight: 700; padding: 7px 10px; border-radius: 10px; border: 1.5px solid #c6cfbb; background: #fff; color: #2c3027; cursor: pointer; font-variant-numeric: tabular-nums; }
   .dp-tlist button[aria-pressed="true"] { background: #1B5E20; border-color: #1B5E20; color: #fff; }
-  .dp-tvia { font-size: 11.5px; color: #565b4e; margin-top: 6px; }
+  .dp-tvia { font-size: 12px; color: #565b4e; margin-top: 6px; }
   .dp-stops { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 16px 4px; align-items: center; }
   .dp-stops span.dp-lab { margin: 0 4px 0 0; }
-  .dp-stops button { font-family: inherit; font-size: 12px; font-weight: 700; padding: 7px 11px; border-radius: 999px; border: 1.5px solid #c6cfbb; background: #fff; color: #2c3027; cursor: pointer; }
+  .dp-stops button { font-family: inherit; font-size: 13px; font-weight: 700; padding: 7px 11px; border-radius: 999px; border: 1.5px solid #c6cfbb; background: #fff; color: #2c3027; cursor: pointer; }
   .dp-stops button[aria-pressed="true"] { background: #FFE600; border-color: #d9c400; color: #123D18; }
   .dp-chart { padding: 6px 8px 0; }
   .dp-chart svg { display: block; width: 100%; height: auto; }
-  .t-row { font-size: 11px; font-weight: 800; fill: #1a1d17; }
-  .t-sub { font-size: 9.5px; fill: #6a6e60; }
+  .t-row { font-size: 12px; font-weight: 800; fill: #1a1d17; }
+  .t-sub { font-size: 12px; fill: #6a6e60; }
   .t-axis { font-size: 9.5px; fill: #7a7e70; }
-  .t-in { font-size: 9.5px; font-weight: 800; fill: #123D18; }
-  .t-inw { font-size: 9.5px; font-weight: 800; fill: #ffffff; }
-  .t-closed { font-size: 10px; font-weight: 800; fill: #9c3a24; }
-  .t-tour { font-size: 9px; font-weight: 800; fill: #123D18; }
+  .t-in { font-size: 12px; font-weight: 800; fill: #123D18; }
+  .t-inw { font-size: 12px; font-weight: 800; fill: #ffffff; }
+  .t-closed { font-size: 12px; font-weight: 800; fill: #9c3a24; }
+  .t-tour { font-size: 12px; font-weight: 800; fill: #123D18; }
   .dp-verdict { margin: 10px 16px 0; padding: 12px 14px; border-radius: 14px; background: #fffbe0; border: 1.5px solid #FFE600; color: #1a1d17; font-size: 13.5px; line-height: 1.5; }
   .dp-verdict b { color: #1B5E20; }
   .dp-verdict.is-bad { background: #fdf0ec; border-color: #e7b3a4; }
   .dp-notes { padding: 12px 16px 14px; display: grid; gap: 7px; }
   .dp-notes p { font-size: 12px; line-height: 1.5; color: #3f4337; }
   .dp-notes b { color: #1a1d17; }
-  .dp-foot { padding: 10px 16px 14px; font-size: 10.5px; color: #6a6e60; line-height: 1.45; border-top: 1px solid #e3e8dc; }
+  .dp-foot { padding: 10px 16px 14px; font-size: 12px; color: #6a6e60; line-height: 1.45; border-top: 1px solid #e3e8dc; }
   button:focus-visible, input:focus-visible { outline: 2px solid #c62828; outline-offset: 2px; }
   @media (max-width: 560px) {
     .dp-top h1 { font-size: 17px; }
-    .dp-calwrap { grid-template-columns: 20px 1fr; }
+  }
+  @media(max-width:268px){.dp-cal{padding-inline:3px}.dp-wd,.dp-grid{gap:1px}.dp-wd{font-size:11px}}
+  @media (max-width:362px) {
+    body {padding-inline:6px} .dp-cal {padding-inline:5px} .dp-wd,.dp-grid {gap:2px}
   }
 </style>
 </head>
@@ -67,17 +77,22 @@
 <div class="dp" id="dp">
   <div class="dp-top">
     <div class="dp-kick">Dessau day trip from Berlin</div>
-    <h1>Your Bauhaus day in Dessau, on one timeline</h1>
+    <h1 data-bw-heading>Your Bauhaus day in Dessau, on one timeline</h1>
     <p>Pick the date and the train out of Berlin. The planner checks which Bauhaus sites are open that day, walks you from the station to each one, places the guided tours and finds your train home.</p>
   </div>
   <div class="dp-cal">
-    <span class="dp-lab">Which day: every date from today to 31 May 2027</span>
+    <span class="dp-lab">Choose a date through 31 May 2027</span>
     <div class="dp-calwrap">
-      <div class="dp-wd" aria-hidden="true"><span></span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+      <div class="dp-month-nav">
+        <button type="button" id="dp-back" aria-label="Previous month">←</button>
+        <select id="dp-month" aria-label="Trip month"></select>
+        <button type="button" id="dp-next" aria-label="Next month">→</button>
+      </div>
+      <div class="dp-wd" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
       <div class="dp-grid" id="dp-grid" role="group" aria-label="Trip date"></div>
     </div>
-    <div class="dp-key"><span><i style="background:#1B5E20"></i>All three sites open</span><span><i style="background:#9cc47e"></i>Museum shut, two open</span><span><i style="background:repeating-linear-gradient(45deg,#f3ddd5,#f3ddd5 3px,#e6b9aa 3px,#e6b9aa 5px)"></i>All closed</span><span><i style="background:#1B5E20;box-shadow:inset 0 0 0 2.5px #FFE600"></i>English tours</span></div>
-    <div class="dp-picked" id="dp-day"></div>
+    <div class="dp-key"><span><i style="background:#1B5E20"></i>All three sites open</span><span><i style="background:#b4d79a"></i>Museum shut, two open</span><span><i style="background:repeating-linear-gradient(45deg,#f3ddd5,#f3ddd5 3px,#e6b9aa 3px,#e6b9aa 5px)"></i>All closed</span><span><i style="background:#1B5E20;box-shadow:inset 0 0 0 2.5px #FFE600"></i>English tours</span></div>
+    <div class="dp-picked" id="dp-day" role="status" aria-atomic="true"></div>
   </div>
   <div class="dp-trains">
     <span class="dp-lab">Direct RE7 from Berlin Hauptbahnhof</span>
@@ -122,8 +137,7 @@
   function parseDate(v) { var p = v.split('-'); return new Date(Date.UTC(+p[0], +p[1] - 1, +p[2])); }
   function isoOf(d) { return d.toISOString().slice(0, 10); }
   function todayIsoStr() {
-    var now = new Date();
-    return isoOf(new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())));
+    return new Intl.DateTimeFormat('sv-SE', {timeZone:'Europe/Berlin', year:'numeric', month:'2-digit', day:'2-digit'}).format(new Date());
   }
 
   function regimeFor() {
@@ -314,27 +328,74 @@
     return { open: open, en: h.peak && parseDate(iso).getUTCDay() === 5 && open === 3 };
   }
 
-  function buildCalendar() {
-    var grid = document.getElementById('dp-grid');
-    var todayIso = todayIsoStr();
-    var startIso = todayIso > FIRST && todayIso <= LAST ? todayIso : FIRST;
-    var start = parseDate(startIso), end = parseDate(LAST);
-    var first = new Date(start.getTime() - ((start.getUTCDay() + 6) % 7) * 864e5);
-    var html = '', lastMonth = -1;
-    for (var wk = first; wk <= end; wk = new Date(wk.getTime() + 7 * 864e5)) {
-      var mon = wk.getUTCMonth();
-      html += '<span class="dp-mon">' + (mon !== lastMonth ? MONTHS[mon].slice(0, 3) : '') + '</span>';
-      lastMonth = mon;
-      for (var i = 0; i < 7; i++) {
-        var d = new Date(wk.getTime() + i * 864e5), iso = isoOf(d);
-        if (d < start || d > end || iso < todayIso) { html += '<button type="button" class="dp-cell past" disabled aria-hidden="true" tabindex="-1"></button>'; continue; }
-        var st = dayStatus(iso);
-        html += '<button type="button" class="dp-cell s' + (st.open === 3 ? 3 : st.open ? 2 : 0) + (st.en ? ' en' : '') + '" data-iso="' + iso + '" aria-pressed="false" aria-label="' + DAYS[d.getUTCDay()] + ' ' + d.getUTCDate() + ' ' + MONTHS[d.getUTCMonth()] + ': ' + (st.open ? st.open + ' of 3 sites open' : 'all closed') + (st.en ? ', English tours' : '') + '">' + d.getUTCDate() + '</button>';
+  // The trip uses Berlin dates even for visitors planning from another time zone.
+  var calendar = document.getElementById('dp-grid');
+  var monthPicker = document.getElementById('dp-month');
+  var previousMonth = document.getElementById('dp-back');
+  var nextMonth = document.getElementById('dp-next');
+  var firstDay = todayIsoStr();
+  if (firstDay < FIRST || firstDay > LAST) firstDay = FIRST;
+  function paintMonth() {
+    var day = parseDate(sel.iso);
+    var first = new Date(Date.UTC(day.getUTCFullYear(), day.getUTCMonth(), 1));
+    var offset = (first.getUTCDay()+6)%7;
+    var html = '';
+    for (var blank = 0; blank < offset; blank++) html += '<span aria-hidden="true"></span>';
+    for (var d=first; d.getUTCMonth() === day.getUTCMonth(); d=new Date(d.getTime()+864e5)) {
+      var iso = isoOf(d);
+      if (iso < firstDay || iso > LAST) {
+        html += '<span class="dp-past" aria-hidden="true">' + d.getUTCDate() + '</span>';
+        continue;
       }
+      var st = dayStatus(iso);
+      var label = DAYS[d.getUTCDay()] + ' ' + d.getUTCDate() + ' ' + MONTHS[d.getUTCMonth()] + ' ' + d.getUTCFullYear() +
+        ', ' + (st.open ? st.open + ' of 3 sites open' : 'all closed') + (st.en ? ', English tours' : '');
+      html += '<button type="button" class="dp-cell s' + (st.open===3 ? 3 : st.open ? 2 : 0) +
+        (st.en ? ' en' : '') + '" data-iso="' + iso + '" aria-label="' + label + '" aria-pressed="' + (sel.iso===iso) +
+        '" tabindex="' + (sel.iso===iso ? 0 : -1) + '">' + d.getUTCDate() + '</button>';
     }
-    grid.innerHTML = html;
-    Array.prototype.forEach.call(grid.querySelectorAll('.dp-cell[data-iso]'), function (b) {
-      b.addEventListener('click', function () { sel.iso = b.getAttribute('data-iso'); render(); });
+    calendar.innerHTML = html;
+    monthPicker.value = sel.iso.slice(0,7);
+    previousMonth.disabled = monthPicker.selectedIndex === 0;
+    nextMonth.disabled = monthPicker.selectedIndex === monthPicker.options.length-1;
+  }
+  function chooseDay(iso, focusDay) {
+    if (iso < firstDay || iso > LAST) return;
+    var changeMonth = iso.slice(0,7) !== sel.iso.slice(0,7);
+    sel.iso = iso;
+    if (changeMonth) paintMonth();
+    render();
+    if (focusDay) calendar.querySelector('[aria-pressed="true"]').focus({preventScroll:true});
+  }
+  function moveMonth(month) {
+    if (!month) return;
+    var start = parseDate(month+'-01');
+    var endDay = new Date(Date.UTC(start.getUTCFullYear(),start.getUTCMonth()+1,0)).getUTCDate();
+    start.setUTCDate(Math.min(parseDate(sel.iso).getUTCDate(),endDay));
+    var iso = isoOf(start);
+    chooseDay(iso < firstDay ? firstDay : iso > LAST ? LAST : iso,false);
+    if (document.activeElement === document.body) monthPicker.focus({preventScroll:true});
+  }
+  function buildCalendar() {
+    var cursor = parseDate(firstDay.slice(0,7)+'-01');
+    while (isoOf(cursor) <= LAST) {
+      monthPicker.add(new Option(MONTHS[cursor.getUTCMonth()]+' '+cursor.getUTCFullYear(),isoOf(cursor).slice(0,7)));
+      cursor.setUTCMonth(cursor.getUTCMonth()+1);
+    }
+    paintMonth();
+    monthPicker.addEventListener('change', function () {moveMonth(monthPicker.value)});
+    previousMonth.addEventListener('click', function () {moveMonth(monthPicker.options[monthPicker.selectedIndex-1].value)});
+    nextMonth.addEventListener('click', function () {moveMonth(monthPicker.options[monthPicker.selectedIndex+1].value)});
+    calendar.addEventListener('click', function (e) {
+      var day = e.target.closest('[data-iso]');
+      if (day) chooseDay(day.getAttribute('data-iso'),false);
+    });
+    calendar.addEventListener('keydown', function (e) {
+      if (!e.target.hasAttribute('data-iso')) return;
+      var step = {ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7}[e.key];
+      if (!step) return;
+      e.preventDefault();
+      chooseDay(isoOf(new Date(parseDate(sel.iso).getTime()+step*864e5)),true);
     });
   }
 
@@ -345,12 +406,12 @@
     if (sel.train > reg.out.length - 1) sel.train = reg.out.length - 1;
     var idx = sel.train;
     var p = plan(iso, idx);
-    Array.prototype.forEach.call(document.querySelectorAll('.dp-cell[data-iso]'), function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-iso') === iso ? 'true' : 'false'); });
+    Array.prototype.forEach.call(document.querySelectorAll('.dp-cell[data-iso]'), function (b) { b.tabIndex = b.getAttribute('data-iso') === iso ? 0 : -1; b.setAttribute('aria-pressed', b.getAttribute('data-iso') === iso ? 'true' : 'false'); });
     var st = dayStatus(iso);
     document.getElementById('dp-day').innerHTML = DAYS[d.getUTCDay()] + ', ' + d.getUTCDate() + ' ' + MONTHS[d.getUTCMonth()] + ' ' + d.getUTCFullYear() + ' <small>' + (p.hours.peak ? 'summer hours' : 'winter hours') + ', ' + (st.open ? st.open + ' of 3 Bauhaus sites open' : 'everything closed') + '</small>';
     var tl = document.getElementById('dp-tlist');
     tl.innerHTML = reg.out.map(function (o, i) { return '<button type="button" data-i="' + i + '" aria-pressed="' + (i === idx ? 'true' : 'false') + '">' + o[0] + ' &rarr; ' + o[1] + '</button>'; }).join('');
-    Array.prototype.forEach.call(tl.querySelectorAll('button'), function (b) { b.addEventListener('click', function () { sel.train = +b.getAttribute('data-i'); render(); }); });
+    Array.prototype.forEach.call(tl.querySelectorAll('button'), function (b) { b.addEventListener('click', function () { sel.train = +b.getAttribute('data-i'); render(); tl.querySelector('[aria-pressed="true"]').focus({preventScroll:true}); }); });
     document.getElementById('dp-train').textContent = 'Berlin Hbf ' + p.train[0] + ', Dessau Hbf ' + p.train[1] + ': ' + reg.label + '.';
     draw(p);
     var v = document.getElementById('dp-verdict');

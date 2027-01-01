@@ -10,18 +10,23 @@ class ToolsCatalog extends HTMLElement {
     if(this._started)return;
     this._started=true;
     this.setAttribute('data-bw-catalog-version','4');
-    this.innerHTML=`<style>${css}</style><div class="bw-hub-v4"><p role="status" style="padding:24px">Loading Berlin tools…</p></div>`;
+    this.innerHTML=`<style>${css}</style><div class="bw-hub-v4"></div>`;
     this._root=this.querySelector('.bw-hub-v4');
     this._load();
   }
   async _load() {
+    this._request?.abort();
+    const request = this._request = new AbortController();
+    const timeout = setTimeout(()=>request.abort(),7500);
+    delete this.dataset.error;
+    this._root.innerHTML='<div class="notice"><p role="status">Loading Berlin tools…</p></div>';
     try {
       const url=this.getAttribute('data-url')||DATA;
-      const response=await fetch(url,{credentials:'omit',cache:'no-cache'});
+      const response=await fetch(url,{credentials:'omit',cache:'no-cache',signal:request.signal});
       if(!response.ok)throw Error('Tools HTTP '+response.status);
       const data=await response.json();
       if(!Array.isArray(data.tools)||!Array.isArray(data.hubCategories))throw Error('Invalid catalog');
-      if(!this.isConnected)return;
+      if(!this.isConnected || this._request !== request)return;
       const catalog=createCatalog(data,shortLeads,ASSETS);
       this._unmount=mountCatalog(this._root,catalog,()=>this._fit());
       this._observer=new ResizeObserver(()=>this._fit());
@@ -30,10 +35,17 @@ class ToolsCatalog extends HTMLElement {
       this.dispatchEvent(new CustomEvent('bw-catalog-ready',{bubbles:true}));
       this._fit();
     } catch(error) {
-      if(!this.isConnected)return;
+      if(!this.isConnected || this._request !== request)return;
       this.dataset.error='true';
-      this._root.innerHTML='<h1>Berlin Tools</h1><p>The tools could not load. Please reload this page.</p><p><a href="/berlin-tools">Reload tools</a></p>';
-      console.error('Berlin Tools could not load:',error.message);
+      this._root.innerHTML=`<div class="notice"><h1>Berlin Tools</h1><p role="alert">The list could not load. You can try again or open a tool directly.</p>
+        <button type="button">Try again</button>
+        <a href="/tools/transport-ticket-calculator">Transport tickets</a>
+        <a href="/berlin-dates-check">Date check</a></div>`;
+      this._root.querySelector('button').addEventListener('click',()=>this._load(),{once:true});
+      this._fit();
+      console.warn('Berlin Tools could not load:',error.message);
+    } finally {
+      clearTimeout(timeout);
     }
   }
   _fit() {
@@ -60,7 +72,13 @@ class ToolsCatalog extends HTMLElement {
     }
   }
   disconnectedCallback() {
-    this._unmount?.();this._observer?.disconnect();this._started=false;
+    this._request?.abort();
+    this._request=null;
+    this._unmount?.();
+    this._observer?.disconnect();
+    this._started=false;
+    this._height=0;
+    delete this.dataset.ready;
   }
 }
 if(!customElements.get('bw-tools-catalog-v4'))customElements.define('bw-tools-catalog-v4',ToolsCatalog);
@@ -82,9 +100,17 @@ function upgradeLegacy() {
   },{once:true});
   old.after(next);
 }
-let frame;
-const watcher=new MutationObserver(()=>{
- if(frame)return;frame=requestAnimationFrame(()=>{frame=null;upgradeLegacy();});
+// Keep legacy upgrades available on Wix client-side navigation. Mutations
+// inside search results and unrelated app components do not need a page scan.
+const watcher=new MutationObserver(records=>{
+  if(location.pathname.replace(/\/+$/,'')!=='/berlin-tools')return;
+  for(const record of records)for(const node of record.addedNodes) {
+    if(node.nodeType!==1)continue;
+    if(node.matches('bw-tools-hub')||node.querySelector('bw-tools-hub')) {
+      upgradeLegacy();
+      return;
+    }
+  }
 });
 watcher.observe(document.documentElement,{childList:true,subtree:true});
 upgradeLegacy();

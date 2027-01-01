@@ -1,12 +1,14 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bw-ui="guide">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Berlin Pharmacy Help Picker | Walk of Berlin</title>
   <meta name="description" content="Choose the right Berlin pharmacy or medical help path: normal Apotheke, emergency pharmacy, 116117, 112, poison control or prescription help.">
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="../css/brand.css">
+  <style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
   <script defer src="../js/brand.js"></script>
 </head>
 <body>
@@ -75,7 +77,7 @@
 
     #bw-pharmacy-helper .bw-kicker {
       color: var(--bw-yellow);
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 900;
       letter-spacing: 1.4px;
       line-height: 1.2;
@@ -192,7 +194,7 @@
       color: var(--bw-text);
       cursor: pointer;
       font: inherit;
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 900;
       line-height: 1.25;
       min-height: 48px;
@@ -245,7 +247,7 @@
       border: 1px solid var(--bw-border);
       border-radius: 999px;
       color: var(--bw-green);
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 950;
       line-height: 1.2;
       padding: 7px 10px;
@@ -263,7 +265,7 @@
       border: 1px solid var(--bw-border);
       border-radius: 8px;
       color: var(--bw-text);
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 760;
       line-height: 1.45;
       list-style: none;
@@ -309,7 +311,7 @@
       border-radius: 8px;
       color: var(--bw-text);
       display: block;
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 820;
       line-height: 1.35;
       min-width: 0;
@@ -321,7 +323,7 @@
     #bw-pharmacy-helper .bw-phrase strong {
       color: var(--bw-green);
       display: block;
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 950;
       margin-bottom: 3px;
     }
@@ -333,7 +335,7 @@
 
     #bw-pharmacy-helper .bw-footnote {
       color: var(--bw-muted);
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 720;
       line-height: 1.45;
       margin: 0;
@@ -365,7 +367,7 @@
     <div class="bw-hero">
       <div>
         <p class="bw-kicker">Walk of Berlin tool</p>
-        <h2 class="bw-title">Berlin Pharmacy Help Picker</h2>
+        <h2 class="bw-title" data-bw-heading>Berlin Pharmacy Help Picker</h2>
         <p class="bw-sub">Choose the right next step when you need medicine or medical help in Berlin. This is a practical routing tool, not medical advice.</p>
       </div>
       <div class="bw-emergency-card" aria-label="Emergency numbers">

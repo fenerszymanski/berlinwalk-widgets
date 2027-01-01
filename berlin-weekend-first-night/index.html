@@ -1,12 +1,14 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bw-ui="planner">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Move a Friday evening arrival along a Berlin time rail and protect Saturday before the first night gets too ambitious.">
-  <title>Berlin Weekend First Night | BerlinWalk</title>
+  <title>Berlin Weekend First Night | Walk of Berlin</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="../css/brand.css">
+  <style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
   <script defer src="../js/brand.js"></script>
 </head>
 <body>
@@ -15,7 +17,7 @@
       <header class="hero">
         <div class="hero-copy">
           <p class="eyebrow">Friday night · Berlin weekend</p>
-          <h1 id="tool-title">Berlin Weekend First Night</h1>
+          <h1 id="tool-title" data-bw-heading>Berlin Weekend First Night</h1>
           <p>Move your arrival along the evening rail. The result keeps one useful move for now and releases the rest to Saturday.</p>
         </div>
         <img class="hero-icon" src="../tools-home/icons/berlin-weekend-first-night.png" alt="A night train above a warm yellow time rail">
@@ -121,7 +123,7 @@
     #bw-first-night *, #bw-first-night *::before, #bw-first-night *::after { box-sizing: border-box; }
     #bw-first-night .shell { overflow: hidden; border: 1px solid var(--line); border-radius: 24px; background: #fff; box-shadow: 0 20px 60px rgba(7,19,39,.15); }
     #bw-first-night .hero { min-height: 300px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(230px, .48fr); gap: 28px; align-items: center; padding: 34px 42px; background: linear-gradient(121deg, #071327 0%, #102541 69%, #17344e 100%); color: #fff; }
-    #bw-first-night .eyebrow { margin: 0; color: var(--yellow); font-size: 10px; font-weight: 900; letter-spacing: .13em; text-transform: uppercase; }
+    #bw-first-night .eyebrow { margin: 0; color: var(--yellow); font-size: 12px; font-weight: 900; letter-spacing: .13em; text-transform: uppercase; }
     #bw-first-night .eyebrow-dark { color: var(--green-2); }
     #bw-first-night h1, #bw-first-night h2, #bw-first-night p { margin-top: 0; }
     #bw-first-night h1 { max-width: 600px; margin: 6px 0 12px; color: #fff; font-size: clamp(34px, 5vw, 58px); line-height: 1.01; letter-spacing: -.05em; }
@@ -132,26 +134,26 @@
     #bw-first-night .intro > p { align-self: end; max-width: 580px; margin: 0; color: var(--muted); font-size: 14px; line-height: 1.63; }
     #bw-first-night .control-deck { padding: 28px 42px 30px; background: #fff; }
     #bw-first-night .source-row { display: flex; align-items: end; justify-content: space-between; gap: 22px; }
-    #bw-first-night .control-label { margin: 0; color: var(--green); font-size: 11px; font-weight: 950; letter-spacing: .08em; text-transform: uppercase; }
+    #bw-first-night .control-label { margin: 0; color: var(--green); font-size: 12px; font-weight: 950; letter-spacing: .08em; text-transform: uppercase; }
     #bw-first-night .source-explain { max-width: 610px; margin: 6px 0 0; color: var(--muted); font-size: 13px; line-height: 1.55; }
     #bw-first-night .source-switch { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 7px; }
     #bw-first-night button { font: inherit; }
-    #bw-first-night .source { border: 1px solid rgba(18,61,24,.32); border-radius: 999px; padding: 8px 11px; background: #fff; color: var(--green); font-size: 11px; font-weight: 900; cursor: pointer; transition: background .16s ease, color .16s ease, transform .16s ease; }
+    #bw-first-night .source { border: 1px solid rgba(18,61,24,.32); border-radius: 999px; padding: 8px 11px; background: #fff; color: var(--green); font-size: 12px; font-weight: 900; cursor: pointer; transition: background .16s ease, color .16s ease, transform .16s ease; }
     #bw-first-night .source:hover { transform: translateY(-1px); }
     #bw-first-night .source.is-active { border-color: var(--green); background: var(--green); color: #fff; box-shadow: inset 0 -3px 0 var(--yellow); }
     #bw-first-night .time-control { margin-top: 27px; border: 1px solid var(--line); border-radius: 17px; padding: 19px 19px 16px; background: #fbfcf8; }
     #bw-first-night .time-heading { display: flex; align-items: end; justify-content: space-between; gap: 18px; }
-    #bw-first-night .time-caption { margin: 5px 0 0; color: var(--muted); font-size: 12px; }
+    #bw-first-night .time-caption { margin: 5px 0 0; color: var(--muted); font-size: 13px; }
     #bw-first-night output { flex: 0 0 auto; min-width: 87px; border-radius: 11px; padding: 8px 10px; background: var(--yellow); color: var(--green); text-align: center; font-size: 22px; font-weight: 950; line-height: 1; }
     #bw-first-night .range-wrap { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; align-items: center; gap: 10px; margin-top: 18px; }
-    #bw-first-night .range-label { color: var(--muted); font-size: 11px; font-weight: 850; }
+    #bw-first-night .range-label { color: var(--muted); font-size: 12px; font-weight: 850; }
     #bw-first-night .range-label.end { text-align: right; }
     #bw-first-night input[type="range"] { width: 100%; height: 26px; margin: 0; accent-color: var(--green); cursor: ew-resize; }
     #bw-first-night input[type="range"]::-webkit-slider-runnable-track { height: 7px; border-radius: 999px; background: linear-gradient(90deg, var(--yellow), #b9d894 49%, var(--green)); }
     #bw-first-night input[type="range"]::-webkit-slider-thumb { width: 22px; height: 22px; margin-top: -7px; border: 3px solid var(--green); border-radius: 50%; background: var(--yellow); -webkit-appearance: none; }
     #bw-first-night input[type="range"]::-moz-range-track { height: 7px; border-radius: 999px; background: linear-gradient(90deg, var(--yellow), #b9d894 49%, var(--green)); }
     #bw-first-night input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border: 3px solid var(--green); border-radius: 50%; background: var(--yellow); }
-    #bw-first-night .tick-row { display: flex; justify-content: space-between; padding: 0 52px; color: #728172; font-size: 10px; font-weight: 800; }
+    #bw-first-night .tick-row { display: flex; justify-content: space-between; padding: 0 52px; color: #5d6a5d; font-size: 10px; font-weight: 800; }
     #bw-first-night .rail-panel { padding: 30px 42px; background: var(--night); color: #fff; }
     #bw-first-night .panel-top, #bw-first-night .sequence-heading { display: flex; align-items: end; justify-content: space-between; gap: 22px; }
     #bw-first-night .rail-panel .eyebrow { color: var(--yellow); }
@@ -166,27 +168,27 @@
     #bw-first-night .arrival-marker { position: absolute; top: -2px; display: grid; justify-items: center; transform: translateX(-50%); transition: left .22s ease; }
     #bw-first-night .arrival-marker span { width: 3px; height: 46px; background: var(--yellow); box-shadow: 0 0 0 4px rgba(255,230,0,.16); }
     #bw-first-night .arrival-marker strong { margin-top: 6px; color: var(--yellow); font-size: 12px; letter-spacing: .04em; }
-    #bw-first-night .rail-labels { display: grid; grid-template-columns: repeat(4,1fr); margin-top: 15px; color: rgba(255,255,255,.62); font-size: 10px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; }
+    #bw-first-night .rail-labels { display: grid; grid-template-columns: repeat(4,1fr); margin-top: 15px; color: rgba(255,255,255,.62); font-size: 12px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; }
     #bw-first-night .rail-labels span:nth-child(2), #bw-first-night .rail-labels span:nth-child(3) { text-align: center; }
     #bw-first-night .rail-labels span:last-child { text-align: right; }
     #bw-first-night .rail-line { max-width: 770px; margin: 0; color: rgba(255,255,255,.86); font-size: 14px; line-height: 1.6; }
     #bw-first-night .sequence { padding: 32px 42px 36px; background: #fff; }
-    #bw-first-night .sequence-note { max-width: 360px; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.5; text-align: right; }
+    #bw-first-night .sequence-note { max-width: 360px; margin: 0; color: var(--muted); font-size: 13px; line-height: 1.5; text-align: right; }
     #bw-first-night .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 23px 0 0; padding: 0; list-style: none; }
     #bw-first-night .step { position: relative; min-height: 188px; overflow: hidden; border: 1px solid var(--line); border-radius: 15px; padding: 16px 15px 15px; background: #fff; }
     #bw-first-night .step::before { position: absolute; top: 0; right: 0; left: 0; height: 5px; background: var(--green); content: ''; }
     #bw-first-night .step.is-release { background: #fbfcf8; }
     #bw-first-night .step.is-release::before { background: #d1d9cb; }
-    #bw-first-night .step-index { display: inline-flex; min-width: 31px; border-radius: 999px; padding: 4px 7px; background: var(--paper); color: var(--green); font-size: 10px; font-weight: 950; }
+    #bw-first-night .step-index { display: inline-flex; min-width: 31px; border-radius: 999px; padding: 4px 7px; background: var(--paper); color: var(--green); font-size: 12px; font-weight: 950; }
     #bw-first-night .step.is-release .step-index { background: #e5e9e2; color: #566255; }
     #bw-first-night .step h3 { margin: 14px 0 7px; color: var(--ink); font-size: 17px; line-height: 1.12; letter-spacing: -.018em; }
     #bw-first-night .step p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
-    #bw-first-night .step small { display: block; margin-top: 13px; color: var(--green-2); font-size: 10px; font-weight: 900; letter-spacing: .045em; text-transform: uppercase; }
+    #bw-first-night .step small { display: block; margin-top: 13px; color: var(--green-2); font-size: 12px; font-weight: 900; letter-spacing: .045em; text-transform: uppercase; }
     #bw-first-night .boundary { display: grid; grid-template-columns: minmax(180px,.43fr) minmax(0,1fr); gap: 18px; padding: 19px 42px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--paper); }
     #bw-first-night .boundary strong { color: var(--green); font-size: 15px; line-height: 1.24; }
     #bw-first-night .boundary p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.55; }
     #bw-first-night .footer { display: flex; align-items: center; justify-content: flex-end; gap: 15px; padding: 22px 42px; background: var(--green); }
-    #bw-first-night .official-link { flex: 0 0 auto; border-radius: 9px; padding: 10px 12px; background: var(--yellow); color: var(--green); font-size: 12px; font-weight: 950; text-decoration: none; }
+    #bw-first-night .official-link { flex: 0 0 auto; border-radius: 9px; padding: 10px 12px; background: var(--yellow); color: var(--green); font-size: 13px; font-weight: 950; text-decoration: none; }
     #bw-first-night .official-link:hover { text-decoration: underline; }
     #bw-first-night .source:focus-visible, #bw-first-night input:focus-visible, #bw-first-night a:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
     @media (max-width: 720px) {

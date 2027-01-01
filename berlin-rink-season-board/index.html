@@ -1,10 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="planner">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Berlin Rink Season Board: Which Ice Rink Is Open on Your Day</title>
-<link rel="stylesheet" href="../css/brand.css">
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   *, *::before, *::after { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; }
@@ -23,7 +25,7 @@
   .rk-free { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 0 18px 12px; background: #ffffff; border-bottom: 1px solid #dbe6ec; }
   .rk-free-lab { font-size: 12px; font-weight: 800; color: #123D18; }
   .rk-days { display: flex; flex-wrap: wrap; gap: 4px; }
-  .rk-days button, .rk-eve { font: inherit; font-size: 12px; font-weight: 800; cursor: pointer; border-radius: 8px; border: 1.5px solid #b9cbd4; background: #ffffff; color: #24363d; padding: 6px 9px; }
+  .rk-days button, .rk-eve { font: inherit; font-size: 13px; font-weight: 800; cursor: pointer; border-radius: 8px; border: 1.5px solid #b9cbd4; background: #ffffff; color: #24363d; padding: 6px 9px; }
   .rk-days button[aria-pressed=true], .rk-eve[aria-pressed=true] { background: #FFE600; border-color: #d8c200; color: #123D18; }
   .rk-days button:focus-visible, .rk-eve:focus-visible { outline: 3px solid #1B5E20; outline-offset: 1px; }
   .rk-card .wk { margin: 7px 0 0; padding: 0; list-style: none; font-size: 12.5px; line-height: 1.5; color: #1f3324; }
@@ -32,15 +34,15 @@
   .rk-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 0; }
   .rk-map, .rk-season { padding: 12px 14px 10px; }
   .rk-map { border-right: 1px solid #dbe6ec; }
-  .rk-cap { margin: 0 0 6px; font-size: 10.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #4f6a57; }
+  .rk-cap { margin: 0 0 6px; font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #4f6a57; }
   .rk-map svg, .rk-season svg { display: block; width: 100%; height: auto; }
-  .rk-key { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 6px; font-size: 11px; color: #3e5845; }
+  .rk-key { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 6px; font-size: 12px; color: #3e5845; }
   .rk-key span { display: inline-flex; align-items: center; gap: 5px; }
   .rk-key i { width: 14px; height: 9px; border-radius: 3px; display: inline-block; }
   .k-open { background: #1B5E20; }
   .k-likely { background: repeating-linear-gradient(45deg, #7CB342 0 3px, #d9ecc6 3px 6px); }
   .k-none { background: #c8d3da; }
-  .rk-cards { list-style: none; margin: 0; padding: 10px 14px 14px; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 10px; border-top: 1px solid #dbe6ec; background: #ffffff; }
+  .rk-cards { list-style: none; margin: 0; padding: 10px 14px 14px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 10px; border-top: 1px solid #dbe6ec; background: #ffffff; }
   .rk-card { border: 1.5px solid #dbe6ec; border-radius: 14px; padding: 10px 12px 11px; background: #fbfdfe; cursor: pointer; text-align: left; font: inherit; color: inherit; width: 100%; }
   .rk-card[aria-pressed=true] { border-color: #1B5E20; box-shadow: 0 0 0 3px #C5E1A5; background: #ffffff; }
   .rk-card:focus-visible { outline: 3px solid #FFE600; outline-offset: 1px; }
@@ -51,18 +53,18 @@
   .s-likely { background: #FFE600; color: #123D18; }
   .s-none { background: #e3e9ed; color: #34474f; }
   .s-over { background: #f3dede; color: #7d1f26; }
-  .rk-card .m { margin: 3px 0 0; font-size: 11.5px; color: #4d6656; }
+  .rk-card .m { margin: 3px 0 0; font-size: 12px; color: #4d6656; }
   .rk-card .sess { margin: 7px 0 0; font-size: 12.5px; line-height: 1.5; color: #1f3324; }
   .rk-card .sess strong { color: #123D18; }
   .rk-card .p { margin: 5px 0 0; font-size: 12px; color: #33503a; }
-  .rk-foot { margin: 0; padding: 0 18px 14px; font-size: 11.5px; line-height: 1.55; color: #4f6a57; background: #ffffff; }
+  .rk-foot { margin: 0; padding: 0 18px 14px; font-size: 13px; line-height: 1.55; color: #4f6a57; background: #ffffff; }
   .pin { cursor: pointer; }
   .pin:focus-visible circle.ring { stroke: #FFE600; stroke-width: 4; }
   @media (max-width: 680px) {
     .rk-free { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 0 18px 12px; background: #ffffff; border-bottom: 1px solid #dbe6ec; }
   .rk-free-lab { font-size: 12px; font-weight: 800; color: #123D18; }
   .rk-days { display: flex; flex-wrap: wrap; gap: 4px; }
-  .rk-days button, .rk-eve { font: inherit; font-size: 12px; font-weight: 800; cursor: pointer; border-radius: 8px; border: 1.5px solid #b9cbd4; background: #ffffff; color: #24363d; padding: 6px 9px; }
+  .rk-days button, .rk-eve { font: inherit; font-size: 13px; font-weight: 800; cursor: pointer; border-radius: 8px; border: 1.5px solid #b9cbd4; background: #ffffff; color: #24363d; padding: 6px 9px; }
   .rk-days button[aria-pressed=true], .rk-eve[aria-pressed=true] { background: #FFE600; border-color: #d8c200; color: #123D18; }
   .rk-days button:focus-visible, .rk-eve:focus-visible { outline: 3px solid #1B5E20; outline-offset: 1px; }
   .rk-card .wk { margin: 7px 0 0; padding: 0; list-style: none; font-size: 12.5px; line-height: 1.5; color: #1f3324; }
@@ -72,12 +74,19 @@
     .rk-map { border-right: 0; border-bottom: 1px solid #dbe6ec; }
     .rk-head h1 { font-size: 17px; }
   }
+  @media (max-width:319px) {
+    .rk-card .t {flex-wrap:wrap;gap:4px}
+    .rk-card .t b {overflow-wrap:anywhere}
+  }
+  @media (max-width:760px), (pointer:coarse) {
+    .rk-days button {min-width:44px;flex:auto}
+  }
 </style>
 </head>
 <body>
 <div class="rk">
   <div class="rk-head">
-    <h1>Berlin Rink Season Board: <mark>which rink</mark> is open on your day</h1>
+    <h1 data-bw-heading>Berlin Rink Season Board: <mark>which rink</mark> is open on your day</h1>
     <p>Six public ice rinks, plotted where they really are, with each one's season laid out from October to March. Pick a date, mark the days you are free, and every rink lists the sessions you could actually make in the next seven days.</p>
   </div>
 
@@ -97,7 +106,7 @@
   <div class="rk-grid">
     <div class="rk-map">
       <p class="rk-cap">Where they are (S-Bahn Ring for orientation)</p>
-      <svg id="rkMap" viewBox="0 0 360 300" role="img" aria-label="Map of six Berlin ice rinks around the S-Bahn Ring"></svg>
+      <svg id="rkMap" viewBox="0 0 360 300" role="group" aria-label="Map of six Berlin ice rinks around the S-Bahn Ring"></svg>
       <div class="rk-key"><span><i class="k-open"></i>Season announced, open</span><span><i class="k-likely"></i>Expected, date not confirmed</span><span><i class="k-none"></i>Not announced yet</span></div>
     </div>
     <div class="rk-season">

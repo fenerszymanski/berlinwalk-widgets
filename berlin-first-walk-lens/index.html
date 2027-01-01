@@ -1,12 +1,14 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bw-ui="quiz">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Berlin First Walk Lens | BerlinWalk</title>
+  <title>Berlin First Walk Lens | Walk of Berlin</title>
   <meta name="description" content="Open three questions in a real Berlin scene and see whether a guided or self-guided walk should come first.">
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="../css/brand.css">
+  <style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
   <script defer src="../js/brand.js"></script>
 </head>
 <body>
@@ -49,7 +51,7 @@
       border-radius: 999px;
       background: var(--lens-yellow);
       color: var(--lens-green);
-      font-size: .7rem;
+      font-size: .75rem;
       font-weight: 900;
       letter-spacing: .08em;
       text-transform: uppercase;
@@ -194,7 +196,7 @@
       display: inline-block;
       margin-bottom: 8px;
       color: var(--lens-mid);
-      font: 900 .68rem/1 Montserrat, Arial, sans-serif;
+      font: 900 .75rem/1 Montserrat, Arial, sans-serif;
       letter-spacing: .12em;
     }
     .lens-note h3 {
@@ -261,7 +263,7 @@
       padding: 11px 18px 14px;
       background: #fff;
       color: var(--lens-muted);
-      font-size: .72rem;
+      font-size: .75rem;
       line-height: 1.45;
     }
     .lens-context a { color: var(--lens-green); font-weight: 800; }
@@ -271,7 +273,7 @@
       .lens-scene { min-height: 500px; }
       .lens-photo { object-position: 50% 55%; }
       .lens-question { width: 46px; height: 46px; }
-      .lens-question span { max-width: 126px; font-size: .64rem; }
+      .lens-question span { max-width: 126px; font-size: .75rem; }
       .lens-question[data-q="story"] { left: 8%; top: 16%; }
       .lens-question[data-q="pause"] { right: 8%; top: 27%; }
       .lens-question[data-q="rebuild"] { left: 10%; top: 53%; }
@@ -281,7 +283,7 @@
       .lens-question[data-q="pause"] span,
       .lens-question[data-q="replay"] span { right: 51px; }
       .lens-progress { left: 10px; right: 10px; bottom: 10px; }
-      .lens-progress strong { font-size: .68rem; }
+      .lens-progress strong { font-size: .75rem; }
       .lens-note { min-height: 180px; padding: 17px 16px 20px; }
       .lens-links { display: grid; }
       .lens-link { justify-content: center; text-align: center; }
@@ -294,7 +296,7 @@
   <section class="lens-shell" aria-labelledby="lens-title">
     <header class="lens-intro">
       <span class="lens-kicker">A real Berlin scene</span>
-      <h2 id="lens-title">What do you want from your first walk?</h2>
+      <h2 id="lens-title" data-bw-heading>What do you want from your first walk?</h2>
       <p>Open the questions that pull you in. Three discoveries are enough for a practical first-walk recommendation.</p>
     </header>
 

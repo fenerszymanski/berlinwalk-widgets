@@ -1,10 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="map">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Berlin On-Call Practice Map: Which KV Practice Is Open at Your Hour</title>
-<link rel="stylesheet" href="../css/brand.css">
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #FFFFFF; color: #1d2a1c; padding: 12px; }
@@ -12,50 +14,61 @@
   .oc-top { padding: 18px 18px 6px; display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: flex-end; justify-content: space-between; }
   .oc-top h1 { font-size: 20px; line-height: 1.25; font-weight: 800; color: #123D18; max-width: 560px; }
   .oc-top p { font-size: 12.5px; line-height: 1.55; color: #4c5a48; margin-top: 6px; max-width: 600px; }
-  .oc-kick { font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #7CB342; }
+  .oc-kick { font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #3e6b24; }
   .oc-seg { display: inline-flex; background: #eef2e6; border-radius: 999px; padding: 3px; gap: 2px; }
-  .oc-seg button { font-family: inherit; border: 0; background: transparent; color: #3c4a38; font-size: 12px; font-weight: 700; padding: 7px 14px; border-radius: 999px; cursor: pointer; }
+  .oc-seg button { font-family: inherit; border: 0; background: transparent; color: #3c4a38; font-size: 13px; font-weight: 700; padding: 7px 14px; border-radius: 999px; cursor: pointer; }
   .oc-seg button[aria-pressed="true"] { background: #1B5E20; color: #fff; }
   .oc-week { margin: 10px 14px 0; background: #fff; border: 1px solid #e1e8d8; border-radius: 16px; padding: 12px 12px 10px; }
   .oc-week-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
   .oc-when { font-size: 15px; font-weight: 800; color: #123D18; }
-  .oc-when small { font-size: 11.5px; font-weight: 600; color: #6a7865; margin-left: 6px; }
-  .oc-now { font-family: inherit; font-size: 11.5px; font-weight: 800; border: 1.5px solid #FFE600; background: #FFE600; color: #123D18; border-radius: 999px; padding: 5px 12px; cursor: pointer; }
+  .oc-when small { font-size: 12px; font-weight: 600; color: #6a7865; margin-left: 6px; }
+  .oc-now { font-family: inherit; font-size: 12px; font-weight: 800; border: 1.5px solid #FFE600; background: #FFE600; color: #123D18; border-radius: 999px; padding: 5px 12px; cursor: pointer; }
   .oc-band svg { display: block; width: 100%; height: auto; }
   .oc-band .oc-cell { cursor: pointer; }
   .oc-band svg:focus-visible { outline: 2px solid #1B5E20; outline-offset: 3px; border-radius: 6px; }
-  .oc-opts { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 11.5px; color: #4c5a48; margin-top: 4px; align-items: center; }
+  .oc-opts { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 12px; color: #4c5a48; margin-top: 4px; align-items: center; }
   .oc-opts label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
   .oc-opts input { width: 15px; height: 15px; accent-color: #1B5E20; }
   .oc-opts #plz { width: 74px; font-family: inherit; font-size: 13px; font-weight: 700; padding: 5px 8px; border-radius: 8px; border: 1px solid #c9d6bd; background: #fff; color: #123D18; letter-spacing: .04em; }
-  #plzmsg { font-size: 11px; color: #6a7865; }
+  #plzmsg { font-size: 12px; color: #6a7865; }
   .oc-opts select { font-family: inherit; font-size: 12px; padding: 5px 8px; border-radius: 8px; border: 1px solid #c9d6bd; background: #fff; color: #1d2a1c; }
   .oc-body { display: grid; grid-template-columns: 1.2fr 1fr; gap: 12px; padding: 12px 14px 14px; align-items: start; }
   .oc-map { background: #fff; border: 1px solid #e1e8d8; border-radius: 16px; padding: 6px; }
   .oc-map svg { display: block; width: 100%; height: auto; cursor: crosshair; }
-  .oc-legend { display: flex; flex-wrap: wrap; gap: 10px 14px; padding: 4px 8px 2px; font-size: 10.5px; color: #5e6c59; }
+  .oc-legend { display: flex; flex-wrap: wrap; gap: 10px 14px; padding: 4px 8px 2px; font-size: 12px; color: #5e6c59; }
   .oc-legend i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
   .oc-card { background: #fff; border: 1px solid #e1e8d8; border-left: 5px solid #1B5E20; border-radius: 16px; padding: 14px 14px 12px; }
   .oc-card.is-closed { border-left-color: #E63946; }
-  .oc-verdict { font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #1B5E20; }
+  .oc-verdict { font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #1B5E20; }
   .oc-card.is-closed .oc-verdict { color: #b4232f; }
   .oc-card h2 { font-size: 17px; line-height: 1.3; color: #123D18; margin-top: 4px; }
   .oc-card p { font-size: 12.5px; line-height: 1.55; color: #33402f; margin-top: 7px; }
   .oc-card p b { color: #123D18; }
   .oc-call { display: inline-block; margin-top: 10px; font-size: 13px; font-weight: 800; background: #FFE600; color: #123D18; padding: 7px 14px; border-radius: 999px; text-decoration: none; }
   .oc-list { list-style: none; margin-top: 10px; display: grid; gap: 5px; }
-  .oc-list li { font-size: 11.5px; line-height: 1.4; color: #4c5a48; display: flex; justify-content: space-between; gap: 8px; border-top: 1px dashed #e1e8d8; padding-top: 5px; }
+  .oc-list li { font-size: 12px; line-height: 1.4; color: #4c5a48; display: flex; justify-content: space-between; gap: 8px; border-top: 1px dashed #e1e8d8; padding-top: 5px; }
   .oc-list li b { color: #123D18; font-weight: 700; }
   .oc-list li span:last-child { white-space: nowrap; }
   .oc-list li.is-off { color: #9aa595; }
   .oc-list li.is-off b { color: #9aa595; }
   .oc-112 { margin: 0 14px 12px; font-size: 12px; line-height: 1.5; color: #7a1c24; background: #fdeeee; border: 1px solid #f4c9cc; border-radius: 12px; padding: 9px 12px; }
-  .oc-foot { padding: 0 16px 14px; font-size: 10.5px; line-height: 1.5; color: #7d8a78; }
+  .oc-foot { padding: 0 16px 14px; font-size: 12px; line-height: 1.5; color: #5f695b; }
   button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid #1B5E20; outline-offset: 2px; }
   @media (max-width: 660px) {
     .oc-body { grid-template-columns: 1fr; }
     .oc-top h1 { font-size: 17px; }
   }
+
+  .oc-opts label {min-width:0;max-width:100%}
+  @media(max-width:500px){
+    .oc-opts label:has(select){width:100%;display:grid;grid-template-columns:minmax(0,1fr)}
+    .oc-opts select{width:100%;padding-inline:4px}
+  }
+  #holiday {width:24px;height:24px;flex-shrink:0} .oc-band {margin-bottom:10px}
+  @media (max-width:760px), (pointer:coarse) {
+    #now {min-height:44px !important}
+  }
+  .oc-opts label:has(#holiday) {min-height:44px;cursor:pointer;padding-inline:4px}
 </style>
 </head>
 <body>
@@ -63,7 +76,7 @@
   <div class="oc-top">
     <div>
       <div class="oc-kick">On-call doctor in Berlin</div>
-      <h1>Which on-call practice is open at your hour?</h1>
+      <h1 data-bw-heading>Which on-call practice is open at your hour?</h1>
       <p>Tap the hour you feel ill on the week grid. The eleven KV practices open only on Friday afternoon, weekends and public holidays; at every other hour your door is 116117.</p>
     </div>
     <div class="oc-seg" role="group" aria-label="Who is ill">
@@ -149,7 +162,7 @@
   function renderBand(day, hour, holiday) {
     // A real week: seven rows of 24 hours, each cell shaded by how many practices are open.
     var bw = 520, left = 34, top = 16, ch = 19, cw = (bw - left - 4) / 24, bh = top + 7 * ch + 22;
-    var s = '<svg viewBox="0 0 ' + bw + ' ' + bh + '" role="grid" tabindex="0" aria-label="Week grid of on-call practice hours. Use the arrow keys to move the hour.">';
+    var s = '<svg viewBox="0 0 ' + bw + ' ' + bh + '" role="slider" aria-valuemin="0" aria-valuemax="167" aria-valuenow="' + (day * 24 + hour) + '" aria-valuetext="' + SHORT[day] + ' ' + pad(hour) + ':00" tabindex="0" aria-label="Week grid of on-call practice hours. Use the arrow keys to move the hour.">';
     var pool = DATA.practices.filter(function (p) { return p.who === who; });
     for (var hh = 0; hh < 24; hh += 3) s += '<text x="' + (left + hh * cw + 2).toFixed(1) + '" y="11" font-size="9" fill="#7d8a78">' + pad(hh) + '</text>';
     for (var d = 0; d < 7; d++) {
@@ -171,6 +184,11 @@
       c.addEventListener('click', function () { setT(Number(c.getAttribute('data-t'))); });
     });
     svg.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Home' || ev.key === 'End') {
+        ev.preventDefault();
+        setT(ev.key === 'Home' ? 0 : 167, true);
+        return;
+      }
       var step = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: 24, ArrowUp: -24 }[ev.key];
       if (!step) return;
       ev.preventDefault();

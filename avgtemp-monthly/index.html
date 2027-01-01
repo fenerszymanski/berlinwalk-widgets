@@ -1,89 +1,160 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bw-ui="guide">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Berlin Monthly Climate Cards | BerlinWalk</title>
-  <link rel="stylesheet" href="../css/brand.css">
+  <title>Berlin Monthly Climate Cards | Walk of Berlin</title>
+  <style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
   <script defer src="../js/brand.js"></script>
+  <style>
+    * {box-sizing:border-box}
+    body {background:transparent}
+    main {font:500 16px/1.48 'Space Grotesk',Arial,sans-serif;max-width:860px;margin:0 auto 6px;color:#153b1b;background:#fff;border:1px solid #d5e0d1;border-radius:18px;padding:clamp(14px,3vw,26px)}
+    h1 {margin:0 0 6px;font:400 clamp(27px,4vw,36px)/1.08 Wobby,Montserrat,sans-serif}
+    p {margin:0 0 12px}
+    p:last-child:not(.source) {margin:0}
+    p.dek {font-size:15px;color:#38513d}
+    details {border-top:1px solid #d7e2d4}
+    details[open] {background:#f4f8ef;border-radius:10px;border-color:transparent}
+    summary {list-style:none;display:grid;align-items:center;gap:12px;padding:12px 8px;min-height:54px;font-weight:700;line-height:1.28}
+    summary::-webkit-details-marker {display:none}
+    summary:hover {background:#eff5e9;border-radius:9px}
+    summary svg {width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2}
+    details[open] summary svg {transform:rotate(180deg)}
+    .inner {padding:8px 12px 15px;max-width:68ch;font-size:15px}
+    .source {color:#465a49;font-size:13px;margin:14px 0 0;line-height:1.5}
+    button {padding:9px 14px;min-height:44px;background:white;border-radius:10px;border:1px solid #658467;color:#123d18;font:700 15px/1.25 'Space Grotesk',Arial,sans-serif}
+    button[aria-pressed=true] {background:#174d20;color:white;border-color:#174d20}
+    button[aria-pressed=false]:hover {background:#edf4e7}
+    [hidden] {display:none!important}
+    @media(max-width:349px) {
+      main {padding:12px}
+      summary {padding:11px 5px;gap:6px}
+      .inner {padding:8px 6px 12px}
+    }
+    .top {display:flex;gap:12px;align-items:center;justify-content:space-between;margin:0 0 10px;flex-wrap:wrap}
+    .top h1 {margin:0}
+    .units {display:flex;gap:4px}
+    .units button {min-width:48px}
+    .key, summary {display:grid;grid-template-columns:92px 52px minmax(0,1fr) 52px 17px;column-gap:8px;align-items:center}
+    .key {padding:8px;background:#edf3e7;color:#33533c;font-weight:600;font-size:13px;border-radius:6px 6px 0 0}
+    .key span:nth-child(2), .key span:nth-child(3), .temp {text-align:right}
+    .key span:nth-child(3) {grid-column:4}
+    .temp {font:600 15px/1.2 'Space Grotesk',Arial,sans-serif;font-variant-numeric:tabular-nums}
+    .range {height:9px;position:relative;background:#e6ecdf;border-radius:8px}
+    .range i {position:absolute;height:100%;left:var(--lo);width:var(--span);background:#287238;border-radius:inherit}
+    .range::after {content:"";position:absolute;left:14.2857%;width:1px;top:-3px;bottom:-3px;background:#4f6c59}
+    .stats {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(126px,100%),1fr));gap:10px;margin:0 0 12px}
+    dt,.pack {color:#435748;font-size:14px}
+    dd {font-size:17px;font-weight:700;margin:0}
+    @media(max-width:365px) {
+      .key, summary {grid-template-columns:minmax(0,1fr) 46px 46px 17px;column-gap:6px;padding-inline:4px;font-size:14px}
+      .range {grid-column:1/-1;grid-row:2;margin:2px 6px 0}
+      .temp {font-size:14px}
+      .key span:nth-child(3) {grid-column:3}
+    }
+    @media(max-width:269px) {
+      .key, summary {grid-template-columns:minmax(0,1fr) 39px 39px 14px;column-gap:3px;font-size:13px}
+      .temp {font-size:13px}
+    }
+  </style>
 </head>
 <body>
-<div style="max-width:100%;margin:0 auto 10px;font-family:Montserrat,sans-serif;">
-  <div style="background:#1B5E20;padding:14px 20px;border-radius:12px 12px 0 0;">
-    <span style="font-size:13px;font-weight:700;color:#FFE600;letter-spacing:1px;text-transform:uppercase;">📅 Monthly Climate Cards</span>
-    <div style="font-size:10px;color:rgba(255,255,255,0.5);margin-top:2px;">Tap any month to expand details</div>
+<main>
+  <div class="top">
+    <h1>The year at a glance</h1>
+    <div class="units" role="group" aria-label="Temperature unit">
+      <button type="button" data-unit="C" aria-pressed="true">°C</button>
+      <button type="button" data-unit="F" aria-pressed="false">°F</button>
+    </div>
   </div>
-  <div style="border:1px solid #e0e0e0;border-top:none;border-radius:0 0 12px 12px;overflow:hidden;background:#fff;" id="mc-cards"></div>
-</div>
+  <p class="dek">Compare average daily lows and highs in Berlin. Open a month for rain, daylight and what to pack.</p>
+  <p id="status" role="status">Loading the monthly averages…</p>
+  <button type="button" id="retry" hidden>Try again</button>
+  <div class="key" aria-hidden="true" hidden><span>Month</span><span>Low</span><span>High</span></div>
+  <div id="rows"></div>
+  <p class="source" id="source" hidden></p>
+</main>
+<template id="row">
+  <details>
+    <summary><span class="name"></span><span class="temp low"></span><span class="range" aria-hidden="true"><i></i></span><span class="temp high"></span><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 7l6 6 6-6"/></svg></summary>
+    <div class="inner">
+      <dl class="stats">
+        <div><dt>Rainfall</dt><dd></dd></div>
+        <div><dt>Rainy days</dt><dd></dd></div>
+        <div><dt>Sunshine</dt><dd></dd></div>
+        <div><dt>Daylight</dt><dd></dd></div>
+      </dl>
+      <p class="blurb"></p>
+      <p class="pack"><strong>What to pack</strong><br><span></span></p>
+    </div>
+  </details>
+</template>
+<script src="../js/tool-climate.js"></script>
 <script>
-(function(){
-var months=[
-  {name:"January",hi:3,lo:-2,rain:40,rainD:10,sun:2,daylight:"8h 20m",season:"winter",color:"#4A90D9",emoji:"❄️",
-   pack:"Heavy winter coat, thermal layers, warm hat, gloves, scarf, waterproof boots",
-   tip:"Berlin's coldest month. Christmas markets end early January. Great for museums — they're warm and uncrowded."},
-  {name:"February",hi:5,lo:-2,rain:33,rainD:8,sun:3,daylight:"9h 55m",season:"winter",color:"#4A90D9",emoji:"🌨",
-   pack:"Heavy coat, layers, waterproof shoes, warm accessories",
-   tip:"Slightly warmer than January but still cold. Berlinale film festival brings cultural buzz. Days getting noticeably longer."},
-  {name:"March",hi:9,lo:1,rain:38,rainD:9,sun:4,daylight:"11h 55m",season:"spring",color:"#7CB342",emoji:"🌱",
-   pack:"Medium jacket, sweater, layers, umbrella, comfortable walking shoes",
-   tip:"Spring officially begins but expect cold snaps. Snow still possible. Daylight hours jump dramatically."},
-  {name:"April",hi:14,lo:4,rain:32,rainD:8,sun:6,daylight:"13h 55m",season:"spring",color:"#7CB342",emoji:"🌷",
-   pack:"Light jacket, layers, rain jacket, comfortable shoes",
-   tip:"Cherry blossoms appear! Increasingly warm but variable — one day 20°C, next day 8°C. Least rainy month."},
-  {name:"May",hi:19,lo:9,rain:46,rainD:10,sun:8,daylight:"15h 45m",season:"spring",color:"#7CB342",emoji:"🌸",
-   pack:"Light layers, t-shirts, one light jacket, sunglasses, comfortable shoes",
-   tip:"Best spring month. Outdoor cafés open. Nearly 16 hours of daylight. Perfect walking tour weather."},
-  {name:"June",hi:23,lo:13,rain:62,rainD:11,sun:9,daylight:"16h 42m",season:"summer",color:"#E63946",emoji:"☀️",
-   pack:"Light clothing, sunscreen, sunglasses, water bottle, light rain jacket",
-   tip:"Longest days of the year — sunset after 9:30 PM! Fête de la Musique on June 21st. Brief afternoon thunderstorms possible."},
-  {name:"July",hi:25,lo:15,rain:55,rainD:10,sun:8,daylight:"16h 15m",season:"summer",color:"#E63946",emoji:"🌞",
-   pack:"Summer clothes, sunscreen, hat, water bottle, packable rain jacket",
-   tip:"Warmest month along with August. Occasional heat waves (35°C+). Open-air events everywhere. Peak tourist season."},
-  {name:"August",hi:25,lo:15,rain:52,rainD:10,sun:8,daylight:"14h 50m",season:"summer",color:"#E63946",emoji:"🌞",
-   pack:"Summer clothes, sunscreen, hat, water bottle, one light layer for evenings",
-   tip:"Equally warm as July. Evenings start cooling slightly by late August. Many Berliners are on vacation — quieter than July."},
-  {name:"September",hi:20,lo:11,rain:38,rainD:9,sun:6,daylight:"12h 40m",season:"autumn",color:"#F5A623",emoji:"🍂",
-   pack:"Layers, light jacket, jeans, comfortable walking shoes, rain jacket",
-   tip:"Berlin's hidden gem month. Warm enough for outdoor dining, cool enough for comfortable walking. Fewer crowds than summer."},
-  {name:"October",hi:13,lo:6,rain:32,rainD:9,sun:4,daylight:"10h 30m",season:"autumn",color:"#F5A623",emoji:"🍁",
-   pack:"Medium jacket, sweater, layers, umbrella, closed shoes",
-   tip:"Beautiful autumn foliage. Festival of Lights illuminates landmarks. Getting cooler — enjoy it before winter arrives."},
-  {name:"November",hi:7,lo:2,rain:38,rainD:10,sun:2,daylight:"8h 50m",season:"autumn",color:"#F5A623",emoji:"🌫",
-   pack:"Warm jacket, layers, scarf, waterproof shoes, umbrella",
-   tip:"Grey and cool. Early darkness. But Christmas markets start opening late November — a magical transition."},
-  {name:"December",hi:4,lo:0,rain:44,rainD:11,sun:2,daylight:"7h 48m",season:"winter",color:"#4A90D9",emoji:"🎄",
-   pack:"Heavy winter coat, thermal layers, hat, gloves, scarf, waterproof boots",
-   tip:"Christmas markets in full swing! Cold and dark but incredibly atmospheric. Shortest days of the year."}
+  const packing = [
+    "Heavy winter coat, thermal layers, warm hat, gloves, scarf, waterproof boots",
+    "Heavy coat, layers, waterproof shoes, warm accessories",
+    "Medium jacket, sweater, layers, umbrella, comfortable walking shoes",
+    "Light jacket, layers, rain jacket, comfortable shoes",
+    "Light layers, t-shirts, one light jacket, sunglasses, comfortable shoes",
+    "Light clothing, sunscreen, sunglasses, water bottle, light rain jacket",
+    "Summer clothes, sunscreen, hat, water bottle, packable rain jacket",
+    "Summer clothes, sunscreen, hat, water bottle, one light layer for evenings",
+    "Layers, light jacket, jeans, comfortable walking shoes, rain jacket",
+    "Medium jacket, sweater, layers, umbrella, closed shoes",
+    "Warm jacket, layers, scarf, waterproof shoes, umbrella",
+    "Heavy winter coat, thermal layers, hat, gloves, scarf, waterproof boots"
 ];
-var container=document.getElementById("mc-cards");
-months.forEach(function(m,i){
-  var el=document.createElement("details");
-  el.style.cssText="border-bottom:1px solid #e8e8e8;";
-  if(i===months.length-1) el.style.borderBottom="none";
-  var seasonLabel={winter:"Winter",spring:"Spring",summer:"Summer",autumn:"Autumn"}[m.season];
-  el.innerHTML='<summary style="padding:14px 18px;cursor:pointer;display:flex;align-items:center;gap:12px;font-size:14px;font-weight:700;color:#1B5E20;list-style:none;">'+
-    '<span style="font-size:18px;">'+m.emoji+'</span>'+
-    '<span style="flex:1;">'+m.name+'</span>'+
-    '<span style="font-size:12px;font-weight:700;color:#E63946;">'+m.hi+'°</span>'+
-    '<span style="font-size:11px;color:#aaa;">/</span>'+
-    '<span style="font-size:12px;font-weight:700;color:#7CB342;">'+m.lo+'°</span>'+
-    '<span style="font-size:10px;color:'+m.color+';background:'+m.color+'15;padding:2px 8px;border-radius:10px;font-weight:600;margin-left:4px;">'+seasonLabel+'</span>'+
-    '</summary>'+
-    '<div style="padding:0 18px 16px;">'+
-    '<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:12px;">'+
-    '<div style="background:#F5F8F0;border-radius:8px;padding:10px 12px;text-align:center;"><div style="font-size:9px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:1px;margin-bottom:2px;">Avg High</div><div style="font-size:18px;font-weight:800;color:#E63946;">'+m.hi+'°C</div><div style="font-size:10px;color:#aaa;">'+Math.round(m.hi*9/5+32)+'°F</div></div>'+
-    '<div style="background:#F5F8F0;border-radius:8px;padding:10px 12px;text-align:center;"><div style="font-size:9px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:1px;margin-bottom:2px;">Avg Low</div><div style="font-size:18px;font-weight:800;color:#7CB342;">'+m.lo+'°C</div><div style="font-size:10px;color:#aaa;">'+Math.round(m.lo*9/5+32)+'°F</div></div>'+
-    '<div style="background:#F5F8F0;border-radius:8px;padding:10px 12px;text-align:center;"><div style="font-size:9px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:1px;margin-bottom:2px;">Rainfall</div><div style="font-size:18px;font-weight:800;color:#4A90D9;">'+m.rain+'<span style="font-size:11px;">mm</span></div><div style="font-size:10px;color:#aaa;">'+m.rainD+' rainy days</div></div>'+
-    '<div style="background:#F5F8F0;border-radius:8px;padding:10px 12px;text-align:center;"><div style="font-size:9px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:1px;margin-bottom:2px;">Sunshine</div><div style="font-size:18px;font-weight:800;color:#F5A623;">'+m.sun+'<span style="font-size:11px;">h/day</span></div><div style="font-size:10px;color:#aaa;">'+m.daylight+' daylight</div></div>'+
-    '</div>'+
-    '<div style="background:#FFFDF5;border:1px solid #FFE600;border-radius:8px;padding:10px 14px;margin-bottom:8px;">'+
-    '<div style="font-size:10px;font-weight:700;color:#1B5E20;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;">🧳 What to Pack</div>'+
-    '<div style="font-size:12px;color:#555;line-height:1.5;">'+m.pack+'</div></div>'+
-    '<div style="font-size:12px;color:#666;line-height:1.5;font-style:italic;">💡 '+m.tip+'</div>'+
-    '</div>';
-  container.appendChild(el);
-});
-})();
+  const statusLine = document.querySelector('#status'), retry = document.querySelector('#retry');
+  const units = document.querySelectorAll('.units button');
+  let unit = 'C', records = [];
+  function temperatures() {
+    for (const [row,m] of records) {
+      const low = m['tempLow'+unit]+'°', high = m['tempHigh'+unit]+'°';
+      row.querySelector('.low').textContent = low;
+      row.querySelector('.high').textContent = high;
+      row.querySelector('summary').setAttribute('aria-label',m.month+', average low '+low+unit+', average high '+high+unit);
+    }
+    units.forEach(b => b.setAttribute('aria-pressed',String(unit === b.dataset.unit)));
+  }
+  units.forEach(b => b.addEventListener('click', () => { unit = b.dataset.unit; temperatures() }));
+  async function load() {
+    const restore = !retry.hidden;
+    retry.hidden = true;
+    statusLine.textContent = 'Loading the monthly averages…';
+    try {
+      const {data, source, lightNote} = await window.BWBerlinClimate();
+      records = Object.values(data).map(m => {
+        const row = document.querySelector('#row').content.firstElementChild.cloneNode(true);
+        row.querySelector('.name').textContent = m.month;
+        const range = row.querySelector('.range');
+        range.style.setProperty('--lo',(m.tempLowC+5)*100/35+'%');
+        range.style.setProperty('--span',(m.tempHighC-m.tempLowC)*100/35+'%');
+        const values = [m.rainMm+' mm',m.rainyDays,m.sunshineHours+' h',m.daylight];
+        row.querySelectorAll('dd').forEach((el,i) => { el.textContent = values[i] });
+        row.querySelector('.blurb').textContent = m.blurb;
+        row.querySelector('.pack span').textContent = packing[m.index-1]+'.';
+        return [row,m];
+      });
+      temperatures();
+      document.querySelector('#rows').replaceChildren(...records.map(([el]) => el));
+      const note = document.querySelector('#source');
+      note.textContent = source+' The mark on each bar is the freezing point. '+lightNote;
+      note.hidden = false;
+      statusLine.hidden = true;
+      document.querySelector('.key').hidden = false;
+      if (restore) records[0][0].querySelector('summary').focus();
+    } catch {
+      statusLine.textContent = 'The monthly averages could not load.';
+      retry.hidden = false;
+      if (restore) retry.focus();
+    }
+  }
+  retry.addEventListener('click',load);
+  load();
 </script>
 </body>
 </html>

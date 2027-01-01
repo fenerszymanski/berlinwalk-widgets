@@ -1,10 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="calculator">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Berlin Second Home Tax Ledger</title>
-<link rel="stylesheet" href="../css/brand.css">
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   :root {
     --green: #1B5E20;
@@ -22,37 +24,37 @@
   .zl-head p { margin: 5px 0 0; font-size: .76rem; line-height: 1.55; color: #555; }
 
   .zl-steps { display: flex; gap: 6px; margin: 13px 0 0; padding: 0; list-style: none; }
-  .zl-steps li { flex: 1 1 0; font-size: .64rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: #8A8A7E; border-top: 4px solid #DCDCD2; padding-top: 5px; }
+  .zl-steps li { flex: 1 1 0; font-size: .75rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: #66665d; border-top: 4px solid #DCDCD2; padding-top: 5px; }
   .zl-steps li.done { color: var(--deep); border-top-color: var(--green); }
 
   .zl-card { margin: 11px 0 0; padding: 13px 13px 14px; background: #fff; border: 1px solid #E2E2D8; border-radius: 10px; }
   .zl-card[hidden] { display: none; }
   .zl-card h3 { margin: 0 0 3px; font-size: .95rem; color: var(--deep); }
-  .zl-note { margin: 0 0 8px; font-size: .74rem; line-height: 1.55; color: #666; }
+  .zl-note { margin: 0 0 8px; font-size: .75rem; line-height: 1.55; color: #666; }
 
   .zl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .zl-field label { display: block; font-size: .76rem; font-weight: 700; color: var(--deep); margin: 0 0 4px; }
   .zl-field input[type=number], .zl-field input[type=date] { width: 100%; font: inherit; font-size: .9rem; padding: 9px 10px; border: 2px solid var(--green); border-radius: 8px; background: #fff; color: var(--ink); }
-  .zl-field small { display: block; margin: 4px 0 0; font-size: .68rem; line-height: 1.45; color: #6B6B60; }
+  .zl-field small { display: block; margin: 4px 0 0; font-size: .75rem; line-height: 1.45; color: #6B6B60; }
   .zl-check { display: flex; gap: 9px; align-items: flex-start; margin: 12px 0 0; padding: 10px 11px; border-radius: 9px; background: var(--cream); border: 1px dashed #C9C9BC; font-size: .75rem; line-height: 1.5; color: #333; }
   .zl-check input { margin: 3px 0 0; width: 18px; height: 18px; accent-color: var(--green); flex: 0 0 auto; }
 
   .zl-share { margin: 11px 0 0; padding: 10px 12px; border-radius: 9px; background: var(--lightgreen); color: var(--deep); font-size: .76rem; line-height: 1.55; }
   .zl-share b { font-size: .9rem; }
-  .zl-error { margin: 9px 0 0; font-size: .74rem; color: var(--rust); font-weight: 600; }
+  .zl-error { margin: 9px 0 0; font-size: .75rem; color: var(--rust); font-weight: 600; }
 
   .zl-go { margin: 12px 0 0; width: 100%; font: inherit; font-size: .88rem; font-weight: 700; cursor: pointer; padding: 10px 14px; border: 0; border-radius: 8px; background: var(--green); color: #fff; }
   .zl-back { margin: 9px 0 0; font: inherit; font-size: .76rem; font-weight: 600; cursor: pointer; padding: 7px 12px; border: 2px solid var(--green); border-radius: 999px; background: #fff; color: var(--green); }
 
   canvas { display: block; width: 100%; height: auto; margin: 12px 0 0; }
-  .zl-legend { display: flex; flex-wrap: wrap; gap: 12px; margin: 7px 0 0; font-size: .7rem; color: #444; }
+  .zl-legend { display: flex; flex-wrap: wrap; gap: 12px; margin: 7px 0 0; font-size: .75rem; color: #444; }
   .zl-legend span { display: inline-flex; align-items: center; gap: 6px; }
   .zl-key { width: 16px; height: 4px; border-radius: 2px; display: inline-block; }
 
   .zl-figs { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; }
   .zl-fig { flex: 1 1 140px; padding: 10px 11px; border-radius: 10px; border: 1px solid #E2E2D8; background: #fff; }
   .zl-fig b { display: block; font-size: 1.18rem; line-height: 1.15; color: var(--deep); }
-  .zl-fig i { display: block; font-style: normal; font-size: .66rem; letter-spacing: .04em; text-transform: uppercase; color: #6B6B60; margin-top: 3px; }
+  .zl-fig i { display: block; font-style: normal; font-size: .75rem; letter-spacing: .04em; text-transform: uppercase; color: #6B6B60; margin-top: 3px; }
 
   .zl-bills { margin: 12px 0 0; padding: 0; list-style: none; border-top: 1px solid #E2E2D8; }
   .zl-bills li { display: flex; justify-content: space-between; gap: 10px; padding: 8px 2px; border-bottom: 1px solid #EFEFE6; font-size: .78rem; line-height: 1.4; }
@@ -63,14 +65,17 @@
   .zl-verdict h4 { margin: 0 0 5px; font-size: .95rem; color: var(--deep); }
   .zl-verdict p { margin: 0; font-size: .84rem; line-height: 1.55; color: var(--deep); }
 
-  .zl-foot { margin: 11px 0 0; font-size: .68rem; line-height: 1.6; color: #777; }
+  .zl-foot { margin: 11px 0 0; font-size: .75rem; line-height: 1.6; color: #777; }
   @media (max-width: 460px) { .zl-grid { grid-template-columns: 1fr; } }
+  @media (max-width:760px), (pointer:coarse) {
+    .zl-go {min-height:44px !important}
+  }
 </style>
 </head>
 <body>
 <div class="zl">
   <div class="zl-head">
-    <h2>Berlin Second Home Tax Ledger</h2>
+    <h2 data-bw-heading>Berlin Second Home Tax Ledger</h2>
     <p>Berlin taxes a flat or a WG room that is registered as your Nebenwohnung at 20 percent of its net cold rent, and since 2025 that includes subtenants paying for a share of someone else's flat. Put in your flat and the day it became your second address, and this adds up every month the Finanzamt will bill you for. Checked on 24 September 2026.</p>
   </div>
 

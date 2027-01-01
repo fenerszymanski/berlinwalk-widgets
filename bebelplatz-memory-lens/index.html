@@ -1,10 +1,12 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bw-ui="guide">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Bebelplatz Stop Planner</title>
-  <link rel="stylesheet" href="../css/brand.css">
+  <style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
   <style>
     html,
     body {
@@ -61,7 +63,7 @@
       padding: 7px 10px;
       background: rgba(255, 230, 0, 0.98);
       color: var(--green);
-      font-size: 11px;
+      font-size: 12px;
       line-height: 1;
       font-weight: 900;
       letter-spacing: 0.08em;
@@ -384,21 +386,27 @@
 
       .route-point {
         padding: 5px 3px;
-        font-size: 11px;
+        font-size: 12px;
       }
 
       .minute-badge {
         width: fit-content;
       }
     }
-  </style>
+
+  @media(max-width:410px) {
+    .route-line {grid-template-columns:minmax(0,1fr)}
+    .route-line .arrow {transform:rotate(90deg);line-height:1}
+    .route-line .route-point {font-size:13px;padding:8px}
+  }
+</style>
 </head>
 <body>
   <main class="planner" aria-labelledby="planner-title">
     <section class="hero">
       <div>
         <span class="eyebrow">Walk of Berlin tool</span>
-        <h1 id="planner-title">Bebelplatz Stop Planner</h1>
+        <h1 id="planner-title" data-bw-repeat data-bw-heading>Bebelplatz Stop Planner</h1>
         <p>Pick how much time you have. I will give you the simple order: look down, read the plaque, then choose your next stop.</p>
       </div>
       <div class="choice-panel" aria-label="Bebelplatz visit options">
@@ -416,7 +424,7 @@
         <div class="visit-top">
           <div>
             <p class="panel-label">Your order on the square</p>
-            <h2 id="plan-title">A calm 15-minute stop</h2>
+            <h2 id="plan-title" data-bw-display>A calm 15-minute stop</h2>
           </div>
           <div class="minute-badge"><span id="minutes">15</span> min</div>
         </div>

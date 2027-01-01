@@ -1,10 +1,12 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bw-ui="guide">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>East or West Berlin in 1989? | BerlinWalk</title>
-  <link rel="stylesheet" href="../css/brand.css">
+  <title>East or West Berlin in 1989? | Walk of Berlin</title>
+  <style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
   <script defer src="../js/brand.js"></script>
 </head>
 <body>
@@ -47,7 +49,7 @@
     }
     #bw-eastwest1989 .bw-kicker {
       color: var(--bw-yellow);
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 800;
       letter-spacing: 2.5px;
       text-transform: uppercase;
@@ -93,7 +95,7 @@
       gap: 14px;
       margin: 10px 0 0;
       flex-wrap: wrap;
-      font-size: 11px;
+      font-size: 12px;
       color: var(--bw-muted);
     }
     #bw-eastwest1989 .bw-legend-item { display: flex; align-items: center; gap: 5px; }
@@ -120,7 +122,7 @@
       border: 1px solid var(--bw-border);
       color: var(--bw-text);
       font-family: inherit;
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 600;
       padding: 8px 12px;
       border-radius: 8px;
@@ -132,7 +134,7 @@
     #bw-eastwest1989 .bw-locate-btn:hover { background: var(--bw-cream); }
     #bw-eastwest1989 .bw-locate-btn:disabled { opacity: 0.5; cursor: default; }
     #bw-eastwest1989 .bw-locate-note {
-      font-size: 11px;
+      font-size: 12px;
       color: var(--bw-muted);
     }
 
@@ -166,7 +168,7 @@
     #bw-eastwest1989 .bw-result-head.outside { background: #6b6b6b; }
 
     #bw-eastwest1989 .bw-result-kicker {
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 800;
       letter-spacing: 2.2px;
       text-transform: uppercase;
@@ -180,7 +182,7 @@
       line-height: 1.15;
     }
     #bw-eastwest1989 .bw-result-sub {
-      font-size: 12.5px;
+      font-size: 13px;
       opacity: 0.9;
       margin-top: 3px;
     }
@@ -253,7 +255,7 @@
 
     #bw-eastwest1989 .bw-footer {
       padding: 10px 16px 14px;
-      font-size: 10.5px;
+      font-size: 12px;
       color: var(--bw-muted);
       line-height: 1.5;
       border-top: 1px solid rgba(0,0,0,0.05);
@@ -283,14 +285,18 @@
     #bw-eastwest1989 .leaflet-popup-content { font-family: inherit; font-size: 12px; line-height: 1.5; margin: 10px 12px; }
     #bw-eastwest1989 .leaflet-popup-content b { color: var(--bw-text); }
     #bw-eastwest1989 .leaflet-popup-content { max-width: calc(100vw - 78px); overflow-wrap: anywhere; }
-  </style>
+  .bw-watchtower-wrap{display:grid;place-items:center}
+  @media (max-width:760px), (pointer:coarse) {
+    #bw-locate-btn {min-height:44px !important}
+  }
+</style>
 
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 
   <div class="bw-wrap">
     <div class="bw-head">
       <span class="bw-kicker">East or West? · 1989</span>
-      <div class="bw-title">Tap anywhere in Berlin — see which side you'd be on the day the Wall fell.</div>
+      <div class="bw-title" data-bw-heading>Tap anywhere in Berlin — see which side you'd be on the day the Wall fell.</div>
     </div>
 
     <div class="bw-body">
@@ -412,9 +418,9 @@
         var icon = L.divIcon({
           className: 'bw-watchtower-wrap',
           html: '<div class="bw-watchtower-icon"></div>',
-          iconSize: [12, 12], iconAnchor: [6, 6], popupAnchor: [0, -8]
+          iconSize: [28, 28], iconAnchor: [14, 14], popupAnchor: [0, -8]
         });
-        L.marker([w.lat, w.lng], { icon: icon })
+        L.marker([w.lat, w.lng], { title: w.name, icon: icon })
           .bindPopup('<b>' + esc(w.name) + '</b><br>' + esc(w.note), { autoPanPaddingTopLeft: [8, 8], autoPanPaddingBottomRight: [8, 82], maxHeight: Math.max(160, mapEl.clientHeight - 108) }).addTo(map);
       });
 

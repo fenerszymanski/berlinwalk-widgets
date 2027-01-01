@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bw-ui="planner">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -8,14 +8,16 @@
       content="Make a compact Berlin Art Week route around one starting district."
     />
     <title>Berlin Art Week Route Builder | Walk of Berlin</title>
-    <link rel="stylesheet" href="../css/brand.css" />
+    <style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
     <style>
       :root {
         --aw-ink: #17222d;
         --aw-night: #26364b;
         --aw-sand: #f5f0e7;
         --aw-paper: #fffdf8;
-        --aw-coral: #d86950;
+        --aw-coral: #ab4028;
         --aw-blue: #b9d8e9;
         --aw-line: #d3c7b5;
       }
@@ -60,7 +62,7 @@
       .aw-kicker {
         display: block;
         margin: 0 0 10px;
-        font-size: 11px;
+        font-size: 12px;
         font-weight: 800;
         letter-spacing: 0.14em;
         text-transform: uppercase;
@@ -119,7 +121,7 @@
       .aw-field span {
         display: block;
         margin: 0 0 6px;
-        font-size: 11px;
+        font-size: 12px;
         font-weight: 800;
         letter-spacing: 0.08em;
         text-transform: uppercase;
@@ -287,7 +289,7 @@
     <main class="aw-tool" aria-labelledby="aw-title">
       <header class="aw-masthead">
         <span class="aw-eyebrow">A one-district planning tool</span>
-        <h1 id="aw-title">Berlin Art Week Route Builder</h1>
+        <h1 id="aw-title" data-bw-repeat data-bw-heading>Berlin Art Week Route Builder</h1>
         <p>
           Berlin Art Week is better as a short route than a city-wide scavenger
           hunt. Start with one real anchor, leave time for one surprise, then

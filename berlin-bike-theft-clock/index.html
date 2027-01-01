@@ -1,10 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="map">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Berlin Bike Theft Clock</title>
-<link rel="stylesheet" href="../css/brand.css">
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   :root {
     --green: #1B5E20;
@@ -24,8 +26,8 @@
   .bt-head p { margin: 0; font-size: .78rem; color: var(--muted); line-height: 1.5; }
 
   .bt-step { margin-top: 12px; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 11px 12px 12px; }
-  .bt-step.is-waiting { opacity: .45; }
-  .bt-step h3 { font-size: .63rem; letter-spacing: .07em; text-transform: uppercase; color: var(--deep); margin: 0 0 8px; display: flex; align-items: center; gap: 7px; }
+  .bt-step.is-waiting { opacity: 1; }
+  .bt-step h3 { font-size: .75rem; letter-spacing: .07em; text-transform: uppercase; color: var(--deep); margin: 0 0 8px; display: flex; align-items: center; gap: 7px; }
   .bt-step h3 .num { display: inline-flex; align-items: center; justify-content: center; width: 17px; height: 17px; border-radius: 999px; background: var(--green); color: #fff; font-size: .62rem; }
   .bt-step.is-done h3 .num { background: var(--yellow); color: var(--deep); }
 
@@ -37,12 +39,12 @@
   .bt-map path.d.on { stroke: var(--ink); stroke-width: 5; fill: var(--yellow); }
   .bt-map text.lab { font-family: 'Montserrat', -apple-system, sans-serif; font-size: 21px; font-weight: 700; fill: #fff; paint-order: stroke; stroke: rgba(18,61,24,.55); stroke-width: 4; pointer-events: none; }
 
-  .bt-key { display: flex; align-items: center; gap: 7px; margin-top: 8px; font-size: .66rem; color: var(--muted); flex-wrap: wrap; }
+  .bt-key { display: flex; align-items: center; gap: 7px; margin-top: 8px; font-size: .75rem; color: var(--muted); flex-wrap: wrap; }
   .bt-key .ramp { display: flex; border-radius: 3px; overflow: hidden; }
   .bt-key .ramp i { width: 20px; height: 9px; display: block; }
 
   .bt-field { margin-top: 9px; }
-  .bt-field label { display: block; font-size: .7rem; font-weight: 600; color: var(--deep); margin-bottom: 5px; }
+  .bt-field label { display: block; font-size: .75rem; font-weight: 600; color: var(--deep); margin-bottom: 5px; }
   .bt-field select {
     font-family: inherit; font-size: .78rem; width: 100%; padding: 8px 10px;
     border: 1px solid var(--green); border-radius: 8px; background: #fff; color: var(--ink);
@@ -61,11 +63,11 @@
   .bt-stats { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 13px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.2); }
   .bt-stats .cell { min-width: 96px; }
   .bt-stats .v { font-size: 1.02rem; font-weight: 700; color: var(--yellow); }
-  .bt-stats .k { font-size: .66rem; color: rgba(255,255,255,.82); line-height: 1.4; margin-top: 2px; }
+  .bt-stats .k { font-size: .75rem; color: rgba(255,255,255,.82); line-height: 1.4; margin-top: 2px; }
   .bt-move { margin-top: 12px; padding: 10px 12px; border-radius: 8px; background: var(--yellow); color: var(--deep); font-size: .77rem; line-height: 1.5; font-weight: 600; }
-  .bt-move b { text-transform: uppercase; letter-spacing: .06em; font-size: .63rem; display: block; margin-bottom: 3px; }
+  .bt-move b { text-transform: uppercase; letter-spacing: .06em; font-size: .75rem; display: block; margin-bottom: 3px; }
 
-  .bt-note { margin-top: 10px; font-size: .66rem; color: var(--muted); line-height: 1.55; }
+  .bt-note { margin-top: 10px; font-size: .75rem; color: var(--muted); line-height: 1.55; }
   .bt-note a { color: var(--green); }
 
   @media (max-width: 430px) {
@@ -77,7 +79,7 @@
 <body>
 <div class="bt">
   <div class="bt-head">
-    <h2>Berlin bike theft clock</h2>
+    <h2 data-bw-heading>Berlin bike theft clock</h2>
     <p>The hour in a Berlin bike theft file is not the hour a thief turned up. It is the hour the owner last saw the bike. So this reads as a parking clock: pick your district and the time of day you lock up and walk away.</p>
   </div>
 

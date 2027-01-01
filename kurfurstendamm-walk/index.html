@@ -1,20 +1,19 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bw-ui="guide">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Ku'damm Axis Walk: How Far West Is Actually Worth It</title>
 <meta name="description" content="Follow the roughly 4.1 km Tauentzienstraße and Kurfürstendamm axis stop by stop, with real photos, practical transport exits and an honest verdict on where to stop." />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231B5E20'/%3E%3Crect x='8' y='29' width='48' height='6' rx='3' fill='%23FFE600'/%3E%3C/svg%3E" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="../css/brand.css" />
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   :root{
     --green:#1B5E20; --green-deep:#123D18; --lime:#7CB342; --soft:#C5E1A5;
     --yellow:#FFE600; --amber:#F0A500; --ink:#1c2a1c; --panel:#ffffff;
-    --bone:#f4f9ec; --line:#e3edd6; --stone:#6d7b66;
+    --bone:#f4f9ec; --line:#e3edd6; --stone:#54604e;
     --shadow:0 10px 30px rgba(18,61,24,.14);
   }
   *{box-sizing:border-box}
@@ -26,15 +25,15 @@
 
   /* ---------- header ---------- */
   .head{background:linear-gradient(135deg,var(--green) 0%,#2e7d32 100%);color:#fff;padding:18px 22px 16px}
-  .head .eyebrow{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--yellow);font-weight:600;margin:0 0 6px}
+  .head .eyebrow{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--yellow);font-weight:600;margin:0 0 6px}
   .head h2{margin:0;font-size:21px;font-weight:800;letter-spacing:-.015em}
   .head p{margin:8px 0 0;font-size:13px;color:#e7f2e3;max-width:640px}
 
   /* ---------- axis rail ---------- */
   .rail-wrap{padding:20px 22px 6px;background:var(--bone);border-bottom:1px solid var(--line)}
   .rail-top{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 14px}
-  .rail-label{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--stone);font-weight:600}
-  .rail-total{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.06em;color:var(--green);font-weight:700}
+  .rail-label{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--stone);font-weight:600}
+  .rail-total{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.06em;color:var(--green);font-weight:700}
 
   .rail{position:relative;height:64px}
   .rail-track{position:absolute;left:0;right:0;top:11px;height:8px;border-radius:6px;background:#dfe8d2}
@@ -44,7 +43,7 @@
   .pin{position:absolute;top:-7px;transform:translateX(-50%);min-width:44px;min-height:44px;background:none;border:0;padding:7px 3px 0;cursor:pointer;
     display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:5px;font-family:inherit}
   .pin .dot{width:15px;height:15px;border-radius:50%;background:#fff;border:3px solid #c3d2b3;transition:all .25s}
-  .pin .km{font-family:'IBM Plex Mono',monospace;font-size:9.5px;font-weight:700;color:#9aa894;letter-spacing:.02em;white-space:nowrap;transition:color .25s}
+  .pin .km{font-family:'IBM Plex Mono',monospace;font-size:9.5px;font-weight:700;color:#5f685c;letter-spacing:.02em;white-space:nowrap;transition:color .25s}
   .pin[data-state="done"] .dot{border-color:var(--green);background:var(--green)}
   .pin[data-state="done"] .km{color:var(--green)}
   .pin[data-state="now"] .dot{border-color:var(--green);background:var(--yellow);width:19px;height:19px;box-shadow:0 0 0 5px rgba(27,94,32,.13)}
@@ -67,18 +66,18 @@
 
   .body{padding:20px 22px 22px;min-width:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:26px}
   .bcol-a,.bcol-b{min-width:0}
-  .here-title{margin:0 0 11px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.13em;
+  .here-title{margin:0 0 11px;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.13em;
     text-transform:uppercase;color:var(--stone);font-weight:600}
   .stopname{margin:0;font-size:20px;font-weight:800;letter-spacing:-.01em;color:var(--green-deep)}
   .lines{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
-  .line-pill{font-family:'IBM Plex Mono',monospace;font-size:10.5px;font-weight:700;letter-spacing:.05em;
+  .line-pill{font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:700;letter-spacing:.05em;
     padding:4px 9px;border-radius:6px;background:var(--soft);color:var(--green-deep)}
-  .line-pill.none{background:#eceee9;color:#6d7b66}
+  .line-pill.none{background:#eceee9;color:#5e6a58}
 
   .metrics{display:flex;gap:10px;margin:14px 0 0}
   .metric{flex:1;background:var(--bone);border:1px solid var(--line);border-radius:11px;padding:9px 11px}
   .metric .v{font-family:'IBM Plex Mono',monospace;font-size:17px;font-weight:700;color:var(--green);line-height:1.1}
-  .metric .k{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--stone);font-weight:600;margin-top:3px}
+  .metric .k{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--stone);font-weight:600;margin-top:3px}
 
   .here{margin:16px 0 0;padding:0;list-style:none}
   .here li{position:relative;padding:0 0 0 20px;margin:0 0 8px;font-size:13.5px;line-height:1.5}
@@ -89,7 +88,7 @@
   .meter .bars{display:flex;gap:4px}
   .meter .b{width:22px;height:8px;border-radius:3px;background:#e2e9da;transition:background .3s}
   .meter .b.on{background:var(--green)}
-  .meter .lab{font-size:11px;color:var(--stone);font-weight:600;letter-spacing:.02em}
+  .meter .lab{font-size:12px;color:var(--stone);font-weight:600;letter-spacing:.02em}
 
   .yusuf{margin:15px 0 0;padding:13px 15px;border-left:4px solid var(--yellow);background:var(--bone);
     border-radius:0 11px 11px 0;font-size:13.5px;line-height:1.55}
@@ -120,7 +119,7 @@
   .credits-head h3{margin:0;color:var(--green-deep);font-size:19px}
   .credits-dialog p{font-size:12px;line-height:1.55;margin:0 0 12px;color:#4f5d4c}
   .credits-dialog h4{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--green);margin:16px 0 7px}
-  .credits-list{margin:0;padding:0 0 0 19px;font-size:11px;line-height:1.55;color:#4f5d4c}
+  .credits-list{margin:0;padding:0 0 0 19px;font-size:12px;line-height:1.55;color:#4f5d4c}
   .credits-list li{margin:0 0 6px}
   .credits-list a{color:var(--green-deep);font-weight:700}
 
@@ -143,19 +142,19 @@
     .metric .v{font-size:15px}
   }
   @media (max-width:400px){
-    .metric .k{font-size:9px;letter-spacing:.05em}
+    .metric .k{font-size:12px;letter-spacing:.05em}
     .meter .b{width:17px}
   }
   @media (max-width:300px){
     .bx{padding:2px}
     .card{border-radius:13px}
     .head{padding:12px 12px 11px}
-    .head .eyebrow{font-size:9px;margin-bottom:4px}
+    .head .eyebrow{font-size:12px;margin-bottom:4px}
     .head h2{font-size:16.5px;line-height:1.22}
-    .head p{font-size:11px;line-height:1.4;margin-top:5px}
+    .head p{font-size:12px;line-height:1.4;margin-top:5px}
     .rail-wrap{padding:10px 10px 9px}
     .rail-top{gap:2px;margin-bottom:8px}
-    .rail-label,.rail-total{font-size:9px}
+    .rail-label,.rail-total{font-size:12px}
     .rail{height:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
     .rail-track,.rail-fill{display:none}
     .pin,.pin.pin-first,.pin.pin-last{position:relative;left:auto!important;top:auto;transform:none;width:100%;min-width:0;min-height:48px;
@@ -164,27 +163,27 @@
     .pin[data-state="now"]{background:var(--yellow);border-color:var(--green)}
     .pin[data-state="now"] .dot{box-shadow:none;background:#fff}
     .pin .kmshort,.pin[data-state="now"] .kmshort{font-size:9px;color:var(--green-deep)}
-    .shot figcaption{padding:18px 10px 7px;font-size:9.5px}
-    .stopno{top:8px;left:8px;font-size:9px;padding:4px 8px}
+    .shot figcaption{padding:18px 10px 7px;font-size:12px}
+    .stopno{top:8px;left:8px;font-size:12px;padding:4px 8px}
     .body{padding:12px 11px 13px;gap:10px}
     .stopname{font-size:17px}
     .lines{margin-top:7px;gap:4px}
-    .line-pill{font-size:9px;padding:4px 6px}
+    .line-pill{font-size:12px;padding:4px 6px}
     .metrics{gap:4px;margin-top:9px}
     .metric{padding:6px 4px;border-radius:8px}
     .metric .v{font-size:12.5px}
     .metric .k{font-size:7.5px;line-height:1.2;margin-top:2px}
     .meter{margin-top:9px;gap:7px}
     .meter .b{width:15px;height:7px}
-    .meter .lab{font-size:9.5px}
-    .yusuf{margin-top:9px;padding:9px 10px;font-size:11.5px;line-height:1.42}
-    .here-title{margin-bottom:6px;font-size:9px}
+    .meter .lab{font-size:12px}
+    .yusuf{margin-top:9px;padding:9px 10px;font-size:12px;line-height:1.42}
+    .here-title{margin-bottom:6px;font-size:12px}
     .here{margin-top:0}
-    .here li{padding-left:16px;margin-bottom:5px;font-size:11.5px;line-height:1.42}
+    .here li{padding-left:16px;margin-bottom:5px;font-size:12px;line-height:1.42}
     .here li::before{left:1px;top:6px;width:6px;height:6px}
-    .verdict{padding:10px 11px;font-size:11.5px;line-height:1.42}
+    .verdict{padding:10px 11px;font-size:13px;line-height:1.42}
     .nav{gap:6px;padding:8px 10px 9px}
-    .btn{min-height:44px;padding:7px 5px;font-size:11.5px;border-radius:9px}
+    .btn{min-height:44px;padding:7px 5px;font-size:13px;border-radius:9px}
     .credits-row{padding:7px 10px 9px}
     .credits-open{width:100%}
     .credits-overlay{padding:7px}
@@ -199,7 +198,7 @@
   <div class="card">
     <div class="head">
       <p class="eyebrow">Walk of Berlin &bull; Ku'damm axis</p>
-      <h2>How far west is the Ku'damm actually worth walking?</h2>
+      <h2 data-bw-heading>How far west is the Ku'damm actually worth walking?</h2>
       <p>The Tauentzienstraße and Kurfürstendamm axis runs about 4.1 km west from Wittenbergplatz. Step through six stops and see where the useful visitor walk ends.</p>
     </div>
 

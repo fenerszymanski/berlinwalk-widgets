@@ -1,12 +1,14 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bw-ui="guide">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Berlin Ticket Machine Simulator | Walk of Berlin</title>
 <meta name="description" content="Practise buying a BVG ticket step by step, then take the Challenge: real Berlin visitor scenarios where you pick the right ticket, zone and validation. Prices checked against the official BVG and VBB fares." />
 <link rel="icon" href="data:," />
-<link rel="stylesheet" href="../css/brand.css" />
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <script defer src="../js/brand.js"></script>
 <style>
   :root{
@@ -21,7 +23,7 @@
     box-sizing:border-box; -webkit-text-size-adjust:100%;
   }
   .btm *,.btm *::before,.btm *::after{box-sizing:border-box;}
-  .btm__eyebrow{font-size:11px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:var(--green); margin:0 0 4px;}
+  .btm__eyebrow{font-size:12px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:var(--green); margin:0 0 4px;}
   .btm__title{font-size:22px; line-height:1.18; font-weight:800; margin:0 0 6px; color:var(--green-d);}
   .btm__sub{font-size:13.5px; line-height:1.55; margin:0 0 14px; color:#40513f;}
 
@@ -45,8 +47,8 @@
   }
   .btm__journeyItem{display:flex; align-items:center; gap:10px; min-width:0; padding:12px 14px; border-left:1px solid rgba(255,255,255,.15);}
   .btm__journeyItem:first-child{border-left:0;}
-  .btm__journeyNo{display:grid; flex:0 0 auto; width:28px; height:28px; place-items:center; border-radius:50%; background:var(--yellow); color:var(--green-d); font-size:11px; font-weight:900;}
-  .btm__journeyItem b{display:block; color:#fff; font-size:11.5px;}
+  .btm__journeyNo{display:grid; flex:0 0 auto; width:28px; height:28px; place-items:center; border-radius:50%; background:var(--yellow); color:var(--green-d); font-size:12px; font-weight:900;}
+  .btm__journeyItem b{display:block; color:#fff; font-size:12px;}
   .btm__journeyItem span:last-child{display:block; overflow:hidden; color:#bed0bd; font-size:10.5px; text-overflow:ellipsis; white-space:nowrap;}
 
   .btm__grid{display:grid; grid-template-columns:1fr; gap:16px;}
@@ -75,7 +77,7 @@
   }
   .btm__mode:hover{border-color:var(--lime);}
   .btm__mode:active{transform:translateY(1px);}
-  .btm__mode .mode-k{font-size:10.5px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:var(--green);}
+  .btm__mode .mode-k{font-size:12px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:var(--green);}
   .btm__mode .mode-h{font-size:17px; font-weight:800; color:var(--green-d); display:flex; align-items:center; gap:8px;}
   .btm__mode .mode-p{font-size:12.5px; line-height:1.5; color:#4a5748;}
   .btm__mode--challenge{background:linear-gradient(180deg,#fffef0,#fffbdb); border-color:#e6cf00;}
@@ -87,17 +89,17 @@
   /* Zone diagram */
   .btm__zone{background:#fff; border:1px solid var(--line); border-radius:16px; padding:12px;}
   .btm__zone svg{display:block; width:100%; height:auto;}
-  .btm__zone figcaption{font-size:11px; color:#5a6b58; line-height:1.5; margin:8px 2px 0;}
+  .btm__zone figcaption{font-size:12px; color:#5a6b58; line-height:1.5; margin:8px 2px 0;}
   .zoneA{fill:#9CCC65;} .zoneB{fill:#DCEDC8;} .zoneC{fill:#F1F8E9;}
   .zoneRing{stroke:#1B5E20; stroke-width:1.4; fill:none; opacity:.55;}
   .zoneLbl{fill:#123D18; font:800 13px 'Montserrat',sans-serif;}
   .zoneDot{fill:#123D18;} .zoneDotAir{fill:#E63946;}
-  .zoneName{fill:#2b3a29; font:600 10px 'Montserrat',sans-serif;}
+  .zoneName{fill:#2b3a29; font:600 12px 'Montserrat',sans-serif;}
 
   /* Back link shared */
   .btm__back{
     font-family:inherit; background:transparent; border:none; cursor:pointer; color:var(--green);
-    font-size:12.5px; font-weight:800; padding:6px 2px; margin:0 0 8px; display:inline-flex; align-items:center; gap:6px;
+    font-size:13px; font-weight:800; padding:6px 2px; margin:0 0 8px; display:inline-flex; align-items:center; gap:6px;
   }
   .btm__back:hover{text-decoration:underline;}
 
@@ -114,13 +116,13 @@
     border-bottom:3px solid #e6cf00;
   }
   .btm__hood{flex-wrap:wrap;}
-  .btm__hood small{font-weight:700; opacity:.75; font-size:11px;}
-  .btm__changeLang{font-size:11px; font-weight:700; font-family:inherit; margin-left:auto; min-height:36px; padding:6px 10px; border:1px solid var(--green-d); border-radius:8px; background:transparent; color:var(--green-d); cursor:pointer;}
-  .btm__languageScope{font-size:11px; line-height:1.5; color:#40513f; margin:10px 16px 0;}
+  .btm__hood small{font-weight:700; opacity:.75; font-size:12px;}
+  .btm__changeLang{font-size:12px; font-weight:700; font-family:inherit; margin-left:auto; min-height:36px; padding:6px 10px; border:1px solid var(--green-d); border-radius:8px; background:transparent; color:var(--green-d); cursor:pointer;}
+  .btm__languageScope{font-size:12px; line-height:1.5; color:#40513f; margin:10px 16px 0;}
   .btm__lang[aria-pressed="true"]{border-color:var(--yellow); background:#1c2c20;}
   .btm__lang{min-width:0; flex-wrap:wrap;}
   .btm__row{flex-wrap:wrap;}
-  .btm__row .btm__btn{min-width:100px;}
+  .btm__row .btm__btn{flex:1 1 max-content;min-width:min(100%,100px);min-height:44px;max-width:100%;overflow-wrap:anywhere;line-height:1.28;}
   .btm__screenwrap{padding:16px;}
   .btm__screen{
     background:#0f1a12; border:6px solid #2a2a2a; border-radius:12px;
@@ -131,16 +133,16 @@
   .btm__slots{display:flex; gap:10px; padding:0 16px 16px; flex-wrap:wrap;}
   .btm__slot{
     flex:1 1 auto; min-width:120px; background:#fff; border:1px solid var(--line);
-    border-radius:9px; padding:8px 10px; font-size:11px; color:#54614f; line-height:1.35;
+    border-radius:9px; padding:8px 10px; font-size:12px; color:#54614f; line-height:1.35;
     display:flex; gap:8px; align-items:center;
   }
-  .btm__slot b{color:var(--green-d); display:block; font-size:11.5px;}
+  .btm__slot b{color:var(--green-d); display:block; font-size:12px;}
   .btm__slot .ic{font-size:17px; line-height:1;}
 
   .btm__step{display:none; flex-direction:column; flex:1; animation:btmfade .22s ease;}
   .btm__step.is-on{display:flex;}
   @keyframes btmfade{from{opacity:0; transform:translateY(4px);} to{opacity:1; transform:none;}}
-  .btm__scr-eyebrow{font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:#8fd6a6; font-weight:800; margin:0 0 8px;}
+  .btm__scr-eyebrow{font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:#8fd6a6; font-weight:800; margin:0 0 8px;}
   .btm__scr-h{font-size:16.5px; font-weight:800; margin:0 0 6px; color:#fff; line-height:1.25;}
   .btm__scr-p{font-size:12.5px; line-height:1.5; color:#c7e0cf; margin:0 0 12px;}
   .btm__center{margin:auto 0; text-align:center;}
@@ -161,7 +163,7 @@
     font-size:13px; font-weight:700; display:flex; align-items:center; gap:8px; transition:border-color .15s,background .15s;
   }
   .btm__lang:hover{border-color:var(--lime);}
-  .btm__lang small{display:block; font-weight:600; font-size:10.5px; color:#9fb7a6;}
+  .btm__lang small{display:block; font-weight:600; font-size:12px; color:#9fb7a6;}
 
   .btm__tickets{display:flex; flex-direction:column; gap:8px; margin-top:2px; overflow:auto;}
   .btm__ticket{
@@ -171,11 +173,11 @@
   }
   .btm__ticket:hover{border-color:var(--lime); background:#1c2c20;}
   .btm__ticket .tk-l b{font-size:13.5px; color:#fff;}
-  .btm__ticket .tk-l span{display:block; font-size:11px; color:#9fb7a6; line-height:1.4; margin-top:2px;}
+  .btm__ticket .tk-l span{display:block; font-size:12px; color:#9fb7a6; line-height:1.4; margin-top:2px;}
   .btm__ticket .tk-price{font-weight:800; font-size:15px; color:var(--yellow); white-space:nowrap;}
 
   .btm__pricebig{font-size:34px; font-weight:800; color:var(--yellow); line-height:1; margin:2px 0 4px;}
-  .btm__meta{font-size:11.5px; color:#9fb7a6; line-height:1.5; margin:0 0 12px;}
+  .btm__meta{font-size:12px; color:#9fb7a6; line-height:1.5; margin:0 0 12px;}
   .btm__meta b{color:#eafaef;}
 
   .btm__pays{display:grid; grid-template-columns:1fr 1fr; gap:8px;}
@@ -189,7 +191,7 @@
 
   .btm__note{
     background:rgba(255,230,0,.12); border:1px solid rgba(255,230,0,.35); color:#f4f7d8;
-    border-radius:9px; padding:9px 11px; font-size:11.5px; line-height:1.5; margin-top:10px;
+    border-radius:9px; padding:9px 11px; font-size:13px; line-height:1.5; margin-top:10px;
   }
   .btm__note b{color:var(--yellow);}
 
@@ -198,7 +200,7 @@
     position:relative; box-shadow:0 4px 12px rgba(0,0,0,.4); overflow:hidden;
     display:flex; align-items:center; justify-content:center;
   }
-  .btm__stamp .ticketline{font-size:10px; color:#333; font-weight:700; letter-spacing:.05em; text-align:center; padding:0 6px;}
+  .btm__stamp .ticketline{font-size:12px; color:#333; font-weight:700; letter-spacing:.05em; text-align:center; padding:0 6px;}
   .btm__stampmark{
     position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
     color:var(--red); font-weight:800; font-size:12px; border:3px solid var(--red);
@@ -256,7 +258,7 @@
   .btm__toggle{display:flex; align-items:center; gap:10px; background:#fff; border:1px solid var(--line);
     border-radius:12px; padding:10px 12px; margin:0 0 12px;}
   .btm__toggle label{font-size:12.5px; font-weight:700; color:var(--green-d); cursor:pointer;}
-  .btm__toggle small{display:block; font-weight:600; color:#5a6b58; font-size:11px; margin-top:2px;}
+  .btm__toggle small{display:block; font-weight:600; color:#5a6b58; font-size:12px; margin-top:2px;}
   .btm__switch{position:relative; width:46px; height:26px; flex:0 0 auto;}
   .btm__switch input{position:absolute; z-index:2; opacity:0; width:100%; height:100%; margin:0; cursor:pointer;}
   .btm__switch .track{position:absolute; inset:0; background:#c9d3c4; border-radius:999px; transition:background .15s; pointer-events:none;}
@@ -274,7 +276,7 @@
 
   .btm__chBar{display:flex; align-items:center; justify-content:space-between; gap:12px; margin:0 0 12px; flex-wrap:wrap;}
   .btm__prog{flex:1 1 180px;}
-  .btm__progText{font-size:11.5px; font-weight:800; color:var(--green); letter-spacing:.04em; margin:0 0 5px;}
+  .btm__progText{font-size:12px; font-weight:800; color:var(--green); letter-spacing:.04em; margin:0 0 5px;}
   .btm__progBar{height:8px; background:#e4ebdf; border-radius:999px; overflow:hidden;}
   .btm__progFill{height:100%; width:0; background:var(--lime); border-radius:999px; transition:width .3s;}
   .btm__stat{font-size:12px; font-weight:800; color:var(--green-d); background:#fff; border:1px solid var(--line);
@@ -284,7 +286,7 @@
   .btm__scen{display:grid; grid-template-columns:1fr; gap:14px;}
   @media(min-width:640px){ .btm__scen{grid-template-columns:minmax(0,1fr) 240px;} }
   .btm__scenMain{min-width:0;}
-  .btm__scenK{font-size:10.5px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:var(--green); margin:0 0 5px;}
+  .btm__scenK{font-size:12px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:var(--green); margin:0 0 5px;}
   .btm__scenH{font-size:17px; font-weight:800; color:var(--green-d); line-height:1.25; margin:0 0 8px;}
   .btm__scenSit{font-size:13px; line-height:1.6; color:#3c4a39; background:#fff; border:1px solid var(--line);
     border-left:4px solid var(--lime); border-radius:10px; padding:11px 13px; margin:0 0 12px;}
@@ -298,7 +300,7 @@
   }
   .btm__choice:hover{border-color:var(--lime);}
   .btm__choice .ch-l b{font-size:13.5px; color:var(--green-d); display:block;}
-  .btm__choice .ch-l span{font-size:11.5px; color:#5a6b58;}
+  .btm__choice .ch-l span{font-size:13px; color:#5a6b58;}
   .btm__choice .ch-price{font-weight:800; font-size:14px; color:var(--green); white-space:nowrap;}
   .btm__choice .ch-tag{font-size:11px; font-weight:800; padding:3px 8px; border-radius:999px; white-space:nowrap;}
   .btm__choices.is-locked .btm__choice{cursor:default;}
@@ -334,7 +336,7 @@
 
   .btm__scenAside{background:#fff; border:1px solid var(--line); border-radius:14px; padding:12px;}
   .btm__scenAside svg{display:block; width:100%; height:auto;}
-  .btm__scenAside figcaption{font-size:11px; color:#5a6b58; line-height:1.5; margin:8px 2px 0;}
+  .btm__scenAside figcaption{font-size:12px; color:#5a6b58; line-height:1.5; margin:8px 2px 0;}
 
   /* Result */
   .btm__resultScreen{text-align:center;}
@@ -366,7 +368,7 @@
     font-family:inherit; font-size:12px; color:#33402f; resize:vertical;}
   .btm__shareMsg{font-size:11.5px; font-weight:700; color:var(--green); margin:6px 0 0; min-height:15px;}
 
-  .btm__foot{font-size:11px; color:#7a8676; line-height:1.5; margin:14px 2px 0;}
+  .btm__foot{font-size:12px; color:#5f695c; line-height:1.5; margin:14px 2px 0;}
   .btm__foot a{color:var(--green); font-weight:700;}
   .btm__foot .checked{font-weight:800; color:var(--green-d);}
 
@@ -420,7 +422,7 @@
     <img src="./assets/ticket-machine-hero.jpg" alt="A traveller using a yellow ticket machine on a Berlin train platform" width="1400" height="788">
     <div class="btm__heroCopy">
       <p class="btm__eyebrow">BerlinTools by Walk of Berlin</p>
-      <h2 class="btm__title">Try your first Berlin ticket</h2>
+      <h2 class="btm__title" data-bw-heading>Try your first Berlin ticket</h2>
       <p class="btm__sub">Rehearse the machine, or check what you know. No real ticket purchase.</p>
       <div class="btm__modes">
         <button type="button" class="btm__mode btm__mode--practice" data-mode="practice">

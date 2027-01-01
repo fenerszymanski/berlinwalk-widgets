@@ -1,10 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="guide">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Berlin Oldest Rooms Timeline</title>
-<link rel="stylesheet" href="../css/brand.css">
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body {
@@ -23,9 +25,9 @@
   .bort-sort {
     display: flex; gap: 8px; margin: 12px 0 10px; align-items: center; flex-wrap: wrap;
   }
-  .bort-sort span.bort-sort-label { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; color: #4A5A4A; text-transform: uppercase; }
+  .bort-sort span.bort-sort-label { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; color: #4A5A4A; text-transform: uppercase; }
   .bort-sort button {
-    font-family: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer;
+    font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer;
     border: 2px solid #1B5E20; background: #fff; color: #1B5E20;
     border-radius: 999px; padding: 6px 14px; transition: background 0.15s, color 0.15s;
   }
@@ -34,7 +36,7 @@
   .bort-chart-box svg { display: block; width: 100%; height: auto; }
   .bort-rowbtns { display: none; }
   .bort-legend {
-    display: flex; gap: 14px; flex-wrap: wrap; margin: 6px 0 2px; font-size: 11px; color: #4A5A4A;
+    display: flex; gap: 14px; flex-wrap: wrap; margin: 6px 0 2px; font-size: 12px; color: #4A5A4A;
   }
   .bort-legend b { display: inline-block; width: 18px; height: 8px; border-radius: 2px; margin-right: 5px; vertical-align: middle; }
   .bort-legend .bort-k-original b { background: #1B5E20; }
@@ -50,24 +52,27 @@
   .bort-card-body p.bort-vline { font-size: 13.5px; line-height: 1.55; color: #1B2B1B; }
   .bort-facts { margin-top: 10px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .bort-fact { background: #F2F7EC; border-radius: 9px; padding: 8px 10px; }
-  .bort-fact .bort-fk { font-size: 10px; font-weight: 800; letter-spacing: 0.07em; text-transform: uppercase; color: #1B5E20; }
+  .bort-fact .bort-fk { font-size: 12px; font-weight: 800; letter-spacing: 0.07em; text-transform: uppercase; color: #1B5E20; }
   .bort-fact .bort-fv { font-size: 12.5px; line-height: 1.45; color: #263326; margin-top: 2px; }
   .bort-move {
     margin-top: 10px; background: #FFE600; color: #123D18; border-radius: 9px;
     padding: 9px 11px; font-size: 12.5px; line-height: 1.5; font-weight: 600;
   }
   .bort-move b { font-weight: 800; }
-  .bort-foot { margin-top: 10px; font-size: 10.5px; color: #7A857A; line-height: 1.5; }
+  .bort-foot { margin-top: 10px; font-size: 12px; color: #606960; line-height: 1.5; }
   @media (max-width: 480px) {
     .bort-facts { grid-template-columns: 1fr; }
     .bort-head h1 { font-size: 18px; }
+  }
+  @media (max-width:760px), (pointer:coarse) {
+    button[id^="bort-sort-"] {min-height:44px !important}
   }
 </style>
 </head>
 <body>
 <div class="bort-wrap">
   <div class="bort-head">
-    <h1>Berlin Oldest Rooms Timeline</h1>
+    <h1 data-bw-heading>Berlin Oldest Rooms Timeline</h1>
     <p class="bort-sub">Ten places that pour the city's oldest claims. The dotted line is how old the story is. The solid bar is how long the room you would actually sit in has existed. They are rarely the same thing.</p>
   </div>
   <div class="bort-sort" role="group" aria-label="Sort the timeline">

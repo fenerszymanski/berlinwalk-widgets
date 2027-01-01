@@ -141,6 +141,14 @@ const QUERY_SYNONYMS = {
 };
 
 const PRIMARY_INTENT_BOOSTS = {
+  locker: {'berlin-luggage-storage': 420},
+  mauer: {'berlin-wall-remnants': 460},
+  wall: {'berlin-wall-remnants': 410},
+  food: {'dinner-neighbourhood-picker': 400, 'berlin-late-night-food': 310},
+  weihnachtsmarkt: {'christmas-markets-map': 420},
+  ubahn: {'berlin-rail-decoder': 310},
+  tram: {'berlin-rail-decoder': 360},
+  deutschland: {'berlin-deutschlandticket-checker': 520},
   ticket: {
     'transport-ticket-calculator': 650,
     'berlin-phone-ticket-picker': 520,
@@ -206,6 +214,13 @@ const PRIMARY_INTENT_BOOSTS = {
 
 const CURATED_TOOL_ALIASES = {
   'transport-ticket-calculator': [
+    'Tageskarte',
+    'Tageskarten',
+    'Fahrkarten',
+    'Einzelfahrschein',
+    '24 Stunden Karte',
+    'day pass',
+    'transport costs',
     'ticket',
     'tickets',
     'bvg ticket',
@@ -250,6 +265,8 @@ const CURATED_TOOL_ALIASES = {
     'welcomecard',
   ],
   'berlin-deutschlandticket-checker': [
+    'Deutschland Ticket',
+    'D-Ticket',
     'ticket',
     'tickets',
     'deutschlandticket',
@@ -265,6 +282,8 @@ const CURATED_TOOL_ALIASES = {
     'fahrkarte',
   ],
   'whats-open-in-berlin-today': [
+    'heute geöffnet',
+    'was hat heute offen',
     'open',
     'what is open today',
     'whats open today',
@@ -286,6 +305,8 @@ const CURATED_TOOL_ALIASES = {
     'offnungszeiten',
   ],
   'berlin-public-holiday-checker': [
+    'Feiertage',
+    'gesetzliche Feiertage',
     'open',
     'open today',
     'what is open today',
@@ -304,6 +325,7 @@ const CURATED_TOOL_ALIASES = {
     'what is open on sunday',
   ],
   'berlin-museums-map': [
+    'Museen',
     'museum',
     'museums',
     'museum map',
@@ -343,6 +365,11 @@ const CURATED_TOOL_ALIASES = {
     'locker',
   ],
   'berlin-public-toilets': [
+    'öffentliche Toiletten',
+    'Toiletten',
+    'restrooms',
+    'toilets nearby',
+    'bathrooms nearby',
     'toilet',
     'toilets',
     'public toilet',
@@ -355,6 +382,9 @@ const CURATED_TOOL_ALIASES = {
     'klo',
   ],
   'berlin-weather-by-month': [
+    'Wetter',
+    'regnen',
+    'weather by month',
     'rain',
     'rainy',
     'rainfall',
@@ -363,6 +393,10 @@ const CURATED_TOOL_ALIASES = {
     'temperature',
   ],
   'berlin-indoor-play-bill': [
+    'Spielplatz',
+    'Indoor-Spielplatz',
+    'Indoorspielplatz',
+    'indoor playground',
     'rain',
     'rainy',
     'rainy day',
@@ -370,6 +404,7 @@ const CURATED_TOOL_ALIASES = {
     'regen',
   ],
   'berlin-walking-kit': [
+    'regnen',
     'rain',
     'rainy',
     'rain gear',
@@ -382,11 +417,15 @@ const CURATED_TOOL_ALIASES = {
     'indoor attractions',
   ],
   'berlin-family-day-planner': [
+    'Kinder',
+    'Familie',
+    'with children',
     'rain',
     'rainy day',
     'kids rain',
   ],
   'berlin-ber-airport-departure-planner': [
+    'Abflug',
     'ber',
     'ber airport',
     'flughafen',
@@ -430,6 +469,13 @@ const CURATED_TOOL_ALIASES = {
     'airport compensation',
   ],
   'berlin-luggage-storage': [
+    'Gepäckaufbewahrung',
+    'Gepaeckaufbewahrung',
+    'Gepaeck',
+    'Schließfächer',
+    'Schliessfaecher',
+    'Schließfach',
+    'store bags',
     'luggage',
     'baggage',
     'suitcase',
@@ -462,6 +508,12 @@ const CURATED_TOOL_ALIASES = {
     'circle line',
   ],
   'berlin-rail-decoder': [
+    'Bahnsteig',
+    'Bahnsteige',
+    'Tram',
+    'Straßenbahn',
+    'public transport',
+    'public transit',
     'sbahn',
     's bahn',
     'ubahn',
@@ -473,6 +525,9 @@ const CURATED_TOOL_ALIASES = {
     're1',
   ],
   'berlin-night-transport-checker': [
+    'Nachtbus',
+    'Nachtverkehr',
+    'night service',
     'sbahn',
     's bahn',
     'ubahn',
@@ -501,6 +556,37 @@ const CURATED_TOOL_ALIASES = {
     's bahn',
     'geisterbahnhofe',
   ],
+  'berlin-wall-remnants': ['Mauer', 'Berliner Mauer', 'Mauerreste', 'Wall'],
+  'berlin-wall-trail-sections': ['Mauerradweg'],
+  'berlin-connectivity-picker': ['WLAN', 'free Wi-Fi', 'mobile internet'],
+  'berlin-free-things-to-do': ['free activities', 'kostenlos', 'gratis', 'low cost'],
+  'berlin-train-station-first-move': ['Bahnsteig', 'Zug', 'Bahnhof'],
+  'berlin-parking-calculator': ['Parken', 'Parkgebühren', 'Parkplatz'],
+  'berlin-park-and-ride-map': ['Parken', 'P+R', 'park ride'],
+  'dinner-neighbourhood-picker': ['eating', 'dinner', 'where to eat', 'Abendessen', 'Essen', 'food', 'restaurants'],
+  'berlin-breakfast-clock': ['Frühstück', 'Fruehstueck', 'Bäckerei', 'morning coffee'],
+  'museum-island-lunch-map': ['quick lunch', 'Mittagessen'],
+  'berlin-late-night-food': ['eating late', 'late dinner', 'Spät essen'],
+  'berlin-restaurant-phrase-card': ['Speisekarte', 'restaurant German'],
+  'berlin-atm-fee-checker': ['Geldautomat', 'Geldautomaten', 'Geld abheben', 'Bargeld', 'take out money'],
+  'berlin-money-exchange-reality-check': ['Geld wechseln', 'Wechselstube', 'change money'],
+  'berlin-parcel-pickup-clock': ['Paket', 'DHL Abholung', 'Packstation'],
+  'berlin-safety': ['Sicherheit', 'Notruf'],
+  'berlin-medical-help-router': ['Arzt', 'Krankenhaus'],
+  'berlin-step-free-planner': ['barrierefrei', 'barrierefreier Zugang', 'Rollstuhl', 'step free', 'wheelchair access'],
+  'berlin-drinking-water': ['Trinkwasser', 'Trinkbrunnen', 'drinking fountains'],
+  'berlin-run-loop-map': ['Laufstrecken', 'Laufstrecke', 'jogging', 'running routes'],
+  'berlin-landmarks-map': ['Stadtplan', 'city map', 'sightseeing', 'Sehenswürdigkeiten'],
+  'berlin-bike-rental-finder': ['Fahrrad', 'Fahrrad mieten', 'Fahrradverleih', 'cycle hire'],
+  'berlin-busy-week-calendar': ['Messen', 'trade fairs'],
+  'christmas-markets-map': ['Christmas market', 'Weihnachtsmärkte', 'Weihnachtsmarkt'],
+  'berlin-parking-zone-clock': ['Parkschein', 'Parkzone'],
+  'berlin-rail-change-board': ['Umsteigen'],
+  'berlin-club-picker': ['club music', 'nightclubs'],
+  'berlin-pools': ['Schwimmbad', 'Schwimmen', 'Hallenbad'],
+  'berlin-dates-check': ['Reisedaten prüfen', 'check my dates', 'arrival date'],
+  'ultimate-berlin-trip-planner': ['Reiseplaner', 'Reiseplanung', 'Reise planen'],
+  'is-berlin-walkable': ['Spaziergang', 'zu Fuß', 'walk Berlin'],
 };
 
 function foldAscii(value) {
@@ -1101,7 +1187,8 @@ function href(s = {}, patch = {}) {
       p.append(k, v);
     }
   }
-  return '/berlin-tools' + (p.size ? `?${p}` : '');
+  const query = p.toString();
+  return '/berlin-tools' + (query ? `?${query}` : '');
 }
 
 const esc = (s) =>
@@ -1112,17 +1199,57 @@ const esc = (s) =>
 
 const icon = (n) => `<img class="ui-icon" src="${ASSETS_BASE}ui/${n}.svg" alt="" width="20" height="20">`;
 
-function row(t, i, extra = '') {
-  let url = t.href || `https://walkofberlin.com/tools/${t.slug}`;
-  url = url
+
+function toolUrl(t) {
+  return (t.href || `https://walkofberlin.com/tools/${t.slug}`)
     .replace('https://www.berlinwalk.com', 'https://walkofberlin.com')
     .replace('https://www.walkofberlin.com', 'https://walkofberlin.com');
+}
+
+function itemType(t) {
+  return t.slug === 'hidden-berlin-photo-missions' ? 'Paid PDF' : t.type || 'Tool';
+}
+
+function row(t, i, extra = '') {
   const copy = t.shortLead || shortLeads[t.slug] || t.lead;
-  return `<li class="tool-item ${extra}"><a class="tool-row" href="${esc(url)}" aria-label="${esc(t.title)}" data-slug="${esc(t.slug)}"><img class="tool-icon" src="${esc(toolImage(t.image))}" alt="" width="40" height="40" loading="${i < 3 ? 'eager' : 'lazy'}"><div class="row-copy"><div class="row-heading"><h3>${esc(t.title)}</h3></div><p><strong class="type-prefix">${esc(t.type || 'Tool')}</strong><span class="type-sep" aria-hidden="true"> · </span>${esc(copy)}</p></div>${icon('arrow-up-right')}</a></li>`;
+  const type = itemType(t);
+  const title = esc(t.title);
+  return `<li class="tool-item ${extra}">
+    <a class="tool-row" href="${esc(toolUrl(t))}" data-slug="${esc(t.slug)}">
+      <img class="tool-icon" src="${esc(toolImage(t.image))}" alt="" width="48" height="48" loading="${i < 3 ? 'eager' : 'lazy'}" decoding="async">
+      <div class="row-copy">
+        <h3>${title}</h3>
+        <p><strong class="type-prefix${type === 'Paid PDF' ? ' paid' : ''}">${esc(type)}</strong> <span aria-hidden="true">·</span> ${esc(copy)}</p>
+      </div>
+      ${icon('arrow-right')}
+    </a>
+  </li>`;
 }
 
 function suggestions(items, empty = false) {
-  return `<section class="suggestions ${empty ? 'recovery' : ''}" aria-labelledby="suggestions-title"><h2 id="suggestions-title">${empty ? 'Try one of these' : 'Start with these'}</h2><p class="section-intro">Useful tools for common Berlin questions.</p><ul class="tool-list">${items.map((t, i) => row(t, i, !empty && i > 2 ? 'extra-suggestion' : '')).join('')}</ul>${!empty ? '<button type="button" class="suggestion-toggle" aria-expanded="false">Show 3 more</button>' : ''}</section>`;
+  return `<section class="suggestions ${empty ? 'recovery' : ''}" aria-labelledby="suggestions-title">
+    <div class="section-top">
+      <h2 id="suggestions-title">${empty ? 'Try one of these' : 'Plan your first day'}</h2>
+      ${empty ? '' : '<a class="browse-all" href="#results-title">All tools</a>'}
+    </div>
+    <ul class="tool-list" id="featured-list">${items.map((t, i) => row(t, i, !empty && i > 2 ? 'extra-suggestion' : '')).join('')}</ul>
+    ${empty ? '' : '<button type="button" class="suggestion-toggle" aria-controls="featured-list" aria-expanded="false">Show 3 more</button>'}
+  </section>`;
+}
+
+// Keep the full search a plain GET. The compact list gives keyboard and touch
+// users a direct path to a tool without changing the URL as they type.
+function matches(value, s) {
+  const q = value.trim().slice(0, 150);
+  const { list } = searchAndRank(q, s.category, s.type);
+  const scoped = s.category || s.type;
+  const count = list.length;
+  const label = count
+    ? `${count} ${count === 1 ? 'match' : 'matches'}${scoped ? ' with these filters' : ''}`
+    : `No matches${scoped ? ' with these filters' : ''}. ${scoped ? 'Search to see other options.' : 'Try a station or a landmark.'}`;
+  const options = list.slice(0, 4).map((t, i) => `<a role="option" aria-selected="false" tabindex="-1" id="quick-${i}" href="${esc(toolUrl(t))}">
+    <span>${esc(t.title)}</span><small>${esc(itemType(t))}</small></a>`).join('');
+  return {label, options};
 }
 
 function pagination(s) {
@@ -1140,7 +1267,7 @@ function renderResultsLabel(s) {
     return scope ? `Search results in ${scope}` : 'Search results';
   }
   const base = catLabel || 'All tools';
-  return s.type ? `${base} · ${s.type}` : base;
+  return base;
 }
 
 function renderEmpty(s) {
@@ -1164,10 +1291,103 @@ function typeFallback(s) {
   return `<noscript><nav class="type-fallback" aria-label="Filter by tool type">${options.map(o => `<a href="${esc(href(s, {type: o.type, page: 1}))}" ${s.type === o.type ? 'aria-current="true"' : ''}>${esc(o.type || 'All types')} (${o.count})</a>`).join('')}</nav></noscript>`;
 }
 
-function render(s) {
-  const label = renderResultsLabel(s);
-  return `<div class="heading-band"><div><p class="eyebrow">MAPS, CALCULATORS & LOCAL GUIDES</p><h1>Berlin Tools</h1><p class="total">${tools.length} free tools for Berlin</p></div><form id="search-form" class="search-form" action="/berlin-tools" method="get" role="search"><label class="sr-only" for="search">Search Berlin tools</label>${icon('search')}<input id="search" type="search" name="q" value="${esc(s.q)}" placeholder="Search tickets, what's open, museum, BER, rain…" autocomplete="off">${s.category ? `<input type="hidden" name="category" value="${esc(s.category)}">` : ''}${s.type ? `<input type="hidden" name="type" value="${esc(s.type)}">` : ''}${s.extraParams.map(([k,v]) => `<input type="hidden" name="${esc(k)}" value="${esc(v)}">`).join('')}${s.q ? `<a data-state class="search-clear" href="${href(s, { q: '', page: 1 })}" aria-label="Clear search">${icon('x')}</a>` : ''}<button type="submit" aria-label="Search">${icon('arrow-right')}</button></form></div><div class="catalog-layout"><aside class="sidebar"><nav aria-label="Tool categories" class="category-nav" data-category-nav><h2>Browse by topic</h2><a data-state data-category-key="" href="${href(s, { category: '', page: 1 })}" ${!s.category ? 'aria-current="true"' : ''}><span class="cat-label-desktop">All tools</span><span class="cat-label-mobile">All tools</span><span class="cat-count">${s.allCategoriesCount}</span></a>${categories.map((c) => `<a data-state data-category-key="${esc(c.key)}" href="${href(s, { category: c.key, page: 1 })}" ${s.category === c.key ? 'aria-current="true"' : ''}><span class="cat-label-desktop">${esc(shortLabels[c.key])}</span><span class="cat-label-mobile">${esc(mobileLabels[c.key])}</span><span class="cat-count">${s.categoryCounts[c.key] ?? 0}</span></a>`).join('')}</nav></aside><div class="content">${s.showFeatured ? suggestions(featured) : ''}<section class="results" aria-labelledby="results-title"><div class="results-heading"><div><h2 id="results-title" tabindex="-1">${esc(label)}</h2><p class="result-meta" role="status">${s.list.length} ${s.list.length === 1 ? 'tool' : 'tools'} <span>${esc(s.sortLabel)}</span></p></div><div class="type-filter" data-type-filter><button type="button" class="type-trigger${s.type ? ' is-filtered' : ''}" aria-haspopup="menu" aria-expanded="false" aria-controls="type-popover" data-type-trigger>${icon('sliders-horizontal')}<span>Type: <strong>${esc(s.type || 'All')}</strong></span></button><div class="type-popover" id="type-popover" role="menu" aria-label="Filter by tool type" hidden data-type-popover><div class="type-popover-head" role="presentation"><span>Tool type</span></div><div class="type-options-list" role="none"><a data-state data-type-option role="menuitemradio" tabindex="-1" aria-checked="${!s.type ? 'true' : 'false'}" class="type-option ${!s.type ? 'is-active' : ''}" href="${href(s, { type: '', page: 1 })}"><span>All types</span><span class="type-count">${s.allTypesCount}</span></a>${s.typeOptions.map((opt) => `<a data-state data-type-option role="menuitemradio" tabindex="-1" aria-checked="${opt.active ? 'true' : 'false'}" class="type-option ${opt.active ? 'is-active' : ''}" href="${href(s, { type: opt.type, page: 1 })}"><span>${esc(opt.type)}</span><span class="type-count">${opt.count}</span></a>`).join('')}</div></div></div></div>${typeFallback(s)}${s.q || s.category || s.type ? `<div class="active-filters">${s.category ? `<a data-state href="${href(s, { category: '', page: 1 })}">Category: ${esc(mobileLabels[s.category] || s.category)}${icon('x')}</a>` : ''}${s.type ? `<a data-state href="${href(s, { type: '', page: 1 })}">Type: ${esc(s.type)}${icon('x')}</a>` : ''}${s.q ? `<a data-state href="${href(s, { q: '', page: 1 })}">Clear search${icon('x')}</a>` : ''}${(s.category && s.type) || (s.q && (s.category || s.type)) ? `<a data-state href="${href(s, { q: '', category: '', type: '', page: 1 })}">Reset all${icon('x')}</a>` : ''}</div>` : ''}${s.items.length ? `<ul class="tool-list catalog-list">${s.items.map((t, i) => row(t, i)).join('')}</ul>${pagination(s)}` : renderEmpty(s)}</section></div></div>`;
+
+function quickSearch(s) {
+  return `<div class="heading-band">
+    <div class="heading-inner">
+      <div class="identity">
+        <h1>Berlin <span>Tools</span></h1>
+        <p class="total">${tools.length} maps, guides and planning tools</p>
+      </div>
+      <div class="finder">
+        <form id="search-form" class="search-form" action="/berlin-tools" method="get" role="search">
+          <label class="sr-only" for="search">Search Berlin tools</label>
+          ${icon('search')}
+          <input id="search" type="search" name="q" value="${esc(s.q)}" placeholder="Try tickets, museums or BER" autocomplete="off" maxlength="150" enterkeyhint="search" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="quick-list">
+          ${s.category ? `<input type="hidden" name="category" value="${esc(s.category)}">` : ''}
+          ${s.type ? `<input type="hidden" name="type" value="${esc(s.type)}">` : ''}
+          ${s.extraParams.map(([k,v]) => `<input type="hidden" name="${esc(k)}" value="${esc(v)}">`).join('')}
+          <button type="button" class="search-clear" ${s.q ? '' : 'hidden'} aria-label="Clear search">${icon('x')}</button>
+          <button type="submit" class="search-go" aria-label="Search"><span>Search</span>${icon('arrow-right')}</button>
+        </form>
+        <div class="quick" hidden>
+          <p class="quick-summary"></p>
+          <div role="listbox" aria-label="Suggested tools" id="quick-list"></div>
+        </div>
+        <p class="sr-only" role="status" id="quick-count" aria-atomic="true"></p>
+      </div>
+    </div>
+  </div>`;
 }
 
-return {PAGE_SIZE,categories,shortLabels,mobileLabels,tools,types,featured,normalizeText,stemToken,tokenize,searchAndRank,state,href,esc,render};
+function topics(s) {
+  const options = [
+    {key:'', label:'All topics', count:s.allCategoriesCount},
+    ...categories.map(c => ({key:c.key, label:shortLabels[c.key] || c.label, count:s.categoryCounts[c.key] ?? 0})),
+  ];
+  return `<aside class="sidebar">
+    <label class="mobile-topic"><span>Topic</span>
+      <select aria-label="Browse by topic" data-topic-select>
+        ${options.map(o => `<option value="${esc(o.key)}" ${o.key === s.category ? 'selected' : ''}>${esc(o.label)} (${o.count})</option>`).join('')}
+      </select>
+    </label>
+    <nav aria-label="Tool categories" class="category-nav" data-category-nav>
+      <h2>Browse by topic</h2>
+      ${options.map(o => `<a data-state data-category-key="${esc(o.key)}" href="${esc(href(s, {category:o.key, page:1}))}" ${s.category === o.key ? 'aria-current="true"' : ''}>
+        <span class="cat-label-desktop">${esc(o.label)}</span>
+        <span class="cat-count">${o.count}</span></a>`).join('')}
+    </nav>
+  </aside>`;
+}
+
+function typesMenu(s) {
+  const options = [{type:'',count:s.allTypesCount,active:!s.type},...s.typeOptions];
+  return `<div class="type-filter" data-type-filter>
+    <button type="button" class="type-trigger${s.type ? ' is-filtered' : ''}" aria-haspopup="menu" aria-expanded="false" aria-controls="type-popover" data-type-trigger>
+      ${icon('sliders-horizontal')}<span>${s.type ? esc(s.type) : 'All types'}</span>
+    </button>
+    <div class="type-popover" id="type-popover" role="menu" aria-label="Filter by tool type" hidden data-type-popover>
+      ${options.map(o => `<a data-state data-type-option role="menuitemradio" tabindex="-1" aria-checked="${o.active ? 'true' : 'false'}" class="type-option ${o.active ? 'is-active' : ''}" href="${esc(href(s, {type:o.type, page:1}))}">
+        <span>${esc(o.type || 'All types')}</span><span class="type-count">${o.count}</span></a>`).join('')}
+    </div>
+  </div>`;
+}
+
+function filters(s) {
+  const picked = [
+    ['category', s.category && (shortLabels[s.category] || s.category)],
+    ['type', s.type],
+    ['q', s.q && `“${s.q}”`],
+  ].filter(([,label]) => label);
+  if (!picked.length) return '';
+  const remove = (label, patch) => `<a data-state href="${esc(href(s,{...patch,page:1}))}" aria-label="Remove ${esc(label)}"><span>${esc(label)}</span>${icon('x')}</a>`;
+  return `<div class="active-filters">
+    ${picked.map(([key,label]) => remove(label,{[key]:''})).join('')}
+    ${picked.length > 1 ? `<a data-state class="reset" href="${esc(href(s,{q:'',type:'',category:'',page:1}))}">Reset all</a>` : ''}
+  </div>`;
+}
+
+function render(s) {
+  const label = renderResultsLabel(s);
+  return `${quickSearch(s)}
+    <div class="catalog-layout">
+      ${topics(s)}
+      <div class="content">
+        ${s.showFeatured ? suggestions(featured) : ''}
+        <section class="results" aria-labelledby="results-title">
+          <div class="results-heading">
+            <div>
+              <h2 id="results-title" tabindex="-1">${esc(label)}</h2>
+              <p class="result-meta" role="status">${s.list.length} ${s.list.length === 1 ? 'result' : 'results'} <span>${esc(s.sortLabel)}</span></p>
+            </div>
+            ${typesMenu(s)}
+          </div>
+          ${typeFallback(s)}${filters(s)}
+          ${s.items.length ? `<ul class="tool-list catalog-list">${s.items.map((t,i) => row(t,i)).join('')}</ul>${pagination(s)}` : renderEmpty(s)}
+        </section>
+      </div>
+    </div>`;
+}
+
+return {PAGE_SIZE,categories,shortLabels,mobileLabels,tools,types,featured,normalizeText,stemToken,tokenize,searchAndRank,state,href,esc,render,matches};
 }

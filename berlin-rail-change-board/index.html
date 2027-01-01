@@ -1,20 +1,22 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="guide">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Berlin Rail Change Board: Your Line from 13 December</title>
-<link rel="stylesheet" href="../css/brand.css">
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #FFFFFF; color: #1d211b; padding: 12px; }
   .rc { border-radius: 18px; overflow: hidden; border: 1px solid #d6ddcf; background: #fafbf7; }
   .rc-head { padding: 16px 16px 14px; background: #123D18; color: #fff; }
-  .rc-kick { font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #FFE600; }
+  .rc-kick { font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #FFE600; }
   .rc-head h1 { font-size: 19px; line-height: 1.25; font-weight: 800; margin-top: 4px; }
   .rc-head p { font-size: 12.5px; line-height: 1.5; color: #dce8d8; margin-top: 6px; max-width: 660px; }
   .rc-sec { padding: 14px 16px 6px; }
-  .rc-label { font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #1B5E20; margin-bottom: 8px; }
+  .rc-label { font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #1B5E20; margin-bottom: 8px; }
   .rc-lines { display: flex; flex-wrap: wrap; gap: 6px; border: 0; }
   .rc-lines legend { position: absolute; left: -9999px; }
   .rc-lines label { position: relative; cursor: pointer; }
@@ -25,16 +27,16 @@
   .rc-board { margin-top: 12px; background: #fff; border: 1px solid #e0e6d8; border-radius: 14px; padding: 6px 4px 4px; }
   .rc-board svg, #rcFareBoard { display: block; width: 100%; touch-action: pan-y; }
   .rc-board .row-hit { cursor: pointer; }
-  .rc-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 11px; color: #474c41; padding: 8px 4px 2px; }
+  .rc-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: #474c41; padding: 8px 4px 2px; }
   .rc-legend i { display: inline-block; width: 12px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
   .rc-detail { margin-top: 12px; background: #fff; border: 1px solid #e0e6d8; border-radius: 14px; padding: 12px 14px; }
   .rc-detail h2 { font-size: 17px; font-weight: 800; color: #123D18; display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
-  .rc-detail h2 small { font-size: 12px; font-weight: 600; color: #5a6052; }
+  .rc-detail h2 small { font-size: 13px; font-weight: 600; color: #5a6052; }
   .rc-detail ol { list-style: none; margin-top: 10px; display: grid; gap: 8px; }
   .rc-detail li { display: grid; grid-template-columns: 112px 1fr; gap: 10px; align-items: start; font-size: 13px; line-height: 1.5; color: #23271f; padding: 8px 0 0; border-top: 1px dashed #dfe5d7; }
   .rc-detail li:first-child { border-top: 0; padding-top: 0; }
-  .rc-when { font-size: 11.5px; font-weight: 800; color: #123D18; }
-  .rc-when em { display: inline-block; font-style: normal; margin-top: 4px; font-size: 10.5px; padding: 2px 8px; border-radius: 999px; }
+  .rc-when { font-size: 12px; font-weight: 800; color: #123D18; }
+  .rc-when em { display: inline-block; font-style: normal; margin-top: 4px; font-size: 12px; padding: 2px 8px; border-radius: 999px; }
   .st-cut em { background: #fde3e5; color: #8f1d27; }
   .st-thin em { background: #fff4b8; color: #4d4300; }
   .st-better em { background: #dcefd0; color: #1B5E20; }
@@ -46,18 +48,22 @@
   .rc-out { background: #123D18; color: #fff; border-radius: 14px; padding: 12px 14px; font-size: 13px; line-height: 1.55; }
   .rc-out b { color: #FFE600; font-size: 18px; }
   .rc-out .rc-tip { margin-top: 6px; color: #dce8d8; font-size: 12.5px; }
-  .rc-note { font-size: 11px; color: #5a6052; line-height: 1.5; padding: 4px 16px 14px; }
+  .rc-note { font-size: 12px; color: #5a6052; line-height: 1.5; padding: 4px 16px 14px; }
   @media (max-width: 520px) {
     .rc-detail li { grid-template-columns: 1fr; gap: 4px; }
     .rc-head h1 { font-size: 17px; }
   }
+
+  .rc-fares {grid-template-columns:minmax(0,1fr)}
+  .rc-pick, .rc-pick select {min-width:0; max-width:100%}
+  @media (max-width:520px) {.rc-pick select {width:100%;padding-inline:6px}}
 </style>
 </head>
 <body>
 <div class="rc" id="rc">
   <div class="rc-head">
     <div class="rc-kick">Berlin trains · timetable change 13 December 2026</div>
-    <h1>What happens to your line, and when</h1>
+    <h1 data-bw-heading>What happens to your line, and when</h1>
     <p>Every change from now to the end of 2027 on one board, from the VBB timetable announced on 8 October. Pick your line, then check what your ticket costs from 1 January.</p>
   </div>
 

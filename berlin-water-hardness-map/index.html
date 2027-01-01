@@ -1,10 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="map">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Berlin Water Hardness Map</title>
-<link rel="stylesheet" href="../css/brand.css">
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   :root{
     --green:#1B5E20; --yellow:#FFE600; --lime:#7CB342; --light:#C5E1A5;
@@ -23,7 +25,7 @@
   .whm-hint{font-size:.78rem;margin:-4px 0 8px;color:#555}
   .whm-maprow{position:relative;background:#EAF2E0;border-radius:12px;overflow:hidden}
   canvas{display:block;width:100%;height:auto;cursor:pointer}
-  .whm-legend{display:flex;align-items:center;gap:6px;font-size:.72rem;padding:6px 10px;background:#fff;border-radius:0 0 12px 12px;border:1px solid #E3E8D9;border-top:0}
+  .whm-legend{display:flex;align-items:center;gap:6px;font-size:.75rem;padding:6px 10px;background:#fff;border-radius:0 0 12px 12px;border:1px solid #E3E8D9;border-top:0}
   .whm-ramp{flex:1;max-width:220px;height:10px;border-radius:5px;background:linear-gradient(90deg,#CDE3A8,#7CB342,#33691E,#123D18)}
   .whm-detail{margin-top:12px;background:#fff;border:1px solid #E3E8D9;border-radius:12px;padding:12px 14px}
   .whm-detail h2{font-size:1.02rem;margin:0 0 2px;color:var(--green)}
@@ -35,7 +37,7 @@
   .whm-set{margin:10px 0 0;border-top:2px solid var(--light);padding-top:8px}
   .whm-set h3{font-size:.9rem;margin:0 0 4px;color:var(--green)}
   .whm-set ul{margin:0;padding-left:18px;font-size:.84rem;line-height:1.5}
-  .whm-foot{font-size:.7rem;color:#666;margin:10px 0 4px;line-height:1.4}
+  .whm-foot{font-size:.75rem;color:#666;margin:10px 0 4px;line-height:1.4}
   .whm-foot a{color:var(--green)}
   @media (max-width:430px){
     .whm-head h1{font-size:1.1rem}
@@ -51,7 +53,7 @@
 <body>
 <div class="whm">
   <div class="whm-head">
-    <h1>Berlin Water Hardness Map</h1>
+    <h1 data-bw-heading>Berlin Water Hardness Map</h1>
     <p>Every Berlin tap runs hard water, but not equally hard. Type your postcode or tap your area to see the official hardness range for your street and the machine settings that follow.</p>
   </div>
   <div class="whm-lookup">

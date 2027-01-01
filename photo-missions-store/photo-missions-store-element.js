@@ -347,8 +347,18 @@ ${TAG}{display:block;width:100%;max-width:100%;min-width:0;height:auto!important
       });
       // The teaser's "Get the PDF" button asks for the buy box (photo-missions-teaser, surface=store-page).
       this._onMessage = (event) => {
-        if (!/^https:\/\/fenerszymanski\.github\.io$/.test(event.origin) || !event.data || event.data.type !== 'bw-photo-missions-buy') return;
-        this.querySelector('[data-bwpm-jump]').click();
+        if (event.origin !== new URL(ROOT).origin || !event.data) return;
+        const teaser = this.querySelector('.bwpm-try iframe');
+        if (!teaser || event.source !== teaser.contentWindow) return;
+        // Only size this iframe. The surrounding Wix content has its own layout.
+        if (event.data.type === 'bw-resize') {
+          const height = event.data.height;
+          if (!Number.isFinite(height) || height < 240 || height > 4000) return;
+          const size = Math.ceil(height) + 2 + 'px';
+          if (teaser.style.height !== size) teaser.style.height = size;
+          return;
+        }
+        if (event.data.type === 'bw-photo-missions-buy') this.querySelector('[data-bwpm-jump]').click();
       };
       window.addEventListener('message', this._onMessage);
       const buy = this.querySelector('[data-bwpm-submit]');

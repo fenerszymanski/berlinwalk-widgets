@@ -1,15 +1,14 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bw-ui="planner">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Schöneberg Plaque Check: What Is Actually There When You Arrive</title>
 <meta name="description" content="Most of Schöneberg's famous addresses are a plaque on a private building. Set your own bar, from anything at all to a proper exhibition, pick your day, and see which Schöneberg sites clear it and which ones are a wasted trip." />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231B5E20'/%3E%3Crect x='16' y='20' width='32' height='24' rx='3' fill='%23FFE600'/%3E%3C/svg%3E" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="../css/brand.css" />
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   :root{
     --green:#1B5E20; --green-deep:#123D18; --lime:#7CB342; --soft:#C5E1A5;
@@ -26,18 +25,18 @@
   .card{position:relative;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
 
   .head{background:linear-gradient(135deg,var(--green) 0%,#2e7d32 100%);color:#fff;padding:18px 22px 16px}
-  .head .kicker{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--yellow);margin:0 0 6px}
+  .head .kicker{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--yellow);margin:0 0 6px}
   .head h1{margin:0 0 6px;font-size:clamp(19px,3.4vw,25px);line-height:1.2;font-weight:800}
   .head p{margin:0;font-size:13.5px;color:#e6f0e2;max-width:640px}
 
   /* ---- controls ---- */
   .controls{padding:16px 18px 4px;background:var(--cream);border-bottom:1px solid var(--line)}
   .ctl{margin-bottom:14px}
-  .ctl > .lab{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--stone);margin:0 0 7px;display:block}
+  .ctl > .lab{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--stone);margin:0 0 7px;display:block}
   .bar{display:flex;gap:6px;flex-wrap:wrap}
   .step{flex:1 1 0;min-width:132px;min-height:44px;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:8px 10px;cursor:pointer;text-align:left;font-family:inherit;color:var(--ink);transition:.18s;display:flex;flex-direction:column;justify-content:center}
   .step b{font-size:12.5px;font-weight:700;line-height:1.25;display:block}
-  .step span{font-size:10.5px;color:var(--stone);line-height:1.3;display:block;margin-top:2px}
+  .step span{font-size:12px;color:var(--stone);line-height:1.3;display:block;margin-top:2px}
   .step:hover{border-color:var(--lime)}
   .step[aria-pressed="true"]{background:var(--green);border-color:var(--green-deep);color:#fff}
   .step[aria-pressed="true"] span{color:#cde3c6}
@@ -56,11 +55,11 @@
   /* ---- board ---- */
   .board{padding:6px 12px 14px}
   .grp{margin-top:14px}
-  .grp > .gh{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--stone);margin:0 0 8px;padding:0 4px;display:flex;align-items:center;gap:8px}
+  .grp > .gh{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--stone);margin:0 0 8px;padding:0 4px;display:flex;align-items:center;gap:8px}
   .grp > .gh:after{content:"";flex:1;height:1px;background:var(--line)}
 
   .site{display:grid;grid-template-columns:52px 1fr;gap:12px;padding:11px 10px;border-radius:14px;border:1px solid var(--line);background:#fff;margin-bottom:7px;transition:.25s;align-items:start}
-  .site.out{background:#f6f7f4;border-color:#e9ede4;opacity:.72;grid-template-columns:1fr;padding:8px 12px}
+  .site.out{background:#f6f7f4;border-color:#e9ede4;opacity:1;grid-template-columns:1fr;padding:8px 12px}
   .site.out .tile{display:none}
 
   .tile{width:52px;height:52px;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--enamel);color:#fff;border:2px solid #fff;box-shadow:0 0 0 1.5px var(--enamel);flex:none}
@@ -70,18 +69,18 @@
 
   .nm{margin:0;font-size:14.5px;font-weight:700;line-height:1.25}
   .site.out .nm{color:#6d7a68}
-  .meta{font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--stone);margin:3px 0 0;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+  .meta{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--stone);margin:3px 0 0;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
   .meta .sep{color:var(--dim)}
   .why{margin:6px 0 0;font-size:12.5px;line-height:1.45;color:#3d4a3a}
   .site.out .why{color:#6d7a68}
   .why b{color:var(--green)}
   .site.out .why b{color:#5d6a58}
 
-  .tag{display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;padding:2px 6px;border-radius:5px;background:var(--soft);color:var(--green-deep);font-weight:600}
+  .tag{display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:2px 6px;border-radius:5px;background:var(--soft);color:var(--green-deep);font-weight:600}
   .tag.no{background:#ece7d8;color:#7a6a45}
   .tag.shut{background:#f3dcdc;color:#8c3a3a}
 
-  .foot{padding:12px 18px 16px;background:var(--cream);border-top:1px solid var(--line);font-size:12px;color:var(--stone);line-height:1.5}
+  .foot{padding:12px 18px 16px;background:var(--cream);border-top:1px solid var(--line);font-size:13px;color:var(--stone);line-height:1.5}
   .foot b{color:var(--ink)}
   .creditsbar{display:flex;justify-content:flex-end;padding:0 18px 16px;background:var(--cream)}
   .creditsTrigger{border:1px solid #d5c300;border-radius:999px;background:var(--yellow);color:var(--green-deep);padding:8px 13px;font:800 12px Montserrat,sans-serif;cursor:pointer}
@@ -92,19 +91,12 @@
   .creditsDialog{width:min(680px,100%);max-height:430px;overflow:auto;overscroll-behavior:contain;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 18px 55px rgba(0,0,0,.32)}
   .creditsTop{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
   .creditsTop h3{margin:0;color:var(--green-deep);font-size:17px;font-weight:800}
-  .creditsIntro{margin:5px 0 12px;color:var(--stone);font-size:11.5px;line-height:1.5}
+  .creditsIntro{margin:5px 0 12px;color:var(--stone);font-size:12px;line-height:1.5}
   .creditsClose{flex:0 0 auto;width:32px;height:32px;border:1px solid var(--line);border-radius:50%;background:var(--cream);color:var(--green-deep);font:800 20px/1 Montserrat,sans-serif;cursor:pointer}
-  .creditsList{margin:0;padding-left:20px;color:var(--ink);font-size:11.5px;line-height:1.55}
+  .creditsList{margin:0;padding-left:20px;color:var(--ink);font-size:12px;line-height:1.55}
   .creditsList li+li{margin-top:8px}
   .creditsList a,.creditsList a:visited{color:var(--green-deep);font-weight:700;text-underline-offset:2px}
 
-  .swipehint{display:none;font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--stone);margin:0;padding:6px 10px 2px;text-align:center}
-  @media (max-width:480px){
-    .bx{min-width:360px}
-  }
-  @media (max-width:359px){
-    .swipehint{display:block}
-  }
   @media (max-width:560px){
     .head{padding:15px 15px 13px}
     .controls{padding:14px 13px 2px}
@@ -116,14 +108,22 @@
     .verdict{padding:12px 14px}
     .foot{padding:11px 14px 14px}
   }
+
+  .site.out .nm,.site.out .why {color:#4e594a} .site .tag.no {color:#60522f}
+  .bx,.step,.site,.site>*{min-width:0}
+  .days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+  .day{min-width:0;padding:5px 1px}
+  @media (max-width:560px){.step{flex:1 1 calc(50% - 4px);overflow-wrap:anywhere}}
+  @media (max-width:345px){.step{flex-basis:100%}.days{grid-template-columns:repeat(4,minmax(0,1fr))}}
+  @media (max-width:300px){.site{grid-template-columns:minmax(0,1fr)}.head .kicker{letter-spacing:.07em}}
 </style>
 </head>
 <body>
 <div class="bx">
   <div class="card">
     <div class="head">
-      <p class="kicker">BerlinWalk • Schöneberg</p>
-      <h1>What is actually there when you arrive?</h1>
+      <p class="kicker">Walk of Berlin • Schöneberg</p>
+      <h1 data-bw-heading>What is actually there when you arrive?</h1>
       <p>Schöneberg keeps its history on small plaques screwed to buildings people still live in. Set the bar you personally care about, pick your day, and see which addresses are worth the U-Bahn ride.</p>
     </div>
 
@@ -142,8 +142,6 @@
       <span class="n" id="vn">0</span>
       <span class="t" id="vt"></span>
     </div>
-
-    <p class="swipehint">Swipe sideways to see the full board.</p>
     <div class="board" id="board"></div>
 
     <div class="foot" id="foot"></div>

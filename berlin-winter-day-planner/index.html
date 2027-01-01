@@ -1,11 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="planner">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Berlin Winter Day Planner</title>
 <meta name="description" content="Enter the first day of a winter trip to Berlin and see three days on a daylight chart: when it gets dark, which stop is indoors, and which day avoids closed museums.">
-<link rel="stylesheet" href="../css/brand.css">
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { overflow-x: hidden; }
@@ -46,7 +48,7 @@
 <body>
 <div class="wp">
   <div class="top">
-    <h1>Three winter days in Berlin, placed around the light</h1>
+    <h1 data-bw-heading>Three winter days in Berlin, placed around the light</h1>
     <p>Enter your first full day. I put the outdoor part into the bright hours, the museums around it, and move the days if something is closed.</p>
     <div class="pick">
       <label>First full day<input type="date" id="d"></label>

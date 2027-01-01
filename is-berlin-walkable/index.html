@@ -1,19 +1,18 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bw-ui="planner">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Is Berlin Walkable? Walking Distance Between the Main Sights</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231B5E20'/%3E%3Ccircle cx='32' cy='32' r='20' fill='%23FFE600'/%3E%3C/svg%3E" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="../css/brand.css" />
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   :root{
     --green:#1B5E20; --green-deep:#123D18; --lime:#7CB342; --soft:#C5E1A5;
     --yellow:#FFE600; --amber:#F0A500; --red:#E63946; --ink:#1c2a1c; --panel:#ffffff;
-    --bone:#f4f9ec; --line:#e3edd6; --stone:#6d7b66; --shadow:0 10px 30px rgba(18,61,24,.14);
+    --bone:#f4f9ec; --line:#e3edd6; --stone:#54604e; --shadow:0 10px 30px rgba(18,61,24,.14);
   }
   *{box-sizing:border-box}
   [hidden]{display:none!important}
@@ -23,16 +22,16 @@
   .card{position:relative;background:var(--panel);border:1px solid #e7eee0;border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
 
   .head{background:linear-gradient(135deg,var(--green) 0%,#2e7d32 100%);color:#fff;padding:18px 22px 16px}
-  .head .eyebrow{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--yellow);font-weight:600;margin:0 0 6px}
+  .head .eyebrow{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--yellow);font-weight:600;margin:0 0 6px}
   .head h2{margin:0;font-size:20px;font-weight:800;letter-spacing:-.01em}
   .head p{margin:6px 0 0;font-size:13px;color:#e7f2e3;max-width:660px}
 
   .body{padding:16px 18px 8px}
 
   .pick .label{font-size:12.5px;font-weight:700;color:var(--green-deep);margin:0 0 8px;display:flex;align-items:center;gap:7px}
-  .pick .label .n{font-family:'IBM Plex Mono',monospace;font-size:11px;background:var(--soft);color:var(--green-deep);border-radius:6px;padding:2px 7px;font-weight:700}
+  .pick .label .n{font-family:'IBM Plex Mono',monospace;font-size:12px;background:var(--soft);color:var(--green-deep);border-radius:6px;padding:2px 7px;font-weight:700}
   .chips{display:flex;flex-wrap:wrap;gap:7px}
-  .chips button{font-family:inherit;font-size:12.5px;font-weight:600;color:var(--green-deep);
+  .chips button{font-family:inherit;font-size:13px;font-weight:600;color:var(--green-deep);
     background:var(--bone);border:1.5px solid var(--line);border-radius:999px;padding:8px 13px;cursor:pointer;transition:.14s;line-height:1}
   .chips button:hover{border-color:var(--lime)}
   .chips button[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff;box-shadow:0 3px 10px rgba(18,61,24,.22)}
@@ -50,7 +49,7 @@
   .hero .big{font-family:'IBM Plex Mono',monospace;font-size:34px;font-weight:700;color:var(--green-deep);line-height:1}
   .hero .big small{font-size:14px;font-weight:600;color:var(--stone);margin-left:3px}
   .hero .dist{font-family:'IBM Plex Mono',monospace;font-size:15px;font-weight:600;color:var(--stone)}
-  .hero .verdict{margin:8px 16px 0;display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:6px 13px;font-size:12.5px;font-weight:700}
+  .hero .verdict{margin:8px 16px 0;display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:6px 13px;font-size:13px;font-weight:700}
   .hero .note{margin:10px 16px 15px;font-size:13px;color:var(--ink);line-height:1.5}
 
   .band-easy{background:#eaf6e0;color:#1B5E20}
@@ -62,12 +61,12 @@
   .walkometer{margin:2px 16px 14px}
   .wtrack{position:relative;height:12px;border-radius:8px;background:#eef2e8;overflow:hidden}
   .wfill{height:100%;border-radius:8px;transition:width .5s cubic-bezier(.22,1,.36,1)}
-  .wscale{display:flex;justify-content:space-between;font-size:10.5px;color:var(--stone);font-weight:600;margin-top:5px;font-family:'IBM Plex Mono',monospace}
+  .wscale{display:flex;justify-content:space-between;font-size:12px;color:var(--stone);font-weight:600;margin-top:5px;font-family:'IBM Plex Mono',monospace}
 
   /* Board */
   .board-h{display:flex;align-items:center;justify-content:space-between;margin:14px 2px 9px}
   .board-h b{font-size:13px;color:var(--green-deep);font-weight:800}
-  .board-h span{font-size:11.5px;color:var(--stone);font-weight:600}
+  .board-h span{font-size:12px;color:var(--stone);font-weight:600}
   .board{display:flex;flex-direction:column;gap:7px}
   .row{display:grid;grid-template-columns:1fr auto;gap:10px 12px;align-items:center;
     background:#fff;border:1.5px solid var(--line);border-radius:13px;padding:10px 12px;cursor:pointer;transition:.14s;text-align:left;font-family:inherit;width:100%}
@@ -76,18 +75,18 @@
   .row .name{font-size:13.5px;font-weight:700;color:var(--green-deep);display:flex;align-items:center;gap:8px;min-width:0}
   .row .name .d{width:9px;height:9px;border-radius:50%;flex:0 0 auto}
   .row .time{font-family:'IBM Plex Mono',monospace;font-size:15px;font-weight:700;color:var(--green-deep);text-align:right;white-space:nowrap}
-  .row .time small{display:block;font-size:10.5px;color:var(--stone);font-weight:600;margin-top:1px}
+  .row .time small{display:block;font-size:12px;color:var(--stone);font-weight:600;margin-top:1px}
   .row .bar{grid-column:1 / -1;height:7px;border-radius:6px;background:#eef2e8;overflow:hidden}
   .row .bar i{display:block;height:100%;border-radius:6px}
-  .row .tag{grid-column:1 / -1;font-size:11px;font-weight:700;color:var(--stone)}
+  .row .tag{grid-column:1 / -1;font-size:12px;font-weight:700;color:var(--stone)}
 
-  .footnote{margin:12px 4px 6px;font-size:11.5px;color:var(--stone);line-height:1.5}
+  .footnote{margin:12px 4px 6px;font-size:13px;color:var(--stone);line-height:1.5}
   .footnote b{color:var(--green-deep)}
 
   /* Image credits open over the tool, so the iframe height never changes. */
   .creditsbar{padding:2px 18px 15px;display:flex;justify-content:flex-end}
   .creditsTrigger{display:inline-flex;align-items:center;gap:7px;border:1px solid #cddbc3;border-radius:999px;
-    background:#fff;color:var(--green-deep);font:700 11px/1 Montserrat,system-ui,sans-serif;padding:8px 11px;cursor:pointer}
+    background:#fff;color:var(--green-deep);font:700 12px/1 Montserrat,system-ui,sans-serif;padding:8px 11px;cursor:pointer}
   .creditsTrigger::before{content:"i";display:grid;place-items:center;width:16px;height:16px;border-radius:50%;
     background:var(--green-deep);color:#fff;font:700 10px/1 'IBM Plex Mono',monospace}
   .creditsTrigger:hover{background:var(--bone);border-color:var(--lime)}
@@ -99,11 +98,11 @@
     background:#fff;border:1px solid #dbe6d1;border-radius:16px;box-shadow:0 18px 48px rgba(10,31,14,.28);padding:17px 18px 18px}
   .creditsTop{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
   .creditsTop h3{margin:0;color:var(--green-deep);font-size:16px;font-weight:800}
-  .creditsIntro{margin:5px 0 13px;color:var(--stone);font-size:11.5px;line-height:1.5}
+  .creditsIntro{margin:5px 0 13px;color:var(--stone);font-size:12px;line-height:1.5}
   .creditsClose{flex:0 0 auto;width:32px;height:32px;border:1px solid #cddbc3;border-radius:50%;background:#fff;
     color:var(--green-deep);font:700 20px/1 Montserrat,system-ui,sans-serif;cursor:pointer}
   .creditsClose:hover{background:var(--bone)}
-  .creditsList{margin:0;padding-left:20px;color:var(--ink);font-size:11.5px;line-height:1.55}
+  .creditsList{margin:0;padding-left:20px;color:var(--ink);font-size:12px;line-height:1.55}
   .creditsList li+li{margin-top:8px}
   .creditsList a{color:var(--green-deep);font-weight:700;text-underline-offset:2px}
 
@@ -119,9 +118,9 @@
   /* Wix Blog can reduce this iframe to about 236px on a 390px phone. */
   @media (max-width:260px){
     .row{grid-template-columns:minmax(0,1fr) auto;gap:6px;padding:9px 8px}
-    .row .name{font-size:11.5px;line-height:1.25;overflow-wrap:anywhere}
+    .row .name{font-size:12px;line-height:1.25;overflow-wrap:anywhere}
     .row .time{font-size:12px}
-    .row .time small{font-size:9.5px}
+    .row .time small{font-size:12px}
   }
 </style>
 </head>
@@ -130,7 +129,7 @@
   <div class="card">
     <div class="head">
       <p class="eyebrow">Walk of Berlin · Walking Tool</p>
-      <h2>Is Berlin Walkable? Distance Between the Main Sights</h2>
+      <h2 data-bw-heading>Is Berlin Walkable? Distance Between the Main Sights</h2>
       <p>Pick where you are starting, and see how long it really takes to walk to Berlin's other big sights, and where you are better off with the U-Bahn.</p>
     </div>
     <div class="body">

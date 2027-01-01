@@ -1,209 +1,122 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bw-ui="guide">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>How Long Are the Days in Berlin? | Walk of Berlin</title>
-  <link rel="stylesheet" href="../css/brand.css">
+  <style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
   <script defer src="../js/brand.js"></script>
   <style>
-    #bw-daylight {
-      box-sizing: border-box;
-      font-family: Montserrat, Arial, sans-serif;
-      color: var(--bw-text);
-      max-width: 720px;
-      margin: 24px auto;
-      padding: 12px 4px;
-      position: relative;
+    * {box-sizing:border-box}
+    main {font:500 16px/1.48 'Space Grotesk',Arial,sans-serif;max-width:760px;margin:0 auto 6px;padding:clamp(12px,3vw,24px);background:#fff;color:#123d18;border:1px solid #d5e0d1;border-radius:16px}
+    .dv-kicker {margin:0 0 16px;font:400 clamp(26px,4vw,36px)/1.1 Wobby,Montserrat,sans-serif}
+    .dv-months {display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:0 0 20px}
+    button {min-width:0;min-height:44px;padding:6px 12px;color:#123d18;background:#fff;border:1px solid #8a9e85;border-radius:9px;font:700 15px/1.1 'Space Grotesk',Arial,sans-serif}
+    .dv-months button {padding:0}
+    button:hover {background:#f1f6ec}
+    button[aria-pressed=true] {color:#fff;background:#1b5e20;border-color:#1b5e20}
+    figure {margin:0 0 20px}
+    .dv-row,.dv-times {display:flex;align-items:baseline;justify-content:space-between;gap:4px 12px;flex-wrap:wrap}
+    .dv-row {font-size:18px;font-weight:700}
+    .dv-value {font:700 clamp(20px,4vw,26px)/1.2 'Space Grotesk',Arial,sans-serif;font-variant-numeric:tabular-nums}
+    .dv-track {position:relative;background:#143d27;height:25px;border:1px solid #143d27;border-radius:7px;overflow:hidden;margin:6px 0}
+    .dv-track i {position:absolute;background:#ffe600;top:0;bottom:0}
+    .dv-track::after {content:"";position:absolute;inset:0;background:linear-gradient(to right,transparent 24.9%,rgba(255,255,255,.55) 25%,transparent 25.2%,transparent 49.8%,rgba(26,50,17,.6) 50%,transparent 50.2%,transparent 74.9%,rgba(255,255,255,.55) 75%,transparent 75.2%)}
+    .dv-times,.dv-meta {font-size:14px;color:#3b5741;font-variant-numeric:tabular-nums}
+    .dv-callout {background:#f1f6ed;border-radius:10px;padding:14px;color:#123d18;line-height:1.4;margin:0;font-size:15px}
+    .dv-callout strong {display:block;margin-bottom:5px;font-size:17px}
+    .dv-meta {font-size:13px;margin:14px 0 0}
+    [hidden] {display:none!important}
+    @media(max-width:349px) {
+      .dv-months {grid-template-columns:repeat(4,1fr)}
+      .dv-row {font-size:16px}
+      .dv-times {font-size:13px;gap:2px 6px}
+      .dv-value {font-size:18px}
     }
-    #bw-daylight *, #bw-daylight *::before, #bw-daylight *::after {
-      box-sizing: border-box;
-    }
-    .dv-kicker {
-      font-size: 16px;
-      font-weight: 800;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      color: var(--bw-green);
-      margin: 0 0 18px;
-      text-align: center;
-    }
-    .dv-months { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin: 0 0 18px; }
-    .dv-months button {
-      min-height: 44px; padding: 0; border: 1px solid #C9D6BF; border-radius: 8px; background: #fff; color: #1A2A0F;
-      font: 700 14px/1 Montserrat, Arial, sans-serif; cursor: pointer;
-    }
-    .dv-months button[aria-pressed="true"] { background: #1B5E20; border-color: #1B5E20; color: #fff; }
-    .dv-months button:focus-visible { outline: 3px solid var(--bw-yellow); outline-offset: 2px; }
-    .dv-bar-wrap {
-      margin-bottom: 22px;
-    }
-    .dv-bar-wrap:last-of-type { margin-bottom: 8px; }
-    .dv-bar {
-      height: 72px;
-      border-radius: 8px;
-      display: flex;
-      align-items: center;
-      padding: 0 18px;
-      gap: 14px;
-      color: var(--bw-white);
-      position: relative;
-      overflow: hidden;
-    }
-    .dv-bar.summer {
-      background: linear-gradient(90deg, var(--bw-yellow) 0%, var(--bw-lime) 100%);
-      color: #1A2A0F;
-    }
-    .dv-bar.winter {
-      background: #B8B8B8;
-    }
-    .dv-bar-label {
-      font-size: 14px;
-      font-weight: 800;
-      letter-spacing: 1.2px;
-      flex-shrink: 0;
-    }
-    .dv-bar-value {
-      font-size: 24px;
-      font-weight: 800;
-      letter-spacing: 0.5px;
-      margin-left: auto;
-      text-align: right;
-    }
-    .dv-times {
-      font-size: 12px;
-      color: var(--bw-muted);
-      margin-top: 6px;
-      padding-left: 4px;
-    }
-    .dv-callout {
-      margin-top: 10px;
-      padding: 16px 18px;
-      border-left: 4px solid var(--bw-lime);
-      background: var(--bw-lime-soft);
-      border-radius: 0 8px 8px 0;
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--bw-text);
-      line-height: 1.45;
-    }
-    .dv-watermark {
-      position: absolute;
-      right: 8px;
-      bottom: 4px;
-      font-size: 10px;
-      font-weight: 600;
-      color: var(--bw-green);
-      opacity: 0.7;
-      letter-spacing: 0.4px;
-      pointer-events: none;
-    }
-    .dv-empty {
-      padding: 18px;
-      text-align: center;
-      color: var(--bw-muted);
-      font-size: 14px;
-    }
-    @media (max-width: 500px) {
-      #bw-daylight { padding: 10px 6px; }
-      .dv-kicker { font-size: 13.5px; letter-spacing: 1.2px; }
-      .dv-bar { height: 64px; padding: 0 14px; gap: 10px; }
-      .dv-bar-label { font-size: 12px; letter-spacing: 1px; }
-      .dv-bar-value { font-size: 20px; }
-      .dv-callout { font-size: 12.5px; padding: 14px 14px; }
-      .dv-times { font-size: 11px; }
-      .dv-watermark { font-size: 9px; }
-    }
+    @media(forced-colors:active) {.dv-track i {border:2px solid ButtonText}}
   </style>
 </head>
 <body>
-<div id="bw-daylight" aria-live="polite">
-  <div class="dv-empty">Loading…</div>
-</div>
-
+<main id="bw-daylight">
+  <h2 class="dv-kicker">How long are the days in Berlin?</h2>
+  <div id="pick" class="dv-months" role="group" aria-label="Pick a month" hidden></div>
+  <div id="chart" aria-live="polite" aria-atomic="true">Loading daylight times…</div>
+  <button type="button" id="retry" hidden>Try again</button>
+  <p class="dv-meta" hidden>Each bar runs from midnight to midnight in Berlin. Yellow shows the time between sunrise and sunset on the date shown.</p>
+</main>
 <script>
-(function () {
-  var root = document.getElementById('bw-daylight');
-  var params = new URLSearchParams(window.location.search);
-  var MONTHS = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
-  // The tool page gets month buttons and starts with the current month in Berlin.
-  // Blog posts set ?month= and keep the plain chart.
-  var pick = !params.get('month') && params.get('surface') === 'tool-page';
-  var nowMonth = +new Intl.DateTimeFormat('en-US', { timeZone: 'Europe/Berlin', month: 'numeric' }).format(new Date()) - 1;
-  var monthKey = (params.get('month') || (pick ? MONTHS[nowMonth] : 'june')).toLowerCase();
-  var chart = root;
-
-  function escapeHtml(s) {
-    return String(s).replace(/[&<>"']/g, function (c) {
-      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' }[c];
-    });
+(() => {
+  const params = new URLSearchParams(location.search);
+  const keys = ['january','february','march','april','may','june','july','august','september','october','november','december'];
+  const article = (params.get('month') || '').toLowerCase();
+  const pick = !article && (params.get('surface') === 'tool-page' || params.get('view') === 'interactive');
+  const current = new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Berlin',month:'long'}).format(new Date()).toLowerCase();
+  let selected = pick ? current : keys.includes(article) ? article : 'june';
+  const choices = document.querySelector('#pick'), chart = document.querySelector('#chart'), retry = document.querySelector('#retry');
+  const node = (tag, cls, text) => {
+    const el = document.createElement(tag);
+    if (cls) el.className = cls;
+    if (text) el.textContent = text;
+    return el;
+  };
+  function bar(m) {
+    const box = node('figure'), title = node('figcaption','dv-row');
+    title.append(node('span',null,m.longLabel.split(' (')[0]),node('span','dv-value',m.daylightDisplay));
+    const track = node('div','dv-track'), daylight = node('i');
+    const [hour, minute] = m.sunrise.split(':').map(Number);
+    daylight.style.left = (hour*60 + minute)/14.4 + '%';
+    daylight.style.width = m.daylightMinutes/14.4 + '%';
+    track.append(daylight);
+    track.setAttribute('aria-hidden','true');
+    const times = node('div','dv-times');
+    times.append(node('span',null,'Sunrise '+m.sunrise),node('span',null,'Sunset '+m.sunset));
+    box.append(title,track,times);
+    return box;
   }
-
-  function renderEmpty(label) {
-    root.innerHTML = '<div class="dv-empty">' + escapeHtml(label) + '</div>';
+  function show(data) {
+    const m = data[selected], other = selected === 'december' ? data.june : data.december;
+    const diff = m.daylightMinutes - other.daylightMinutes, minutes = Math.abs(diff);
+    const duration = [minutes>=60 ? Math.floor(minutes/60)+'h' : '',minutes%60 ? minutes%60+'m' : ''].filter(Boolean).join(' ');
+    const note = node('p','dv-callout');
+    note.append(node('strong',null,duration+' '+(diff<0?'less':'more')+' daylight than on '+other.longLabel.split(' (')[0]+'.'));
+    if (m.comparisonText) note.append(document.createTextNode(m.comparisonText));
+    chart.replaceChildren(bar(m),bar(other),note);
+    for (const b of choices.children) b.setAttribute('aria-pressed',String(b.dataset.m === selected));
   }
-
-  function bar(entry, klass, anchorMinutes) {
-    if (!entry) return '';
-    var pct = Math.max(8, Math.min(100, (entry.daylightMinutes / anchorMinutes) * 100));
-    return (
-      '<div class="dv-bar-wrap">' +
-        '<div class="dv-bar ' + klass + '" style="width:' + pct.toFixed(2) + '%">' +
-          '<span class="dv-bar-label">' + escapeHtml(entry.label) + '</span>' +
-          '<span class="dv-bar-value">' + escapeHtml(entry.daylightDisplay) + '</span>' +
-        '</div>' +
-        '<div class="dv-times">Sunrise ' + escapeHtml(entry.sunrise) + ' &rarr; Sunset ' + escapeHtml(entry.sunset) + '</div>' +
-      '</div>'
-    );
-  }
-
-  function render(data) {
-    var summer = data && data.june;
-    var winter = data && data.december;
-    var compared = data && data[monthKey] ? data[monthKey] : summer;
-
-    if (!compared || !winter) {
-      renderEmpty('Daylight data coming soon');
-      return;
+  async function load() {
+    const restore = !retry.hidden;
+    retry.hidden = true;
+    chart.textContent = 'Loading daylight times…';
+    try {
+      const response = await fetch('./data.json',{cache:'no-cache'});
+      if (!response.ok) throw Error('Daylight times unavailable');
+      const data = await response.json();
+      if (!keys.every(k => data[k]?.longLabel && data[k].sunrise && data[k].sunset && Number.isFinite(data[k].daylightMinutes))) throw Error('Incomplete daylight times');
+      if (pick) {
+        choices.replaceChildren(...keys.map(k => {
+          const label = k[0].toUpperCase()+k.slice(1);
+          const b = node('button',null,label.slice(0,3));
+          b.type = 'button';
+          b.dataset.m = k;
+          b.setAttribute('aria-label',label);
+          b.addEventListener('click',()=>{selected=k;show(data)});
+          return b;
+        }));
+        choices.hidden = false;
+      }
+      show(data);
+      document.querySelector('.dv-meta').hidden = false;
+      if (restore && pick) choices.querySelector('[aria-pressed=true]').focus();
+    } catch {
+      chart.textContent = 'Berlin daylight times could not load.';
+      retry.hidden = false;
+      if (restore) retry.focus();
     }
-
-    // The widest bar (100%) is whichever is longer between compared month and June.
-    var anchor = Math.max(compared.daylightMinutes, summer ? summer.daylightMinutes : 0);
-
-    var topClass = (compared.daylightMinutes >= (winter.daylightMinutes * 1.5)) ? 'summer' : 'summer';
-    // The summer bar uses the gradient, the winter bar uses muted gray.
-    // December on the tool page is compared with June, not with itself.
-    var bars = pick && monthKey === 'december'
-      ? bar(winter, 'winter', anchor) + bar(summer, 'summer', anchor)
-      : bar(compared, topClass, anchor) + bar(winter, 'winter', anchor);
-    var html =
-      (pick ? '' : '<h2 class="dv-kicker">How Long Are the Days in Berlin?</h2>') +
-      bars +
-      '<div class="dv-callout">' + escapeHtml(compared.comparisonText || data.comparisonText || '') + '</div>' +
-      '<div class="dv-watermark" aria-hidden="true">@walkofberlin</div>';
-
-    chart.innerHTML = html;
   }
-
-  function monthButtons(data) {
-    root.innerHTML = '<h2 class="dv-kicker">How Long Are the Days in Berlin?</h2>' +
-      '<div class="dv-months" role="group" aria-label="Pick a month">' + MONTHS.map(function (m) {
-        return '<button type="button" data-m="' + m + '" aria-label="' + m.charAt(0).toUpperCase() + m.slice(1) + '" aria-pressed="' + (m === monthKey) + '">' + m.charAt(0).toUpperCase() + m.slice(1, 3) + '</button>';
-      }).join('') + '</div><div></div>';
-    chart = root.lastElementChild;
-    root.querySelector('.dv-months').addEventListener('click', function (e) {
-      var b = e.target.closest('button');
-      if (!b) return;
-      monthKey = b.getAttribute('data-m');
-      this.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
-      render(data);
-    });
-  }
-
-  fetch('./data.json', { cache: 'no-store' })
-    .then(function (r) { if (!r.ok) throw new Error('404'); return r.json(); })
-    .then(function (data) { if (pick) monthButtons(data); render(data); })
-    .catch(function () { renderEmpty('Daylight data unavailable'); });
+  retry.addEventListener('click',load);
+  load();
 })();
 </script>
 </body>

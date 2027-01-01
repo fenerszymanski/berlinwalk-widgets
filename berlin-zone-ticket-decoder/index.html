@@ -1,12 +1,14 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bw-ui="guide">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Berlin Zone Ticket Decoder | Walk of Berlin</title>
   <meta name="description" content="Choose the farthest stop in your Berlin day and see whether tourists need an AB, ABC or wider route ticket.">
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="../css/brand.css">
+  <style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
   <script defer src="../js/brand.js"></script>
 </head>
 <body>
@@ -78,7 +80,7 @@
 
     #bw-zone-decoder .kicker {
       color: var(--yellow);
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 950;
       letter-spacing: 1px;
       line-height: 1.2;
@@ -179,7 +181,7 @@
 
     #bw-zone-decoder .ticket-card small {
       color: var(--green);
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 950;
       letter-spacing: 0.8px;
       line-height: 1.2;
@@ -213,7 +215,7 @@
 
     #bw-zone-decoder .ticket-zones em {
       color: var(--muted);
-      font-size: 9.5px;
+      font-size: 12px;
       font-style: normal;
       font-weight: 900;
       line-height: 1.15;
@@ -240,7 +242,7 @@
 
     #bw-zone-decoder .ticket-hint {
       color: var(--green);
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 850;
       line-height: 1.3;
       margin: 0;
@@ -281,7 +283,7 @@
 
     #bw-zone-decoder .map-title span {
       color: var(--muted);
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 900;
       line-height: 1.25;
       text-align: right;
@@ -364,7 +366,7 @@
 
     #bw-zone-decoder .choice-head p {
       color: var(--muted);
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 750;
       line-height: 1.4;
       margin: 0;
@@ -438,7 +440,7 @@
 
     #bw-zone-decoder .choice-copy span {
       color: var(--muted);
-      font-size: 11.5px;
+      font-size: 13px;
       font-weight: 700;
       line-height: 1.35;
     }
@@ -450,7 +452,7 @@
       border-radius: 999px;
       color: var(--green);
       display: inline-flex;
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 950;
       justify-self: start;
       line-height: 1;
@@ -529,7 +531,7 @@
 
     #bw-zone-decoder .answer-ticket small {
       color: var(--yellow);
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 950;
       letter-spacing: 0.8px;
       text-transform: uppercase;
@@ -598,7 +600,7 @@
       color: var(--green);
       content: attr(data-icon);
       display: inline-flex;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 950;
       height: 24px;
       justify-content: center;
@@ -647,7 +649,7 @@
       }
 
       #bw-zone-decoder .mini-rule span {
-        font-size: 10px;
+        font-size: 12px;
         min-height: 46px;
         padding: 8px 6px;
       }
@@ -741,7 +743,7 @@
       }
 
       #bw-zone-decoder .why-list li {
-        font-size: 11.5px;
+        font-size: 12px;
         grid-template-columns: 22px minmax(0, 1fr);
       }
 
@@ -769,7 +771,7 @@
       }
 
       #bw-zone-decoder .choice-copy span {
-        font-size: 11px;
+        font-size: 12px;
       }
     }
 
@@ -823,7 +825,7 @@
       }
 
       #bw-zone-decoder .choice-copy b {
-        font-size: 12px;
+        font-size: 13px;
       }
 
       #bw-zone-decoder .result-panel {
@@ -848,7 +850,7 @@
       }
 
       #bw-zone-decoder .answer-ticket span {
-        font-size: 10.5px;
+        font-size: 12px;
       }
 
       #bw-zone-decoder .why-list li:nth-child(n+2) {
@@ -865,7 +867,7 @@
     <div class="hero">
       <div class="hero-copy">
         <p class="kicker">Walk of Berlin tool</p>
-        <h2>Berlin Zone Ticket Decoder</h2>
+        <h2 data-bw-repeat data-bw-heading>Berlin Zone Ticket Decoder</h2>
         <p>Pick the farthest place in your day. The ticket answer appears only after your choice.</p>
         <div class="mini-rule" aria-label="Berlin ticket zone rule">
           <span><b>City</b>inside Berlin</span>

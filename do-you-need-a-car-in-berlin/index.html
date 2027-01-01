@@ -1,19 +1,18 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bw-ui="planner">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Do You Need a Car in Berlin? Trip Decision Tool</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231B5E20'/%3E%3Ccircle cx='32' cy='32' r='20' fill='%23FFE600'/%3E%3C/svg%3E" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="../css/brand.css" />
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   :root{
     --green:#1B5E20; --green-deep:#123D18; --lime:#7CB342; --soft:#C5E1A5;
     --yellow:#FFE600; --amber:#F0A500; --red:#E63946; --ink:#1c2a1c; --panel:#ffffff;
-    --bone:#f4f9ec; --line:#e3edd6; --stone:#6d7b66; --shadow:0 10px 30px rgba(18,61,24,.14);
+    --bone:#f4f9ec; --line:#e3edd6; --stone:#54604e; --shadow:0 10px 30px rgba(18,61,24,.14);
   }
   *{box-sizing:border-box}
   [hidden]{display:none!important}
@@ -23,18 +22,18 @@
   .card{background:var(--panel);border:1px solid #e7eee0;border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
 
   .head{background:linear-gradient(135deg,var(--green) 0%,#2e7d32 100%);color:#fff;padding:18px 22px 16px}
-  .head .eyebrow{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--yellow);font-weight:600;margin:0 0 6px}
+  .head .eyebrow{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--yellow);font-weight:600;margin:0 0 6px}
   .head h1{margin:0;font-size:20px;font-weight:800;letter-spacing:-.01em}
   .head p{margin:6px 0 0;font-size:13px;color:#e7f2e3;max-width:640px}
 
   .body{padding:16px 18px 6px}
   .qs{margin:0 0 14px}
   .qs .label{font-size:13px;font-weight:700;color:var(--green-deep);margin:0 0 7px;display:flex;align-items:center;gap:7px}
-  .qs .label .n{font-family:'IBM Plex Mono',monospace;font-size:11px;background:var(--soft);color:var(--green-deep);border-radius:6px;padding:2px 7px;font-weight:700}
+  .qs .label .n{font-family:'IBM Plex Mono',monospace;font-size:12px;background:var(--soft);color:var(--green-deep);border-radius:6px;padding:2px 7px;font-weight:700}
   .seg{display:flex;flex-wrap:wrap;gap:8px}
   .seg button{flex:1 1 auto;min-width:120px;font-family:inherit;font-size:13px;font-weight:600;color:var(--green-deep);
     background:var(--bone);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;text-align:left;transition:.15s}
-  .seg button .sub{display:block;font-weight:500;font-size:11.5px;color:var(--stone);margin-top:2px}
+  .seg button .sub{display:block;font-weight:500;font-size:13px;color:var(--stone);margin-top:2px}
   .seg button:hover{border-color:var(--lime)}
   .seg button[aria-pressed="true"]{background:#eef7e2;border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}
 
@@ -43,7 +42,7 @@
   .nights{font-family:'IBM Plex Mono',monospace;font-weight:700;color:var(--green-deep);font-size:14px;min-width:74px;text-align:right}
 
   .verdict{margin:6px 18px 0;border-radius:16px;padding:16px 18px;background:var(--yellow);border:1.5px solid #e5cf00}
-  .verdict .tag{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#123D18;font-weight:700;margin:0 0 4px}
+  .verdict .tag{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#123D18;font-weight:700;margin:0 0 4px}
   .verdict h3{margin:0;font-size:19px;font-weight:800;color:#123D18;letter-spacing:-.01em}
   .verdict p{margin:6px 0 0;font-size:13.5px;color:#123D18;font-weight:500}
 
@@ -52,33 +51,33 @@
   .col.win{border-color:var(--green);background:#f2f9ea;box-shadow:inset 0 0 0 1px var(--green)}
   .col .ct{display:flex;align-items:center;justify-content:space-between;margin:0 0 10px}
   .col .ct b{font-size:14px;color:var(--green-deep)}
-  .col .pill{font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;border-radius:999px;padding:3px 8px}
+  .col .pill{font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;border-radius:999px;padding:3px 8px}
   .pill.good{background:var(--soft);color:var(--green-deep)}
   .pill.warn{background:#fde2e4;color:#9b2230}
   .cost{font-family:'IBM Plex Mono',monospace;font-size:22px;font-weight:700;color:var(--green-deep);margin:0 0 2px}
-  .cost small{font-size:11px;color:var(--stone);font-weight:600;display:block;font-family:Montserrat,sans-serif;margin-top:1px}
+  .cost small{font-size:12px;color:var(--stone);font-weight:600;display:block;font-family:Montserrat,sans-serif;margin-top:1px}
 
   .meters{padding:6px 18px 4px}
   .meter{margin:0 0 12px}
   .meter .mh{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--green-deep);margin:0 0 5px}
-  .meter .mh span:last-child{font-weight:500;color:var(--stone);font-size:11px}
+  .meter .mh span:last-child{font-weight:500;color:var(--stone);font-size:12px}
   .track{position:relative;height:22px;border-radius:8px;background:#eef2e8;overflow:hidden;display:flex}
   .fill{height:100%;display:flex;align-items:center;transition:width .5s cubic-bezier(.22,1,.36,1)}
   .fill.car{background:#8A5A00}
   .fill.tr{background:#1B5E20}
   .fill b{font-family:'IBM Plex Mono',monospace;font-size:10px;color:#fff;padding:0 7px;white-space:nowrap;font-weight:700}
-  .mkey{display:flex;gap:16px;font-size:11px;color:var(--stone);font-weight:600;padding:0 18px 4px}
+  .mkey{display:flex;gap:16px;font-size:12px;color:var(--stone);font-weight:600;padding:0 18px 4px}
   .mkey i{width:10px;height:10px;border-radius:3px;display:inline-block;margin-right:5px;vertical-align:-1px}
 
-  .note{margin:8px 18px 0;background:var(--bone);border:1px solid var(--line);border-left:4px solid var(--lime);border-radius:10px;padding:11px 13px;font-size:12.5px;color:#2b3a29}
+  .note{margin:8px 18px 0;background:var(--bone);border:1px solid var(--line);border-left:4px solid var(--lime);border-radius:10px;padding:11px 13px;font-size:13px;color:#2b3a29}
   .note b{color:var(--green-deep)}
-  .calc-note{margin:9px 18px 0;font-size:10.8px;color:var(--stone);line-height:1.55}
+  .calc-note{margin:9px 18px 0;font-size:12px;color:var(--stone);line-height:1.55}
   .calc-note a{color:var(--green);font-weight:700}
   .sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
 
   .foot{padding:14px 18px 18px}
   details.credits{border-top:1px solid var(--line);margin-top:4px;padding-top:10px;position:relative}
-  details.credits summary{cursor:pointer;font-size:11.5px;color:var(--stone);font-weight:600;list-style:none}
+  details.credits summary{cursor:pointer;font-size:12px;color:var(--stone);font-weight:600;list-style:none}
   details.credits summary::-webkit-details-marker{display:none}
   details.credits summary::before{content:"▸ ";color:var(--lime)}
   details.credits[open] summary::before{content:"▾ "}
@@ -98,7 +97,7 @@
   <div class="card">
     <div class="head">
       <p class="eyebrow">Walk of Berlin • Car or no car</p>
-      <h1>Do you need a car in Berlin?</h1>
+      <h1 data-bw-heading>Do you need a car in Berlin?</h1>
       <p>Describe your actual trip. This weighs where you are staying, what you want to do and your day trips, then gives an honest verdict and shows what a car really costs against the trains.</p>
     </div>
 

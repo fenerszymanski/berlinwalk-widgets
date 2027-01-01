@@ -1,10 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="map">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Gardens of the World: What Fits Before the Gate Shuts</title>
-<link rel="stylesheet" href="../css/brand.css">
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #FFFFFF; color: #1f2a1c; padding: 12px; }
@@ -15,20 +17,20 @@
   .gw-top p { font-size: 12.5px; line-height: 1.5; color: #cfe3c4; margin-top: 4px; }
 
   .gw-ctl { padding: 12px 16px 6px; }
-  .gw-ctl legend, .gw-ctl .gw-lab { display: block; font-size: 10.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #5b6f52; margin-bottom: 6px; }
+  .gw-ctl legend, .gw-ctl .gw-lab { display: block; font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #5b6f52; margin-bottom: 6px; }
   .gw-ctl fieldset { border: 0; }
   .gw-wins { display: flex; flex-wrap: wrap; gap: 6px; }
-  .gw-wins button { font-family: inherit; cursor: pointer; font-size: 12px; font-weight: 700; padding: 7px 11px; border-radius: 999px; border: 1.5px solid #c9d8bd; background: #fff; color: #2c3d27; }
+  .gw-wins button { font-family: inherit; cursor: pointer; font-size: 13px; font-weight: 700; padding: 7px 11px; border-radius: 999px; border: 1.5px solid #c9d8bd; background: #fff; color: #2c3d27; }
   .gw-wins button[aria-checked=true] { background: #FFE600; border-color: #FFE600; color: #123D18; }
   .gw-wins button:focus-visible, .gw-arr button:focus-visible { outline: 2px solid #1B5E20; outline-offset: 2px; }
   .gw-arr { display: flex; align-items: center; gap: 6px; }
-  .gw-arr button { font-family: inherit; cursor: pointer; font-size: 12px; font-weight: 800; padding: 8px 10px; border-radius: 10px; border: 1.5px solid #1B5E20; background: #fff; color: #1B5E20; }
+  .gw-arr button { font-family: inherit; cursor: pointer; font-size: 13px; font-weight: 800; padding: 8px 10px; border-radius: 10px; border: 1.5px solid #1B5E20; background: #fff; color: #1B5E20; }
   .gw-arr button:disabled { opacity: .35; cursor: default; }
   .gw-arr output { min-width: 62px; text-align: center; font-size: 20px; font-weight: 800; color: #123D18; font-variant-numeric: tabular-nums; }
   .gw-row { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: flex-end; margin-top: 12px; }
   .gw-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 6px; flex: 1 1 320px; }
   .gw-fact { background: #eef4e7; border-radius: 10px; padding: 7px 9px; }
-  .gw-fact b { display: block; font-size: 10px; letter-spacing: .07em; text-transform: uppercase; color: #5b6f52; }
+  .gw-fact b { display: block; font-size: 12px; letter-spacing: .07em; text-transform: uppercase; color: #5b6f52; }
   .gw-fact span { font-size: 12.5px; font-weight: 700; color: #1f2a1c; line-height: 1.35; }
   .gw-fact.is-off span { color: #a33a2f; }
 
@@ -42,7 +44,7 @@
   .gw-map .g-num { font-size: 12px; font-weight: 800; fill: #123D18; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
   .gw-map .g-badge { fill: #1B5E20; }
   .gw-map .g-num-w { fill: #FFE600; }
-  .gw-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; padding: 8px 16px 0; font-size: 11.5px; color: #44563d; }
+  .gw-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; padding: 8px 16px 0; font-size: 12px; color: #44563d; }
   .gw-legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 5px; vertical-align: -2px; border: 1px solid #6f8f5f; }
 
   .gw-time { margin: 10px 16px 0; }
@@ -54,14 +56,14 @@
   .gw-out .muted { color: #5b6f52; font-size: 12.5px; }
   .gw-move { margin: 10px 16px 0; padding: 10px 13px; border-radius: 12px; background: #FFE600; color: #123D18; font-size: 13px; line-height: 1.5; font-weight: 600; }
   .gw-move b { font-weight: 800; }
-  .gw-detail { margin: 10px 16px 0; padding: 10px 13px; border-radius: 12px; background: #eef4e7; font-size: 12.5px; line-height: 1.5; min-height: 40px; }
-  .gw-foot { padding: 10px 16px 14px; font-size: 11px; color: #6b7c63; line-height: 1.5; }
+  .gw-detail { margin: 10px 16px 0; padding: 10px 13px; border-radius: 12px; background: #eef4e7; font-size: 13px; line-height: 1.5; min-height: 40px; }
+  .gw-foot { padding: 10px 16px 14px; font-size: 12px; color: #5c6b55; line-height: 1.5; }
 </style>
 </head>
 <body>
 <div class="gw" id="gw">
   <div class="gw-top">
-    <h1>Gardens of the World: <span>what fits before the gate shuts</span></h1>
+    <h1 data-bw-heading>Gardens of the World: <span>what fits before the gate shuts</span></h1>
     <p>Pick when you are going and when you reach the gate. The map shows which of the 13 gardens you can see, in walking order, and which are closed for the season.</p>
   </div>
   <div class="gw-ctl">

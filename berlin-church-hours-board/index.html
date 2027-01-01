@@ -1,10 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="planner">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Berlin Church Hours Board: Which Churches Are Open on Your Day</title>
-<link rel="stylesheet" href="../css/brand.css">
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #FFFFFF; color: #1f2a1c; padding: 12px; }
@@ -14,7 +16,7 @@
   .ch-top h1 em { font-style: normal; color: #FFE600; }
   .ch-top p { font-size: 12.5px; line-height: 1.5; color: #d6d2c2; margin-top: 4px; }
   .ch-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; padding: 12px 16px 4px; }
-  .ch-days button { font-family: inherit; cursor: pointer; font-size: 12.5px; font-weight: 800; padding: 9px 0; border-radius: 10px; border: 1.5px solid #cfcab6; background: #fff; color: #2c3527; }
+  .ch-days button { font-family: inherit; cursor: pointer; font-size: 13px; font-weight: 800; padding: 9px 0; border-radius: 10px; border: 1.5px solid #cfcab6; background: #fff; color: #2c3527; }
   .ch-days button[aria-pressed=true] { background: #1B5E20; border-color: #1B5E20; color: #FFE600; }
   .ch-days button:focus-visible, .ch-row:focus-visible { outline: 2px solid #c62828; outline-offset: 2px; }
   .ch-sum { padding: 8px 16px 0; font-size: 13.5px; line-height: 1.5; }
@@ -26,25 +28,28 @@
   .ch-rowbg { fill: transparent; }
   .ch-row.is-sel .ch-rowbg { fill: #fff7b8; }
   .ch-name { font-size: 12px; font-weight: 700; fill: #1f2a1c; }
-  .ch-price { font-size: 10px; fill: #6d6a58; }
+  .ch-price { font-size: 12px; fill: #6d6a58; }
   .ch-tick { font-size: 10px; fill: #6d6a58; text-anchor: middle; }
-  .ch-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; padding: 6px 16px 0; font-size: 11.5px; color: #4b4a3e; }
+  .ch-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; padding: 6px 16px 0; font-size: 12px; color: #4b4a3e; }
   .ch-legend i { display: inline-block; width: 14px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
   .ch-detail { margin: 10px 16px 0; padding: 11px 13px; border-radius: 12px; background: #fff; border: 1px solid #e3e0d4; font-size: 13px; line-height: 1.55; }
   .ch-detail h2 { font-size: 14.5px; margin-bottom: 2px; }
-  .ch-detail .meta { font-size: 12px; color: #5d5b4c; margin-bottom: 4px; }
+  .ch-detail .meta { font-size: 13px; color: #5d5b4c; margin-bottom: 4px; }
   .ch-detail .today { font-weight: 700; color: #1B5E20; }
   .ch-detail .today.is-shut { color: #a33a2f; }
   .ch-move { margin: 10px 16px 0; padding: 10px 13px; border-radius: 12px; background: #FFE600; color: #123D18; font-size: 13px; line-height: 1.5; font-weight: 600; }
   .ch-move b { font-weight: 800; color: #123D18; }
-  .ch-foot { padding: 10px 16px 14px; font-size: 11px; color: #6d6a58; line-height: 1.5; }
-  @media (max-width: 420px) { .ch-days button { font-size: 11.5px; padding: 8px 0; } .ch-top h1 { font-size: 16.5px; } }
+  .ch-foot { padding: 10px 16px 14px; font-size: 12px; color: #6d6a58; line-height: 1.5; }
+  @media (max-width: 420px) { .ch-days button { font-size: 13px; padding: 8px 0; } .ch-top h1 { font-size: 16.5px; } }
+  @media (max-width:362px) {
+    body {padding-inline:6px} .ch-days {padding-inline:5px;gap:2px}
+  }
 </style>
 </head>
 <body>
 <div class="ch" id="chRoot">
   <div class="ch-top">
-    <h1>Which Berlin churches are <em>open</em> on your day</h1>
+    <h1 data-bw-heading>Which Berlin churches are <em>open</em> on your day</h1>
     <p>Seven churches between Alexanderplatz, Museum Island and Gendarmenmarkt, plus the Memorial Church in the west. Pick a day, then tap a church.</p>
   </div>
   <div class="ch-days" role="group" aria-label="Day of the week" id="chDays"></div>
@@ -88,7 +93,7 @@
     var L = small ? 118 : 236, R = 8, top = 22, rowH = small ? 34 : 32;
     var rows = D.churches.length, H = top + rows * rowH + 6;
     var x = function (h) { return L + (h - D.axis.start) / (D.axis.end - D.axis.start) * (W - L - R); };
-    var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': 'Opening hours of Berlin churches on ' + LONG[day] });
+    var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'group', 'aria-label': 'Opening hours of Berlin churches on ' + LONG[day] });
     var bw = bestWindow(day);
     if (bw.n > 0) svg.appendChild(el('rect', { x: x(bw.from), y: top - 4, width: x(bw.to) - x(bw.from), height: rows * rowH + 4, fill: '#1B5E20', opacity: '.10', rx: 4 }));
     for (var h = D.axis.start; h <= D.axis.end; h++) {

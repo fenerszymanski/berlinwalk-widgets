@@ -1,31 +1,33 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="calculator">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Berlin Indoor Play Bill: What a Rainy Day Costs Your Family, Hall by Hall</title>
-<link rel="stylesheet" href="../css/brand.css">
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #FFFFFF; color: #23261f; padding: 12px; }
   .pb { border-radius: 20px; overflow: hidden; background: #fffdf5; border: 1px solid #ece5c9; }
   .pb-head { padding: 16px 16px 12px; background: #1B5E20; color: #fff; }
-  .pb-eyebrow { font-size: 11px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; color: #FFE600; }
+  .pb-eyebrow { font-size: 12px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; color: #FFE600; }
   .pb-head h1 { font-size: 19px; line-height: 1.25; font-weight: 800; margin-top: 4px; }
   .pb-head p { font-size: 12.5px; line-height: 1.5; color: #dfeedd; margin-top: 5px; }
   .pb-controls { padding: 14px 16px 6px; display: grid; gap: 12px; }
   .pb-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
-  .pb-lab { font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #5b5f4f; }
+  .pb-lab { font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #5b5f4f; }
   .pb-date { font-family: inherit; font-size: 15px; font-weight: 700; padding: 8px 10px; border: 1.5px solid #b9b394; border-radius: 10px; background: #fff; color: #23261f; min-width: 0; }
   .pb-daytag { font-size: 12px; font-weight: 800; padding: 5px 10px; border-radius: 999px; background: #e8f1e3; color: #1B5E20; }
   .pb-daytag.is-peak { background: #FFE600; color: #123D18; }
   .pb-time { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; align-items: center; }
   .pb-clock { font-size: 26px; font-weight: 800; color: #1B5E20; font-variant-numeric: tabular-nums; min-width: 82px; }
   .pb-range { width: 100%; accent-color: #1B5E20; height: 30px; }
-  .pb-ticks { grid-column: 2; display: flex; justify-content: space-between; font-size: 10px; color: #77796a; margin-top: -4px; }
+  .pb-ticks { grid-column: 2; display: flex; justify-content: space-between; font-size: 10px; color: #66685b; margin-top: -4px; }
   .pb-fam { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
   .pb-step { background: #fff; border: 1px solid #e3dcbc; border-radius: 12px; padding: 7px 4px 6px; text-align: center; }
-  .pb-step span { display: block; font-size: 10.5px; font-weight: 700; color: #5b5f4f; line-height: 1.2; min-height: 26px; }
+  .pb-step span { display: block; font-size: 12px; font-weight: 700; color: #5b5f4f; line-height: 1.2; min-height: 26px; }
   .pb-step .ctl { display: flex; align-items: center; justify-content: center; gap: 4px; margin-top: 3px; }
   .pb-step button { font-family: inherit; width: 28px; height: 28px; border-radius: 8px; border: 1.5px solid #b9b394; background: #fffdf5; font-size: 16px; font-weight: 800; color: #1B5E20; cursor: pointer; line-height: 1; }
   .pb-step button:disabled { opacity: .3; cursor: default; }
@@ -34,25 +36,29 @@
   .pb-board { padding: 8px 10px 0; }
   .pb-board svg { display: block; width: 100%; height: auto; }
   .t-name { font-size: 12px; font-weight: 800; fill: #23261f; }
-  .t-sub { font-size: 10px; fill: #6b6e5e; }
+  .t-sub { font-size: 12px; fill: #6b6e5e; }
   .t-axis { font-size: 10px; fill: #77796a; text-anchor: middle; }
   .t-price { font-size: 15px; font-weight: 800; fill: #1B5E20; text-anchor: end; }
-  .t-price.is-off { fill: #9a9888; font-size: 11px; font-weight: 700; }
-  .t-rate { font-size: 10px; fill: #6b6e5e; text-anchor: end; }
-  .t-bar { font-size: 10px; font-weight: 700; fill: #123D18; }
-  .t-cursor { font-size: 10px; font-weight: 800; fill: #c62828; text-anchor: middle; }
+  .t-price.is-off { fill: #9a9888; font-size: 12px; font-weight: 700; }
+  .t-rate { font-size: 12px; fill: #6b6e5e; text-anchor: end; }
+  .t-bar { font-size: 12px; font-weight: 700; fill: #123D18; }
+  .t-cursor { font-size: 12px; font-weight: 800; fill: #c62828; text-anchor: middle; }
   .pb-verdict { margin: 10px 14px 0; padding: 12px 14px; border-radius: 14px; background: #FFE600; color: #123D18; font-size: 13.5px; line-height: 1.55; }
   .pb-verdict b { font-weight: 800; color: #123D18; }
   .pb-notes { margin: 10px 14px 0; display: grid; gap: 6px; }
   .pb-notes p { font-size: 12.5px; line-height: 1.5; background: #fff; border: 1px solid #ece5c9; border-radius: 12px; padding: 9px 12px; color: #33362b; }
   .pb-notes p b { color: #1B5E20; }
-  .pb-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; padding: 10px 16px 0; font-size: 11px; color: #5b5f4f; }
+  .pb-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; padding: 10px 16px 0; font-size: 12px; color: #5b5f4f; }
   .pb-legend i { display: inline-block; width: 14px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
-  .pb-foot { padding: 10px 16px 14px; font-size: 11px; color: #6b6e5e; line-height: 1.5; }
+  .pb-foot { padding: 10px 16px 14px; font-size: 12px; color: #6b6e5e; line-height: 1.5; }
   @media (max-width: 520px) {
     .pb-fam { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .pb-head h1 { font-size: 17px; }
     .pb-clock { font-size: 22px; min-width: 70px; }
+  }
+  @media (max-width:760px), (pointer:coarse) {
+    .pb-fam {grid-template-columns:repeat(auto-fit,minmax(min(126px,100%),1fr))}
+    .pb-step .ctl button {width:44px;min-height:44px;flex-shrink:0}
   }
 </style>
 </head>
@@ -60,7 +66,7 @@
 <div class="pb" id="pb">
   <div class="pb-head">
     <div class="pb-eyebrow">Berlin indoor play bill</div>
-    <h1>What a rainy afternoon costs your family, hall by hall</h1>
+    <h1 data-bw-heading>What a rainy afternoon costs your family, hall by hall</h1>
     <p>Pick the day, slide to the time you will actually arrive, and set who is coming. Each row shows when the hall is open, how much play you get from your arrival, and the price for your family.</p>
   </div>
 

@@ -1,24 +1,26 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="map">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Berlin Winter Swim Lake Board</title>
-<link rel="stylesheet" href="../css/brand.css">
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #FFFFFF; color: #1d231b; padding: 14px 12px 12px; }
   .ws-head h1 { font-size: 19px; line-height: 1.25; color: #1B5E20; }
   .ws-head p { font-size: 13px; line-height: 1.5; color: #475044; margin-top: 5px; }
-  .ws-label { font-size: 10.5px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: #1B5E20; margin: 14px 0 7px; }
+  .ws-label { font-size: 12px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: #1B5E20; margin: 14px 0 7px; }
 
   .ws-winters { display: flex; gap: 6px; flex-wrap: wrap; }
   .ws-winters button, .ws-lakes button, .ws-nudge button {
-    font: inherit; font-size: 12.5px; font-weight: 700; border-radius: 999px; border: 1.5px solid #c9d4bf;
+    font: inherit; font-size: 13px; font-weight: 700; border-radius: 999px; border: 1.5px solid #c9d4bf;
     background: #fff; color: #243021; padding: 7px 12px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
   .ws-winters button[aria-current="true"] { background: #1B5E20; border-color: #1B5E20; color: #fff; }
   .ws-lakes { display: flex; flex-wrap: wrap; gap: 6px; }
-  .ws-lakes button { font-size: 12px; padding: 6px 10px; }
+  .ws-lakes button { font-size: 13px; padding: 6px 10px; }
   .ws-lakes button i { width: 11px; height: 11px; border-radius: 50%; display: inline-block; border: 1px solid rgba(0,0,0,.18); }
   .ws-lakes button[aria-current="true"] { border-color: #1B5E20; box-shadow: inset 0 0 0 1.5px #1B5E20; background: #f1f7ec; }
 
@@ -31,7 +33,7 @@
   .ws-scale { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 11px; color: #475044; margin: 6px 4px 0; }
   .ws-scale i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; vertical-align: -2px; margin-right: 4px; border: 1px solid rgba(0,0,0,.15); }
   .ws-nudge { display: flex; gap: 6px; align-items: center; margin: 6px 4px 0; flex-wrap: wrap; }
-  .ws-nudge button { font-size: 12px; padding: 5px 10px; }
+  .ws-nudge button { font-size: 13px; padding: 5px 10px; }
   .ws-nudge span { font-size: 12px; color: #475044; }
 
   .ws-read { margin-top: 12px; border-radius: 12px; background: #FFE600; color: #123D18; padding: 11px 13px; font-size: 14px; line-height: 1.5; }
@@ -41,7 +43,7 @@
   .ws-rank div { display: flex; justify-content: space-between; gap: 8px; font-size: 12.5px; border-bottom: 1px dashed #dfe6d6; padding: 3px 2px; }
   .ws-rank div.is-on { font-weight: 800; color: #1B5E20; }
   .ws-rank b { font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .ws-foot { font-size: 11.5px; color: #596254; line-height: 1.5; margin-top: 12px; }
+  .ws-foot { font-size: 13px; color: #596254; line-height: 1.5; margin-top: 12px; }
 
   @media (max-width: 620px) {
     .ws-grid { grid-template-columns: 1fr; }
@@ -51,7 +53,7 @@
 </head>
 <body>
 <div class="ws-head">
-  <h1>Winter Swim Lake Board</h1>
+  <h1 data-bw-heading>Winter Swim Lake Board</h1>
   <p>Berlin's water gauges log every lake's temperature each day. Pick a lake or river you are allowed to swim in, see how its water cooled through a whole winter, then tap the chart to colour every gauge on the map for that day.</p>
 </div>
 

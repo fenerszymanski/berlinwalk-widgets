@@ -1,10 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="map">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Berlin War Scars Map</title>
-<link rel="stylesheet" href="../css/brand.css">
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   :root {
     --green: #1B5E20;
@@ -28,7 +30,7 @@
 
   .wsm-filters { margin: 11px 0 9px; }
   .wsm-filters .wsm-legend-label {
-    font-size: .66rem; font-weight: 800; letter-spacing: .07em;
+    font-size: .75rem; font-weight: 800; letter-spacing: .07em;
     text-transform: uppercase; color: var(--deep); display: block; margin-bottom: 6px;
   }
   .wsm-chips { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -44,14 +46,14 @@
   }
   .wsm-chip[aria-pressed="true"] { border-color: var(--green); color: var(--deep); background: #fff; }
   .wsm-chip:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
-  .wsm-hint { margin: 6px 0 0; font-size: .7rem; color: #666; min-height: 1.2em; line-height: 1.4; }
+  .wsm-hint { margin: 6px 0 0; font-size: .75rem; color: #666; min-height: 1.2em; line-height: 1.4; }
 
   .wsm-mapwrap { position: relative; margin-top: 6px; }
   canvas#wsmMap {
     width: 100%; display: block; border-radius: 10px;
     border: 2px solid #dfe6dc; background: #fff; touch-action: manipulation;
   }
-  .wsm-maphelp { margin: 5px 0 0; font-size: .68rem; color: #6b6b6b; line-height: 1.45; }
+  .wsm-maphelp { margin: 5px 0 0; font-size: .75rem; color: #6b6b6b; line-height: 1.45; }
 
   .wsm-detail {
     margin-top: 11px; border: 2px solid var(--green); border-radius: 10px;
@@ -59,19 +61,19 @@
   }
   .wsm-detail .wsm-rank {
     display: inline-block; background: var(--yellow); color: var(--deep);
-    font-size: .68rem; font-weight: 800; letter-spacing: .05em;
+    font-size: .75rem; font-weight: 800; letter-spacing: .05em;
     border-radius: 99px; padding: 3px 10px; margin-bottom: 6px;
   }
   .wsm-detail h3 { margin: 0 0 3px; font-size: 1rem; color: var(--deep); }
   .wsm-detail .wsm-where { margin: 0 0 8px; font-size: .76rem; color: #555; }
   .wsm-detail h4 {
-    margin: 9px 0 3px; font-size: .68rem; font-weight: 800; letter-spacing: .07em;
+    margin: 9px 0 3px; font-size: .75rem; font-weight: 800; letter-spacing: .07em;
     text-transform: uppercase; color: var(--green);
   }
   .wsm-detail p { margin: 0; font-size: .84rem; line-height: 1.48; }
   .wsm-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 9px; }
   .wsm-tag {
-    font-size: .66rem; font-weight: 700; border-radius: 99px; padding: 3px 9px;
+    font-size: .75rem; font-weight: 700; border-radius: 99px; padding: 3px 9px;
     background: #eef3ec; color: var(--deep); display: inline-flex; align-items: center; gap: 5px;
   }
   .wsm-tag .wsm-dot { width: 9px; height: 9px; border-radius: 50%; border: 1px solid rgba(0,0,0,.18); }
@@ -79,11 +81,11 @@
   .wsm-tag.wsm-access.wsm-shut { background: #f6ded9; color: #7d2d1c; }
 
   .wsm-listhead {
-    margin: 14px 0 6px; font-size: .68rem; font-weight: 800; letter-spacing: .07em;
+    margin: 14px 0 6px; font-size: .75rem; font-weight: 800; letter-spacing: .07em;
     text-transform: uppercase; color: var(--deep);
   }
   .wsm-band {
-    margin: 9px 0 4px; font-size: .7rem; font-weight: 700; color: var(--green);
+    margin: 9px 0 4px; font-size: .75rem; font-weight: 700; color: var(--green);
     border-top: 1px dashed #cfd8cd; padding-top: 6px;
   }
   .wsm-list { list-style: none; margin: 0; padding: 0; }
@@ -96,21 +98,21 @@
   .wsm-row[aria-pressed="true"] { border-color: var(--green); background: #f4f8f2; }
   .wsm-row:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
   .wsm-row .wsm-n {
-    flex: 0 0 auto; font-size: .74rem; font-weight: 800; color: #fff;
+    flex: 0 0 auto; font-size: .75rem; font-weight: 800; color: #fff;
     background: var(--green); border-radius: 50%; width: 21px; height: 21px;
     display: inline-flex; align-items: center; justify-content: center; align-self: center;
   }
   .wsm-row .wsm-rowmain { flex: 1 1 auto; min-width: 0; }
   .wsm-row .wsm-rowname { font-size: .84rem; font-weight: 700; color: var(--deep); }
-  .wsm-row .wsm-rowmeta { font-size: .69rem; color: #666; margin-top: 1px; line-height: 1.35; }
+  .wsm-row .wsm-rowmeta { font-size: .75rem; color: #666; margin-top: 1px; line-height: 1.35; }
   .wsm-empty { font-size: .8rem; color: #666; padding: 10px 2px; }
-  .wsm-fine { margin-top: 10px; font-size: .68rem; color: #666; line-height: 1.5; }
+  .wsm-fine { margin-top: 10px; font-size: .75rem; color: #666; line-height: 1.5; }
 </style>
 </head>
 <body>
 <div class="wsm">
   <div class="wsm-head">
-    <h2>Berlin War Scars Map</h2>
+    <h2 data-bw-heading>Berlin War Scars Map</h2>
     <p>Seventeen places in Berlin where the marks of 1943 to 1945 are still there to find. Pick the kinds of mark you want, then work down the list, which runs outward from Museum Island.</p>
   </div>
 

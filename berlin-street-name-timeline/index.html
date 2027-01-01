@@ -1,32 +1,34 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="guide">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Berlin Street Name Time Slider</title>
 <meta name="description" content="Drag the year from 1900 to today and watch 26 Berlin street and square names change on a timeline: the 1933 names, the 1945 clean-up, East Berlin's socialist names, the 1990s returns and the new names since 2008.">
-<link rel="stylesheet" href="../css/brand.css">
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { overflow-x: hidden; }
   body { font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #fff; color: #1f2a2e; padding: 12px; }
   .sn { border-radius: 16px; border: 1px solid #d6dccf; background: #f6f6f0; overflow: hidden; }
   .sn-head { padding: 18px 18px 8px; }
-  .kick { display: inline-block; font-size: 10.5px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #123D18; background: #FFE600; padding: 3px 8px; border-radius: 4px; }
+  .kick { display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #123D18; background: #FFE600; padding: 3px 8px; border-radius: 4px; }
   .sn-head h1 { font-family: 'Merriweather', Georgia, serif; font-size: 21px; line-height: 1.3; margin-top: 9px; color: #1B5E20; }
   .sn-head p { font-size: 13px; line-height: 1.6; color: #3c4a50; margin-top: 7px; max-width: 780px; }
   .ctrl { margin: 10px 12px 0; background: #fff; border: 1px solid #dde3da; border-radius: 14px; padding: 12px 14px; }
   .yearrow { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
   .year { font-family: 'Merriweather', Georgia, serif; font-size: 34px; font-weight: 700; color: #1B5E20; line-height: 1; }
-  .era { font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; border-radius: 999px; padding: 4px 10px; color: #123D18; background: #C5E1A5; }
+  .era { font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; border-radius: 999px; padding: 4px 10px; color: #123D18; background: #C5E1A5; }
   input[type=range] { width: 100%; margin: 12px 0 4px; accent-color: #1B5E20; height: 28px; cursor: pointer; }
   input[type=range]:focus-visible { outline: 3px solid #FFE600; outline-offset: 2px; border-radius: 6px; }
   .ticks { display: flex; justify-content: space-between; font-size: 10.5px; color: #66757a; font-weight: 700; }
   .quick, .side { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-  .quick button, .side button { font: inherit; font-size: 12px; font-weight: 700; border: 1.5px solid #1B5E20; background: #fff; color: #1B5E20; border-radius: 999px; padding: 6px 11px; cursor: pointer; }
+  .quick button, .side button { font: inherit; font-size: 13px; font-weight: 700; border: 1.5px solid #1B5E20; background: #fff; color: #1B5E20; border-radius: 999px; padding: 6px 11px; cursor: pointer; }
   .quick button[aria-pressed=true], .side button[aria-pressed=true] { background: #1B5E20; color: #fff; }
   .quick button:focus-visible, .side button:focus-visible, .row:focus-visible { outline: 3px solid #FFE600; outline-offset: 2px; }
-  .side-label { font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #4b5a60; align-self: center; margin-right: 4px; }
+  .side-label { font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #4b5a60; align-self: center; margin-right: 4px; }
   .summary { margin: 12px 12px 0; font-size: 14px; line-height: 1.55; color: #1f2a2e; background: #fffbe0; border-left: 4px solid #FFE600; border-radius: 8px; padding: 10px 12px; }
   .summary strong { color: #123D18; }
   .chart { margin: 12px 12px 0; background: #fff; border: 1px solid #dde3da; border-radius: 14px; padding: 8px 10px 10px; }
@@ -43,7 +45,7 @@
   .row.changed .now { color: #123D18; }
   .row.changed .now::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #E63946; margin-right: 6px; vertical-align: 1px; }
   .row.none .now { color: #8a969a; font-weight: 600; font-style: italic; }
-  .today { font-size: 11px; color: #5d6b70; margin-top: 2px; overflow-wrap: anywhere; }
+  .today { font-size: 12px; color: #5d6b70; margin-top: 2px; overflow-wrap: anywhere; }
   .bar { width: 100%; height: 22px; display: block; }
   @media (max-width: 560px) {
     .axis, .row { grid-template-columns: minmax(0, 1fr); gap: 4px; }
@@ -55,32 +57,32 @@
   .find input { display: block; width: 100%; margin-top: 6px; font: inherit; font-size: 15px; font-weight: 600; color: #1f2a2e; border: 1.5px solid #1B5E20; border-radius: 10px; padding: 9px 11px; background: #fff; }
   .find input:focus-visible { outline: 3px solid #FFE600; outline-offset: 1px; }
   .hits { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 10px; min-height: 4px; }
-  .hits button { font: inherit; font-size: 12px; font-weight: 700; border: 0; background: #FFE600; color: #123D18; border-radius: 8px; padding: 6px 10px; cursor: pointer; text-align: left; }
+  .hits button { font: inherit; font-size: 13px; font-weight: 700; border: 0; background: #FFE600; color: #123D18; border-radius: 8px; padding: 6px 10px; cursor: pointer; text-align: left; }
   .hits button:focus-visible { outline: 3px solid #1B5E20; outline-offset: 1px; }
   .hits .none { font-size: 12.5px; color: #5d6b70; }
-  .hint { font-size: 12px; color: #4b5a60; margin: 2px 2px 8px; }
+  .hint { font-size: 13px; color: #4b5a60; margin: 2px 2px 8px; }
   #plot { display: block; width: 100%; cursor: crosshair; touch-action: pan-y; }
   .legend { display: flex; flex-wrap: wrap; gap: 8px 14px; margin: 10px 16px 0; font-size: 12px; color: #2f3b40; }
   .legend i { display: inline-block; width: 14px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
   .detail { margin: 12px; background: #fff; border: 1.5px solid #1B5E20; border-radius: 14px; padding: 14px; }
   .detail h2 { font-family: 'Merriweather', Georgia, serif; font-size: 17px; color: #1B5E20; line-height: 1.3; }
-  .detail .area { font-size: 11.5px; font-weight: 700; color: #5d6b70; text-transform: uppercase; letter-spacing: .06em; margin-top: 3px; }
+  .detail .area { font-size: 13px; font-weight: 700; color: #5d6b70; text-transform: uppercase; letter-spacing: .06em; margin-top: 3px; }
   .chain { list-style: none; margin-top: 10px; display: grid; gap: 6px; }
   .chain li { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 10px; align-items: baseline; font-size: 13.5px; }
   .chain b { font-size: 12px; color: #fff; background: #1B5E20; border-radius: 6px; padding: 2px 0; text-align: center; }
   .chain li.cur span { font-weight: 800; }
-  .chain i { font-style: normal; font-size: 11px; color: #5d6b70; margin-left: 6px; }
+  .chain i { font-style: normal; font-size: 12px; color: #5d6b70; margin-left: 6px; }
   .detail p { font-size: 13px; line-height: 1.6; color: #3c4a50; margin-top: 10px; }
   .tip { margin: 0 12px 14px; font-size: 12.5px; line-height: 1.6; color: #3c4a50; }
   .tip strong { color: #1B5E20; }
-  .src { margin: 0 12px 14px; font-size: 11.5px; color: #4b5a60; }
+  .src { margin: 0 12px 14px; font-size: 12px; color: #4b5a60; }
 </style>
 </head>
 <body>
 <div class="sn" id="app">
   <div class="sn-head">
     <span class="kick">Walk of Berlin · Street names</span>
-    <h1>Berlin Street Name Time Slider</h1>
+    <h1 data-bw-heading>Berlin Street Name Time Slider</h1>
     <p>Found an old street name on a letter, a map or a family document? Type it below. Or drag across the timeline: every row shows what the sign on that street said in the year you pick, and a red dot means that name has since gone from the map.</p>
   </div>
   <div class="ctrl">

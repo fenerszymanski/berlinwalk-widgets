@@ -1,10 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="calculator">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Berlin Deposit Release Ledger</title>
-<link rel="stylesheet" href="../css/brand.css">
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   :root {
     --green: #1B5E20;
@@ -27,36 +29,36 @@
   .dl-box { margin-top: 12px; padding: 11px 12px; background: #fff; border: 1px solid var(--line); border-radius: 10px; }
   .dl-fields { display: flex; flex-wrap: wrap; gap: 10px 14px; }
   .dl-fields div { flex: 1 1 148px; min-width: 130px; }
-  label { font-size: .61rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--deep); display: block; margin-bottom: 5px; }
+  label { font-size: .75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--deep); display: block; margin-bottom: 5px; }
   input, select {
     font-family: inherit; font-size: .92rem; font-weight: 700; color: var(--deep);
     width: 100%; padding: 7px 8px; border: 1px solid var(--green); border-radius: 8px; background: #fff;
   }
   input:focus-visible, select:focus-visible, button:focus-visible { outline: 3px solid var(--yellow); outline-offset: 1px; }
 
-  .dl-claims h3 { font-size: .63rem; letter-spacing: .07em; text-transform: uppercase; color: var(--deep); margin: 0 0 7px; }
+  .dl-claims h3 { font-size: .75rem; letter-spacing: .07em; text-transform: uppercase; color: var(--deep); margin: 0 0 7px; }
   .dl-add { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 9px; }
   .dl-add button {
-    font-family: inherit; font-size: .71rem; font-weight: 700; cursor: pointer;
+    font-family: inherit; font-size: .75rem; font-weight: 700; cursor: pointer;
     padding: 6px 11px; border-radius: 999px; border: 1px dashed var(--green);
     background: #fff; color: var(--deep);
   }
   .dl-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
   .dl-rows li { display: flex; align-items: center; gap: 8px; padding: 7px 8px 7px 10px; border: 1px solid var(--line); border-radius: 9px; background: var(--cream); }
-  .dl-rows .nm { flex: 1 1 auto; font-size: .74rem; font-weight: 600; color: var(--deep); line-height: 1.35; }
-  .dl-rows .nm small { display: block; font-weight: 500; font-size: .63rem; color: var(--muted); }
+  .dl-rows .nm { flex: 1 1 auto; font-size: .75rem; font-weight: 600; color: var(--deep); line-height: 1.35; }
+  .dl-rows .nm small { display: block; font-weight: 500; font-size: .75rem; color: var(--muted); }
   .dl-rows input { width: 86px; flex: 0 0 auto; font-size: .82rem; padding: 5px 6px; }
   .dl-rows .rm {
     flex: 0 0 auto; font-family: inherit; font-size: .85rem; line-height: 1; cursor: pointer;
     width: 26px; height: 26px; border-radius: 7px; border: 1px solid var(--line); background: #fff; color: var(--muted);
   }
-  .dl-empty { margin: 0; font-size: .72rem; color: var(--muted); line-height: 1.5; }
+  .dl-empty { margin: 0; font-size: .75rem; color: var(--muted); line-height: 1.5; }
 
   .dl-chart { margin-top: 12px; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 10px 6px 6px; }
   .dl-chart svg { display: block; width: 100%; height: auto; }
   .dl-chart text { font-family: 'Montserrat', sans-serif; }
 
-  .dl-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 9px 6px 2px; font-size: .66rem; color: var(--muted); }
+  .dl-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 9px 6px 2px; font-size: .75rem; color: var(--muted); }
   .dl-legend span { display: inline-flex; align-items: center; gap: 5px; }
   .dl-key { width: 15px; height: 10px; border-radius: 2px; display: inline-block; border: 1px solid rgba(0,0,0,.14); }
 
@@ -67,27 +69,33 @@
     background: var(--green); color: #fff;
   }
   .dl-nav button[disabled] { opacity: .38; cursor: default; }
-  .dl-nav .dl-count { font-size: .67rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-left: auto; font-weight: 700; }
+  .dl-nav .dl-count { font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-left: auto; font-weight: 700; }
 
   .dl-stage { margin-top: 10px; padding: 13px 14px; border-radius: 10px; background: var(--deep); color: #fff; }
   .dl-stage .when { display: block; font-size: 1.28rem; font-weight: 700; line-height: 1.1; color: var(--yellow); }
-  .dl-stage .what { display: block; font-size: .61rem; letter-spacing: .07em; text-transform: uppercase; color: rgba(255,255,255,.66); margin-top: 3px; }
+  .dl-stage .what { display: block; font-size: .75rem; letter-spacing: .07em; text-transform: uppercase; color: rgba(255,255,255,.66); margin-top: 3px; }
   .dl-stage .run { display: block; margin-top: 10px; font-size: 1.05rem; font-weight: 700; color: #fff; line-height: 1.3; }
   .dl-stage .run b { color: var(--yellow); }
   .dl-stage h3 { font-size: .93rem; margin: 10px 0 5px; color: #fff; }
   .dl-stage p { margin: 0 0 8px; font-size: .78rem; line-height: 1.6; color: rgba(255,255,255,.92); }
   .dl-stage p:last-child { margin-bottom: 0; }
   .dl-stage .move { color: var(--yellow); font-weight: 600; }
-  .dl-stage .law { font-size: .65rem; color: rgba(255,255,255,.6); }
+  .dl-stage .law { font-size: .75rem; color: rgba(255,255,255,.6); }
 
-  .dl-foot { margin: 11px 2px 0; font-size: .68rem; color: var(--muted); line-height: 1.6; }
+  .dl-foot { margin: 11px 2px 0; font-size: .75rem; color: var(--muted); line-height: 1.6; }
   .dl-foot b { color: var(--deep); }
+  @media (max-width:760px), (pointer:coarse) {
+    button.rm {min-width:44px;width:auto;min-height:44px;flex-shrink:0}
+  }
+  @media (max-width:760px), (pointer:coarse) {
+    button.rm {min-width:44px !important}
+  }
 </style>
 </head>
 <body>
 <div class="dl">
   <div class="dl-head">
-    <h2>Berlin deposit release ledger</h2>
+    <h2 data-bw-heading>Berlin deposit release ledger</h2>
     <p>Put in the day you handed the keys back, what you paid, and every euro the landlord says they are keeping. Then check the usual dates and the balance after the listed claims. These dates do not decide when you get paid.</p>
   </div>
 

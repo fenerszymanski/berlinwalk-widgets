@@ -1,9 +1,11 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bw-ui="map">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Berlin: Real or Rebuilt</title>
+  <link rel="stylesheet" href="../css/tools/controls.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/controls.css"></noscript>
 <style>
 :root{--green:#123d18;--green2:#1b5e20;--yellow:#ffe600;--ink:#172018;--paper:#fffdf5;--soft:#eef4ec;--line:#cbd9c8;--gold:#c98a00;--rust:#9c3b1b;--ghost:#b9c0b6;--water:#a9c8dd}
 *{box-sizing:border-box}
@@ -25,7 +27,7 @@ header p{margin:0;max-width:680px;line-height:1.55;color:#e8f2e6;font-size:15px}
 .bld{cursor:pointer}
 .bld .shape{stroke:#0d2b12;stroke-width:.7;stroke-linejoin:round;transition:fill .18s ease,opacity .18s ease}
 .bld .badge{fill:#0d2b12;opacity:.92}
-.bld .num{fill:#fff;font-size:9px;font-weight:800;text-anchor:middle;dominant-baseline:central}
+.bld .num{fill:#fff;font-size:12px;font-weight:800;text-anchor:middle;dominant-baseline:central}
 .bld .nm{fill:#25392a;font-size:7.4px;font-weight:700;display:none;paint-order:stroke}
 .bld .nm.halo{stroke:#eef4ec;stroke-width:2.4;stroke-linejoin:round;fill:#eef4ec;opacity:.92}
 .bld.sel .shape{stroke:#0d2b12;stroke-width:2}
@@ -42,10 +44,10 @@ header p{margin:0;max-width:680px;line-height:1.55;color:#e8f2e6;font-size:15px}
 .row{display:flex;align-items:center;gap:9px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;text-align:left;font:inherit;font-size:13.5px;line-height:1.25}
 .row:hover{border-color:var(--green2)}
 .row[aria-pressed=true]{border:2px solid var(--green);padding:7px 9px;background:#f4f9f2}
-.row .n{flex:0 0 20px;height:20px;border-radius:50%;background:#0d2b12;color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.row .n{flex:0 0 20px;height:20px;border-radius:50%;background:#0d2b12;color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center}
 .row .t{flex:1;min-width:0}
 .row .t b{display:block;font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.row .t span{display:block;font-size:11.5px;color:#5d6b5f;font-weight:600}
+.row .t span{display:block;font-size:12px;color:#5d6b5f;font-weight:600}
 .row .dot{flex:0 0 12px;height:12px;border-radius:3px;border:1px solid #0d2b12}
 .detail{margin:14px 20px 20px;border:1px solid var(--line);border-radius:18px;background:#fff;overflow:hidden}
 .detail-head{padding:16px 18px 12px;border-bottom:1px solid var(--line)}
@@ -62,7 +64,7 @@ header p{margin:0;max-width:680px;line-height:1.55;color:#e8f2e6;font-size:15px}
 .detail p{margin:0 0 12px;padding:0 18px;line-height:1.6;font-size:14.5px}
 .detail p.tell{background:var(--soft);margin:0;padding:14px 18px;border-top:1px solid var(--line);font-size:14px}
 .detail p.tell b{color:var(--green)}
-.source{padding:0 20px 20px;color:#5b685c;font-size:11.5px;line-height:1.5}
+.source{padding:0 20px 20px;color:#5b685c;font-size:12px;line-height:1.5}
 .source a{color:var(--green2)}
 @media(min-width:700px){.bld .nm{display:block}}
 @media(max-width:640px){
@@ -79,7 +81,7 @@ header p{margin:0;max-width:680px;line-height:1.55;color:#e8f2e6;font-size:15px}
 <body>
 <main class="tool">
   <header>
-    <h1>Berlin's centre: real, ruined or rebuilt</h1>
+    <h1 data-bw-repeat data-bw-heading>Berlin's centre: real, ruined or rebuilt</h1>
     <p>Fourteen landmarks between the Staatsoper and Alexanderplatz, drawn from their real map footprints. Move the year and watch the historic centre get built, burn and come back as something younger than it looks.</p>
   </header>
 
@@ -94,7 +96,7 @@ header p{margin:0;max-width:680px;line-height:1.55;color:#e8f2e6;font-size:15px}
   </section>
 
   <section class="mapwrap" aria-label="Map of the historic centre of Berlin through time">
-    <svg class="map" id="map" viewBox="0 0 480 264" role="img" aria-labelledby="mapTitle mapDesc">
+    <svg class="map" id="map" viewBox="0 0 480 264" role="group" aria-labelledby="mapTitle mapDesc">
       <title id="mapTitle">The historic centre of Berlin, coloured by what each landmark was in the selected year</title>
       <desc id="mapDesc">Real OpenStreetMap footprints of fourteen landmarks between the Staatsoper Unter den Linden and Alexanderplatz, with the Spree drawn through them. Each footprint is shaded to show whether the building was standing as built, a ruin, cleared away or rebuilt in the selected year.</desc>
       <g id="rivers"></g>

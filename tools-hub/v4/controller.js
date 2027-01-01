@@ -1,209 +1,206 @@
 export function mountCatalog(root, catalog, changed) {
-const controller=new AbortController();
-const listenDocument=(type, fn)=>document.addEventListener(type,fn,{signal:controller.signal});
-const listenWindow=(type, fn)=>window.addEventListener(type,fn,{signal:controller.signal});
+  const life = new AbortController();
+  const on = (el, type, fn) => el?.addEventListener(type, fn, {signal:life.signal});
+  const $ = sel => root.querySelector(sel);
+  const {state, render, href, matches} = catalog;
+  let current = state(location.search);
+  let timer;
+  let selected = -1;
 
-const {state, render, href} = catalog;
-let current = state(location.search);
-
-function ensureActiveCategoryVisible(prevScrollLeft = null) {
-  const nav = root.querySelector('[data-category-nav]');
-  if (!nav) return;
-
-  if (typeof prevScrollLeft === 'number' && prevScrollLeft > 0) {
-    nav.scrollLeft = prevScrollLeft;
+  function reveal(el) {
+    if (!el) return;
+    el.focus({preventScroll:true});
+    el.scrollIntoView({block:'nearest',inline:'nearest'});
   }
 
-  if (nav.scrollWidth <= nav.clientWidth + 2) return;
-
-  const active = nav.querySelector('a[aria-current="true"]');
-  if (!active) return;
-
-  const navRect = nav.getBoundingClientRect();
-  const itemRect = active.getBoundingClientRect();
-  const pad = 16;
-
-  if (itemRect.left < navRect.left + pad) {
-    nav.scrollLeft -= (navRect.left + pad) - itemRect.left;
-  } else if (itemRect.right > navRect.right - pad) {
-    nav.scrollLeft += itemRect.right - (navRect.right - pad);
+  function closeMenu(restore = false) {
+    const menu = $('[data-type-popover]');
+    if (!menu || menu.hidden) return;
+    menu.hidden = true;
+    const trigger = $('[data-type-trigger]');
+    trigger.setAttribute('aria-expanded','false');
+    if (restore) trigger.focus({preventScroll:true});
   }
-}
 
-function closeTypePopover(restoreFocus = false) {
-  const wrap = root.querySelector('[data-type-filter]');
-  if (!wrap) return;
-  const trigger = wrap.querySelector('[data-type-trigger]');
-  const popover = wrap.querySelector('[data-type-popover]');
-  if (!trigger || !popover || popover.hidden) return;
-  popover.hidden = true;
-  trigger.setAttribute('aria-expanded', 'false');
-  wrap.classList.remove('is-open');
-  if (restoreFocus) trigger.focus({ preventScroll: true });
-}
-
-function openTypePopover(focusActive = false) {
-  const wrap = root.querySelector('[data-type-filter]');
-  if (!wrap) return;
-  const trigger = wrap.querySelector('[data-type-trigger]');
-  const popover = wrap.querySelector('[data-type-popover]');
-  if (!trigger || !popover) return;
-  popover.hidden = false;
-  trigger.setAttribute('aria-expanded', 'true');
-  wrap.classList.add('is-open');
-  const rect = trigger.getBoundingClientRect();
-  const viewport = window.visualViewport;
-  const top = viewport?.offsetTop || 0;
-  const bottom = top + (viewport?.height || window.innerHeight);
-  const below = bottom - rect.bottom - 12;
-  const above = rect.top - top - 12;
-  const opensUp = below < Math.min(popover.scrollHeight, 280) && above > below;
-  wrap.classList.toggle('opens-up', opensUp);
-  popover.style.maxHeight = `${Math.max(44, (opensUp ? above : below) - 6)}px`;
-  if (focusActive) {
-    const target = popover.querySelector('[data-type-option].is-active') || popover.querySelector('[data-type-option]');
-    target?.focus({ preventScroll: true });
+  function openMenu() {
+    const menu = $('[data-type-popover]');
+    const trigger = $('[data-type-trigger]');
+    if (!menu || !trigger) return;
+    closeQuick();
+    menu.hidden = false;
+    trigger.setAttribute('aria-expanded','true');
+    const rect = trigger.getBoundingClientRect();
+    const viewport = window.visualViewport;
+    const top = viewport?.offsetTop || 0;
+    const below = (viewport?.height || innerHeight) + top - rect.bottom - 12;
+    const above = rect.top - top - 12;
+    const up = below < Math.min(menu.scrollHeight,320) && above > below;
+    $('[data-type-filter]').classList.toggle('opens-up',up);
+    menu.style.maxHeight = Math.max(100, (up ? above : below) - 6) + 'px';
+    reveal(menu.querySelector('[aria-checked="true"]') || menu.querySelector('a'));
   }
-}
 
-function navigate(url, { focus = true, push = true, focusTypeTrigger = false } = {}) {
-  const prevNav = root.querySelector('[data-category-nav]');
-  const prevScrollLeft = prevNav ? prevNav.scrollLeft : null;
-
-  document.documentElement.classList.remove('search-focused');
-  if (push && url !== location.pathname + location.search) {
-    history.pushState({}, '', url);
+  function closeQuick() {
+    clearTimeout(timer);
+    selected = -1;
+    const field = $('#search');
+    if (!field) return;
+    field.setAttribute('aria-expanded','false');
+    field.removeAttribute('aria-activedescendant');
+    $('.quick').hidden = true;
+    $('#quick-count').textContent = '';
   }
-  current = state(location.search);
+
+  function complete() {
+    const field = $('#search');
+    const query = field.value.trim();
+    if (document.activeElement !== field || query.length < 2) return closeQuick();
+    const {label,options} = matches(query,current);
+    const pane = $('.quick');
+    $('#quick-list').innerHTML = options;
+    $('.quick-summary').textContent = label;
+    $('#quick-count').textContent = label;
+    field.setAttribute('aria-expanded','true');
+    pane.hidden = false;
+    pane.scrollTop = 0;
+    const viewport = window.visualViewport;
+    const space = (viewport?.height || innerHeight) + (viewport?.offsetTop || 0) - pane.getBoundingClientRect().top - 12;
+    pane.style.maxHeight = Math.max(116, Math.min(350,space)) + 'px';
+  }
+
+  function navigate(url, focus = 'results', push = true) {
+    closeQuick();
+    if (push && url !== location.pathname + location.search) {
+      history.pushState(history.state,'',url);
+    }
+    current = state(location.search);
+    root.innerHTML = render(current);
+    changed?.(current);
+    if (focus === 'results') {
+      const title = $('#results-title');
+      title.focus({preventScroll:true});
+      title.scrollIntoView({block:'start',behavior:'instant'});
+    } else if (focus) reveal($(focus));
+  }
+
   root.innerHTML = render(current);
-  bind();
-  ensureActiveCategoryVisible(prevScrollLeft);
-  changed?.(current);
 
-  if (focusTypeTrigger) {
-    const trigger = root.querySelector('[data-type-trigger]');
-    trigger?.focus({ preventScroll: true });
-  } else if (focus) {
-    const title = root.querySelector('#results-title');
-    if (title) {
-      title.focus({ preventScroll: true });
-      title.scrollIntoView({ block: 'start', behavior: 'instant' });
-    }
+  on(root,'submit',e => {
+    if (!e.target.matches('#search-form')) return;
+    e.preventDefault();
+    navigate(href(current,{q:$('#search').value.trim().slice(0,150),page:1}));
+  });
+
+  on(root,'change',e => {
+    if (!e.target.matches('[data-topic-select]')) return;
+    navigate(href(current,{category:e.target.value,page:1}),'[data-topic-select]');
+  });
+
+  function preview() {
+    closeQuick();
+    $('.search-clear').hidden = !$('#search').value && !current.q;
+    timer = setTimeout(complete,140);
   }
-}
-
-function bind() {
-  root.querySelectorAll('[data-state]').forEach((a) =>
-    a.addEventListener('click', (e) => {
-      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-      e.preventDefault();
-      const isTypeOpt = a.hasAttribute('data-type-option');
-      navigate(a.getAttribute('href'), {
-        focus: !isTypeOpt,
-        push: true,
-        focusTypeTrigger: isTypeOpt,
-      });
-    }),
-  );
-
-  root.querySelector('[data-type-trigger]')?.addEventListener('click', (e) => {
-    e.preventDefault();
-    const popover = root.querySelector('[data-type-popover]');
-    if (popover && popover.hidden) {
-      openTypePopover(true);
-    } else {
-      closeTypePopover(false);
-    }
+  on(root,'input',e => {
+    if (e.target.id === 'search' && !e.isComposing) preview();
   });
-
-  root.querySelector('#search-form')?.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const q = new FormData(e.currentTarget).get('q');
-    navigate(href(current, { q: String(q || '').trim(), page: 1 }), { focus: true, push: true });
+  on(root,'compositionend',e => {
+    if (e.target.id === 'search') preview();
   });
-
-  root.querySelector('.suggestion-toggle')?.addEventListener('click', (e) => {
-    const open = e.currentTarget.getAttribute('aria-expanded') !== 'true';
-    e.currentTarget.setAttribute('aria-expanded', String(open));
-    e.currentTarget.textContent = open ? 'Show less' : 'Show 3 more';
-    root.querySelector('.suggestions')?.classList.toggle('expanded', open);
-  });
-
-  root.querySelector('#search')?.addEventListener('focus', () => {
+  on(root,'focusin',e => {
+    if (e.target.id !== 'search') return;
     if (matchMedia('(max-width: 700px)').matches) {
-      document.documentElement.classList.add('search-focused');
-      requestAnimationFrame(() =>
-        root.querySelector('#search-form')?.scrollIntoView({ block: 'start', behavior: 'instant' }),
-      );
+      requestAnimationFrame(() => $('#search-form')?.scrollIntoView({block:'start',behavior:'instant'}));
     }
   });
 
-  root.querySelector('#search')?.addEventListener('blur', () => {
-    document.documentElement.classList.remove('search-focused');
-  });
-}
-
-listenDocument('click', (e) => {
-  const openPopover = root.querySelector('[data-type-popover]:not([hidden])');
-  if (openPopover && !e.target.closest('[data-type-filter]')) {
-    closeTypePopover(false);
-  }
-});
-
-listenDocument('focusin', (e) => {
-  if (!e.target.closest('[data-type-filter]')) closeTypePopover(false);
-});
-
-listenDocument('keydown', (e) => {
-  const openPopover = root.querySelector('[data-type-popover]:not([hidden])');
-  if (!openPopover) {
-    const trigger = e.target.closest?.('[data-type-trigger]');
-    if (trigger && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
+  on(root,'click',e => {
+    const a = e.target.closest('a,button');
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    if (a.matches('[data-state]')) {
       e.preventDefault();
-      openTypePopover(true);
+      navigate(a.getAttribute('href'),a.hasAttribute('data-type-option') ? '[data-type-trigger]' : 'results');
+    } else if (a.matches('.browse-all')) {
+      e.preventDefault();
+      $('#results-title').focus({preventScroll:true});
+      $('#results-title').scrollIntoView({block:'start',behavior:'instant'});
+    } else if (a.matches('.search-clear')) {
+      if (current.q) navigate(href(current,{q:'',page:1}),'#search');
+      else {
+        closeQuick();
+        $('#search').value = '';
+        a.hidden = true;
+        $('#search').focus();
+      }
+    } else if (a.matches('[data-type-trigger]')) {
+      if ($('[data-type-popover]').hidden) openMenu();
+      else closeMenu();
+    } else if (a.matches('.suggestion-toggle')) {
+      const open = a.getAttribute('aria-expanded') !== 'true';
+      a.setAttribute('aria-expanded',String(open));
+      a.textContent = open ? 'Show less' : 'Show 3 more';
+      $('.suggestions').classList.toggle('expanded',open);
+      if (open) reveal($('.extra-suggestion a'));
+      else reveal(a);
+      changed?.(current);
     }
-    return;
-  }
+  });
 
-  if (!e.target.closest('[data-type-filter]')) {
-    closeTypePopover(false);
-    return;
-  }
-
-  if (e.key === 'Tab') {
-    closeTypePopover(true);
-    return;
-  }
-
-  if (e.key === 'Escape') {
-    e.preventDefault();
-    closeTypePopover(true);
-    return;
-  }
-
-  if (['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(e.key)) {
-    const opts = [...openPopover.querySelectorAll('[data-type-option]')];
-    if (!opts.length) return;
-    e.preventDefault();
-    const idx = opts.indexOf(document.activeElement);
-    let nextIdx = 0;
-    if (e.key === 'Home') nextIdx = 0;
-    else if (e.key === 'End') nextIdx = opts.length - 1;
-    else if (e.key === 'ArrowDown') nextIdx = idx >= 0 ? (idx + 1) % opts.length : 0;
-    else if (e.key === 'ArrowUp') nextIdx = idx > 0 ? idx - 1 : opts.length - 1;
-    opts[nextIdx]?.focus({ preventScroll: true });
-  }
-});
-
-if (!root.querySelector('h1')) {
-  root.innerHTML = render(current);
-}
-bind();
-ensureActiveCategoryVisible();
-
-listenWindow('popstate', () => {
-  navigate(location.pathname + location.search, { focus: false, push: false });
-});
-
-return ()=>{controller.abort();document.documentElement.classList.remove('search-focused');};
+  const outside = e => {
+    if (!$('[data-type-filter]')?.contains(e.target)) closeMenu();
+    if (!$('.finder')?.contains(e.target)) closeQuick();
+  };
+  on(document,'pointerdown',outside);
+  on(document,'focusin',outside);
+  on(root,'keydown',e => {
+    if (e.isComposing) return;
+    if (e.target.id === 'search') {
+      if (e.key === 'Escape' && !$('.quick').hidden) {
+        e.preventDefault();
+        closeQuick();
+        return;
+      }
+      if (e.key === 'Tab') closeQuick();
+      if (e.key === 'Enter' && selected >= 0) {
+        e.preventDefault();
+        $('#quick-'+selected)?.click();
+        return;
+      }
+      if (!['ArrowDown','ArrowUp'].includes(e.key)) return;
+      clearTimeout(timer);
+      if ($('.quick').hidden) complete();
+      if ($('.quick').hidden) return;
+      const opts = [...$('#quick-list').children];
+      if (!opts.length) return;
+      e.preventDefault();
+      selected = e.key === 'ArrowDown' ? (selected+1)%opts.length : (selected>0 ? selected-1 : opts.length-1);
+      opts.forEach((opt,i) => opt.setAttribute('aria-selected',String(i===selected)));
+      e.target.setAttribute('aria-activedescendant',opts[selected].id);
+      opts[selected].scrollIntoView({block:'nearest'});
+      return;
+    }
+    if (!e.target.closest('[data-type-filter]')) return;
+    if ($('[data-type-popover]').hidden) {
+      if (['ArrowDown','ArrowUp'].includes(e.key)) {
+        e.preventDefault();
+        openMenu();
+      }
+      return;
+    }
+    if (['Escape','Tab'].includes(e.key)) {
+      if (e.key === 'Escape') e.preventDefault();
+      closeMenu(true);
+    } else if (e.key === ' ' && e.target.matches('[data-type-option]')) {
+      e.preventDefault();
+      e.target.click();
+    } else if (['ArrowDown','ArrowUp','Home','End'].includes(e.key)) {
+      const items = [...root.querySelectorAll('[data-type-option]')];
+      const index = items.indexOf(document.activeElement);
+      const n = items.length;
+      e.preventDefault();
+      reveal(items[e.key === 'Home' ? 0 : e.key === 'End' ? n-1 : (index + (e.key === 'ArrowDown' ? 1 : n-1)) % n]);
+    }
+  });
+  on(window,'popstate',() => navigate(location.pathname + location.search,null,false));
+  return () => {clearTimeout(timer);life.abort()};
 }

@@ -1,10 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="guide">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Berlin Vietnamese Food Finder</title>
-<link rel="stylesheet" href="../css/brand.css">
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   :root{
     --pho:#B8341B;        /* warm broth red */
@@ -25,7 +27,7 @@
       linear-gradient(135deg,#7a1f10 0%, var(--pho) 48%, #a8492c 100%);
     color:#fff;padding:20px 18px 18px;box-shadow:0 12px 30px rgba(120,30,15,.28)
   }
-  .vf-kicker{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;opacity:.9;margin:0 0 6px}
+  .vf-kicker{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;opacity:.9;margin:0 0 6px}
   .vf-top h2{margin:0 0 8px;font-size:1.42rem;line-height:1.18;font-weight:800}
   .vf-top p{margin:0;font-size:.95rem;line-height:1.5;color:#fdeede;max-width:52ch}
   .vf-bowls{position:absolute;right:-14px;top:-10px;font-size:70px;opacity:.16;transform:rotate(-8deg);pointer-events:none}
@@ -39,7 +41,7 @@
   .vf-q{margin-bottom:15px}
   .vf-q:last-of-type{margin-bottom:8px}
   .vf-q > label{display:block;font-weight:700;font-size:.93rem;margin-bottom:8px;color:var(--ink)}
-  .vf-q > label .n{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:var(--pho);color:#fff;font-size:.72rem;margin-right:7px;vertical-align:middle}
+  .vf-q > label .n{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:var(--pho);color:#fff;font-size:.75rem;margin-right:7px;vertical-align:middle}
   .vf-opts{display:flex;gap:8px;flex-wrap:wrap}
   .vf-opt{flex:1 1 auto;cursor:pointer}
   .vf-opt input{position:absolute;opacity:0;pointer-events:none}
@@ -56,7 +58,7 @@
   @keyframes vfin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 
   .vf-verdict{background:linear-gradient(135deg,#123D18,#1B5E20);color:#fff;border-radius:15px;padding:15px 16px;margin-bottom:12px}
-  .vf-verdict .lab{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#ffe600;margin:0 0 4px}
+  .vf-verdict .lab{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#ffe600;margin:0 0 4px}
   .vf-verdict h3{margin:0 0 6px;font-size:1.16rem;font-weight:800;line-height:1.2}
   .vf-verdict p{margin:0;font-size:.9rem;line-height:1.5;color:#e6f0e0}
 
@@ -70,7 +72,7 @@
   .vf-order{font-size:.82rem;line-height:1.45;background:var(--broth);border-radius:8px;padding:7px 10px;color:#5c4a38}
   .vf-order b{color:var(--pho-dark)}
   .vf-tags{margin-top:7px}
-  .vf-tag{display:inline-block;font-size:.7rem;font-weight:700;padding:2px 8px;border-radius:20px;margin:2px 4px 0 0}
+  .vf-tag{display:inline-block;font-size:.75rem;font-weight:700;padding:2px 8px;border-radius:20px;margin:2px 4px 0 0}
   .vf-tag.veg{background:#e4f2df;color:#2f6d28}
   .vf-tag.cash{background:#fdeede;color:#a8492c}
 
@@ -79,7 +81,7 @@
   .vf-deep p{margin:0;font-size:.83rem;line-height:1.5;color:#5c4a38}
 
   .vf-again{min-height:44px;background:none;border:0;color:var(--pho-dark);font-weight:700;font-size:.86rem;cursor:pointer;padding:11px 8px;font-family:inherit;text-decoration:underline}
-  .vf-note{font-size:.74rem;color:#9a8a72;text-align:center;margin:8px 4px 0;line-height:1.4}
+  .vf-note{font-size:.75rem;color:#9a8a72;text-align:center;margin:8px 4px 0;line-height:1.4}
   @media (max-width:430px){
     .vf-top h2{font-size:1.24rem}
     .vf-world{flex:1 1 100%}
@@ -93,7 +95,7 @@
   <div class="vf-top">
     <div class="vf-bowls">🍜</div>
     <p class="vf-kicker">Berlin Vietnamese Food Finder</p>
-    <h2>Which Vietnamese bowl is right for you tonight?</h2>
+    <h2 data-bw-heading>Which Vietnamese bowl is right for you tonight?</h2>
     <p>Vietnamese food is part of everyday Berlin, but the useful choice depends on your evening. Tell me your situation and I will point you to a current place, with one dish to consider and the nearest station.</p>
   </div>
 

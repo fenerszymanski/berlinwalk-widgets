@@ -1,15 +1,19 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bw-ui="planner">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Christmas Garden leave-by ladder | BerlinWalk</title>
+  <title>Christmas Garden times and entrances | Walk of Berlin</title>
   <meta name="description" content="Work backwards from a Christmas Garden entry time and your starting area, then check the live route and ticket conditions." />
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="../css/brand.css">
+  <style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
   <script defer src="../js/brand.js"></script>
 </head>
 <body>
+  <aside class="bw-edition" hidden data-bw-archive-from="2027-01-11T00:00:00+01:00"><strong>Winter 2026/27 archive</strong> This calendar covers winter 2026/27. Check the new dates before choosing an entry time.</aside>
+  <script defer src="../js/tool-edition.js"></script>
   <main id="bw-garden-ladder">
     <style>
       body { margin: 0; background: #f5f8ef; }
@@ -24,7 +28,7 @@
         --muted: #566154;
         box-sizing: border-box;
         color: var(--ink);
-        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+        font-family: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
         margin: 0 auto;
         max-width: 720px;
         padding: 14px;
@@ -35,7 +39,6 @@
       .cg-head p { color: #e1efcf; font-size: .91rem; line-height: 1.5; margin: 7px 0 0; max-width: 62ch; }
       .cg-head h1 { font-size: clamp(1.2rem, 4.5vw, 1.7rem); line-height: 1.16; margin: 0; }
       .cg-body { padding: 18px; }
-      .cg-label { color: var(--muted); font-size: .75rem; font-weight: 800; letter-spacing: .09em; margin: 0 0 8px; text-transform: uppercase; }
       .cg-ledger { border-left: 4px solid var(--yellow); display: grid; gap: 10px; margin: 0 0 19px; padding: 11px 0 11px 13px; }
       .cg-ledger-row { border-bottom: 1px solid #e5ecdd; padding-bottom: 9px; }
       .cg-ledger-row:last-child { border-bottom: 0; padding-bottom: 0; }
@@ -47,16 +50,10 @@
       .cg-fields { display: grid; gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .cg-field { display: grid; gap: 6px; }
       .cg-field label { font-size: .86rem; font-weight: 750; line-height: 1.35; }
-      .cg-field select { appearance: none; background: #fff; border: 1.5px solid var(--line); border-radius: 10px; color: var(--ink); font: inherit; line-height: 1.35; min-height: 48px; padding: 10px; width: 100%; }
+      .cg-field select,.cg-field input { min-width:0; background: #fff; border: 1.5px solid var(--line); border-radius: 10px; color: var(--ink); font: inherit; line-height: 1.35; min-height: 48px; padding: 10px; width: 100%; }
       .cg-field select:focus-visible, .cg-links a:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
       .cg-result { background: var(--soft); border: 1px solid #b9d1a1; border-radius: 14px; margin-top: 15px; padding: 15px; }
-      .cg-status { background: var(--yellow); color: var(--deep-green); display: inline-block; font-size: .74rem; font-weight: 850; letter-spacing: .07em; padding: 4px 7px; text-transform: uppercase; }
-      .cg-result h4 { font-size: 1.05rem; line-height: 1.3; margin: 10px 0 5px; }
       .cg-result > p { font-size: .92rem; line-height: 1.48; margin: 0; }
-      .cg-steps { counter-reset: ladder; display: grid; gap: 9px; list-style: none; margin: 13px 0 0; padding: 0; }
-      .cg-steps li { align-items: start; display: grid; font-size: .9rem; gap: 9px; grid-template-columns: 27px 1fr; line-height: 1.48; }
-      .cg-steps li::before { align-items: center; background: var(--green); border-radius: 50%; color: #fff; content: counter(ladder); counter-increment: ladder; display: flex; font-size: .76rem; font-weight: 800; height: 25px; justify-content: center; margin-top: 1px; width: 25px; }
-      .cg-caution { border-top: 1px solid #b9d1a1; color: var(--muted); font-size: .84rem; line-height: 1.46; margin-top: 12px; padding-top: 10px; }
       .cg-links { border-top: 1px solid var(--line); color: var(--muted); font-size: .82rem; line-height: 1.48; margin-top: 19px; padding-top: 12px; }
       .cg-links a { color: var(--deep-green); font-weight: 800; }
       @media (max-width: 520px) {
@@ -64,112 +61,166 @@
         .cg-body { padding: 15px; }
         .cg-fields { grid-template-columns: 1fr; }
       }
-    </style>
+  .cg-field {min-width:0}
+    .cg-form[hidden] {display:none!important}
+    .cg-fields {align-items:end}
+    .cg-dates {margin:8px 0 15px}
+    .cg-dates summary {cursor:pointer;font-size:15px;line-height:1.35;color:#123d18;font-weight:700;min-height:44px;padding:12px 0}
+    .cg-legend,.cg-result {overflow-wrap:anywhere}
+    .cg-result {background:#f2f7ec;border-color:#cdddbb;margin:12px 0}
+    .cg-result strong {display:block;font:700 21px/1.18 "Space Grotesk",sans-serif;color:#123d18;margin-bottom:7px}
+    .cg-result[data-state="closed"] {background:#fff8e4;border-color:#edda93}
+    #cg-gate {margin:2px 0;color:#354c35;font-size:15px;line-height:1.45}
+    #cg-gate span {display:block;margin-top:8px}
+    #cg-result {background:#123d18;color:#fff}
+    #cg-result strong {color:#ffe600}
+    .cg-field input {max-width:100%;margin:0;appearance:none}
+    .cg-field input::placeholder {color:#52634f}
+    .cg-field input[type="time"] {display:block;min-height:48px}
+    .cg-links a {text-decoration:underline}
+</style>
 
     <section class="cg-card" aria-labelledby="cg-title">
       <header class="cg-head">
-        <h1 id="cg-title">Christmas Garden leave-by ladder</h1>
-        <p>Start from the possible ticket cue, then work backwards with your own live route. This is not a ticket-availability checker or a fixed Berlin journey promise.</p>
+        <h1 id="cg-title" data-bw-heading>Christmas Garden times and entrances</h1>
+        <p>Pick a night at the Botanical Garden in Dahlem. Check the last entry time, then work out when to leave for your gate.</p>
       </header>
 
       <div class="cg-body">
-        <p class="cg-label">Static blackout-date reference</p>
-        <div class="cg-ledger" aria-label="Christmas Garden schedule reference">
-          <div class="cg-ledger-row"><strong>Season</strong><span>18 November 2026 to 10 January 2027</span></div>
-          <div class="cg-ledger-row"><strong>Closed nights</strong><span>23, 24 and 30 November 2026; 7, 24 and 31 December 2026; 4 and 5 January 2027</span></div>
-          <div class="cg-ledger-row"><strong>Normal listed cue</strong><span>Last entry 19:20. Final route start 19:45.</span></div>
-          <div class="cg-ledger-row"><strong>Extended Fri/Sat cue</strong><span>18 December 2026 to 2 January 2027: last entry 20:20. Final route start 20:45.</span></div>
+        <div class="cg-field">
+          <label for="cg-date">Your visit to the Botanical Garden</label>
+          <select id="cg-date"></select>
         </div>
+        <div class="cg-result" id="cg-schedule" role="status" aria-atomic="true"></div>
+        <details class="cg-dates">
+          <summary>Season dates and closed nights</summary>
+          <div class="cg-ledger">
+            <div class="cg-ledger-row"><strong>18 November 2026 to 10 January 2027</strong>
+              <span>Closed on 23, 24 and 30 November, 7, 24 and 31 December, and 4 and 5 January.</span></div>
+            <div class="cg-ledger-row"><strong>Sunday to Thursday</strong><span>Last entry at 19:20. Last start on the light trail at 19:45.</span></div>
+            <div class="cg-ledger-row"><strong>Fridays and Saturdays from 18 December to 2 January</strong><span>Last entry at 20:20. Last start on the light trail at 20:45. Check the organiser’s listing for other Fridays and Saturdays.</span></div>
+          </div>
+        </details>
 
-        <section class="cg-form" aria-labelledby="cg-ladder-title">
-          <h3 id="cg-ladder-title">Build your reverse leave-by check</h3>
-          <p>Select a possible listed entry cue and your broad departure situation. Both are check cues only.</p>
+        <section class="cg-form" id="cg-form" aria-labelledby="cg-ladder-title">
+          <h3 id="cg-ladder-title">When should I leave?</h3>
+          <p>Use the start of the entry window on your ticket. I’d include the walk to the entrance and a few minutes for transfers in your travel time.</p>
           <div class="cg-fields">
             <div class="cg-field">
-              <label for="cg-entry">Possible entry cue</label>
-              <select id="cg-entry">
-                <option value="">Choose one</option>
-                <option value="normal">Normal listed last entry: 19:20</option>
-                <option value="extended">Extended Fri/Sat listed last entry: 20:20</option>
-                <option value="other">Another possible time shown by the organiser</option>
-              </select>
+              <label for="cg-entry">Ticket time in Berlin</label>
+              <input id="cg-entry" type="time" step="60">
             </div>
             <div class="cg-field">
-              <label for="cg-area">Departure-area category</label>
-              <select id="cg-area">
-                <option value="">Choose one</option>
-                <option value="nearby">Already near the Botanical Garden</option>
-                <option value="direct">Near a direct city connection</option>
-                <option value="outer">Starting outside the inner city</option>
-                <option value="transfer">A transfer or mobility need matters</option>
-              </select>
+              <label for="cg-minutes">Travel time in minutes</label>
+              <input id="cg-minutes" type="number" inputmode="numeric" min="1" max="720" step="1" placeholder="e.g. 45">
             </div>
           </div>
-          <div class="cg-result" id="cg-result" aria-live="polite" aria-atomic="true">
-            <span class="cg-status">Waiting for two cues</span>
-            <h4>Choose an entry cue and an area category.</h4>
-            <p>The tool will give a reverse planning order, never a universal departure time.</p>
+          <div class="cg-result" id="cg-result" role="status" aria-atomic="true"></div>
+          <div class="cg-field">
+            <label for="cg-area">Which gate are you heading to?</label>
+            <select id="cg-area">
+              <option value="">Compare both entrances</option>
+              <option value="north">Königin-Luise-Straße</option>
+              <option value="south">Unter den Eichen</option>
+            </select>
+            <p id="cg-gate" aria-live="polite"></p>
           </div>
         </section>
 
         <footer class="cg-links">
-          Recheck both sources before leaving: <a href="https://www.christmas-garden.de/berlin/besuch/" target="_blank" rel="noopener">Christmas Garden visit information</a> and <a href="https://www.vbb.de/en/driving-information/apps/vbb-app-bus-bahn/" target="_blank" rel="noopener">live VBB journey planning</a>.
+          Check <a href="https://www.christmas-garden.de/berlin/besuch/" target="_blank" rel="noopener">the organiser’s opening hours</a> and
+          <a href="https://www.vbb.de/en/driving-information/apps/vbb-app-bus-bahn/" target="_blank" rel="noopener">your route with VBB</a> on the day.
         </footer>
       </div>
     </section>
 
     <script>
       (function () {
-        var entry = document.getElementById('cg-entry');
-        var area = document.getElementById('cg-area');
-        var result = document.getElementById('cg-result');
-        var entryText = {
-          normal: 'the normal listed 19:20 last-entry cue',
-          extended: 'the extended Fri/Sat listed 20:20 last-entry cue',
-          other: 'the other possible time shown by the organiser'
-        };
-        var areaText = {
-          nearby: 'You are already near the Botanical Garden. Check the specific access point and the live conditions before treating a short walk as certain.',
-          direct: 'You are near a direct city connection. Check the live VBB route from your own stop, not a generic central-Berlin estimate.',
-          outer: 'You are starting outside the inner city. Begin the route check earlier because the personal journey can include more than one dependency.',
-          transfer: 'A transfer or mobility need matters. Build a personal buffer from the live route and the access information; do not copy a standard journey time.'
-        };
-
-        function add(parent, tag, text, className) {
-          var node = document.createElement(tag);
-          if (className) node.className = className;
-          node.textContent = text;
-          parent.appendChild(node);
-          return node;
+        const get = id => document.getElementById('cg-' + id);
+        const date = get('date'), ticket = get('entry'), duration = get('minutes');
+        const result = get('result'), schedule = get('schedule'), area = get('area');
+        const start = '2026-11-18', end = '2027-01-10';
+        const closed = new Set(['2026-11-23','2026-11-24','2026-11-30','2026-12-07',
+          '2026-12-24','2026-12-31','2027-01-04','2027-01-05']);
+        const today = new Intl.DateTimeFormat('sv-SE', { timeZone:'Europe/Berlin',
+          year:'numeric', month:'2-digit', day:'2-digit' }).format(new Date());
+        const dayName = new Intl.DateTimeFormat('en-GB', { timeZone:'UTC',
+          weekday:'short', day:'numeric', month:'short', year:'numeric' });
+        const season = new Map();
+        for (let ms = Date.parse(start); ms <= Date.parse(end); ms += 86400000) {
+          const day = new Date(ms), iso = day.toISOString().slice(0,10);
+          const friSat = [5,6].includes(day.getUTCDay());
+          const late = friSat && iso >= '2026-12-18' && iso <= '2027-01-02';
+          const status = closed.has(iso) ? 'closed' : late ? 'extended' : friSat ? 'check' : 'regular';
+          season.set(iso, status);
+          date.add(new Option(dayName.format(day) + (status === 'closed' ? ' (closed)' : ''), iso));
         }
-
-        function renderEmpty() {
-          result.replaceChildren();
-          add(result, 'span', 'Waiting for two cues', 'cg-status');
-          add(result, 'h4', 'Choose an entry cue and an area category.');
-          add(result, 'p', 'The tool will give a reverse planning order, never a universal departure time.');
+        date.value = season.has(today) ? today : start;
+        function announce(where, title, copy) {
+          const label = document.createElement('strong');
+          label.textContent = title;
+          const detail = document.createElement('p');
+          detail.textContent = copy;
+          where.replaceChildren(label, detail);
         }
-
-        function render() {
-          if (!entry.value || !area.value) {
-            renderEmpty();
+        function hhmm(min) {
+          return String(Math.floor(min / 60)).padStart(2, '0') + ':' + String(min % 60).padStart(2, '0');
+        }
+        function calculate() {
+          const status = season.get(date.value);
+          if (status === 'closed') { result.replaceChildren(); return; }
+          if (!ticket.value) {
+            announce(result, 'Your departure time', 'Enter your ticket time and the journey length to plan backwards.');
             return;
           }
-          result.replaceChildren();
-          add(result, 'span', 'Reverse leave-by check', 'cg-status');
-          add(result, 'h4', 'Work backwards from ' + entryText[entry.value] + '.');
-          add(result, 'p', 'The selected time is a schedule check cue only. A live ticket and live VBB route are both still required.');
-          var list = document.createElement('ol');
-          list.className = 'cg-steps';
-          add(list, 'li', 'Ticket anchor: confirm that your own ticket and visit date still match ' + entryText[entry.value] + '.');
-          add(list, 'li', 'Departure-area cue: ' + areaText[area.value]);
-          add(list, 'li', 'Leave-by check: in VBB, work backwards from the confirmed ticket cue using your exact route and the extra time you personally need for a change and entrance.');
-          result.appendChild(list);
-          add(result, 'p', 'This is neither a ticket result nor a transport timetable. It does not promise a fixed departure or return time.', 'cg-caution');
+          const [h,m] = ticket.value.split(':').map(Number);
+          const at = h * 60 + m, last = (status === 'extended' ? 20 : 19) * 60 + 20;
+          if (status !== 'check' && (at < 980 || at > last)) {
+            announce(result, 'Check the time on your ticket', 'The listed entry times on this date run from 16:20 to ' + hhmm(last) + '.');
+            return;
+          }
+          const travel = duration.valueAsNumber;
+          if (!Number.isInteger(travel) || travel < 1 || travel > 720) {
+            announce(result, 'How long is the journey?', 'Enter a whole number from 1 to 720 minutes, including the walk to your gate.');
+            return;
+          }
+          const depart = at - travel;
+          announce(result, 'Leave by ' + hhmm((depart + 1440) % 1440) + (depart < 0 ? ' the day before' : ''),
+            'For ' + ticket.value + ' entry with ' + travel + (travel === 1 ? ' minute' : ' minutes') + ' of travel. This estimate uses your times. Check service changes with VBB.');
         }
-
-        entry.addEventListener('change', render);
-        area.addEventListener('change', render);
+        function updateDay() {
+          const kind = season.get(date.value);
+          get('form').hidden = kind === 'closed';
+          schedule.dataset.state = kind;
+          if (kind === 'closed') {
+            announce(schedule, 'Closed on this date', 'Choose a different evening before planning your journey.');
+          } else if (kind === 'check') {
+            announce(schedule, 'Check this evening with the organiser', 'The extended Friday and Saturday hours only cover 18 December to 2 January. Check your ticket for this date.');
+          } else {
+            const late = kind === 'extended';
+            announce(schedule, 'Last entry at ' + (late ? '20:20' : '19:20'),
+              'The last walk on the light trail starts at ' + (late ? '20:45' : '19:45') + '. Entry depends on the time on your ticket.');
+          }
+          calculate();
+        }
+        function updateGate() {
+          const north = 'Königin-Luise-Straße 6-8. Take bus 101 or X83 to Königin-Luise-Platz / Botanischer Garten.';
+          const south = 'Unter den Eichen 5-10. Take the S1 to Botanischer Garten or bus M48 to Unter den Eichen / Botanischer Garten.';
+          const gate = get('gate');
+          gate.replaceChildren();
+          for (const [id, text] of [['north',north],['south',south]]) {
+            if (area.value && id !== area.value) continue;
+            const line = document.createElement('span');
+            line.textContent = text;
+            gate.append(line);
+          }
+        }
+        date.addEventListener('change', updateDay);
+        area.addEventListener('change', updateGate);
+        ticket.addEventListener('input', calculate);
+        duration.addEventListener('input', calculate);
+        updateDay();
+        updateGate();
       }());
     </script>
   </main>

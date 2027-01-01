@@ -1,12 +1,14 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bw-ui="planner">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Berlin Tour Time Window | BerlinWalk</title>
+  <title>Berlin Tour Time Window | Walk of Berlin</title>
   <meta name="description" content="Set the earliest time you can reach the World Clock and the latest time you must be free. See whether the Berlin Then and Now walk, 12:30 to about 15:00, fits your day.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231B5E20'/%3E%3Ccircle cx='16' cy='16' r='10' fill='%23FFE600'/%3E%3Cpath d='M16 9v7l5 3' fill='none' stroke='%23123D18' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="../css/brand.css">
+  <style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
   <script defer src="../js/brand.js"></script>
 </head>
 <body>
@@ -79,14 +81,15 @@
       #bw-time-window .tw-cta{width:100%;}
     }
     @media (prefers-reduced-motion:reduce){#bw-time-window *{scroll-behavior:auto !important; transition:none !important;}}
-  </style>
+  @media(max-width:270px){#bw-time-window .tw-slot {font-size:10px;letter-spacing:0;padding:0;min-width:32px}}
+</style>
 
   <main class="tw-shell">
     <header class="tw-hero">
       <img src="assets/world-clock-dayline.jpg" alt="Alexanderplatz World Clock under a blue sky">
       <div class="tw-hero-copy">
-        <p class="tw-kicker">BerlinWalk dayline</p>
-        <h2>Does the 12:30 walk fit your real Berlin day?</h2>
+        <p class="tw-kicker">Walk of Berlin dayline</p>
+        <h2 data-bw-heading>Does the 12:30 walk fit your real Berlin day?</h2>
         <p>Set the earliest time you can stand at the World Clock and the latest time you must be free near Hackescher Markt.</p>
       </div>
     </header>

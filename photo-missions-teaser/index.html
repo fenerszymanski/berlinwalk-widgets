@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bw-ui="1">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Hidden Berlin Photo Missions — Try Mission 1 Free</title>
-  <link rel="stylesheet" href="../css/brand.css">
+  <title>Hidden Berlin Photo Missions | Try Mission 1 Free</title>
+  <link rel="stylesheet" href="../css/tools/brand.css">
   <style>
     html, body { margin: 0; padding: 0; background: transparent; }
     body { font-family: Montserrat, Arial, sans-serif; color: #212121; }
@@ -13,13 +13,13 @@
 
     .missions {
       --green: #1B5E20;
-      --green-dark: #123B15;
+      --green-dark: #123D18;
       --yellow: #FFE600;
       --cream: #FAFAF5;
       --paper: #FFFFFF;
       --line: #DCE8C8;
       --ink: #212121;
-      --muted: #53624F;
+      --muted: #475843;
       width: 100%;
       max-width: 640px;
       margin: 0 auto;
@@ -39,8 +39,8 @@
       padding: 7px 10px;
       background: var(--yellow);
       color: var(--green);
-      font-size: 11px;
-      font-weight: 900;
+      font-size: 12px;
+      font-weight: 750;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       border-radius: 999px;
@@ -49,7 +49,7 @@
     .head h1 {
       margin: 12px 0 8px;
       color: var(--green);
-      font-size: clamp(22px, 4vw, 28px);
+      font-size: clamp(30px, 6vw, 38px);text-wrap:balance;
       line-height: 1.12;
       letter-spacing: 0;
     }
@@ -57,9 +57,9 @@
     .head p {
       margin: 0;
       color: var(--muted);
-      font-size: 14.5px;
+      font-size: 15px;
       line-height: 1.55;
-      font-weight: 600;
+      font-weight: 500;
     }
 
     .card {
@@ -84,20 +84,6 @@
       display: block;
     }
 
-    .card-tag {
-      position: absolute;
-      top: 10px;
-      left: 10px;
-      padding: 6px 10px;
-      background: var(--green);
-      color: var(--yellow);
-      font-size: 11px;
-      font-weight: 900;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      border-radius: 6px;
-    }
-
     .card-body {
       padding: 14px 16px 16px;
     }
@@ -105,7 +91,7 @@
     .card-body h2 {
       margin: 0 0 6px;
       color: var(--green);
-      font-size: 17px;
+      font-size: 26px;
       line-height: 1.25;
     }
 
@@ -114,7 +100,7 @@
       color: var(--ink);
       font-size: 14px;
       line-height: 1.5;
-      font-weight: 600;
+      font-weight: 500;
     }
 
     .reveal-btn {
@@ -132,14 +118,13 @@
       color: var(--yellow);
       font: inherit;
       font-size: 14px;
-      font-weight: 900;
+      font-weight: 750;
       cursor: pointer;
     }
 
     .reveal-btn:hover,
     .reveal-btn:focus-visible {
       background: var(--green-dark);
-      outline: none;
     }
 
     .tip {
@@ -151,53 +136,24 @@
       display: none;
     }
 
-    .tip.is-visible { display: block; }
+    .tip:not([hidden]) { display: block; }
 
     .tip p {
       margin: 0;
       color: var(--ink);
-      font-size: 13.5px;
+      font-size: 15px;
       line-height: 1.55;
-      font-weight: 600;
+      font-weight: 500;
     }
 
     .tip .tip-label {
       display: block;
       margin: 0 0 4px;
       color: var(--green);
-      font-size: 11px;
-      font-weight: 900;
+      font-size: 12px;
+      font-weight: 750;
       letter-spacing: 0.05em;
       text-transform: uppercase;
-    }
-
-    .complete-badge {
-      display: none;
-      align-items: center;
-      gap: 8px;
-      margin-top: 12px;
-      padding: 10px 12px;
-      background: var(--green);
-      border-radius: 8px;
-      color: var(--yellow);
-      font-size: 13px;
-      font-weight: 900;
-    }
-
-    .complete-badge.is-visible { display: flex; }
-
-    .complete-badge .check {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      background: var(--yellow);
-      color: var(--green);
-      font-size: 13px;
-      line-height: 1;
-      flex: 0 0 20px;
     }
 
     .route {
@@ -207,76 +163,76 @@
     .route-label {
       margin: 0 0 8px;
       color: var(--green);
-      font-size: 11px;
-      font-weight: 900;
+      font-size: 12px;
+      font-weight: 750;
       letter-spacing: 0.06em;
       text-transform: uppercase;
     }
 
     .route-strip {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      overflow-x: auto;
-      padding-bottom: 4px;
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(10, minmax(0, 1fr));
+      justify-items: center;
+      gap: 2px;
+      padding: 0;
+      list-style: none;
+      margin: 0;
     }
-
-    .stop {
-      flex: 0 0 auto;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-      min-width: 30px;
+    .route-strip::before {
+      content: "";
+      position: absolute;
+      inset: 50% 4% auto;
+      height: 2px;
+      background: #adbf9e;
     }
-
-    .stop-dot {
-      width: 28px;
-      height: 28px;
+    .route-strip li {
+      position: relative;
+      width: min(100%, 30px);
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
       border-radius: 50%;
+      background: #e4ebd8;
+      color: #355039;
+      font: 600 clamp(12px, 3.2vw, 14px)/1 "IBM Plex Mono", monospace;
+    }
+    .route-strip li:first-child {background: var(--green); color: var(--yellow);}
+    .route-caption {
+      margin: 9px 0 0;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 650;
+      color: var(--green-dark);
+    }
+    .route-caption span:last-child {text-align: right;}
+    .map-link {
+      min-height: 44px;
+      gap: 8px;
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      font-size: 11px;
-      font-weight: 900;
-      line-height: 1;
-    }
-
-    .stop.done .stop-dot {
-      background: var(--green);
-      color: var(--yellow);
-    }
-
-    .stop.locked .stop-dot {
-      background: #E4EBD8;
-      color: var(--muted);
-    }
-
-    .stop-name {
-      font-size: 9px;
+      color: var(--green);
+      font-size: 15px;
       font-weight: 700;
-      color: var(--muted);
-      text-align: center;
-      max-width: 46px;
-      line-height: 1.2;
+      text-underline-offset: 3px;
+      text-decoration: underline;
     }
-
-    .stop.done .stop-name { color: var(--green); font-weight: 800; }
-
-    .route-connector {
-      flex: 1 1 8px;
-      min-width: 8px;
-      height: 2px;
-      background: var(--line);
-      margin-bottom: 15px;
+    .map-link svg {flex: none; width: 1.15em; height: 1.15em;}
+    .reveal-btn {margin-top: 6px;}
+    .reveal-btn svg {flex:none; width: 1em; height: 1em;}
+    .reveal-btn[aria-expanded="true"] svg {transform: rotate(180deg);}
+    .missions :is(a,button):focus-visible {
+      outline: 3px solid var(--green-dark) !important;
+      outline-offset: 3px;
     }
-
-    .route-caption {
-      margin: 10px 0 0;
-      color: var(--muted);
-      font-size: 12.5px;
-      font-weight: 600;
-      line-height: 1.5;
+    .missions .cta-btn:focus-visible {outline-color: white !important;}
+    .missions .cta-btn:is(:hover,:focus-visible,:visited,:active) {color: var(--green-dark);}
+    @media (max-width: 310px) {
+      .route-strip {grid-template-columns: repeat(5, 1fr); gap: 5px;}
+      .route-strip::before {display: none;}
+      .route-caption {font-size: 12px;}
     }
 
     .cta-block {
@@ -297,7 +253,7 @@
 
     .cta-block .price {
       color: var(--yellow);
-      font-weight: 900;
+      font-weight: 750;
     }
 
     .cta-btn {
@@ -311,21 +267,20 @@
       color: var(--green-dark);
       text-decoration: none;
       border-radius: 8px;
-      font-size: 14.5px;
-      font-weight: 900;
+      font-size: 15px;
+      font-weight: 750;
     }
 
     .cta-btn:hover,
     .cta-btn:focus-visible {
       background: #f5dc00;
-      outline: none;
     }
 
     .cta-note {
       margin: 10px 0 0;
       color: rgba(255, 255, 255, 0.78);
-      font-size: 11.5px;
-      font-weight: 600;
+      font-size: 13px;
+      font-weight: 500;
     }
 
     @media (max-width: 460px) {
@@ -333,68 +288,46 @@
       .card { margin: 14px 16px 0; }
       .route { margin: 16px 16px 4px; }
       .cta-block { margin: 16px 16px 18px; padding: 14px; }
-      .stop-name { display: none; }
-      .stop.done .stop-name { display: block; }
     }
   </style>
 </head>
 <body>
   <main class="missions" aria-labelledby="missions-title">
     <div class="head">
-      <span class="eyebrow">Free preview</span>
-      <h1 id="missions-title">Try mission 1 of the Berlin photo hunt.</h1>
-      <p>Ten photo missions, Anhalter Bahnhof to Alexanderplatz, about 5&nbsp;km. Here is the first one, free.</p>
+      <span class="eyebrow">Free preview · 1 of 10</span>
+      <h1 id="missions-title">Anhalter Bahnhof</h1>
+      <p>Start the photo hunt at the old station entrance on Askanischer Platz.</p>
     </div>
 
     <article class="card">
       <div class="card-photo">
-        <span class="card-tag">Mission 1 of 10</span>
         <img src="../photo-missions-store/assets/sample-card-1.webp" alt="Hidden Berlin Photo Missions, mission 1: the surviving Anhalter Bahnhof portal" loading="lazy" width="1100" height="755">
       </div>
       <div class="card-body">
-        <h2>The station that lost everything but one door.</h2>
-        <p class="brief">Anhalter Bahnhof was once Berlin's grandest terminus. Almost none of it survived. Find the one piece still standing.</p>
-
-        <button class="reveal-btn" type="button" data-reveal>
-          <span data-reveal-label>Why this stop made the cut</span>
+        <h2>Find Day and Night</h2>
+        <p class="brief">Look for the two stone figures on either side of the clock. Frame the old station portal with open sky behind it.</p>
+        <a class="map-link" href="https://maps.google.com/?q=Anhalter+Bahnhof+Askanischer+Platz+Berlin" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          Open in Google Maps
+        </a>
+        <button class="reveal-btn" type="button" data-reveal aria-expanded="false" aria-controls="mission-story">
+          <span data-reveal-label>Show the story</span>
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m2 5 6 6 6-6"/></svg>
         </button>
-
-        <div class="tip" data-tip>
-          <span class="tip-label">Why this stop</span>
-          <p>Anhalter Bahnhof was continental Europe's largest train station before the war. Bombing gutted it, and in 1959 most of the ruin was demolished rather than repaired, a decision that became its own piece of Cold War history. The portal on your card is what a visitor is left to stand in front of today.</p>
-        </div>
-
-        <div class="complete-badge" data-complete>
-          <span class="check" aria-hidden="true">&#10003;</span>
-          <span>Mission 1 complete. 9 more are sealed until you buy.</span>
+        <div class="tip" data-tip id="mission-story" hidden>
+          <span class="tip-label">Behind the portal</span>
+          <p>Trains once arrived at a vast station behind this entrance. Bombing gutted the building during the Second World War. Most of the ruins came down in 1959. The portal still faces Askanischer Platz.</p>
         </div>
       </div>
     </article>
 
     <div class="route">
-      <p class="route-label">The full route</p>
-      <div class="route-strip" role="list" aria-label="Ten photo mission stops from Anhalter Bahnhof to Alexanderplatz">
-        <div class="stop done" role="listitem"><span class="stop-dot">&#10003;</span><span class="stop-name">Anhalter Bf.</span></div>
-        <div class="route-connector" aria-hidden="true"></div>
-        <div class="stop locked" role="listitem"><span class="stop-dot">2</span><span class="stop-name">Sealed</span></div>
-        <div class="route-connector" aria-hidden="true"></div>
-        <div class="stop locked" role="listitem"><span class="stop-dot">3</span><span class="stop-name">Sealed</span></div>
-        <div class="route-connector" aria-hidden="true"></div>
-        <div class="stop locked" role="listitem"><span class="stop-dot">4</span><span class="stop-name">Sealed</span></div>
-        <div class="route-connector" aria-hidden="true"></div>
-        <div class="stop locked" role="listitem"><span class="stop-dot">5</span><span class="stop-name">Sealed</span></div>
-        <div class="route-connector" aria-hidden="true"></div>
-        <div class="stop locked" role="listitem"><span class="stop-dot">6</span><span class="stop-name">Sealed</span></div>
-        <div class="route-connector" aria-hidden="true"></div>
-        <div class="stop locked" role="listitem"><span class="stop-dot">7</span><span class="stop-name">Sealed</span></div>
-        <div class="route-connector" aria-hidden="true"></div>
-        <div class="stop locked" role="listitem"><span class="stop-dot">8</span><span class="stop-name">Sealed</span></div>
-        <div class="route-connector" aria-hidden="true"></div>
-        <div class="stop locked" role="listitem"><span class="stop-dot">9</span><span class="stop-name">Sealed</span></div>
-        <div class="route-connector" aria-hidden="true"></div>
-        <div class="stop locked" role="listitem"><span class="stop-dot">10</span><span class="stop-name">Alexanderpl.</span></div>
-      </div>
-      <p class="route-caption">Card 2 to 10 stay sealed until you buy. No spoilers.</p>
+      <p class="route-label">10 photo stops · About 5 km</p>
+      <ol class="route-strip" role="list" aria-label="Photo stops from Anhalter Bahnhof to Alexanderplatz">
+        <li aria-current="step">1</li><li>2</li><li>3</li><li>4</li><li>5</li>
+        <li>6</li><li>7</li><li>8</li><li>9</li><li>10</li>
+      </ol>
+      <p class="route-caption"><span>Anhalter Bahnhof</span><span>Alexanderplatz</span></p>
     </div>
 
     <div class="cta-block">
@@ -410,16 +343,11 @@
       var btn = document.querySelector('[data-reveal]');
       var label = document.querySelector('[data-reveal-label]');
       var tip = document.querySelector('[data-tip]');
-      var complete = document.querySelector('[data-complete]');
-      var revealed = false;
-
       btn.addEventListener('click', function () {
-        if (revealed) return;
-        revealed = true;
-        tip.classList.add('is-visible');
-        complete.classList.add('is-visible');
-        label.textContent = 'Tip revealed';
-        btn.disabled = true;
+        var open = btn.getAttribute('aria-expanded') !== 'true';
+        tip.hidden = !open;
+        btn.setAttribute('aria-expanded', String(open));
+        label.textContent = open ? 'Hide the story' : 'Show the story';
       });
       // On the store page itself the button scrolls the parent page to its buy box instead of reloading it.
       if (/(^|[?&])surface=store-page(&|$)/.test(location.search) && window.parent !== window) {

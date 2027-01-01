@@ -1,12 +1,14 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bw-ui="planner">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ultimate Berlin Trip Planner | BerlinWalk</title>
+  <title>Ultimate Berlin Trip Planner | Walk of Berlin</title>
   <meta name="description" content="Build your Berlin plan before you arrive.">
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="../css/brand.css">
+  <style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
   <script defer src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
   <script defer src="../js/brand.js"></script>
 </head>
@@ -232,7 +234,7 @@
       color: var(--bw-green);
       display: inline-flex;
       flex: 0 0 auto;
-      font-size: 9px;
+      font-size: 12px;
       font-weight: 950;
       height: 20px;
       justify-content: center;
@@ -298,7 +300,7 @@
 
     #bw-trip-planner .bw-head-caption strong {
       color: var(--bw-yellow);
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 950;
       letter-spacing: 1px;
       line-height: 1.2;
@@ -307,7 +309,7 @@
 
     #bw-trip-planner .bw-head-caption span {
       color: rgba(255, 255, 255, 0.9);
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 850;
       line-height: 1.25;
     }
@@ -360,7 +362,7 @@
 
     #bw-trip-planner .bw-kicker {
       color: var(--bw-yellow);
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 900;
       letter-spacing: 2.5px;
       line-height: 1.2;
@@ -440,7 +442,7 @@
     #bw-trip-planner .bw-control-head span {
       color: var(--bw-muted);
       display: block;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 750;
       line-height: 1.35;
       margin-top: 3px;
@@ -517,7 +519,7 @@
 
     #bw-trip-planner .bw-control-label {
       color: var(--bw-muted);
-      font-size: 9.5px;
+      font-size: 12px;
       font-weight: 950;
       letter-spacing: 1px;
       line-height: 1.25;
@@ -534,7 +536,7 @@
 
     #bw-trip-planner .bw-control-detail {
       color: var(--bw-muted);
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 700;
       line-height: 1.32;
       margin-top: 3px;
@@ -616,7 +618,7 @@
     #bw-trip-planner .bw-mobile-peek-copy b {
       color: var(--bw-yellow);
       display: block;
-      font-size: 9px;
+      font-size: 12px;
       font-weight: 950;
       letter-spacing: 1.3px;
       line-height: 1.2;
@@ -634,7 +636,7 @@
 
     #bw-trip-planner .bw-mobile-peek-copy span {
       color: rgba(255, 255, 255, 0.82);
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 750;
       line-height: 1.35;
       margin-top: 6px;
@@ -677,14 +679,14 @@
 
     #bw-trip-planner .bw-mobile-peek-action span {
       color: var(--bw-white);
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 900;
       line-height: 1.2;
     }
 
     #bw-trip-planner .bw-mobile-peek-action em {
       color: rgba(255, 255, 255, 0.75);
-      font-size: 9.5px;
+      font-size: 12px;
       font-style: normal;
       font-weight: 750;
       line-height: 1.25;
@@ -801,7 +803,7 @@
 
     #bw-trip-planner .bw-quiz-copy span {
       color: rgba(255, 255, 255, 0.86);
-      font-size: 11.2px;
+      font-size: 12px;
       font-weight: 650;
       line-height: 1.38;
     }
@@ -840,7 +842,7 @@
       border: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: 8px;
       color: rgba(255, 255, 255, 0.88);
-      font-size: 10.8px;
+      font-size: 12px;
       font-weight: 750;
       line-height: 1.35;
       padding: 9px 10px;
@@ -864,7 +866,7 @@
       border-radius: 8px;
       cursor: pointer;
       display: inline-flex;
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 950;
       justify-content: center;
       line-height: 1.15;
@@ -899,7 +901,7 @@
     #bw-trip-planner .bw-form.is-quiz-flow.is-quiz-complete.is-plan-generated .bw-quiz-next {
       border-color: rgba(27, 94, 32, 0.18);
       box-shadow: none;
-      font-size: 10.4px;
+      font-size: 12px;
       justify-self: end;
       min-height: 38px;
       padding: 9px 13px;
@@ -985,7 +987,7 @@
 
     #bw-trip-planner .bw-build-copy span {
       color: var(--bw-muted);
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 700;
       line-height: 1.45;
       margin-top: 4px;
@@ -999,7 +1001,7 @@
       color: var(--bw-yellow);
       cursor: pointer;
       display: inline-flex;
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 950;
       gap: 8px;
       justify-content: center;
@@ -1018,7 +1020,7 @@
 
     #bw-trip-planner .bw-build-note {
       color: var(--bw-muted);
-      font-size: 10.8px;
+      font-size: 12px;
       font-weight: 700;
       line-height: 1.4;
       margin: 0;
@@ -1071,7 +1073,7 @@
     #bw-trip-planner .bw-planning-kicker {
       color: #587057;
       display: block;
-      font-size: 9px;
+      font-size: 12px;
       font-weight: 900;
       letter-spacing: 0.08em;
       line-height: 1.2;
@@ -1095,7 +1097,7 @@
 
     #bw-trip-planner .bw-planning-top span {
       color: var(--bw-muted);
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 750;
       line-height: 1.35;
       margin-top: 3px;
@@ -1140,7 +1142,7 @@
       display: inline-flex;
       flex-direction: column;
       gap: 4px;
-      font-size: 9px;
+      font-size: 12px;
       font-weight: 900;
       justify-content: center;
       line-height: 1.25;
@@ -1198,7 +1200,7 @@
       align-items: center;
       color: #5D6C5D;
       display: flex;
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 800;
       justify-content: space-between;
       line-height: 1.35;
@@ -1207,7 +1209,7 @@
 
     #bw-trip-planner .bw-planning-status strong {
       color: var(--bw-green);
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 900;
       text-align: right;
     }
@@ -1258,7 +1260,7 @@
     #bw-trip-planner .bw-input-guide-head strong {
       color: var(--bw-yellow);
       display: block;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 950;
       letter-spacing: 1.4px;
       line-height: 1.2;
@@ -1268,7 +1270,7 @@
     #bw-trip-planner .bw-input-guide-head span {
       color: rgba(255, 255, 255, 0.82);
       display: block;
-      font-size: 10.5px;
+      font-size: 12px;
       font-weight: 750;
       line-height: 1.35;
       margin-top: 3px;
@@ -1339,7 +1341,7 @@
 
     #bw-trip-planner .bw-input-chip b {
       color: var(--bw-yellow);
-      font-size: 9px;
+      font-size: 12px;
       font-weight: 950;
       letter-spacing: 0.8px;
       line-height: 1.2;
@@ -1348,7 +1350,7 @@
 
     #bw-trip-planner .bw-input-chip span {
       color: var(--bw-white);
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 800;
       line-height: 1.28;
       margin-top: 2px;
@@ -1385,7 +1387,7 @@
 
     #bw-trip-planner .bw-preset-head strong {
       color: var(--bw-green);
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 950;
       letter-spacing: 1.2px;
       line-height: 1.2;
@@ -1394,7 +1396,7 @@
 
     #bw-trip-planner .bw-preset-head span {
       color: var(--bw-muted);
-      font-size: 10.5px;
+      font-size: 12px;
       font-weight: 750;
       line-height: 1.35;
       margin-top: 3px;
@@ -1486,7 +1488,7 @@
       color: var(--bw-green);
       display: inline-flex;
       flex: 0 0 auto;
-      font-size: 8.5px;
+      font-size: 12px;
       font-weight: 950;
       line-height: 1;
       padding: 6px 7px;
@@ -1507,7 +1509,7 @@
 
     #bw-trip-planner .bw-preset-card strong {
       color: var(--bw-green);
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 950;
       line-height: 1.15;
     }
@@ -1518,7 +1520,7 @@
 
     #bw-trip-planner .bw-preset-card span {
       color: var(--bw-muted);
-      font-size: 10.2px;
+      font-size: 12px;
       font-weight: 750;
       line-height: 1.28;
       margin-top: 4px;
@@ -1531,7 +1533,7 @@
     #bw-trip-planner .bw-preset-card em {
       color: var(--preset-accent);
       display: none;
-      font-size: 9px;
+      font-size: 12px;
       font-style: normal;
       font-weight: 950;
       letter-spacing: 0.65px;
@@ -1588,7 +1590,7 @@
     #bw-trip-planner .bw-advanced-title {
       color: var(--bw-yellow);
       display: block;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 950;
       letter-spacing: 1.3px;
       line-height: 1.2;
@@ -1598,7 +1600,7 @@
     #bw-trip-planner .bw-advanced-copy {
       color: rgba(255, 255, 255, 0.84);
       display: block;
-      font-size: 10.5px;
+      font-size: 12px;
       font-weight: 750;
       line-height: 1.35;
       margin-top: 4px;
@@ -1655,7 +1657,7 @@
     #bw-trip-planner .bw-label {
       color: var(--bw-green);
       display: block;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 900;
       letter-spacing: 1.35px;
       line-height: 1.3;
@@ -1677,7 +1679,7 @@
 
     #bw-trip-planner .bw-label-note {
       color: var(--bw-muted);
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 800;
       letter-spacing: 0;
       line-height: 1.25;
@@ -1724,7 +1726,7 @@
     #bw-trip-planner .bw-date-help {
       color: var(--bw-muted);
       display: block;
-      font-size: 10.5px;
+      font-size: 12px;
       font-weight: 700;
       line-height: 1.35;
       margin-top: 5px;
@@ -1880,7 +1882,7 @@
       border-radius: 8px;
       color: var(--accent, var(--bw-green));
       display: inline-flex;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 900;
       height: 30px;
       justify-content: center;
@@ -1939,7 +1941,7 @@
     #bw-trip-planner .bw-opt-sub {
       color: var(--bw-muted);
       display: none;
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 700;
       line-height: 1.34;
       margin-top: 2px;
@@ -1966,7 +1968,7 @@
     #bw-trip-planner .bw-result-tag {
       color: var(--bw-yellow);
       display: block;
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 900;
       letter-spacing: 1.8px;
       line-height: 1.3;
@@ -2014,7 +2016,7 @@
     #bw-trip-planner .bw-status-label {
       color: var(--bw-muted);
       display: block;
-      font-size: 9px;
+      font-size: 12px;
       font-weight: 900;
       letter-spacing: 1px;
       line-height: 1.2;
@@ -2074,7 +2076,7 @@
 
     #bw-trip-planner .bw-glance-card b {
       color: var(--bw-muted);
-      font-size: 8.8px;
+      font-size: 12px;
       font-weight: 950;
       letter-spacing: 0.75px;
       line-height: 1.15;
@@ -2091,7 +2093,7 @@
 
     #bw-trip-planner .bw-glance-card span {
       color: var(--bw-muted);
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 700;
       line-height: 1.28;
       margin-top: 3px;
@@ -2134,7 +2136,7 @@
 
     #bw-trip-planner .bw-command-title span {
       color: var(--bw-muted);
-      font-size: 10.5px;
+      font-size: 12px;
       font-weight: 750;
       line-height: 1.35;
       margin-top: 2px;
@@ -2199,7 +2201,7 @@
     #bw-trip-planner .bw-command-stop span {
       color: var(--bw-green);
       display: block;
-      font-size: 9.4px;
+      font-size: 12px;
       font-weight: 900;
       line-height: 1.15;
       max-width: 82px;
@@ -2280,21 +2282,21 @@
 
     #bw-trip-planner .bw-command-copy strong {
       color: var(--bw-green);
-      font-size: 10.5px;
+      font-size: 12px;
       font-weight: 950;
       line-height: 1.18;
     }
 
     #bw-trip-planner .bw-command-copy span {
       color: var(--bw-text);
-      font-size: 9.6px;
+      font-size: 12px;
       font-weight: 780;
       line-height: 1.24;
     }
 
     #bw-trip-planner .bw-command-copy em {
       color: var(--command-accent);
-      font-size: 8.8px;
+      font-size: 12px;
       font-style: normal;
       font-weight: 950;
       line-height: 1.18;
@@ -2337,7 +2339,7 @@
 
     #bw-trip-planner .bw-radar-title span {
       color: var(--bw-muted);
-      font-size: 10.5px;
+      font-size: 12px;
       font-weight: 750;
       line-height: 1.35;
       margin-top: 2px;
@@ -2439,7 +2441,7 @@
 
     #bw-trip-planner .bw-radar-score b {
       color: var(--bw-yellow);
-      font-size: 9px;
+      font-size: 12px;
       font-weight: 950;
       letter-spacing: 0.9px;
       line-height: 1.2;
@@ -2448,7 +2450,7 @@
 
     #bw-trip-planner .bw-radar-score span {
       color: rgba(255, 255, 255, 0.82);
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 760;
       line-height: 1.25;
     }
@@ -2517,7 +2519,7 @@
 
     #bw-trip-planner .bw-radar-copy b {
       color: var(--bw-muted);
-      font-size: 8.6px;
+      font-size: 12px;
       font-weight: 950;
       letter-spacing: 0.76px;
       line-height: 1.15;
@@ -2526,21 +2528,21 @@
 
     #bw-trip-planner .bw-radar-copy strong {
       color: var(--bw-green);
-      font-size: 11.2px;
+      font-size: 12px;
       font-weight: 950;
       line-height: 1.2;
     }
 
     #bw-trip-planner .bw-radar-copy span {
       color: var(--bw-text);
-      font-size: 10.2px;
+      font-size: 12px;
       font-weight: 800;
       line-height: 1.28;
     }
 
     #bw-trip-planner .bw-radar-copy em {
       color: var(--radar-accent);
-      font-size: 9.3px;
+      font-size: 12px;
       font-style: normal;
       font-weight: 950;
       line-height: 1.2;
@@ -2590,7 +2592,7 @@
     #bw-trip-planner .bw-pass-title {
       color: var(--bw-yellow);
       display: block;
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 950;
       letter-spacing: 1.4px;
       line-height: 1.2;
@@ -2600,7 +2602,7 @@
     #bw-trip-planner .bw-pass-code {
       color: rgba(255, 255, 255, 0.82);
       display: block;
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 800;
       line-height: 1.25;
       margin-top: 2px;
@@ -2651,7 +2653,7 @@
 
     #bw-trip-planner .bw-pass-stat b {
       color: rgba(255, 255, 255, 0.66);
-      font-size: 8.5px;
+      font-size: 12px;
       font-weight: 950;
       letter-spacing: 0.9px;
       line-height: 1.2;
@@ -2660,7 +2662,7 @@
 
     #bw-trip-planner .bw-pass-stat span {
       color: var(--bw-white);
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 900;
       line-height: 1.25;
       margin-top: 3px;
@@ -2682,7 +2684,7 @@
       color: var(--bw-white);
       display: inline-flex;
       flex: 0 0 auto;
-      font-size: 8.5px;
+      font-size: 12px;
       font-weight: 950;
       height: 30px;
       justify-content: center;
@@ -2744,7 +2746,7 @@
 
     #bw-trip-planner .bw-arrival-playbook-title span {
       color: var(--bw-muted);
-      font-size: 10.5px;
+      font-size: 12px;
       font-weight: 750;
       line-height: 1.35;
       margin-top: 2px;
@@ -2890,7 +2892,7 @@
 
     #bw-trip-planner .bw-arrival-playbook-copy b {
       color: var(--bw-muted);
-      font-size: 8.6px;
+      font-size: 12px;
       font-weight: 950;
       letter-spacing: 0.7px;
       line-height: 1.15;
@@ -2899,7 +2901,7 @@
 
     #bw-trip-planner .bw-arrival-playbook-copy strong {
       color: var(--bw-green);
-      font-size: 10.8px;
+      font-size: 12px;
       font-weight: 950;
       line-height: 1.2;
       margin-top: 2px;
@@ -2907,7 +2909,7 @@
 
     #bw-trip-planner .bw-arrival-playbook-copy span {
       color: var(--bw-muted);
-      font-size: 9.7px;
+      font-size: 12px;
       font-weight: 750;
       line-height: 1.28;
       margin-top: 3px;
@@ -2915,7 +2917,7 @@
 
     #bw-trip-planner .bw-arrival-playbook-copy em {
       color: var(--arrival-card-accent);
-      font-size: 9.2px;
+      font-size: 12px;
       font-style: normal;
       font-weight: 950;
       line-height: 1.2;
@@ -2958,7 +2960,7 @@
 
     #bw-trip-planner .bw-highlight-title span {
       color: var(--bw-muted);
-      font-size: 10.5px;
+      font-size: 12px;
       font-weight: 750;
       line-height: 1.35;
       margin-top: 2px;
@@ -3073,7 +3075,7 @@
 
     #bw-trip-planner .bw-highlight-copy b {
       color: var(--highlight-accent);
-      font-size: 8.8px;
+      font-size: 12px;
       font-weight: 950;
       letter-spacing: 0.75px;
       line-height: 1.15;
@@ -3089,7 +3091,7 @@
 
     #bw-trip-planner .bw-highlight-copy span {
       color: var(--bw-muted);
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 750;
       line-height: 1.28;
     }
@@ -3098,7 +3100,7 @@
       align-items: center;
       color: #174C8A;
       display: inline-flex;
-      font-size: 9.8px;
+      font-size: 12px;
       font-style: normal;
       font-weight: 950;
       gap: 5px;
@@ -3145,7 +3147,7 @@
 
     #bw-trip-planner .bw-itinerary-title span {
       color: var(--bw-muted);
-      font-size: 10.5px;
+      font-size: 12px;
       font-weight: 750;
       line-height: 1.35;
       margin-top: 2px;
@@ -3263,7 +3265,7 @@
 
     #bw-trip-planner .bw-itinerary-copy b {
       color: var(--itinerary-accent);
-      font-size: 9px;
+      font-size: 12px;
       font-weight: 950;
       letter-spacing: 0.7px;
       line-height: 1.2;
@@ -3272,7 +3274,7 @@
 
     #bw-trip-planner .bw-itinerary-copy span {
       color: var(--bw-text);
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 950;
       line-height: 1.2;
       margin-top: 3px;
@@ -3280,7 +3282,7 @@
 
     #bw-trip-planner .bw-itinerary-copy em {
       color: var(--bw-muted);
-      font-size: 9.7px;
+      font-size: 12px;
       font-style: normal;
       font-weight: 750;
       line-height: 1.28;
@@ -3311,7 +3313,7 @@
 
     #bw-trip-planner .bw-itinerary-stat b {
       color: var(--bw-muted);
-      font-size: 8.5px;
+      font-size: 12px;
       font-weight: 950;
       letter-spacing: 0.7px;
       line-height: 1.15;
@@ -3320,7 +3322,7 @@
 
     #bw-trip-planner .bw-itinerary-stat span {
       color: var(--bw-green);
-      font-size: 10.5px;
+      font-size: 12px;
       font-weight: 950;
       line-height: 1.2;
       margin-top: 3px;
@@ -3361,7 +3363,7 @@
 
     #bw-trip-planner .bw-load-title span {
       color: var(--bw-muted);
-      font-size: 10.5px;
+      font-size: 12px;
       font-weight: 750;
       line-height: 1.35;
       margin-top: 2px;
@@ -3428,7 +3430,7 @@
       border-radius: 8px;
       color: var(--bw-white);
       display: inline-flex;
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 950;
       height: 32px;
       justify-content: center;
@@ -3447,7 +3449,7 @@
 
     #bw-trip-planner .bw-load-copy b {
       color: var(--load-accent);
-      font-size: 8.5px;
+      font-size: 12px;
       font-weight: 950;
       letter-spacing: 0.65px;
       line-height: 1.15;
@@ -3456,7 +3458,7 @@
 
     #bw-trip-planner .bw-load-copy strong {
       color: var(--bw-text);
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 950;
       line-height: 1.15;
       margin-top: 3px;
@@ -3464,7 +3466,7 @@
 
     #bw-trip-planner .bw-load-copy span {
       color: var(--bw-muted);
-      font-size: 9.4px;
+      font-size: 12px;
       font-weight: 750;
       line-height: 1.25;
       margin-top: 3px;
@@ -3485,7 +3487,7 @@
       align-items: center;
       color: var(--bw-muted);
       display: flex;
-      font-size: 8.7px;
+      font-size: 12px;
       font-weight: 950;
       justify-content: space-between;
       line-height: 1.15;
@@ -3534,7 +3536,7 @@
       border-radius: 999px;
       color: var(--bw-green);
       display: inline-flex;
-      font-size: 9px;
+      font-size: 12px;
       font-weight: 900;
       gap: 5px;
       line-height: 1.15;
@@ -3566,7 +3568,7 @@
       color: var(--bw-muted);
       display: flex;
       flex-wrap: wrap;
-      font-size: 9.8px;
+      font-size: 12px;
       font-weight: 750;
       gap: 7px;
       line-height: 1.3;
@@ -3610,7 +3612,7 @@
 
     #bw-trip-planner .bw-logic-title span {
       color: var(--bw-muted);
-      font-size: 10.5px;
+      font-size: 12px;
       font-weight: 750;
       line-height: 1.35;
       margin-top: 2px;
@@ -3693,7 +3695,7 @@
 
     #bw-trip-planner .bw-logic-copy b {
       color: var(--logic-accent);
-      font-size: 8.5px;
+      font-size: 12px;
       font-weight: 950;
       letter-spacing: 0.65px;
       line-height: 1.15;
@@ -3702,7 +3704,7 @@
 
     #bw-trip-planner .bw-logic-copy strong {
       color: var(--bw-text);
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 950;
       line-height: 1.16;
       margin-top: 3px;
@@ -3710,7 +3712,7 @@
 
     #bw-trip-planner .bw-logic-copy span {
       color: var(--bw-muted);
-      font-size: 9.5px;
+      font-size: 12px;
       font-weight: 750;
       line-height: 1.25;
       margin-top: 4px;
@@ -3718,7 +3720,7 @@
 
     #bw-trip-planner .bw-logic-copy em {
       color: #174C8A;
-      font-size: 9.2px;
+      font-size: 12px;
       font-style: normal;
       font-weight: 950;
       line-height: 1.18;
@@ -3777,7 +3779,7 @@
 
     #bw-trip-planner .bw-place-passport-title span {
       color: rgba(255, 255, 255, 0.78);
-      font-size: 10.5px;
+      font-size: 12px;
       font-weight: 750;
       line-height: 1.35;
       margin-top: 3px;
@@ -3790,7 +3792,7 @@
       color: var(--bw-green);
       display: inline-flex;
       flex: 0 0 auto;
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 950;
       gap: 5px;
       line-height: 1.2;
@@ -3857,7 +3859,7 @@
 
     #bw-trip-planner .bw-place-passport-copy b {
       color: var(--place-accent, var(--bw-green));
-      font-size: 8.8px;
+      font-size: 12px;
       font-weight: 950;
       letter-spacing: 0.75px;
       line-height: 1.15;
@@ -3866,7 +3868,7 @@
 
     #bw-trip-planner .bw-place-passport-copy strong {
       color: var(--bw-text);
-      font-size: 11.7px;
+      font-size: 12px;
       font-weight: 950;
       line-height: 1.18;
       margin-top: 3px;
@@ -3874,7 +3876,7 @@
 
     #bw-trip-planner .bw-place-passport-copy span {
       color: var(--bw-muted);
-      font-size: 9.8px;
+      font-size: 12px;
       font-weight: 750;
       line-height: 1.25;
       margin-top: 3px;
@@ -3882,7 +3884,7 @@
 
     #bw-trip-planner .bw-place-passport-copy em {
       color: #174C8A;
-      font-size: 9.5px;
+      font-size: 12px;
       font-style: normal;
       font-weight: 950;
       line-height: 1.2;
@@ -3899,7 +3901,7 @@
 
     #bw-trip-planner .bw-place-passport-foot span {
       color: rgba(255, 255, 255, 0.78);
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 750;
       line-height: 1.3;
     }
@@ -3911,7 +3913,7 @@
       border-radius: 999px;
       color: var(--bw-yellow);
       display: inline-flex;
-      font-size: 9.8px;
+      font-size: 12px;
       font-weight: 950;
       gap: 5px;
       line-height: 1.2;
@@ -3949,7 +3951,7 @@
     #bw-trip-planner .bw-carry-head span {
       color: var(--bw-muted);
       display: block;
-      font-size: 10.5px;
+      font-size: 12px;
       font-weight: 750;
       line-height: 1.35;
       margin-top: 2px;
@@ -4009,7 +4011,7 @@
 
     #bw-trip-planner .bw-carry-copy b {
       color: var(--bw-muted);
-      font-size: 8.5px;
+      font-size: 12px;
       font-weight: 950;
       letter-spacing: 0.65px;
       line-height: 1.15;
@@ -4018,7 +4020,7 @@
 
     #bw-trip-planner .bw-carry-copy span {
       color: var(--bw-green);
-      font-size: 10.5px;
+      font-size: 12px;
       font-weight: 950;
       line-height: 1.2;
       margin-top: 2px;
@@ -4026,7 +4028,7 @@
 
     #bw-trip-planner .bw-carry-copy em {
       color: var(--bw-muted);
-      font-size: 9.5px;
+      font-size: 12px;
       font-style: normal;
       font-weight: 750;
       line-height: 1.25;
@@ -4069,7 +4071,7 @@
 
     #bw-trip-planner .bw-route-deck-title span {
       color: var(--bw-muted);
-      font-size: 10.5px;
+      font-size: 12px;
       font-weight: 750;
       line-height: 1.35;
       margin-top: 2px;
@@ -4182,7 +4184,7 @@
 
     #bw-trip-planner .bw-route-kicker {
       color: var(--route-accent);
-      font-size: 9.5px;
+      font-size: 12px;
       font-weight: 950;
       letter-spacing: 0;
       line-height: 1.2;
@@ -4199,7 +4201,7 @@
 
     #bw-trip-planner .bw-route-focus-sub {
       color: var(--bw-muted);
-      font-size: 10.5px;
+      font-size: 12px;
       font-weight: 750;
       line-height: 1.35;
       margin-top: 3px;
@@ -4249,7 +4251,7 @@
 
     #bw-trip-planner .bw-route-focus-chip b {
       color: var(--bw-muted);
-      font-size: 8.5px;
+      font-size: 12px;
       font-weight: 950;
       letter-spacing: 0;
       line-height: 1.15;
@@ -4258,7 +4260,7 @@
 
     #bw-trip-planner .bw-route-focus-chip span {
       color: var(--bw-green);
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 900;
       line-height: 1.2;
       margin-top: 2px;
@@ -4277,7 +4279,7 @@
       align-items: center;
       border-radius: 999px;
       display: inline-flex;
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 950;
       gap: 5px;
       line-height: 1.2;
@@ -4304,7 +4306,7 @@
       color: var(--bw-green);
       cursor: pointer;
       font: inherit;
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 950;
     }
 
@@ -4389,14 +4391,14 @@
 
     #bw-trip-planner .bw-route-day-btn strong {
       color: var(--bw-green);
-      font-size: 10.5px;
+      font-size: 12px;
       font-weight: 950;
       line-height: 1.18;
     }
 
     #bw-trip-planner .bw-route-day-btn em {
       color: var(--bw-muted);
-      font-size: 9.5px;
+      font-size: 12px;
       font-style: normal;
       font-weight: 750;
       line-height: 1.2;
@@ -4447,7 +4449,7 @@
       border: 1px solid rgba(255, 230, 0, 0.7);
       border-radius: 999px;
       color: var(--bw-yellow);
-      font-size: 9px;
+      font-size: 12px;
       font-weight: 900;
       letter-spacing: 0.45px;
       line-height: 1.2;
@@ -4472,7 +4474,7 @@
 
     #bw-trip-planner .bw-board-sub {
       color: var(--bw-muted);
-      font-size: 10.5px;
+      font-size: 12px;
       font-weight: 700;
       line-height: 1.35;
       margin: 2px 0 0;
@@ -4539,7 +4541,7 @@
 
     #bw-trip-planner .bw-board-tab b {
       color: inherit;
-      font-size: 10.5px;
+      font-size: 12px;
       font-weight: 950;
       letter-spacing: 0;
       line-height: 1.15;
@@ -4547,7 +4549,7 @@
 
     #bw-trip-planner .bw-board-tab span {
       color: var(--bw-muted);
-      font-size: 9.5px;
+      font-size: 12px;
       font-weight: 800;
       line-height: 1.2;
       margin-top: 2px;
@@ -4584,7 +4586,7 @@
     #bw-trip-planner .bw-map-brief-head strong {
       color: var(--bw-green);
       display: block;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 950;
       letter-spacing: 1px;
       line-height: 1.2;
@@ -4594,7 +4596,7 @@
     #bw-trip-planner .bw-map-brief-head span {
       color: var(--bw-muted);
       display: block;
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 700;
       line-height: 1.35;
       margin-top: 2px;
@@ -4608,7 +4610,7 @@
       color: #174C8A;
       display: inline-flex;
       flex: 0 0 auto;
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 950;
       gap: 5px;
       line-height: 1.2;
@@ -4679,14 +4681,14 @@
 
     #bw-trip-planner .bw-map-stop strong {
       color: var(--bw-green);
-      font-size: 10.6px;
+      font-size: 12px;
       font-weight: 950;
       line-height: 1.2;
     }
 
     #bw-trip-planner .bw-map-stop span {
       color: var(--bw-muted);
-      font-size: 9.6px;
+      font-size: 12px;
       font-weight: 750;
       line-height: 1.25;
     }
@@ -4715,7 +4717,7 @@
     #bw-trip-planner .bw-confidence-head strong {
       color: var(--bw-green);
       display: block;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 900;
       letter-spacing: 1px;
       line-height: 1.2;
@@ -4726,7 +4728,7 @@
     #bw-trip-planner .bw-confidence-head span {
       color: var(--bw-muted);
       display: block;
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 700;
       line-height: 1.35;
       margin-top: 2px;
@@ -4777,7 +4779,7 @@
     #bw-trip-planner .bw-spine-main em {
       color: var(--bw-muted);
       display: block;
-      font-size: 10px;
+      font-size: 12px;
       font-style: normal;
       font-weight: 800;
       line-height: 1.35;
@@ -4797,7 +4799,7 @@
       align-items: center;
       border-radius: 999px;
       display: inline-flex;
-      font-size: 9.5px;
+      font-size: 12px;
       font-weight: 900;
       gap: 4px;
       letter-spacing: 0;
@@ -4850,7 +4852,7 @@
       border-radius: 999px;
       color: var(--bw-white);
       display: inline-flex;
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 900;
       gap: 5px;
       line-height: 1.2;
@@ -4931,7 +4933,7 @@
 
     #bw-trip-planner .bw-health-main span {
       color: var(--bw-muted);
-      font-size: 10.8px;
+      font-size: 12px;
       font-weight: 750;
       line-height: 1.35;
       margin-top: 2px;
@@ -4982,7 +4984,7 @@
       border: 1px solid var(--bw-border);
       border-radius: 8px;
       color: var(--bw-muted);
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 750;
       line-height: 1.35;
       min-width: 0;
@@ -4992,7 +4994,7 @@
     #bw-trip-planner .bw-health-item strong {
       color: var(--bw-green);
       display: block;
-      font-size: 9.5px;
+      font-size: 12px;
       font-weight: 950;
       letter-spacing: 0.8px;
       line-height: 1.2;
@@ -5021,7 +5023,7 @@
     #bw-trip-planner .bw-arrival-check-head strong {
       color: var(--bw-green);
       display: block;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 950;
       letter-spacing: 1px;
       line-height: 1.2;
@@ -5031,7 +5033,7 @@
     #bw-trip-planner .bw-arrival-check-head span {
       color: var(--bw-muted);
       display: block;
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 750;
       line-height: 1.35;
       margin-top: 2px;
@@ -5081,7 +5083,7 @@
 
     #bw-trip-planner .bw-arrival-check-item b {
       color: var(--bw-muted);
-      font-size: 8.8px;
+      font-size: 12px;
       font-weight: 950;
       letter-spacing: 0.8px;
       line-height: 1.2;
@@ -5091,14 +5093,14 @@
 
     #bw-trip-planner .bw-arrival-check-item strong {
       color: var(--bw-green);
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 950;
       line-height: 1.22;
     }
 
     #bw-trip-planner .bw-arrival-check-item span {
       color: var(--bw-muted);
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 700;
       line-height: 1.35;
       margin-top: 3px;
@@ -5106,7 +5108,7 @@
 
     #bw-trip-planner .bw-arrival-check-item a {
       color: #174C8A;
-      font-size: 9.5px;
+      font-size: 12px;
       font-weight: 950;
       line-height: 1.2;
       margin-top: 6px;
@@ -5134,7 +5136,7 @@
     #bw-trip-planner .bw-reservation-head strong {
       color: #174C8A;
       display: block;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 950;
       letter-spacing: 1px;
       line-height: 1.2;
@@ -5144,7 +5146,7 @@
     #bw-trip-planner .bw-reservation-head span {
       color: var(--bw-muted);
       display: block;
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 750;
       line-height: 1.35;
       margin-top: 2px;
@@ -5196,7 +5198,7 @@
 
     #bw-trip-planner .bw-reservation-card b {
       color: var(--radar-accent, #174C8A);
-      font-size: 8.8px;
+      font-size: 12px;
       font-weight: 950;
       letter-spacing: 0.78px;
       line-height: 1.2;
@@ -5206,14 +5208,14 @@
 
     #bw-trip-planner .bw-reservation-card strong {
       color: var(--bw-text);
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 950;
       line-height: 1.22;
     }
 
     #bw-trip-planner .bw-reservation-card span {
       color: var(--bw-muted);
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 700;
       line-height: 1.35;
       margin-top: 3px;
@@ -5221,7 +5223,7 @@
 
     #bw-trip-planner .bw-reservation-card a {
       color: #174C8A;
-      font-size: 9.5px;
+      font-size: 12px;
       font-weight: 950;
       line-height: 1.2;
       margin-top: 6px;
@@ -5249,7 +5251,7 @@
     #bw-trip-planner .bw-base-head strong {
       color: var(--bw-green);
       display: block;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 950;
       letter-spacing: 1px;
       line-height: 1.2;
@@ -5259,7 +5261,7 @@
     #bw-trip-planner .bw-base-head span {
       color: var(--bw-muted);
       display: block;
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 750;
       line-height: 1.35;
       margin-top: 2px;
@@ -5308,7 +5310,7 @@
 
     #bw-trip-planner .bw-base-item b {
       color: var(--bw-muted);
-      font-size: 8.6px;
+      font-size: 12px;
       font-weight: 950;
       letter-spacing: 0.72px;
       line-height: 1.15;
@@ -5318,7 +5320,7 @@
 
     #bw-trip-planner .bw-base-item span {
       color: var(--bw-text);
-      font-size: 10.3px;
+      font-size: 12px;
       font-weight: 850;
       line-height: 1.25;
     }
@@ -5335,7 +5337,7 @@
       border-radius: 999px;
       color: var(--bw-white);
       display: inline-flex;
-      font-size: 9.8px;
+      font-size: 12px;
       font-weight: 950;
       gap: 5px;
       line-height: 1.2;
@@ -5375,7 +5377,7 @@
     #bw-trip-planner .bw-budget-head strong {
       color: #805400;
       display: block;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 950;
       letter-spacing: 1px;
       line-height: 1.2;
@@ -5385,7 +5387,7 @@
     #bw-trip-planner .bw-budget-head span {
       color: var(--bw-muted);
       display: block;
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 750;
       line-height: 1.35;
       margin-top: 2px;
@@ -5434,7 +5436,7 @@
 
     #bw-trip-planner .bw-budget-item b {
       color: #805400;
-      font-size: 8.6px;
+      font-size: 12px;
       font-weight: 950;
       letter-spacing: 0.72px;
       line-height: 1.15;
@@ -5444,7 +5446,7 @@
 
     #bw-trip-planner .bw-budget-item span {
       color: var(--bw-text);
-      font-size: 10.3px;
+      font-size: 12px;
       font-weight: 850;
       line-height: 1.25;
     }
@@ -5453,7 +5455,7 @@
       align-items: center;
       color: #174C8A;
       display: inline-flex;
-      font-size: 9.8px;
+      font-size: 12px;
       font-weight: 950;
       gap: 5px;
       line-height: 1.2;
@@ -5486,7 +5488,7 @@
     #bw-trip-planner .bw-interest-head strong {
       color: #174C8A;
       display: block;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 950;
       letter-spacing: 1px;
       line-height: 1.2;
@@ -5496,7 +5498,7 @@
     #bw-trip-planner .bw-interest-head span {
       color: var(--bw-muted);
       display: block;
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 750;
       line-height: 1.35;
       margin-top: 2px;
@@ -5547,7 +5549,7 @@
 
     #bw-trip-planner .bw-interest-card b {
       color: var(--interest-accent, #174C8A);
-      font-size: 8.6px;
+      font-size: 12px;
       font-weight: 950;
       letter-spacing: 0.72px;
       line-height: 1.15;
@@ -5557,14 +5559,14 @@
 
     #bw-trip-planner .bw-interest-card strong {
       color: var(--bw-text);
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 950;
       line-height: 1.22;
     }
 
     #bw-trip-planner .bw-interest-card span {
       color: var(--bw-muted);
-      font-size: 9.7px;
+      font-size: 12px;
       font-weight: 750;
       line-height: 1.3;
       margin-top: 3px;
@@ -5572,7 +5574,7 @@
 
     #bw-trip-planner .bw-interest-card a {
       color: #174C8A;
-      font-size: 9.4px;
+      font-size: 12px;
       font-weight: 950;
       line-height: 1.2;
       margin-top: 6px;
@@ -5600,7 +5602,7 @@
     #bw-trip-planner .bw-pace-head strong {
       color: var(--bw-green);
       display: block;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 950;
       letter-spacing: 1px;
       line-height: 1.2;
@@ -5610,7 +5612,7 @@
     #bw-trip-planner .bw-pace-head span {
       color: var(--bw-muted);
       display: block;
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 750;
       line-height: 1.35;
       margin-top: 2px;
@@ -5658,7 +5660,7 @@
 
     #bw-trip-planner .bw-pace-item b {
       color: var(--bw-muted);
-      font-size: 8.6px;
+      font-size: 12px;
       font-weight: 950;
       letter-spacing: 0.72px;
       line-height: 1.15;
@@ -5668,7 +5670,7 @@
 
     #bw-trip-planner .bw-pace-item span {
       color: var(--bw-text);
-      font-size: 10.3px;
+      font-size: 12px;
       font-weight: 850;
       line-height: 1.25;
     }
@@ -5694,7 +5696,7 @@
     #bw-trip-planner .bw-weather-strategy-head strong {
       color: #174C8A;
       display: block;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 950;
       letter-spacing: 1px;
       line-height: 1.2;
@@ -5704,7 +5706,7 @@
     #bw-trip-planner .bw-weather-strategy-head span {
       color: var(--bw-muted);
       display: block;
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 750;
       line-height: 1.35;
       margin-top: 2px;
@@ -5752,7 +5754,7 @@
 
     #bw-trip-planner .bw-weather-strategy-item b {
       color: #174C8A;
-      font-size: 8.6px;
+      font-size: 12px;
       font-weight: 950;
       letter-spacing: 0.72px;
       line-height: 1.15;
@@ -5762,7 +5764,7 @@
 
     #bw-trip-planner .bw-weather-strategy-item span {
       color: var(--bw-text);
-      font-size: 10.3px;
+      font-size: 12px;
       font-weight: 850;
       line-height: 1.25;
     }
@@ -5788,7 +5790,7 @@
       border-radius: 8px;
       color: var(--bw-muted);
       display: grid;
-      font-size: 10.5px;
+      font-size: 12px;
       font-weight: 700;
       gap: 7px;
       grid-template-columns: 28px minmax(0, 1fr);
@@ -5816,7 +5818,7 @@
     #bw-trip-planner .bw-confidence-item strong {
       color: var(--bw-green);
       display: block;
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 900;
       letter-spacing: 0.8px;
       line-height: 1.2;
@@ -5868,7 +5870,7 @@
     #bw-trip-planner .bw-swaps-head strong {
       color: var(--bw-green);
       display: block;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 900;
       letter-spacing: 1px;
       line-height: 1.2;
@@ -5880,7 +5882,7 @@
     #bw-trip-planner .bw-swaps-head span {
       color: var(--bw-muted);
       display: block;
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 700;
       line-height: 1.35;
       margin-top: 2px;
@@ -5946,7 +5948,7 @@
     #bw-trip-planner .bw-swap-item strong {
       color: var(--bw-text);
       display: block;
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 900;
       line-height: 1.25;
     }
@@ -5956,7 +5958,7 @@
     #bw-trip-planner .bw-swap-item span {
       color: var(--bw-muted);
       display: block;
-      font-size: 10.5px;
+      font-size: 12px;
       font-weight: 650;
       line-height: 1.4;
       margin-top: 3px;
@@ -5980,7 +5982,7 @@
       align-items: center;
       color: var(--bw-yellow);
       display: inline-flex;
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 950;
       gap: 6px;
       letter-spacing: 1px;
@@ -6003,14 +6005,14 @@
 
     #bw-trip-planner .bw-mode-panel.is-arrival-mode .bw-mode-head span {
       color: rgba(255, 255, 255, 0.78);
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 750;
     }
 
     #bw-trip-planner .bw-mode-panel.is-arrival-mode .bw-mode-head span.bw-mode-kicker,
     #bw-trip-planner .bw-mode-panel.is-arrival-mode .bw-mode-head span.bw-mode-kicker span {
       color: var(--bw-yellow);
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 950;
       margin-top: 0;
     }
@@ -6061,7 +6063,7 @@
 
     #bw-trip-planner .bw-mode-phone-top span {
       color: rgba(255, 255, 255, 0.72);
-      font-size: 8.6px;
+      font-size: 12px;
       font-weight: 950;
       letter-spacing: 0.9px;
       line-height: 1.2;
@@ -6075,7 +6077,7 @@
       color: var(--bw-green);
       display: inline-flex;
       flex: 0 0 auto;
-      font-size: 9px;
+      font-size: 12px;
       font-weight: 950;
       height: 26px;
       justify-content: center;
@@ -6167,7 +6169,7 @@
 
     #bw-trip-planner .bw-mode-stop span {
       display: block;
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 850;
       line-height: 1.2;
       min-width: 0;
@@ -6211,7 +6213,7 @@
       align-items: center;
       color: var(--bw-green);
       display: inline-flex;
-      font-size: 9.6px;
+      font-size: 12px;
       font-weight: 950;
       gap: 4px;
       line-height: 1.18;
@@ -6271,7 +6273,7 @@
 
     #bw-trip-planner .bw-mode-chip b {
       color: var(--bw-yellow);
-      font-size: 8.5px;
+      font-size: 12px;
       font-weight: 950;
       letter-spacing: 0.7px;
       line-height: 1.15;
@@ -6281,7 +6283,7 @@
 
     #bw-trip-planner .bw-mode-chip span {
       color: rgba(255, 255, 255, 0.9);
-      font-size: 10.2px;
+      font-size: 12px;
       font-weight: 850;
       line-height: 1.24;
     }
@@ -6298,7 +6300,7 @@
     #bw-trip-planner .bw-swap-action {
       color: var(--bw-green);
       display: inline-flex;
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 900;
       gap: 4px;
       line-height: 1.2;
@@ -6355,7 +6357,7 @@
     #bw-trip-planner .bw-route-copy {
       color: var(--bw-muted);
       display: block;
-      font-size: 9.5px;
+      font-size: 12px;
       font-weight: 700;
       line-height: 1.3;
       margin-top: 3px;
@@ -6373,7 +6375,7 @@
       border-radius: 8px;
       color: var(--bw-muted);
       display: grid;
-      font-size: 10.5px;
+      font-size: 12px;
       font-weight: 700;
       gap: 7px;
       grid-template-columns: 30px minmax(0, 1fr);
@@ -6385,7 +6387,7 @@
     #bw-trip-planner .bw-insight strong {
       color: var(--bw-green);
       display: block;
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 900;
       letter-spacing: 0.8px;
       line-height: 1.2;
@@ -6478,7 +6480,7 @@
       background: rgba(255, 255, 255, 0.72);
       border: 1px solid rgba(255, 255, 255, 0.82);
       border-radius: 999px;
-      font-size: 9.5px;
+      font-size: 12px;
       font-weight: 900;
       letter-spacing: 0.65px;
       line-height: 1.2;
@@ -6488,7 +6490,7 @@
 
     #bw-trip-planner .bw-weather-copy,
     #bw-trip-planner .bw-note {
-      font-size: 11.5px;
+      font-size: 13px;
       font-weight: 650;
       line-height: 1.5;
       margin: 0;
@@ -6511,7 +6513,7 @@
     #bw-trip-planner .bw-weather-metric span {
       color: var(--bw-muted);
       display: block;
-      font-size: 8.5px;
+      font-size: 12px;
       font-weight: 900;
       letter-spacing: 0.8px;
       line-height: 1.2;
@@ -6552,7 +6554,7 @@
     #bw-trip-planner .bw-day-date {
       color: var(--bw-muted);
       display: block;
-      font-size: 10.5px;
+      font-size: 12px;
       font-weight: 800;
       line-height: 1.35;
       margin-top: 2px;
@@ -6560,7 +6562,7 @@
 
     #bw-trip-planner .bw-preview-day p {
       color: var(--bw-text);
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 600;
       line-height: 1.45;
       margin: 7px 0 0;
@@ -6652,7 +6654,7 @@
 
     #bw-trip-planner .bw-preview-block b {
       color: var(--bw-muted);
-      font-size: 9px;
+      font-size: 12px;
       font-weight: 950;
       letter-spacing: 0.8px;
       line-height: 1.2;
@@ -6668,7 +6670,7 @@
 
     #bw-trip-planner .bw-preview-block span {
       color: var(--bw-muted);
-      font-size: 10.5px;
+      font-size: 12px;
       font-weight: 700;
       line-height: 1.35;
     }
@@ -6678,7 +6680,7 @@
       border: 1px dashed rgba(27, 94, 32, 0.28);
       border-radius: 8px;
       color: var(--bw-green);
-      font-size: 10.5px;
+      font-size: 12px;
       font-weight: 850;
       line-height: 1.4;
       padding: 8px;
@@ -6731,7 +6733,7 @@
 
     #bw-trip-planner .bw-preview-flow-copy b {
       color: var(--bw-muted);
-      font-size: 9px;
+      font-size: 12px;
       font-weight: 950;
       letter-spacing: 0.7px;
       line-height: 1.15;
@@ -6740,7 +6742,7 @@
 
     #bw-trip-planner .bw-preview-flow-copy span {
       color: var(--bw-green);
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 900;
       line-height: 1.25;
       margin-top: 2px;
@@ -6771,7 +6773,7 @@
 
     #bw-trip-planner .bw-preview-proof-head strong {
       color: var(--bw-green);
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 950;
       letter-spacing: 0.8px;
       line-height: 1.2;
@@ -6780,7 +6782,7 @@
 
     #bw-trip-planner .bw-preview-proof-head span {
       color: var(--bw-muted);
-      font-size: 10.5px;
+      font-size: 12px;
       font-weight: 800;
       line-height: 1.3;
       text-align: right;
@@ -6830,14 +6832,14 @@
 
     #bw-trip-planner .bw-preview-proof-copy b {
       color: var(--bw-green);
-      font-size: 10.2px;
+      font-size: 12px;
       font-weight: 950;
       line-height: 1.2;
     }
 
     #bw-trip-planner .bw-preview-proof-copy span {
       color: var(--bw-muted);
-      font-size: 9.8px;
+      font-size: 12px;
       font-weight: 760;
       line-height: 1.28;
       margin-top: 2px;
@@ -6864,7 +6866,7 @@
 
     #bw-trip-planner .bw-lock p {
       color: var(--bw-muted);
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 650;
       line-height: 1.45;
       margin: 0;
@@ -6905,7 +6907,7 @@
 
     #bw-trip-planner .bw-preview-fade-head span {
       color: var(--bw-muted);
-      font-size: 10.4px;
+      font-size: 12px;
       font-weight: 760;
       line-height: 1.3;
       margin-top: 2px;
@@ -6968,7 +6970,7 @@
 
     #bw-trip-planner .bw-preview-fade-copy b {
       color: var(--bw-muted);
-      font-size: 8.8px;
+      font-size: 12px;
       font-weight: 950;
       letter-spacing: 0.8px;
       line-height: 1.15;
@@ -6985,7 +6987,7 @@
 
     #bw-trip-planner .bw-preview-fade-copy span {
       color: var(--bw-muted);
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 750;
       line-height: 1.25;
       margin-top: 2px;
@@ -7017,7 +7019,7 @@
 
     #bw-trip-planner .bw-pro-offer-kicker {
       color: var(--bw-yellow);
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 950;
       letter-spacing: 1.4px;
       margin: 0;
@@ -7034,7 +7036,7 @@
     #bw-trip-planner .bw-pro-offer-copy,
     #bw-trip-planner .bw-pro-offer-note {
       color: #DDEFC7;
-      font-size: 11.5px;
+      font-size: 13px;
       font-weight: 650;
       line-height: 1.45;
       margin: 0;
@@ -7057,12 +7059,12 @@
 
     #bw-trip-planner .bw-pro-offer-item b {
       color: var(--bw-yellow);
-      font-size: 10.5px;
+      font-size: 12px;
     }
 
     #bw-trip-planner .bw-pro-offer-item span {
       color: var(--bw-white);
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 700;
     }
 
@@ -7126,7 +7128,7 @@
 
     #bw-trip-planner .bw-lead-copy {
       color: var(--bw-muted);
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 650;
       line-height: 1.45;
       margin: 0;
@@ -7175,7 +7177,7 @@
 
     #bw-trip-planner .bw-delivery-item strong {
       color: var(--bw-green);
-      font-size: 9.5px;
+      font-size: 12px;
       font-weight: 950;
       letter-spacing: 0.65px;
       line-height: 1.2;
@@ -7184,7 +7186,7 @@
 
     #bw-trip-planner .bw-delivery-item span {
       color: var(--bw-muted);
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 750;
       line-height: 1.28;
       margin-top: 2px;
@@ -7258,7 +7260,7 @@
 
     #bw-trip-planner .bw-lead-legal {
       color: var(--bw-muted);
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 700;
       line-height: 1.4;
       margin: -2px 0 0;
@@ -7304,7 +7306,7 @@
 
     #bw-trip-planner .bw-reminder-head strong {
       color: var(--bw-green);
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 950;
       letter-spacing: 0.8px;
       line-height: 1.2;
@@ -7313,7 +7315,7 @@
 
     #bw-trip-planner .bw-reminder-head span {
       color: var(--bw-muted);
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 750;
       line-height: 1.3;
       margin-top: 2px;
@@ -7426,7 +7428,7 @@
 
     #bw-trip-planner .bw-reminder-step b {
       color: var(--bw-green);
-      font-size: 9px;
+      font-size: 12px;
       font-weight: 950;
       letter-spacing: 0.55px;
       line-height: 1.2;
@@ -7435,14 +7437,14 @@
 
     #bw-trip-planner .bw-reminder-step span {
       color: var(--bw-muted);
-      font-size: 9.5px;
+      font-size: 12px;
       font-weight: 750;
       line-height: 1.25;
     }
 
     #bw-trip-planner .bw-reminder-date {
       color: var(--bw-green);
-      font-size: 8.5px;
+      font-size: 12px;
       font-weight: 950;
       letter-spacing: 0.4px;
       line-height: 1.2;
@@ -7562,7 +7564,7 @@
 
     #bw-trip-planner .bw-tour-copy span {
       color: rgba(255, 255, 255, 0.86);
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 700;
       line-height: 1.4;
       margin-top: 4px;
@@ -7585,7 +7587,7 @@
       border-radius: 8px;
       color: var(--bw-white);
       display: inline-flex;
-      font-size: 11.2px;
+      font-size: 12px;
       font-weight: 900;
       gap: 7px;
       justify-content: center;
@@ -7644,7 +7646,7 @@
 
     #bw-trip-planner .bw-full-sub {
       color: var(--bw-muted);
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 650;
       line-height: 1.45;
       margin: 5px 0 0;
@@ -7700,7 +7702,7 @@
 
     #bw-trip-planner .bw-resource-head span {
       color: var(--bw-muted);
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 700;
       line-height: 1.35;
       margin-top: 3px;
@@ -7747,7 +7749,7 @@
       color: var(--bw-white);
       cursor: pointer;
       display: inline-flex;
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 950;
       justify-self: start;
       letter-spacing: 0.7px;
@@ -7817,7 +7819,7 @@
 
     #bw-trip-planner .bw-resource-card b {
       color: var(--bw-muted);
-      font-size: 8.8px;
+      font-size: 12px;
       font-weight: 950;
       letter-spacing: 0.75px;
       line-height: 1.15;
@@ -7835,7 +7837,7 @@
 
     #bw-trip-planner .bw-resource-card span {
       color: var(--bw-muted);
-      font-size: 10.5px;
+      font-size: 12px;
       font-weight: 700;
       line-height: 1.32;
       margin-top: 3px;
@@ -7843,7 +7845,7 @@
 
     #bw-trip-planner .bw-resource-card em {
       color: #174C8A;
-      font-size: 10px;
+      font-size: 12px;
       font-style: normal;
       font-weight: 950;
       line-height: 1.2;
@@ -7885,7 +7887,7 @@
 
     #bw-trip-planner .bw-plan-index-title span {
       color: var(--bw-muted);
-      font-size: 10.8px;
+      font-size: 12px;
       font-weight: 750;
       line-height: 1.35;
       margin-top: 2px;
@@ -7987,7 +7989,7 @@
 
     #bw-trip-planner .bw-plan-index-copy strong {
       color: var(--index-accent, var(--bw-green));
-      font-size: 9px;
+      font-size: 12px;
       font-weight: 950;
       letter-spacing: 0.7px;
       line-height: 1.2;
@@ -7996,7 +7998,7 @@
 
     #bw-trip-planner .bw-plan-index-copy span {
       color: var(--bw-text);
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 950;
       line-height: 1.2;
       margin-top: 3px;
@@ -8004,7 +8006,7 @@
 
     #bw-trip-planner .bw-plan-index-copy em {
       color: var(--bw-muted);
-      font-size: 9.7px;
+      font-size: 12px;
       font-style: normal;
       font-weight: 750;
       line-height: 1.28;
@@ -8018,7 +8020,7 @@
       border-radius: 999px;
       color: var(--bw-green);
       display: inline-flex;
-      font-size: 9px;
+      font-size: 12px;
       font-weight: 950;
       line-height: 1.2;
       margin-top: 7px;
@@ -8041,14 +8043,14 @@
 
     #bw-trip-planner .bw-guide-glance-head strong {
       color: var(--bw-green);
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 950;
       line-height: 1.25;
     }
 
     #bw-trip-planner .bw-guide-glance-head span {
       color: var(--bw-muted);
-      font-size: 10.5px;
+      font-size: 12px;
       font-weight: 750;
       line-height: 1.35;
       margin-top: 2px;
@@ -8073,7 +8075,7 @@
       border: 1px solid rgba(27, 94, 32, 0.1);
       border-radius: 8px;
       color: var(--bw-text) !important;
-      font-size: 10.4px !important;
+      font-size: 12px !important;
       font-weight: 650 !important;
       line-height: 1.36 !important;
       margin-top: 7px !important;
@@ -8128,7 +8130,7 @@
       color: var(--bw-white);
       display: inline-flex;
       flex-direction: column;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 900;
       gap: 2px;
       height: 42px;
@@ -8195,14 +8197,14 @@
 
     #bw-trip-planner .bw-day-weather-copy b {
       color: var(--bw-green);
-      font-size: 11.2px;
+      font-size: 12px;
       font-weight: 950;
       line-height: 1.2;
     }
 
     #bw-trip-planner .bw-day-weather-copy span {
       color: var(--bw-muted);
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 850;
       line-height: 1.25;
       margin-top: 2px;
@@ -8210,7 +8212,7 @@
 
     #bw-trip-planner .bw-day-weather-copy em {
       color: #174C8A;
-      font-size: 10.2px;
+      font-size: 12px;
       font-style: normal;
       font-weight: 800;
       line-height: 1.28;
@@ -8264,14 +8266,14 @@
 
     #bw-trip-planner .bw-day-opening-note-copy b {
       color: var(--bw-green);
-      font-size: 11.2px;
+      font-size: 12px;
       font-weight: 950;
       line-height: 1.2;
     }
 
     #bw-trip-planner .bw-day-opening-note-copy span {
       color: var(--bw-muted);
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 850;
       line-height: 1.28;
       margin-top: 2px;
@@ -8279,7 +8281,7 @@
 
     #bw-trip-planner .bw-day-opening-note-copy em {
       color: #8A5A00;
-      font-size: 10.2px;
+      font-size: 12px;
       font-style: normal;
       font-weight: 850;
       line-height: 1.28;
@@ -8376,7 +8378,7 @@
     #bw-trip-planner .bw-day-postcard-copy span {
       color: var(--day-accent, var(--bw-green));
       display: block;
-      font-size: 9.5px;
+      font-size: 12px;
       font-weight: 950;
       letter-spacing: 0.9px;
       line-height: 1.2;
@@ -8399,7 +8401,7 @@
     #bw-trip-planner .bw-day-postcard-copy em {
       color: var(--bw-muted);
       display: block;
-      font-size: 10.5px;
+      font-size: 12px;
       font-style: normal;
       font-weight: 750;
       line-height: 1.35;
@@ -8491,7 +8493,7 @@
 
     #bw-trip-planner .bw-day-intel-chip b {
       color: var(--bw-muted);
-      font-size: 8.7px;
+      font-size: 12px;
       font-weight: 950;
       letter-spacing: 0.7px;
       line-height: 1.15;
@@ -8500,7 +8502,7 @@
 
     #bw-trip-planner .bw-day-intel-chip span {
       color: var(--bw-text);
-      font-size: 10.5px;
+      font-size: 12px;
       font-weight: 900;
       line-height: 1.2;
       margin-top: 2px;
@@ -8529,7 +8531,7 @@
     #bw-trip-planner .bw-day-rhythm-head strong {
       color: var(--day-accent, var(--bw-green));
       display: block;
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 950;
       letter-spacing: 1px;
       line-height: 1.2;
@@ -8539,7 +8541,7 @@
     #bw-trip-planner .bw-day-rhythm-head span {
       color: var(--bw-muted);
       display: block;
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 850;
       line-height: 1.25;
       text-align: right;
@@ -8589,7 +8591,7 @@
 
     #bw-trip-planner .bw-rhythm-copy b {
       color: var(--bw-muted);
-      font-size: 8.5px;
+      font-size: 12px;
       font-weight: 950;
       letter-spacing: 0.65px;
       line-height: 1.15;
@@ -8598,7 +8600,7 @@
 
     #bw-trip-planner .bw-rhythm-copy span {
       color: var(--bw-green);
-      font-size: 10.3px;
+      font-size: 12px;
       font-weight: 900;
       line-height: 1.2;
       margin-top: 2px;
@@ -8671,7 +8673,7 @@
 
     #bw-trip-planner .bw-day-op b {
       color: var(--bw-muted);
-      font-size: 8.5px;
+      font-size: 12px;
       font-weight: 950;
       letter-spacing: 0.65px;
       line-height: 1.15;
@@ -8680,7 +8682,7 @@
 
     #bw-trip-planner .bw-day-op span {
       color: var(--bw-text);
-      font-size: 10.3px;
+      font-size: 12px;
       font-weight: 900;
       line-height: 1.2;
       margin-top: 2px;
@@ -8709,7 +8711,7 @@
       border-radius: 7px;
       color: var(--bw-green);
       display: grid;
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 950;
       gap: 2px;
       line-height: 1.25;
@@ -8730,7 +8732,7 @@
     #bw-trip-planner .bw-block-time small {
       color: var(--bw-muted);
       display: block;
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 900;
       letter-spacing: 0;
       line-height: 1.15;
@@ -8769,7 +8771,7 @@
     #bw-trip-planner .bw-block-copy span {
       color: var(--bw-muted);
       display: block;
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 600;
       line-height: 1.45;
     }
@@ -8848,7 +8850,7 @@
 
     #bw-trip-planner .bw-day-close-copy b {
       color: var(--bw-muted);
-      font-size: 8.6px;
+      font-size: 12px;
       font-weight: 950;
       letter-spacing: 0.78px;
       line-height: 1.15;
@@ -8875,7 +8877,7 @@
       border-radius: 999px;
       color: var(--bw-text);
       display: inline-flex;
-      font-size: 9.7px;
+      font-size: 12px;
       font-weight: 900;
       gap: 4px;
       line-height: 1.2;
@@ -8907,7 +8909,7 @@
       border-radius: 999px;
       color: #174C8A;
       display: inline-flex;
-      font-size: 10.5px;
+      font-size: 12px;
       font-weight: 900;
       gap: 5px;
       line-height: 1.2;
@@ -8959,7 +8961,7 @@
     #bw-trip-planner .bw-day-route-title strong,
     #bw-trip-planner .bw-day-map-pack-title strong {
       color: var(--bw-green);
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 950;
       line-height: 1.15;
     }
@@ -8967,7 +8969,7 @@
     #bw-trip-planner .bw-day-route-title span,
     #bw-trip-planner .bw-day-map-pack-title span {
       color: var(--bw-muted);
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 750;
       line-height: 1.25;
     }
@@ -8980,7 +8982,7 @@
       color: #174C8A;
       display: inline-flex;
       flex: 0 0 auto;
-      font-size: 9px;
+      font-size: 12px;
       font-weight: 950;
       gap: 5px;
       letter-spacing: 0.65px;
@@ -9054,7 +9056,7 @@
 
     #bw-trip-planner .bw-day-map-card b {
       color: var(--bw-muted);
-      font-size: 8.8px;
+      font-size: 12px;
       font-weight: 950;
       letter-spacing: 0.7px;
       line-height: 1.1;
@@ -9063,7 +9065,7 @@
 
     #bw-trip-planner .bw-day-map-card strong {
       color: var(--bw-green);
-      font-size: 11.2px;
+      font-size: 12px;
       font-weight: 950;
       line-height: 1.15;
       margin-top: 2px;
@@ -9071,7 +9073,7 @@
 
     #bw-trip-planner .bw-day-map-card em {
       color: var(--bw-muted);
-      font-size: 9.7px;
+      font-size: 12px;
       font-style: normal;
       font-weight: 700;
       line-height: 1.25;
@@ -9093,7 +9095,7 @@
       background: var(--bw-yellow);
       border-radius: 999px;
       color: var(--bw-green);
-      font-size: 9px;
+      font-size: 12px;
       font-weight: 950;
       line-height: 1.1;
       padding: 7px 9px;
@@ -9164,7 +9166,7 @@
 
     #bw-trip-planner .bw-rescue-copy span {
       color: var(--bw-muted);
-      font-size: 10.5px;
+      font-size: 12px;
       font-weight: 800;
       line-height: 1.35;
       margin-top: 3px;
@@ -9172,7 +9174,7 @@
 
     #bw-trip-planner .bw-rescue-copy em {
       color: #8A5A00;
-      font-size: 10px;
+      font-size: 12px;
       font-style: normal;
       font-weight: 900;
       letter-spacing: 0.5px;
@@ -9188,7 +9190,7 @@
       border-radius: 8px;
       color: var(--bw-green);
       display: inline-flex;
-      font-size: 10.8px;
+      font-size: 12px;
       font-weight: 950;
       gap: 7px;
       justify-content: center;
@@ -9228,7 +9230,7 @@
 
     #bw-trip-planner .bw-rescue-facts-head em {
       color: var(--bw-muted);
-      font-size: 10px;
+      font-size: 12px;
       font-style: normal;
       font-weight: 900;
       letter-spacing: .8px;
@@ -9274,7 +9276,7 @@
 
     #bw-trip-planner .bw-rescue-fact b {
       color: var(--bw-muted);
-      font-size: 10px;
+      font-size: 12px;
       letter-spacing: .8px;
       text-transform: uppercase;
     }
@@ -9521,7 +9523,7 @@
 
     #bw-trip-planner .bw-ai-title span {
       color: var(--bw-muted);
-      font-size: 10.5px;
+      font-size: 12px;
       font-weight: 800;
       line-height: 1.35;
       margin-top: 2px;
@@ -9532,7 +9534,7 @@
       border-radius: 999px;
       color: var(--bw-yellow);
       flex: 0 0 auto;
-      font-size: 9px;
+      font-size: 12px;
       font-weight: 950;
       line-height: 1;
       padding: 7px 9px;
@@ -9563,7 +9565,7 @@
     #bw-trip-planner .bw-ai-copy span,
     #bw-trip-planner .bw-ai-copy em {
       color: var(--bw-muted);
-      font-size: 11px;
+      font-size: 12px;
       font-style: normal;
       font-weight: 750;
       line-height: 1.45;
@@ -9581,7 +9583,7 @@
       border-radius: 8px;
       color: var(--bw-muted);
       display: block;
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 800;
       line-height: 1.35;
       padding: 7px 8px;
@@ -9621,7 +9623,7 @@
     }
 
     #bw-trip-planner .bw-ai-aside span {
-      font-size: 10.4px;
+      font-size: 12px;
       font-weight: 800;
       line-height: 1.35;
     }
@@ -9650,7 +9652,7 @@
 
     #bw-trip-planner .bw-ai-chips b {
       color: var(--bw-green);
-      font-size: 9px;
+      font-size: 12px;
       font-weight: 950;
       letter-spacing: 0.7px;
       line-height: 1.2;
@@ -9659,7 +9661,7 @@
 
     #bw-trip-planner .bw-ai-chips em {
       color: var(--bw-muted);
-      font-size: 10px;
+      font-size: 12px;
       font-style: normal;
       font-weight: 800;
       line-height: 1.3;
@@ -9688,7 +9690,7 @@
       border-radius: 7px;
       color: #174C8A;
       display: inline-flex;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 950;
       height: 32px;
       justify-content: center;
@@ -9706,7 +9708,7 @@
     #bw-trip-planner .bw-ai-day span,
     #bw-trip-planner .bw-ai-day em {
       color: var(--bw-muted);
-      font-size: 11px;
+      font-size: 12px;
       font-style: normal;
       font-weight: 750;
       line-height: 1.35;
@@ -9831,7 +9833,7 @@
 
     #bw-trip-planner .bw-route-step strong {
       color: var(--bw-green);
-      font-size: 9.5px;
+      font-size: 12px;
       font-weight: 950;
       letter-spacing: 0.7px;
       line-height: 1.15;
@@ -9841,7 +9843,7 @@
     #bw-trip-planner .bw-route-step span {
       color: var(--bw-text);
       display: -webkit-box;
-      font-size: 10.5px;
+      font-size: 12px;
       font-weight: 850;
       line-height: 1.25;
       overflow: hidden;
@@ -9851,7 +9853,7 @@
 
     #bw-trip-planner .bw-route-step em {
       color: var(--bw-muted);
-      font-size: 9px;
+      font-size: 12px;
       font-style: normal;
       font-weight: 900;
       line-height: 1.15;
@@ -9912,7 +9914,7 @@
       border-radius: 999px;
       color: var(--bw-green);
       display: inline-flex !important;
-      font-size: 9.5px;
+      font-size: 12px;
       font-weight: 950;
       gap: 4px;
       line-height: 1.2;
@@ -9956,7 +9958,7 @@
     #bw-trip-planner .bw-essentials-head span {
       color: #DDEFC7;
       display: block;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 700;
       line-height: 1.4;
       margin-top: 4px;
@@ -9997,7 +9999,7 @@
     #bw-trip-planner .bw-essential strong {
       color: #DDEFC7;
       display: block;
-      font-size: 9px;
+      font-size: 12px;
       font-weight: 900;
       letter-spacing: 0.8px;
       line-height: 1.25;
@@ -10006,7 +10008,7 @@
 
     #bw-trip-planner .bw-essential b {
       color: var(--bw-yellow);
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 950;
       line-height: 1.2;
       margin-top: 2px;
@@ -10014,7 +10016,7 @@
 
     #bw-trip-planner .bw-essential span {
       color: rgba(255, 255, 255, 0.86);
-      font-size: 10.8px;
+      font-size: 12px;
       font-weight: 650;
       line-height: 1.32;
       margin-top: 3px;
@@ -10030,7 +10032,7 @@
       background: var(--bw-cream);
       border-top: 1px solid var(--bw-border);
       color: var(--bw-muted);
-      font-size: 10.5px;
+      font-size: 12px;
       font-weight: 650;
       line-height: 1.45;
       padding: 10px 16px;
@@ -10379,7 +10381,7 @@
       }
 
       #bw-trip-planner .bw-sub {
-        font-size: 12.5px;
+        font-size: 13px;
       }
 
       #bw-trip-planner .bw-head-chip-row {
@@ -10389,7 +10391,7 @@
 
       #bw-trip-planner .bw-head-chip {
         flex: 1 1 calc(50% - 6px);
-        font-size: 9.6px;
+        font-size: 12px;
         min-width: 0;
         white-space: normal;
       }
@@ -10865,7 +10867,7 @@
       border-radius: 999px;
       color: var(--bw-white);
       display: inline-flex;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 950;
       height: 22px;
       justify-content: center;
@@ -10916,14 +10918,14 @@
 
     #bw-trip-planner .bw-compact-long-days-copy strong {
       color: #283428;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 900;
       line-height: 1.2;
     }
 
     #bw-trip-planner .bw-compact-long-days-copy span {
       color: #60705F;
-      font-size: 9px;
+      font-size: 12px;
       font-weight: 750;
       line-height: 1.25;
       text-align: right;
@@ -11045,7 +11047,7 @@
     #bw-trip-planner .bw-compact-day-toggle span {
       color: var(--bw-muted);
       display: block;
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 750;
       line-height: 1.25;
       margin-top: 2px;
@@ -11054,7 +11056,7 @@
     #bw-trip-planner .bw-compact-day-toggle-state {
       color: var(--bw-green);
       flex: 0 0 auto;
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 900;
       text-transform: uppercase;
     }
@@ -11098,7 +11100,7 @@
 
     #bw-trip-planner .bw-compact-stop-time {
       color: #313D31;
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 900;
       line-height: 1.35;
     }
@@ -11112,14 +11114,14 @@
 
     #bw-trip-planner .bw-compact-stop-copy strong {
       color: #20211E;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 950;
       line-height: 1.3;
     }
 
     #bw-trip-planner .bw-compact-stop-copy span {
       color: #526052;
-      font-size: 10.5px;
+      font-size: 12px;
       font-weight: 650;
       line-height: 1.38;
       margin-top: 2px;
@@ -11127,7 +11129,7 @@
 
     #bw-trip-planner .bw-compact-map-link {
       color: var(--bw-green);
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 900;
       justify-self: end;
       margin-top: 1px;
@@ -11173,7 +11175,7 @@
     #bw-trip-planner .bw-result .bw-pro-note,
     #bw-trip-planner .bw-result .bw-pro-offer-note {
       color: #687368 !important;
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 700;
       line-height: 1.35;
       margin: 0;
@@ -11195,7 +11197,7 @@
       border-radius: 7px;
       color: #314331;
       display: inline-flex;
-      font-size: 9.5px;
+      font-size: 12px;
       font-weight: 800;
       gap: 5px;
       line-height: 1.2;
@@ -11220,7 +11222,7 @@
       color: var(--bw-green);
       cursor: pointer;
       font: inherit;
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 850;
       justify-self: center;
       padding: 3px 8px;
@@ -11287,7 +11289,7 @@
       }
 
       #bw-trip-planner .bw-result .bw-compact-benefit {
-        font-size: 9px;
+        font-size: 12px;
         padding: 6px 7px;
       }
     }
@@ -11314,7 +11316,7 @@
 
     #bw-trip-planner .bw-head .bw-kicker {
       color: var(--bw-green);
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 900;
       letter-spacing: 0.1em;
       margin: 0 0 9px;
@@ -11341,7 +11343,7 @@
 
     #bw-trip-planner .bw-head-note {
       color: #687368;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 750;
       line-height: 1.4;
       margin: 10px 0 0;
@@ -11407,7 +11409,7 @@
 
     #bw-trip-planner .bw-quiz-copy span {
       color: #556156;
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 650;
       line-height: 1.42;
     }
@@ -11416,7 +11418,7 @@
       background: var(--bw-green);
       border-radius: 999px;
       color: var(--bw-white);
-      font-size: 10px;
+      font-size: 12px;
       letter-spacing: 0;
       padding: 7px 9px;
       text-transform: none;
@@ -11437,7 +11439,7 @@
       border-top: 1px solid #E6EBE2;
       border-radius: 0;
       color: #687368;
-      font-size: 10.5px;
+      font-size: 12px;
       font-weight: 700;
       padding: 8px 0 0;
     }
@@ -11451,14 +11453,14 @@
 
     #bw-trip-planner .bw-label {
       color: #263228;
-      font-size: 11px;
+      font-size: 12px;
       letter-spacing: 0.06em;
       margin-bottom: 10px;
     }
 
     #bw-trip-planner .bw-label-note {
       color: #687368;
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 700;
     }
 
@@ -11526,14 +11528,14 @@
     }
 
     #bw-trip-planner .bw-opt-title {
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 850;
       line-height: 1.25;
     }
 
     #bw-trip-planner .bw-opt-sub {
       color: #687368;
-      font-size: 9.5px;
+      font-size: 12px;
       font-weight: 650;
       line-height: 1.3;
       margin-top: 2px;
@@ -11605,7 +11607,7 @@
       }
 
       #bw-trip-planner .bw-quiz-count {
-        font-size: 9px;
+        font-size: 12px;
         padding: 6px 8px;
       }
 
@@ -11690,7 +11692,7 @@
     #bw-trip-planner .bw-artifact-receipt-button strong {
       color: var(--bw-green);
       flex: 0 0 auto;
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 900;
     }
 
@@ -11725,7 +11727,7 @@
       border: 1px solid #DDE8D5;
       border-radius: 999px;
       color: #344934;
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 800;
       padding: 6px 9px;
     }
@@ -11738,7 +11740,7 @@
       cursor: pointer;
       flex: 0 0 auto;
       font: inherit;
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 900;
       padding: 7px 0;
       text-decoration: underline;
@@ -11841,7 +11843,7 @@
 
     #bw-trip-planner .bw-artifact-weather-head small {
       color: #687368;
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 750;
       margin-left: auto;
     }
@@ -11862,7 +11864,7 @@
 
     #bw-trip-planner .bw-artifact-weather em {
       color: #687368;
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 650;
     }
 
@@ -11921,7 +11923,7 @@
       border-radius: 999px;
       color: #FFFFFF;
       display: inline-flex;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 950;
       height: 31px;
       justify-content: center;
@@ -11962,7 +11964,7 @@
 
     #bw-trip-planner .bw-artifact-day-stops span {
       color: #343B34;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 650;
       line-height: 1.35;
       padding-left: 11px;
@@ -11983,7 +11985,7 @@
     #bw-trip-planner .bw-artifact-day-proof > small {
       align-self: end;
       color: #687368;
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 750;
       text-align: center;
     }
@@ -12029,7 +12031,7 @@
 
     #bw-trip-planner .bw-artifact-inline-offer span {
       color: #DDEFC7;
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 650;
       line-height: 1.4;
       margin-top: 3px;
@@ -12042,7 +12044,7 @@
       color: #123D18;
       cursor: pointer;
       font: inherit;
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 950;
       min-height: 44px;
       padding: 10px 14px;
@@ -12074,13 +12076,13 @@
 
     #bw-trip-planner .bw-artifact-delivery button b {
       color: #172217;
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 950;
     }
 
     #bw-trip-planner .bw-artifact-delivery button small {
       color: #354035;
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 650;
       line-height: 1.35;
       margin-top: 2px;
@@ -12138,13 +12140,13 @@
 
     #bw-trip-planner .bw-artifact-phone-top strong {
       color: var(--bw-yellow);
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 950;
       letter-spacing: 0.03em;
     }
 
     #bw-trip-planner .bw-artifact-phone-top span {
-      font-size: 9px;
+      font-size: 12px;
       font-weight: 700;
     }
 
@@ -12172,7 +12174,7 @@
       border-radius: 999px;
       color: #FFFFFF;
       display: flex;
-      font-size: 9px;
+      font-size: 12px;
       height: 25px;
       justify-content: center;
       width: 25px;
@@ -12181,7 +12183,7 @@
     #bw-trip-planner .bw-artifact-phone-day-head > strong,
     #bw-trip-planner .bw-artifact-pdf-day-head > strong {
       color: #123D18;
-      font-size: 9px;
+      font-size: 12px;
       font-weight: 950;
       line-height: 1.25;
     }
@@ -12240,7 +12242,7 @@
     #bw-trip-planner .bw-artifact-time-row strong {
       color: #20211E;
       display: block;
-      font-size: 8.5px;
+      font-size: 12px;
       font-weight: 850;
       line-height: 1.3;
       overflow-wrap: anywhere;
@@ -12357,7 +12359,7 @@
     #bw-trip-planner .bw-artifact-pdf-mini > header strong {
       color: #123D18;
       font-family: Merriweather, Georgia, serif;
-      font-size: 11px;
+      font-size: 12px;
     }
 
     #bw-trip-planner .bw-artifact-pdf-mini > header small {
@@ -12387,7 +12389,7 @@
 
     #bw-trip-planner .bw-artifact-pdf-plan-b strong {
       color: #123D18;
-      font-size: 9px;
+      font-size: 12px;
       font-weight: 950;
     }
 
@@ -12433,7 +12435,7 @@
       align-items: center;
       color: #263326;
       display: flex;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 750;
       gap: 8px;
       line-height: 1.35;
@@ -12487,7 +12489,7 @@
     #bw-trip-planner .bw-artifact-full-kicker {
       color: var(--bw-green);
       display: block;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 950;
       letter-spacing: 0.08em;
       margin: 0 0 12px;
@@ -12566,7 +12568,7 @@
       border-radius: 999px;
       color: #FFFFFF;
       display: flex;
-      font-size: 10px;
+      font-size: 12px;
       height: 30px;
       justify-content: center;
       width: 30px;
@@ -12621,7 +12623,7 @@
     #bw-trip-planner .bw-artifact-full-day-hero span {
       color: var(--bw-yellow);
       display: block;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 950;
       letter-spacing: 0.08em;
     }
@@ -12664,7 +12666,7 @@
 
     #bw-trip-planner .bw-artifact-full-decision strong {
       color: #123D18;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 950;
       text-transform: uppercase;
     }
@@ -12740,7 +12742,7 @@
     }
 
     #bw-trip-planner .bw-artifact-full-transfer > b {
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 950;
       line-height: 1.25;
       padding-left: 2px;
@@ -12878,7 +12880,7 @@
 
     #bw-trip-planner .bw-artifact-full-reservation span small {
       color: #526052;
-      font-size: 11px;
+      font-size: 12px;
       margin-top: 1px;
     }
 
@@ -13023,7 +13025,7 @@
       }
 
       #bw-trip-planner .bw-artifact-receipt-button span {
-        font-size: 11px;
+        font-size: 12px;
       }
 
       #bw-trip-planner .bw-artifact-receipt-details {
@@ -13051,7 +13053,7 @@
       }
 
       #bw-trip-planner .bw-artifact-intro p {
-        font-size: 12px;
+        font-size: 13px;
       }
 
       #bw-trip-planner .bw-artifact-weather {
@@ -13108,7 +13110,7 @@
       }
 
       #bw-trip-planner .bw-artifact-day-tabs-mobile b {
-        font-size: 10px;
+        font-size: 12px;
         font-weight: 950;
       }
 
@@ -13178,7 +13180,7 @@
 
       #bw-trip-planner .bw-artifact-comparison > div strong,
       #bw-trip-planner .bw-artifact-comparison > p span {
-        font-size: 9px;
+        font-size: 12px;
         padding: 9px 8px;
       }
 
@@ -13337,7 +13339,7 @@
       border-radius: 999px;
       color: #FFE600;
       flex: 0 0 auto;
-      font-size: 10px;
+      font-size: 12px;
       letter-spacing: 0.8px;
       padding: 7px 9px;
       text-transform: uppercase;
@@ -13364,8 +13366,8 @@
   <section class="bw-wrap" aria-labelledby="bw-trip-title">
     <header class="bw-head" data-hero-visual>
       <div class="bw-head-copy">
-        <p class="bw-kicker">BerlinWalk trip planner</p>
-        <h1 id="bw-trip-title" class="bw-title">Tell me the shape of your days in Berlin.</h1>
+        <p class="bw-kicker">Walk of Berlin trip planner</p>
+        <h1 id="bw-trip-title" class="bw-title" data-bw-heading>Tell me the shape of your days in Berlin.</h1>
         <p class="bw-sub">I will put the first day in the right place, then keep the rest of the trip close together.</p>
         <p class="bw-head-note">Four short steps. I shape your dates, pace and priorities into a private Web plan with a matching PDF, from €7.99 for the whole trip in one payment.</p>
       </div>
@@ -13693,7 +13695,7 @@
 
     <section class="bw-full-plan" data-full-plan hidden>
       <aside class="bw-artifact-review-banner" data-artifact-review-banner hidden>
-        <span><strong>BerlinWalk V3 review sample</strong><span>This is one fixed example plan. It creates no order and does not unlock a visitor's custom itinerary.</span></span>
+        <span><strong>Walk of Berlin V3 review sample</strong><span>This is one fixed example plan. It creates no order and does not unlock a visitor's custom itinerary.</span></span>
         <b>Demo</b>
       </aside>
       <div class="bw-full-head">
@@ -13871,12 +13873,18 @@
     return Math.ceil(max);
   }
 
-  function reportPlannerHeight() {
+  // Coalesce identical load, observer and viewport events. Still answer each host measurement request.
+  var lastPlannerReport = { phase: null, height: 0, at: 0 };
+  function reportPlannerHeight(force) {
     if (window.parent === window) return plannerContentHeight();
     var height = plannerContentHeight();
     if (height > 0) {
       try {
-        window.parent.postMessage({ type: 'bw-resize', height: height, phase: plannerFramePhase() }, '*');
+        var phase = plannerFramePhase();
+        var now = Date.now();
+        if (!force && lastPlannerReport.phase === phase && lastPlannerReport.height === height && now - lastPlannerReport.at < 350) return height;
+        window.parent.postMessage({ type: 'bw-resize', height: height, phase: phase }, '*');
+        lastPlannerReport = { phase: phase, height: height, at: now };
       } catch (error) {}
     }
     return height;
@@ -13925,7 +13933,7 @@
       window.addEventListener('load', schedule);
       window.addEventListener('resize', schedule);
       window.addEventListener('message', function (event) {
-        if (event && event.data && event.data.type === 'bw-measure-request') reportPlannerHeight();
+        if (event && event.data && event.data.type === 'bw-measure-request') reportPlannerHeight(true);
       });
     } catch (error) {}
     if (window.ResizeObserver) {
@@ -15720,7 +15728,7 @@
   function artifactPdfMiniPageHtml(view, day, pageNumber) {
     var pdfPageCount = artifactPdfPageCount(view);
     return '<article class="bw-artifact-pdf-mini">' +
-      '<header><img src="assets/berlinwalk-logo-rounded.png" alt=""><strong>BerlinWalk</strong><small>' + pageNumber + '/' + pdfPageCount + '</small></header>' +
+      '<header><img src="assets/berlinwalk-logo-rounded.png" alt=""><strong>Walk of Berlin</strong><small>' + pageNumber + '/' + pdfPageCount + '</small></header>' +
       '<img class="bw-artifact-pdf-photo" src="' + escapeHtml(day.photo.src) + '" alt="' + escapeHtml(day.photo.alt) + '">' +
       '<div class="bw-artifact-pdf-day-head"><b>D' + day.dayNumber + '</b><strong>' + escapeHtml(formatDisplayDate(day.dateKey)) + '<small>' + escapeHtml(day.title) + '</small></strong></div>' +
       artifactTimelineHtml(day, true) +
@@ -17618,7 +17626,7 @@
     if (!slot) return '';
     return '<div class="bw-tour-day-marker">' +
       '<span class="bw-tour-day-icon">' + iconSvg('calendar') + '</span>' +
-      '<div><strong>BerlinWalk tour anchor</strong><span>' + escapeHtml(slot.timeLabel + ' at the World Clock. Book the spot first, then keep the rest of this day lighter.') + '</span></div>' +
+      '<div><strong>Walk of Berlin tour anchor</strong><span>' + escapeHtml(slot.timeLabel + ' at the World Clock. Book the spot first, then keep the rest of this day lighter.') + '</span></div>' +
     '</div>';
   }
 
@@ -28463,7 +28471,7 @@
       var closeHtml = printDayCloseHtml(day);
       var mapPackHtml = printDayMapPackHtml(day);
       var daySlot = tourSlotForDay(day, plan);
-      var tourDayHtml = daySlot ? '<p class="tourday"><strong>BerlinWalk tour anchor:</strong> ' + escapeHtml(daySlot.timeLabel) + ' at the World Clock. Book the spot first, then keep the rest of this day lighter.</p>' : '';
+      var tourDayHtml = daySlot ? '<p class="tourday"><strong>Walk of Berlin tour anchor:</strong> ' + escapeHtml(daySlot.timeLabel) + ' at the World Clock. Book the spot first, then keep the rest of this day lighter.</p>' : '';
       var risks = riskTagsForDay(day).map(function (tag) { return tag.label; }).join(' | ');
       var rhythm = dayRhythmItems(day, plan).map(function (item) {
         return '<article style="background:#FAFAF5;border:1px solid #DCE8C8;border-radius:8px;padding:8px"><b style="color:#4E5A4E;display:block;font-size:9px;text-transform:uppercase">' + escapeHtml(item.label) + '</b><span style="color:#1B5E20;display:block;font-weight:800">' + escapeHtml(item.value) + '</span><i style="background:#E7EFD8;border-radius:999px;display:block;height:5px;margin-top:6px;overflow:hidden"><em style="background:#1B5E20;border-radius:999px;display:block;height:100%;width:' + rhythmLevel(item.score) + '%"></em></i></article>';

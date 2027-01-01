@@ -1,16 +1,18 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="planner">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Potsdam Winter Palace Board: Which Palaces Are Open on Your Day</title>
-<link rel="stylesheet" href="../css/brand.css">
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #FFFFFF; color: #1d2733; padding: 12px; }
   .pw { border: 1px solid #d9e0e6; border-radius: 18px; overflow: hidden; background: #f7f9fb; }
   .pw-head { padding: 16px 16px 14px; background: linear-gradient(160deg, #e9f0f5 0%, #f7f9fb 70%); border-bottom: 1px solid #dde4ea; }
-  .pw-eyebrow { font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #1B5E20; }
+  .pw-eyebrow { font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #1B5E20; }
   .pw-head h1 { font-size: 19px; line-height: 1.25; font-weight: 800; margin-top: 3px; color: #16212b; }
   .pw-head p { font-size: 12.5px; line-height: 1.5; color: #4a5866; margin-top: 4px; }
   .pw-pick { display: flex; align-items: center; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
@@ -31,24 +33,24 @@
   .pw-note .big.is-shut { color: #a33a2f; }
   .pw-ticket { margin: 10px 16px 0; padding: 11px 14px; border-radius: 14px; background: #FFE600; color: #123D18; font-size: 13px; line-height: 1.5; font-weight: 600; }
   .pw-ticket b { font-weight: 800; color: #123D18; }
-  .pw-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; padding: 8px 16px 0; font-size: 11.5px; color: #4a5866; }
+  .pw-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; padding: 8px 16px 0; font-size: 12px; color: #4a5866; }
   .pw-legend i { display: inline-block; width: 14px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
-  .pw-foot { padding: 10px 16px 14px; font-size: 11px; color: #5f6c78; line-height: 1.5; }
-  .t-name { font-size: 11.5px; font-weight: 700; fill: #16212b; }
-  .t-sub { font-size: 10px; fill: #5f6c78; }
+  .pw-foot { padding: 10px 16px 14px; font-size: 12px; color: #5f6c78; line-height: 1.5; }
+  .t-name { font-size: 12px; font-weight: 700; fill: #16212b; }
+  .t-sub { font-size: 12px; fill: #5f6c78; }
   .t-axis { font-size: 10px; fill: #5f6c78; text-anchor: middle; }
-  .t-group { font-size: 10px; font-weight: 800; letter-spacing: .06em; fill: #1B5E20; text-transform: uppercase; }
-  .t-bar { font-size: 10px; font-weight: 700; fill: #ffffff; }
-  .t-shut { font-size: 10.5px; fill: #8a5a52; font-style: italic; }
-  .t-sun { font-size: 10px; font-weight: 800; fill: #a35a00; }
-  .t-month { font-size: 10px; font-weight: 700; fill: #4a5866; }
+  .t-group { font-size: 12px; font-weight: 800; letter-spacing: .06em; fill: #1B5E20; text-transform: uppercase; }
+  .t-bar { font-size: 12px; font-weight: 700; fill: #ffffff; }
+  .t-shut { font-size: 12px; fill: #8a5a52; font-style: italic; }
+  .t-sun { font-size: 12px; font-weight: 800; fill: #a35a00; }
+  .t-month { font-size: 12px; font-weight: 700; fill: #4a5866; }
 </style>
 </head>
 <body>
 <div class="pw" id="pw">
   <div class="pw-head">
     <div class="pw-eyebrow">Potsdam palaces, winter season</div>
-    <h1>Which Potsdam palaces are open on your day</h1>
+    <h1 data-bw-heading>Which Potsdam palaces are open on your day</h1>
     <p>Pick a date between 1 November and 31 March. The board shows every Potsdam palace the foundation lists for the season, its hours on that day, and where the sun sets.</p>
     <div class="pw-pick">
       <label for="pw-date">Your day</label>

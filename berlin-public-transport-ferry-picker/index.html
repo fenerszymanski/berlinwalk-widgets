@@ -1,12 +1,14 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bw-ui="guide">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Berlin Public Transport Ferry Picker | Walk of Berlin</title>
   <meta name="description" content="Choose the right Berlin public transport ferry: F10, F11, F12, F21, F23, F24 or a central tourist boat instead.">
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="../css/brand.css">
+  <style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
   <script defer src="../js/brand.js"></script>
 </head>
 <body>
@@ -64,7 +66,7 @@
 
     #bw-ferry-picker .bw-kicker {
       color: var(--bw-yellow);
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 900;
       letter-spacing: 2px;
       line-height: 1.2;
@@ -127,7 +129,7 @@
     #bw-ferry-picker .bw-label {
       color: var(--bw-green);
       display: block;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 900;
       letter-spacing: 1.1px;
       line-height: 1.3;
@@ -164,7 +166,7 @@
       border: 1px solid rgba(124, 179, 66, 0.32);
       border-radius: 8px;
       color: var(--bw-muted);
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 650;
       line-height: 1.55;
       margin: 0;
@@ -183,7 +185,7 @@
       border-radius: 999px;
       color: var(--bw-green);
       display: inline-flex;
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 900;
       letter-spacing: 1px;
       line-height: 1.2;
@@ -229,7 +231,7 @@
     #bw-ferry-picker .bw-stat b {
       color: var(--bw-green);
       display: block;
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 900;
       letter-spacing: 0.9px;
       line-height: 1.25;
@@ -256,7 +258,7 @@
     #bw-ferry-picker .bw-link {
       color: var(--bw-green);
       display: block;
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 900;
       line-height: 1.35;
       text-decoration: none;
@@ -297,7 +299,7 @@
       background: #F8FBF2;
       border-top: 1px solid var(--bw-border);
       color: var(--bw-muted);
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 650;
       line-height: 1.55;
       margin: 0;
@@ -349,7 +351,7 @@
   <div class="bw-shell" role="region" aria-label="Berlin public transport ferry picker">
     <div class="bw-head">
       <p class="bw-kicker">Walk of Berlin Ferry Picker</p>
-      <h2 class="bw-title">Choose the right BVG ferry</h2>
+      <h2 class="bw-title" data-bw-heading>Choose the right BVG ferry</h2>
       <p class="bw-sub">A fast filter for F10, F11, F12, F21, F23, F24, or a central sightseeing boat when the ferry is the wrong tool.</p>
     </div>
 

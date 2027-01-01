@@ -1,9 +1,11 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bw-ui="planner">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Berlin World Heritage: What Fits Your Time</title>
+  <link rel="stylesheet" href="../css/tools/controls.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/controls.css"></noscript>
 <style>
 :root{--green:#123d18;--green2:#1b5e20;--yellow:#ffe600;--ink:#172018;--paper:#fffdf5;--soft:#eef4ec;--line:#cbd9c8;--gold:#c98a00;--rust:#9c3b1b;--ghost:#b4bfb2;--mute:#5d6b5f}
 *{box-sizing:border-box}
@@ -25,7 +27,7 @@ header p{margin:0;max-width:690px;line-height:1.55;color:#e8f2e6;font-size:15px}
 .ax{stroke:#9aa89c;stroke-width:.8}
 .grid{stroke:#d5e0d3;stroke-width:.7}
 .axtx{fill:var(--mute);font-size:8px;font-weight:650}
-.axlab{fill:#33422f;font-size:9.5px;font-weight:800;letter-spacing:.3px}
+.axlab{fill:#33422f;font-size:12px;font-weight:800;letter-spacing:.3px}
 .evenln{stroke:var(--mute);stroke-width:.9;stroke-dasharray:3 4;opacity:.65}
 .eventx{fill:var(--mute);font-size:7.6px;font-weight:700}
 .fitzone{fill:var(--green2);opacity:.09}
@@ -49,11 +51,11 @@ header p{margin:0;max-width:690px;line-height:1.55;color:#e8f2e6;font-size:15px}
 .pick{display:flex;align-items:center;gap:9px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;text-align:left;font:inherit;font-size:13.5px;line-height:1.25;color:var(--ink)}
 .pick:hover{border-color:var(--green2)}
 .pick[aria-pressed=true]{border:2px solid var(--green);padding:7px 9px;background:#f4f9f2}
-.pick.out{opacity:.52}
+.pick.out{opacity:1}
 .pick .bd{flex:0 0 12px;height:12px;border-radius:50%;border:1px solid #0d2b12}
 .pick .tx{flex:1;min-width:0}
 .pick .tx b{display:block;font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pick .tx span{display:block;font-size:11.5px;color:var(--mute);font-weight:600}
+.pick .tx span{display:block;font-size:12px;color:var(--mute);font-weight:600}
 .detail{margin:14px 20px 18px;border:1px solid var(--line);border-radius:18px;background:#fff;overflow:hidden}
 .dhead{padding:16px 18px 13px;border-bottom:1px solid var(--line)}
 .dhead h2{margin:0 0 4px;font-size:21px;color:var(--green);line-height:1.2}
@@ -73,7 +75,7 @@ header p{margin:0;max-width:690px;line-height:1.55;color:#e8f2e6;font-size:15px}
 .detail p{margin:0 0 12px;padding:0 18px;line-height:1.6;font-size:14.5px}
 .detail p.onsite{background:var(--soft);margin:0;padding:14px 18px;border-top:1px solid var(--line);font-size:14px}
 .detail p.onsite b{color:var(--green)}
-.source{padding:0 20px 20px;color:#5b685c;font-size:11.5px;line-height:1.55}
+.source{padding:0 20px 20px;color:#5b685c;font-size:12px;line-height:1.55}
 .source a{color:var(--green2)}
 @media(max-width:640px){
   header,.control{padding-left:17px;padding-right:17px}
@@ -90,7 +92,7 @@ header p{margin:0;max-width:690px;line-height:1.55;color:#e8f2e6;font-size:15px}
 <body>
 <main class="tool">
   <header>
-    <h1>Berlin's World Heritage, against the time you actually have</h1>
+    <h1 data-bw-repeat data-bw-heading>Berlin's World Heritage, against the time you actually have</h1>
     <p>Ten places across three UNESCO properties. Set the block of time you can give this trip and the board answers: which ones you can reach from Alexanderplatz, look at properly, and get back from. Journey times are real VBB data, not estimates.</p>
   </header>
 
@@ -105,7 +107,7 @@ header p{margin:0;max-width:690px;line-height:1.55;color:#e8f2e6;font-size:15px}
   </section>
 
   <section class="plotwrap" aria-label="Which World Heritage places fit the selected block of time">
-    <svg class="plot" id="plot" viewBox="0 0 480 300" role="img" aria-labelledby="plotTitle plotDesc">
+    <svg class="plot" id="plot" viewBox="0 0 480 300" role="group" aria-labelledby="plotTitle plotDesc">
       <title id="plotTitle">Journey time from Alexanderplatz against the shortest visit that is worth making</title>
       <desc id="plotDesc">A scatter plot. Each World Heritage place sits at its measured one-way journey time from Alexanderplatz and at the shortest visit worth making once there. A sloping line shows the limit of the selected time block, counting the journey out and back. Places under the line fit, places above it do not.</desc>
       <g id="pGrid"></g>

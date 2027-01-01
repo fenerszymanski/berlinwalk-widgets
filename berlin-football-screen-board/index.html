@@ -1,12 +1,14 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bw-ui="guide">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Berlin Football Screen Board | Walk of Berlin</title>
   <meta name="description" content="Compare eight Berlin football bars by the competitions their official pages name, then check the venue's current programme for your exact match.">
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="../css/brand.css">
+  <style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
   <style>
     :root {
       --green: #1B5E20;
@@ -172,7 +174,7 @@
       background: #FFFFFF;
       color: var(--green-dark);
       cursor: pointer;
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 800;
     }
     .filter-button:hover { border-color: var(--green); background: #F0F7EC; }
@@ -195,7 +197,7 @@
       gap: 9px 15px;
       margin: 0 0 13px;
       color: var(--muted);
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 700;
     }
     .legend-item { display: inline-flex; align-items: center; gap: 6px; }
@@ -207,7 +209,7 @@
       border: 1px solid rgba(18, 61, 24, .25);
       border-radius: 6px;
       color: var(--ink);
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 900;
     }
     .legend-mark.programme { background: var(--blue); color: #FFFFFF; }
@@ -242,7 +244,7 @@
       margin: 0;
       padding: 11px 16px 14px;
       color: var(--muted);
-      font-size: 11px;
+      font-size: 12px;
     }
     .empty {
       display: none;
@@ -269,7 +271,7 @@
     .proof-kicker {
       margin: 0 0 7px;
       color: var(--green);
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 900;
       letter-spacing: .1em;
       text-transform: uppercase;
@@ -284,7 +286,7 @@
       padding: 5px 10px;
       border: 1px solid rgba(18, 61, 24, .25);
       border-radius: 999px;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 900;
     }
     .status-badge.current-programme { background: var(--blue); color: #FFFFFF; }
@@ -321,16 +323,16 @@
       border-radius: 10px;
       color: var(--green-dark);
       text-decoration: none;
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 900;
     }
     .action.primary { background: var(--yellow); color: var(--yellow-text); }
     .action.secondary { background: #FFFFFF; color: var(--green-dark); }
-    .checked-line { margin: 13px 0 0; color: var(--muted); font-size: 10px; }
+    .checked-line { margin: 13px 0 0; color: var(--muted); font-size: 12px; }
     .source-footer {
       margin: 20px 0 0;
       color: var(--muted);
-      font-size: 11px;
+      font-size: 12px;
       text-align: center;
     }
     .fatal {
@@ -379,7 +381,7 @@
   <main class="shell" id="footballBoard">
     <header class="hero">
       <p class="eyebrow">Berlin football, screen by screen</p>
-      <h1>Find a bar that names your competition</h1>
+      <h1 data-bw-heading>Find a bar that names your competition</h1>
       <p class="lede">Eight Berlin venues, five competitions and one honest distinction: a bar listing a league is not the same as confirming your exact match.</p>
       <span class="checked">Official venue sources checked 24 December 2026</span>
     </header>

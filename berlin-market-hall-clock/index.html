@@ -1,10 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="planner">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Berlin Market Hall Clock: Which Old Hall Is Open When You Are Free</title>
-<link rel="stylesheet" href="../css/brand.css">
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -12,7 +14,7 @@
   body { font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #FFFFFF; color: #24211b; padding: 12px; }
   .mh { border-radius: 16px; overflow: hidden; border: 1px solid #d8cdb4; background: #f6efdf; }
   .mh-head { padding: 18px 18px 6px; }
-  .mh-kick { display: inline-block; font-size: 10.5px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #123D18; background: #FFE600; padding: 3px 8px; border-radius: 4px; }
+  .mh-kick { display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #123D18; background: #FFE600; padding: 3px 8px; border-radius: 4px; }
   .mh-head h1 { font-family: 'Merriweather', Georgia, serif; font-size: 21px; line-height: 1.3; margin-top: 9px; color: #1B5E20; }
   .mh-head p { font-size: 13px; line-height: 1.6; color: #4d463a; margin-top: 7px; max-width: 760px; }
 
@@ -23,18 +25,18 @@
   .mh-days button:focus-visible { outline: 3px solid #FFE600; outline-offset: 1px; }
   .mh-time { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: flex-end; }
   .mh-clock { font-family: 'Merriweather', Georgia, serif; font-size: 26px; font-weight: 700; color: #1B5E20; }
-  .mh-time label { display: block; font-size: 10.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #6b604c; margin-bottom: 4px; }
+  .mh-time label { display: block; font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #6b604c; margin-bottom: 4px; }
   input[type=date] { font-family: inherit; font-size: 16px; font-weight: 700; padding: 9px 11px; border: 2px solid #1B5E20; border-radius: 10px; background: #fff; color: #1f1c17; max-width: 100%; }
   input[type=date]:focus-visible { outline: 3px solid #FFE600; outline-offset: 1px; }
-  .mh-slotlabel { font-size: 10.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #6b604c; margin: 12px 0 5px; }
+  .mh-slotlabel { font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #6b604c; margin: 12px 0 5px; }
   .mh-hol { margin-top: 8px; font-size: 12px; font-weight: 700; color: #8a2b2b; }
   .mh-now { margin-top: 8px; font-family: inherit; font-size: 12px; font-weight: 800; padding: 6px 12px; border-radius: 999px; border: 2px solid #1B5E20; background: #fff; color: #1B5E20; cursor: pointer; }
   .mh-now:hover, .mh-now:focus-visible { background: #FFE600; color: #123D18; outline: none; }
 
   .mh-strip { margin: 12px 12px 0; background: #fffdf6; border: 1px solid #e3d8c0; border-radius: 14px; padding: 12px 12px 8px; }
-  .mh-strip h2, .mh-map h2 { font-size: 10.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #6b604c; margin: 0 2px 8px; }
+  .mh-strip h2, .mh-map h2 { font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #6b604c; margin: 0 2px 8px; }
   .mh-strip svg { display: block; width: 100%; height: auto; }
-  .mh-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 11px; color: #4d463a; margin: 6px 2px 0; }
+  .mh-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: #4d463a; margin: 6px 2px 0; }
   .mh-legend span { display: inline-flex; align-items: center; gap: 6px; }
   .mh-legend i { display: inline-block; width: 16px; height: 9px; border-radius: 3px; }
 
@@ -42,10 +44,10 @@
   .mh-card { background: #fff; border: 2px solid #e3d8c0; border-radius: 14px; padding: 12px 13px; text-align: left; }
   .mh-card:focus-visible { outline: 3px solid #FFE600; outline-offset: 1px; }
   .mh-card.sel { border-color: #1B5E20; box-shadow: 0 0 0 2px #C5E1A5; }
-  .mh-card .num { font-size: 10.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #8a5a2b; }
+  .mh-card .num { font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #8a5a2b; }
   .mh-card h3 { font-family: 'Merriweather', Georgia, serif; font-size: 16px; line-height: 1.3; margin-top: 3px; color: #1f1c17; }
-  .mh-card .where { font-size: 11.5px; color: #6b604c; margin-top: 2px; }
-  .mh-state { display: inline-block; margin-top: 8px; font-size: 11.5px; font-weight: 800; padding: 3px 9px; border-radius: 999px; }
+  .mh-card .where { font-size: 12px; color: #6b604c; margin-top: 2px; }
+  .mh-state { display: inline-block; margin-top: 8px; font-size: 12px; font-weight: 800; padding: 3px 9px; border-radius: 999px; }
   .s-best { background: #1B5E20; color: #fff; }
   .s-open { background: #E8F5E9; color: #123D18; border: 1px solid #9CCC65; }
   .s-doors { background: #FFF6BF; color: #4a3b00; border: 1px solid #e0c64c; }
@@ -56,7 +58,7 @@
   .mh-crawl { margin: 10px 12px 0; padding: 10px 14px; border-radius: 12px; background: #fffdf6; border: 1.5px dashed #8a2b2b; font-size: 12.5px; line-height: 1.55; color: #2f2a22; }
   .mh-crawl b { color: #8a2b2b; }
   .mh-cbtn { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 9px; }
-  .mh-cbtn button { font-family: inherit; font-size: 11.5px; font-weight: 800; padding: 6px 10px; border-radius: 999px; border: 2px solid #1B5E20; background: #fff; color: #1B5E20; cursor: pointer; }
+  .mh-cbtn button { font-family: inherit; font-size: 13px; font-weight: 800; padding: 6px 10px; border-radius: 999px; border: 2px solid #1B5E20; background: #fff; color: #1B5E20; cursor: pointer; }
   .mh-cbtn button[aria-pressed=true] { background: #1B5E20; color: #fff; }
   .mh-cbtn button:focus-visible { outline: 3px solid #FFE600; outline-offset: 1px; }
 
@@ -67,9 +69,9 @@
   .leaflet-container { font-family: 'Montserrat', sans-serif; }
   .mh-fate { margin-top: 10px; font-size: 12.5px; line-height: 1.55; color: #2f2a22; background: #fff; border-left: 4px solid #8a5a2b; border-radius: 8px; padding: 9px 11px; min-height: 44px; }
   .mh-fate b { color: #1B5E20; }
-  .mh-foot { padding: 4px 16px 16px; font-size: 11px; line-height: 1.55; color: #6b604c; }
+  .mh-foot { padding: 4px 16px 16px; font-size: 12px; line-height: 1.55; color: #6b604c; }
   .mh-foot a { color: #1B5E20; font-weight: 700; }
-  .mh-mk { width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 9.5px; font-weight: 800; font-family: 'Montserrat', sans-serif; box-shadow: 0 1px 4px rgba(0,0,0,.35); }
+  .mh-mk { width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; font-family: 'Montserrat', sans-serif; box-shadow: 0 1px 4px rgba(0,0,0,.35); }
   .mk-live { background: #1B5E20; color: #fff; border: 2px solid #FFE600; }
   .mk-shut { background: #6b604c; color: #fff; border: 2px solid #fff; }
   .mk-lost { background: #fffdf6; color: #8a5a2b; border: 2px dashed #8a5a2b; }
@@ -79,16 +81,21 @@
     .mh-head h1 { font-size: 18px; }
     .mh-cards { grid-template-columns: minmax(0, 1fr); }
     .mh-clock { font-size: 22px; }
-    .mh-days button { min-width: 40px; padding: 7px 8px; font-size: 12.5px; }
+    .mh-days button { min-width: 40px; padding: 7px 8px; font-size: 13px; }
     #map { height: 320px; }
   }
+  @media (max-width:760px), (pointer:coarse) {
+    #now {min-height:44px !important}
+  }
 </style>
+<link rel="stylesheet" href="../css/tools/map-groups.css">
+<script async src="../js/tool-map-groups.js"></script>
 </head>
 <body>
 <div class="mh" id="app">
   <div class="mh-head">
     <span class="mh-kick">Berlin Tool</span>
-    <h1>Market Hall Clock: which old hall is worth it at the time you are free</h1>
+    <h1 data-bw-heading>Market Hall Clock: which old hall is worth it at the time you are free</h1>
     <p>Berlin built fourteen covered market halls between 1886 and 1892. Four still sell food. Pick the day you are in Berlin and a time to see which of them is open, what is actually happening inside, and where the other ten stood.</p>
   </div>
 
@@ -301,11 +308,12 @@
 
   var mapEl = document.getElementById('map');
   var map = L.map(mapEl, { scrollWheelZoom: false, zoomSnap: 0.25 });
+  (window.bwToolMaps = window.bwToolMaps || []).push(map);
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, className: 'mh-tiles', attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(map);
   var bounds = L.latLngBounds(ALL.map(function (x) { return x.ll; }));
   map.fitBounds(bounds, { padding: [24, 24] });
   var markers = ALL.map(function (hall) {
-    var mk = L.marker(hall.ll, { icon: icon(hall), keyboard: true, title: 'Hall ' + hall.n + ', ' + hall.name });
+    var mk = L.marker(hall.ll, { bwPlace: true, icon: icon(hall), keyboard: true, title: 'Hall ' + hall.n + ', ' + hall.name });
     mk.hall = hall; mk.on('click', function () { choose(hall.n, false); }); mk.addTo(map); return mk;
   });
   document.getElementById('foot').innerHTML = 'Hours checked on ' + CHECKED + ' with <a href="https://markthalleneun.de/en/" target="_blank" rel="noopener">Markthalle Neun</a>, <a href="https://arminiusmarkthalle.com/" target="_blank" rel="noopener">Arminiusmarkthalle</a>, <a href="https://www.meine-markthalle.de/" target="_blank" rel="noopener">Marheineke Markthalle</a> and <a href="https://www.berlin.de/en/attractions-and-sights/3561526-3104052-market-hall-vi-ackerhalle.en.html" target="_blank" rel="noopener">berlin.de</a>. Single counters keep their own hours, and every hall closes on Sundays and Berlin public holidays except for a few special markets. Hall locations from the 1896 city plans.';

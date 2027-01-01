@@ -1,10 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="planner">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Berlin Quiet Clock</title>
-<link rel="stylesheet" href="../css/brand.css">
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   :root {
     --green: #1B5E20;
@@ -19,7 +21,7 @@
   .qc { max-width: 720px; margin: 0 auto; padding: 14px 12px 12px; }
   .qc-head h2 { font-size: 1.08rem; margin: 0; color: var(--green); }
   .qc-head p { margin: 4px 0 0; font-size: .75rem; line-height: 1.5; color: #555; }
-  .qc-label { display: block; font-size: .66rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--deep); margin: 14px 0 5px; }
+  .qc-label { display: block; font-size: .75rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--deep); margin: 14px 0 5px; }
   .qc-acts { display: flex; flex-wrap: wrap; gap: 6px; }
   .qc-acts button {
     padding: 7px 11px; font: inherit; font-size: .8rem; font-weight: 600; cursor: pointer;
@@ -31,19 +33,19 @@
   .qc-when { flex: 0 0 auto; min-width: 132px; text-align: right; font-size: .82rem; font-weight: 700; color: var(--deep); }
   .qc-gridwrap { margin: 10px 0 0; }
   canvas { display: block; width: 100%; height: auto; }
-  .qc-legend { display: flex; flex-wrap: wrap; gap: 12px; margin: 8px 0 0; font-size: .72rem; color: #444; }
+  .qc-legend { display: flex; flex-wrap: wrap; gap: 12px; margin: 8px 0 0; font-size: .75rem; color: #444; }
   .qc-legend span { display: inline-flex; align-items: center; gap: 6px; }
   .qc-swatch { width: 13px; height: 13px; border-radius: 3px; border: 1px solid rgba(0,0,0,.25); }
   .qc-verdict { margin: 12px 0 0; padding: 12px 14px; border-radius: 10px; background: var(--yellow); color: var(--deep); }
   .qc-verdict h3 { margin: 0 0 5px; font-size: .95rem; }
   .qc-verdict p { margin: 0; font-size: .86rem; line-height: 1.5; }
-  .qc-foot { margin: 10px 0 0; font-size: .69rem; line-height: 1.55; color: #777; }
+  .qc-foot { margin: 10px 0 0; font-size: .75rem; line-height: 1.55; color: #666666; }
 </style>
 </head>
 <body>
 <div class="qc">
   <div class="qc-head">
-    <h2>Berlin Quiet Clock</h2>
+    <h2 data-bw-heading>Berlin Quiet Clock</h2>
     <p>Pick what you are about to do in the flat, then drag through the week. Green is normal, yellow means restricted, either by your building's own rulebook or because only a quiet version is allowed, and red is the Berlin noise law a neighbour can call in.</p>
   </div>
 

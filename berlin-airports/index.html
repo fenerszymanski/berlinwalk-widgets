@@ -1,19 +1,18 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bw-ui="guide">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Berlin Airports: what is open and how to reach the city</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231B5E20'/%3E%3Ccircle cx='32' cy='32' r='20' fill='%23FFE600'/%3E%3C/svg%3E" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="../css/brand.css" />
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   :root{
     --green:#1B5E20; --green-deep:#123D18; --lime:#7CB342; --soft:#C5E1A5;
     --yellow:#FFE600; --amber:#F0A500; --red:#E63946; --ink:#1c2a1c; --panel:#ffffff;
-    --bone:#f4f9ec; --line:#e3edd6; --stone:#6d7b66; --shadow:0 10px 30px rgba(18,61,24,.14);
+    --bone:#f4f9ec; --line:#e3edd6; --stone:#54604e; --shadow:0 10px 30px rgba(18,61,24,.14);
   }
   *{box-sizing:border-box}
   [hidden]{display:none!important}
@@ -23,13 +22,13 @@
   .card{background:var(--panel);border:1px solid #e7eee0;border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
 
   .head{background:linear-gradient(135deg,var(--green) 0%,#2e7d32 100%);color:#fff;padding:18px 22px 16px}
-  .kick{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--yellow);font-weight:700;margin:0 0 6px;font-family:"IBM Plex Mono",monospace}
+  .kick{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--yellow);font-weight:700;margin:0 0 6px;font-family:"IBM Plex Mono",monospace}
   .head h1{margin:0;font-size:21px;font-weight:800;line-height:1.2}
   .head p{margin:8px 0 0;font-size:13.5px;color:#e7f3e2;max-width:720px}
 
   .tabs{display:flex;gap:6px;padding:12px 14px 0}
   .tab{flex:1;border:1.5px solid var(--line);background:#fff;border-bottom:none;border-radius:12px 12px 0 0;padding:11px 10px 12px;font-size:13px;font-weight:800;color:var(--green-deep);cursor:pointer;font-family:Montserrat,sans-serif;line-height:1.15;text-align:center}
-  .tab small{display:block;font-size:10px;font-weight:600;color:var(--stone);text-transform:uppercase;letter-spacing:.06em;margin-top:2px}
+  .tab small{display:block;font-size:12px;font-weight:600;color:var(--stone);text-transform:uppercase;letter-spacing:.06em;margin-top:2px}
   .tab[aria-selected="true"]{background:var(--green);color:#fff;border-color:var(--green)}
   .tab[aria-selected="true"] small{color:#d6ecc8}
 
@@ -53,14 +52,14 @@
   @keyframes pulse{0%{r:7;opacity:.55}70%{r:17;opacity:0}100%{opacity:0}}
 
   .detail{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--bone);min-height:190px}
-  .detail .stamp{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:4px 9px;border-radius:999px;margin-bottom:9px}
+  .detail .stamp{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:4px 9px;border-radius:999px;margin-bottom:9px}
   .stamp.open{background:var(--green);color:#fff}
   .stamp.closed{background:#e5ebdf;color:#5a6a53;border:1px solid #cfdcc2}
   .detail h3{margin:0 0 2px;font-size:18px;color:var(--green-deep);font-weight:800}
-  .detail .code{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--stone);font-weight:700;margin:0 0 9px}
+  .detail .code{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--stone);font-weight:700;margin:0 0 9px}
   .detail p.d{font-size:13px;color:#31402f;margin:0 0 8px;line-height:1.55}
-  .detail .you{font-size:12.5px;font-weight:800;color:var(--green-deep);background:#e7f4d8;border:1px solid #d0e6b6;border-radius:9px;padding:8px 10px;margin:8px 0 0}
-  .legend{display:flex;gap:14px;margin:10px 2px 2px;font-size:11px;color:var(--stone);font-weight:700}
+  .detail .you{font-size:13px;font-weight:800;color:var(--green-deep);background:#e7f4d8;border:1px solid #d0e6b6;border-radius:9px;padding:8px 10px;margin:8px 0 0}
+  .legend{display:flex;gap:14px;margin:10px 2px 2px;font-size:12px;color:var(--stone);font-weight:700}
   .legend span{display:inline-flex;align-items:center;gap:6px}
   .legend i{width:10px;height:10px;border-radius:50%;display:inline-block}
 
@@ -68,16 +67,16 @@
   .board{background:#12210f;border-radius:14px;overflow:hidden;border:1px solid #0c1709}
   .brow{display:grid;grid-template-columns:1.35fr 1.25fr .8fr .8fr;gap:8px;padding:11px 13px;align-items:center;border-bottom:1px solid rgba(255,255,255,.06)}
   .brow.h{background:#0d1a0b}
-  .brow.h span{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--yellow);font-weight:700}
+  .brow.h span{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--yellow);font-weight:700}
   .brow .line{font-weight:800;color:#fff;font-size:13.5px}
-  .brow .line small{display:block;font-size:10.5px;font-weight:600;color:#9fb598;font-family:"IBM Plex Mono",monospace;margin-top:1px}
+  .brow .line small{display:block;font-size:12px;font-weight:600;color:#9fb598;font-family:"IBM Plex Mono",monospace;margin-top:1px}
   .brow .to{font-size:12.5px;color:#dfeed6;font-weight:600}
   .brow .t{font-family:"IBM Plex Mono",monospace;font-size:13px;font-weight:700;color:var(--yellow)}
   .brow .ev{font-family:"IBM Plex Mono",monospace;font-size:12px;color:#bcd0b3}
   .board .tk{padding:11px 13px;font-size:12px;color:#cfe0c4;background:#0d1a0b;line-height:1.5}
   .board .tk b{color:var(--yellow)}
 
-  .foot{font-size:12px;color:var(--stone);margin:14px 2px 4px;line-height:1.5}
+  .foot{font-size:13px;color:var(--stone);margin:14px 2px 4px;line-height:1.5}
   .foot a{color:var(--green);font-weight:700}
   .credits-row{display:flex;justify-content:flex-end;margin:12px 0 2px}
   .credits-trigger{border:1px solid #d5c300;border-radius:999px;background:var(--yellow);color:var(--green-deep);padding:8px 13px;font:800 12px Montserrat,sans-serif;cursor:pointer}
@@ -93,8 +92,8 @@
     .brow{grid-template-columns:1.3fr 1fr;grid-row-gap:2px}
     .brow .t{text-align:right}
     .brow.h{display:none}
-    .brow .to{grid-column:1 / -1;color:#a9c09f;font-size:11.5px}
-    .brow .ev{display:block;grid-column:1 / -1;text-align:right;font-size:11px;color:#dfeed6}
+    .brow .to{grid-column:1 / -1;color:#a9c09f;font-size:12px}
+    .brow .ev{display:block;grid-column:1 / -1;text-align:right;font-size:12px;color:#dfeed6}
     .brow .ev::before{content:attr(data-label) ": ";color:#9fb598;font-weight:600}
   }
   @media(max-width:430px){ .head h1{font-size:19px} .tab{font-size:12px} }
@@ -106,7 +105,7 @@
   <div class="card">
     <div class="head">
       <p class="kick">Walk of Berlin • Airport orientation</p>
-      <h1>Berlin airports: what is open, and how to reach the city</h1>
+      <h1 data-bw-heading>Berlin airports: what is open, and how to reach the city</h1>
       <p>Tegel, Schönefeld, Tempelhof, BER. Only BER handles scheduled passenger flights. Tap an airport to see what happened to it, then check the fastest way from BER into town.</p>
     </div>
 
@@ -121,7 +120,7 @@
       <div class="pane" id="p-map" role="tabpanel" aria-labelledby="t-map">
         <div class="maprow">
           <div class="mapwrap">
-            <svg viewBox="0 0 300 300" role="img" aria-label="Schematic map of Berlin airport locations">
+            <svg viewBox="0 0 300 300" role="group" aria-label="Schematic map of Berlin airport locations">
               <!-- rough city shape -->
               <path d="M150 26 C205 30 250 62 262 112 C274 160 258 214 214 250 C170 286 108 284 66 246 C28 212 20 156 40 108 C58 64 100 32 150 26 Z" fill="#dcebca" stroke="#c3d9a7" stroke-width="2"/>
               <!-- spree line -->

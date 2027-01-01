@@ -1,10 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="planner">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Berlin Season Board</title>
-<link rel="stylesheet" href="../css/brand.css">
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   :root {
     --green: #1B5E20;
@@ -22,14 +24,14 @@
   .sb-head h2 { margin: 0; font-size: 1.08rem; color: var(--green); }
   .sb-head p { margin: 4px 0 0; font-size: .78rem; line-height: 1.5; color: #4a4a4a; }
   .sb-pick { margin: 12px 0 6px; }
-  .sb-pick label { display: block; font-size: .66rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--deep); margin-bottom: 4px; }
+  .sb-pick label { display: block; font-size: .75rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--deep); margin-bottom: 4px; }
   .sb-pick input[type=date] {
     width: 100%; max-width: 260px; padding: 9px 10px; font: inherit; font-size: .92rem;
     border: 2px solid var(--green); border-radius: 8px; background: #fff; color: var(--ink);
   }
   .sb-chartwrap { margin: 10px 0 0; }
   canvas { display: block; width: 100%; height: auto; border-radius: 10px; }
-  .sb-legend { display: flex; flex-wrap: wrap; gap: 12px; margin: 8px 0 0; font-size: .72rem; color: #444; }
+  .sb-legend { display: flex; flex-wrap: wrap; gap: 12px; margin: 8px 0 0; font-size: .75rem; color: #444; }
   .sb-legend span { display: inline-flex; align-items: center; gap: 5px; }
   .sb-key { width: 14px; height: 10px; border-radius: 2px; display: inline-block; border: 1px solid rgba(0,0,0,.14); }
   .sb-key-open { background: var(--green); }
@@ -37,7 +39,7 @@
   .sb-key-shut { background: var(--grey); }
   .sb-state { margin: 14px 0 0; display: grid; gap: 8px; }
   .sb-card { border-radius: 10px; padding: 10px 12px; font-size: .82rem; line-height: 1.5; }
-  .sb-card h3 { margin: 0 0 4px; font-size: .68rem; letter-spacing: .06em; text-transform: uppercase; }
+  .sb-card h3 { margin: 0 0 4px; font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; }
   .sb-card ul { margin: 0; padding-left: 17px; }
   .sb-card li { margin: 2px 0; }
   .sb-open { background: var(--lightgreen); color: var(--deep); }
@@ -51,7 +53,7 @@
   .sb-next ol { margin: 0; padding-left: 20px; }
   .sb-next li { margin: 5px 0; font-size: .82rem; line-height: 1.5; }
   .sb-when { font-weight: 700; color: var(--deep); }
-  .sb-note { margin: 12px 0 0; font-size: .72rem; line-height: 1.55; color: #555; }
+  .sb-note { margin: 12px 0 0; font-size: .75rem; line-height: 1.55; color: #555; }
   .sb-note a { color: var(--green); }
   @media (max-width: 430px) {
     .sb { padding: 12px 10px 10px; }
@@ -63,7 +65,7 @@
 <body>
 <div class="sb">
   <div class="sb-head">
-    <h2>Berlin Season Board</h2>
+    <h2 data-bw-repeat data-bw-heading>Berlin Season Board</h2>
     <p>Berlin does not close all at once. Pick the day you arrive and see what is still running, what has moved to short winter hours, and what has not opened yet.</p>
   </div>
 

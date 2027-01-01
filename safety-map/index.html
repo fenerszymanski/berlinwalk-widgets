@@ -1,11 +1,15 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bw-ui="map">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Berlin Safety by Neighborhood | Walk of Berlin</title>
-  <link rel="stylesheet" href="../css/brand.css">
+  <style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
   <script defer src="../js/brand.js"></script>
+<link rel="stylesheet" href="../css/tools/map-groups.css">
+<script async src="../js/tool-map-groups.js"></script>
 </head>
 <body>
 <div id="bw-neighborhood-map">
@@ -52,7 +56,7 @@
 
     #bw-neighborhood-map .bw-kicker {
       color: var(--bw-yellow);
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 800;
       letter-spacing: 2.5px;
       text-transform: uppercase;
@@ -81,7 +85,7 @@
       display: flex;
       align-items: center;
       gap: 6px;
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 600;
       color: var(--bw-text);
     }
@@ -155,7 +159,7 @@
 
     #bw-neighborhood-map .bw-popup-level {
       color: rgba(255,255,255,0.9);
-      font-size: 9px;
+      font-size: 12px;
       font-weight: 800;
       letter-spacing: 1.5px;
       text-transform: uppercase;
@@ -179,8 +183,8 @@
 
     /* Custom markers */
     #bw-neighborhood-map .bw-marker {
-      width: 22px;
-      height: 22px;
+      width: 30px;
+      height: 30px;
       border-radius: 50%;
       border: 2.5px solid var(--bw-white);
       display: flex;
@@ -198,7 +202,7 @@
     #bw-neighborhood-map .bw-marker.caution { background: var(--bw-caution); }
 
     #bw-neighborhood-map .bw-count {
-      font-size: 11px;
+      font-size: 12px;
       color: var(--bw-muted);
       margin-top: 10px;
       text-align: center;
@@ -214,11 +218,11 @@
       #bw-neighborhood-map { margin: 22px 0; }
       #bw-neighborhood-map .bw-head { padding: 12px 16px; gap: 8px; }
       #bw-neighborhood-map .bw-head-icon { font-size: 16px; }
-      #bw-neighborhood-map .bw-kicker { font-size: 10px; letter-spacing: 2px; }
+      #bw-neighborhood-map .bw-kicker { font-size: 12px; letter-spacing: 2px; }
       #bw-neighborhood-map .bw-body { padding: 14px; }
-      #bw-neighborhood-map .bw-hint { font-size: 12px; margin-bottom: 12px; }
+      #bw-neighborhood-map .bw-hint { font-size: 13px; margin-bottom: 12px; }
       #bw-neighborhood-map .bw-legend { gap: 10px; }
-      #bw-neighborhood-map .bw-legend-item { font-size: 10.5px; }
+      #bw-neighborhood-map .bw-legend-item { font-size: 12px; }
       #bw-neighborhood-map .bw-map-container { height: 360px; }
       #bw-neighborhood-map .leaflet-popup-content { width: 210px !important; }
       #bw-neighborhood-map .bw-popup-name { font-size: 14px; }
@@ -353,6 +357,7 @@
       });
       L.control.zoom({ position: 'bottomright' }).addTo(map);
 
+      (window.bwToolMaps = window.bwToolMaps || []).push(map);
       L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
         attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
         maxZoom: 18
@@ -366,8 +371,8 @@
         return L.divIcon({
           className: 'bw-marker-wrap',
           html: html,
-          iconSize: [22, 22],
-          iconAnchor: [11, 11],
+          iconSize: [30, 30],
+          iconAnchor: [15, 15],
           popupAnchor: [0, -13]
         });
       }
@@ -387,6 +392,7 @@
 
       neighborhoods.forEach(function (loc) {
         L.marker([loc.lat, loc.lng], {
+          bwPlace: true, title: loc.name,
           icon: createMarkerIcon(loc.level)
         }).bindPopup(createPopup(loc), {
           closeButton: true,

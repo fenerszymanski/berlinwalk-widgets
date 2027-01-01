@@ -1,10 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="planner">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Berlin Second City Board</title>
-<link rel="stylesheet" href="../css/brand.css">
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   :root {
     --green: #1B5E20;
@@ -33,7 +35,7 @@
     margin: 12px 0 10px; padding: 9px 11px;
     background: #fff; border: 1px solid var(--line); border-radius: 10px;
   }
-  .scb-budget .lab { font-size: .74rem; font-weight: 700; color: var(--deep); letter-spacing: .01em; }
+  .scb-budget .lab { font-size: .75rem; font-weight: 700; color: var(--deep); letter-spacing: .01em; }
   .scb-step { display: inline-flex; align-items: center; gap: 8px; }
   .scb-step button {
     width: 30px; height: 30px; border-radius: 8px; cursor: pointer;
@@ -46,11 +48,11 @@
   .scb-canvas-wrap { position: relative; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 6px; }
   canvas { display: block; width: 100%; height: auto; touch-action: manipulation; }
 
-  .scb-legend { display: flex; flex-wrap: wrap; gap: 8px 14px; margin: 9px 2px 0; font-size: .69rem; color: var(--muted); }
+  .scb-legend { display: flex; flex-wrap: wrap; gap: 8px 14px; margin: 9px 2px 0; font-size: .75rem; color: var(--muted); }
   .scb-legend span { display: inline-flex; align-items: center; gap: 5px; }
   .scb-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
 
-  .scb-sub { margin: 16px 0 6px; font-size: .74rem; font-weight: 700; color: var(--deep); text-transform: uppercase; letter-spacing: .05em; }
+  .scb-sub { margin: 16px 0 6px; font-size: .75rem; font-weight: 700; color: var(--deep); text-transform: uppercase; letter-spacing: .05em; }
   .scb-grid { display: flex; flex-wrap: wrap; gap: 7px; }
   .scb-city {
     border: 1px solid var(--line); background: #fff; border-radius: 9px;
@@ -62,7 +64,7 @@
   .scb-city[aria-pressed="true"] .scb-city-meta { color: rgba(255,255,255,.86); }
   .scb-city[data-over="1"]:not([aria-pressed="true"]) { opacity: .48; }
   .scb-city-name { display: block; font-size: .8rem; font-weight: 700; }
-  .scb-city-meta { display: block; font-size: .67rem; color: var(--muted); margin-top: 1px; }
+  .scb-city-meta { display: block; font-size: .75rem; color: var(--muted); margin-top: 1px; }
 
   .scb-total {
     margin-top: 14px; padding: 12px 13px; border-radius: 10px;
@@ -80,21 +82,27 @@
     padding: 7px 0; border-top: 1px solid var(--line); font-size: .78rem;
   }
   .scb-plan-item:first-child { border-top: 0; }
-  .scb-plan-item .why { color: var(--muted); font-size: .71rem; }
+  .scb-plan-item .why { color: var(--muted); font-size: .75rem; }
   .scb-plan-empty { font-size: .78rem; color: var(--muted); line-height: 1.55; }
 
   .scb-reset {
     margin-top: 12px; border: 1px solid var(--line); background: #fff; color: var(--deep);
-    border-radius: 8px; padding: 7px 13px; font-size: .74rem; font-weight: 700; cursor: pointer; font-family: inherit;
+    border-radius: 8px; padding: 7px 13px; font-size: .75rem; font-weight: 700; cursor: pointer; font-family: inherit;
   }
   .scb-reset:hover { border-color: var(--green); }
-  .scb-fine { margin: 12px 2px 0; font-size: .67rem; color: var(--muted); line-height: 1.55; }
+  .scb-fine { margin: 12px 2px 0; font-size: .75rem; color: var(--muted); line-height: 1.55; }
+  @media (max-width:760px), (pointer:coarse) {
+    .scb-step button {min-width:44px;width:auto;min-height:44px;flex-shrink:0}
+  }
+  @media (max-width:760px), (pointer:coarse) {
+    #scbReset {min-height:44px}
+  }
 </style>
 </head>
 <body>
 <div class="scb">
   <div class="scb-head">
-    <h2>Berlin Second City Board</h2>
+    <h2 data-bw-heading>Berlin Second City Board</h2>
     <p>Berlin sits at the centre. Every city is drawn in its real compass direction, but its distance from the middle is the fastest train time, not the kilometres. Add the ones you are considering and watch what they cost you in nights.</p>
   </div>
 

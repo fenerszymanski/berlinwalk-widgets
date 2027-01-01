@@ -1,11 +1,13 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bw-ui="guide">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Berlin Rail Decoder — U-Bahn, S-Bahn, Tram or Bus?</title>
 <meta name="description" content="Type any Berlin line label (U8, S41, M10, Bus 100) and instantly see what kind of service it is, whether it runs underground, if your ticket covers it, and when it runs at night." />
-<link rel="stylesheet" href="../css/brand.css" />
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   .rd {
     font-family: 'Montserrat', system-ui, sans-serif;
@@ -23,7 +25,7 @@
     padding: 18px 20px 16px;
   }
   .rd__kicker {
-    font-size: 11px; font-weight: 700; letter-spacing: .12em;
+    font-size: 12px; font-weight: 700; letter-spacing: .12em;
     text-transform: uppercase; color: var(--bw-yellow); margin: 0 0 6px;
   }
   .rd__title { font-size: 21px; font-weight: 800; margin: 0 0 4px; line-height: 1.2; }
@@ -58,7 +60,7 @@
     background: #fff; color: var(--bw-text);
   }
   .rd__chip:hover { border-color: var(--bw-lime); background: var(--bw-lime-soft); }
-  .rd__hint { font-size: 11.5px; color: #8a948a; margin: 9px 0 0; }
+  .rd__hint { font-size: 13px; color: #616861; margin: 9px 0 0; }
 
   .rd__card {
     margin-top: 16px; border: 1px solid var(--bw-border); border-radius: 14px;
@@ -99,7 +101,7 @@
 <div class="rd">
   <div class="rd__head">
     <p class="rd__kicker">Walk of Berlin · Free tool</p>
-    <h1 class="rd__title">Berlin Rail Decoder</h1>
+    <h1 class="rd__title" data-bw-repeat data-bw-heading>Berlin Rail Decoder</h1>
     <p class="rd__sub">A U, an S, an M and a three-digit number all sit on the same map. Type any line label and I will tell you exactly what it is, whether your ticket covers it, and when it stops running.</p>
   </div>
   <div class="rd__body">

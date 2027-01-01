@@ -1,11 +1,13 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bw-ui="guide">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Inside Teufelsberg — What the Hill Is Made Of</title>
 <meta name="description" content="Teufelsberg is not a natural hill. Tap through its layers to see what it is really made of: a buried Nazi military college, 26 million cubic metres of wartime rubble, a forest surface, and a Cold War spy station on top." />
-<link rel="stylesheet" href="../css/brand.css" />
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <script defer src="../js/brand.js"></script>
 <style>
   .tbx {
@@ -25,7 +27,7 @@
     padding: 18px 20px 16px;
   }
   .tbx__kicker {
-    font-size: 11px; font-weight: 700; letter-spacing: .13em;
+    font-size: 12px; font-weight: 700; letter-spacing: .13em;
     text-transform: uppercase; color: var(--bw-yellow); margin: 0 0 6px;
   }
   .tbx__title { font-size: 21px; font-weight: 800; margin: 0 0 5px; line-height: 1.22; }
@@ -43,7 +45,7 @@
     display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 12px;
   }
   .tbx__chip {
-    font-family: inherit; font-size: 12px; font-weight: 700;
+    font-family: inherit; font-size: 13px; font-weight: 700;
     border: 1.5px solid var(--bw-border); background: var(--bw-cream);
     color: var(--bw-muted); border-radius: 999px; padding: 6px 12px;
     cursor: pointer; transition: .15s; line-height: 1;
@@ -91,7 +93,7 @@
   .tbx__fact b { color: var(--bw-green); }
   .tbx__factIcon { flex: 0 0 auto; font-size: 14px; line-height: 1.3; }
 
-  .tbx__hint { font-size: 11.5px; color: var(--bw-muted); margin: 11px 2px 0; text-align: center; }
+  .tbx__hint { font-size: 13px; color: var(--bw-muted); margin: 11px 2px 0; text-align: center; }
   .tbx__hint b { color: var(--bw-green); }
 
   @media (max-width: 560px) {
@@ -105,7 +107,7 @@
 <div class="tbx" id="tbx">
   <div class="tbx__head">
     <p class="tbx__kicker">Walk of Berlin • Berlin History</p>
-    <h2 class="tbx__title">Inside Teufelsberg: what the hill is actually made of</h2>
+    <h2 class="tbx__title" data-bw-heading>Inside Teufelsberg: what the hill is actually made of</h2>
     <p class="tbx__sub">Teufelsberg is not a natural hill. It is four eras of Berlin stacked on top of each other. Tap a layer to see what is under your feet.</p>
   </div>
   <div class="tbx__body">
@@ -119,7 +121,7 @@
 
     <div class="tbx__grid">
       <div class="tbx__figure">
-        <svg class="tbx__svg" viewBox="0 0 300 400" role="img" aria-label="Cross-section of Teufelsberg from the spy-station domes on top down to the buried Nazi college at the base">
+        <svg class="tbx__svg" viewBox="0 0 300 400" role="group" aria-label="Cross-section of Teufelsberg from the spy-station domes on top down to the buried Nazi college at the base">
           <!-- sky -->
           <rect x="0" y="0" width="300" height="400" fill="#EAF1F6" rx="12"/>
 

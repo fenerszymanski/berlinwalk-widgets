@@ -1,18 +1,17 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bw-ui="planner">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Berlin Rooftop Sunset Planner — when to leave and which roof to pick</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="../css/brand.css" />
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   :root{
     --green:#1B5E20; --green-deep:#123D18; --lime:#7CB342; --soft:#C5E1A5;
     --yellow:#FFE600; --ink:#1c2a1c; --panel:#ffffff; --bone:#f4f9ec;
-    --line:#e3edd6; --stone:#6d7b66; --shadow:0 10px 30px rgba(18,61,24,.14);
+    --line:#e3edd6; --stone:#54604e; --shadow:0 10px 30px rgba(18,61,24,.14);
   }
   *{box-sizing:border-box}
   html,body{margin:0}
@@ -21,20 +20,20 @@
   .card{background:var(--panel);border:1px solid #e7eee0;border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
 
   .head{background:linear-gradient(135deg,var(--green) 0%,#2e7d32 100%);color:#fff;padding:18px 22px 16px}
-  .kick{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--yellow);font-weight:700;margin:0 0 6px;font-family:"IBM Plex Mono",monospace}
+  .kick{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--yellow);font-weight:700;margin:0 0 6px;font-family:"IBM Plex Mono",monospace}
   .head h1{margin:0;font-size:21px;font-weight:800;line-height:1.2}
   .head p{margin:8px 0 0;font-size:13.5px;color:#e7f3e2;max-width:680px}
 
   /* date + sky clock */
   .sky-wrap{padding:16px 16px 4px}
   .daterow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:12px}
-  .daterow label{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--stone);font-weight:700;font-family:"IBM Plex Mono",monospace}
+  .daterow label{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--stone);font-weight:700;font-family:"IBM Plex Mono",monospace}
   .daterow input[type=date]{font-family:Montserrat,sans-serif;font-size:14px;font-weight:600;color:var(--green-deep);border:1.5px solid var(--line);border-radius:10px;padding:7px 10px;background:#fff}
-  .daterow .today{font-size:12px;font-weight:700;color:var(--lime);background:#f0f7e6;border:1px solid var(--line);border-radius:999px;padding:5px 11px;cursor:pointer}
+  .daterow .today{font-size:12px;font-weight:700;color:#3d6824;background:#f0f7e6;border:1px solid var(--line);border-radius:999px;padding:5px 11px;cursor:pointer}
   .daterow .today:hover{background:#e6f2d6}
 
   .sunline{font-size:15px;font-weight:700;color:var(--green-deep);margin:2px 0 12px;line-height:1.45}
-  .sunline b{color:#b8860b}
+  .sunline b{color:#846008}
   .sunline .arrive{color:var(--green)}
 
   /* the evening sky bar */
@@ -53,7 +52,7 @@
 
   /* rooftop chips */
   .pick{background:var(--bone);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:13px 16px 12px}
-  .pick .cap{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--stone);font-weight:700;margin:0 0 9px;font-family:"IBM Plex Mono",monospace}
+  .pick .cap{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--stone);font-weight:700;margin:0 0 9px;font-family:"IBM Plex Mono",monospace}
   .chips{display:flex;flex-wrap:wrap;gap:8px}
   .chip{border:1.5px solid var(--line);background:#fff;color:var(--green-deep);font-family:Montserrat,sans-serif;font-size:13px;font-weight:700;border-radius:999px;padding:8px 13px;cursor:pointer;transition:.14s;display:flex;align-items:center;gap:7px}
   .chip:hover{border-color:var(--lime);background:#f2f9e8}
@@ -64,19 +63,20 @@
   .detail{padding:16px}
   .d-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 12px;margin-bottom:4px}
   .d-top h2{margin:0;font-size:19px;font-weight:800;color:var(--green-deep)}
-  .facing{font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;font-family:"IBM Plex Mono",monospace;padding:4px 9px;border-radius:999px;color:#fff}
+  .facing{font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;font-family:"IBM Plex Mono",monospace;padding:4px 9px;border-radius:999px;color:#fff}
   .d-lead{font-size:14px;color:var(--ink);margin:6px 0 12px;line-height:1.55}
   .facts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
   @media(max-width:520px){.facts{grid-template-columns:1fr}}
   .fact{background:var(--bone);border:1px solid var(--line);border-radius:12px;padding:9px 11px}
-  .fact .k{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--stone);font-weight:700;font-family:"IBM Plex Mono",monospace;margin:0 0 3px}
+  .fact .k{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--stone);font-weight:700;font-family:"IBM Plex Mono",monospace;margin:0 0 3px}
   .fact .v{font-size:13.5px;font-weight:600;color:var(--green-deep);line-height:1.4}
-  .fact .v b{color:#b8860b}
+  .fact .v b{color:#846008}
   .callout{font-size:13.5px;line-height:1.55;color:var(--green-deep);background:linear-gradient(180deg,#f2f9e8,#eaf5da);border:1px solid #d8e9c2;border-left:4px solid var(--lime);border-radius:10px;padding:11px 13px;margin-bottom:12px}
   .callout b{color:var(--green)}
   .maps{display:inline-flex;align-items:center;gap:7px;background:var(--yellow);color:#123D18;font-weight:800;font-size:13.5px;text-decoration:none;border-radius:11px;padding:9px 15px}
   .maps:hover{filter:brightness(.96)}
-  .foot{font-size:11.5px;color:var(--stone);padding:0 16px 14px;line-height:1.5}
+  .foot{font-size:13px;color:var(--stone);padding:0 16px 14px;line-height:1.5}
+  .daterow button.today{font-family:inherit;min-height:44px;font-size:14px}
 </style>
 </head>
 <body>
@@ -84,7 +84,7 @@
   <div class="card">
     <div class="head">
       <p class="kick">Walk of Berlin • Rooftop planner</p>
-      <h1>Berlin Rooftop Sunset Planner</h1>
+      <h1 data-bw-repeat data-bw-heading>Berlin Rooftop Sunset Planner</h1>
       <p>A rooftop drink in Berlin is really about the light. Set your date, see tonight's sunset and when to leave, then pick a roof to see which way it faces and how to get there.</p>
     </div>
 
@@ -92,7 +92,7 @@
       <div class="daterow">
         <label for="d">Your evening</label>
         <input type="date" id="d" />
-        <span class="today" id="todayBtn">Tonight</span>
+        <button class="today" type="button" id="todayBtn">Tonight</button>
       </div>
       <p class="sunline" id="sunline"></p>
       <div class="sky"><div class="sky-grad" id="grad"></div></div>
@@ -255,7 +255,7 @@
       arriveLine='<div class="callout">This one is less about the exact sunset and <b>great after dark too</b>. You can arrive around sunset ('+fmt(state.sunset)+') or later once the city lights are on.</div>';
     }
     detail.innerHTML=
-      '<div class="d-top"><h2>'+r.name+'</h2><span class="facing" style="background:'+r.faceColor+'">'+r.face+'</span></div>'+
+      '<div class="d-top"><h2>'+r.name+'</h2><span class="facing" style="background:'+(r.faceColor === WEST ? '#9a450e' : r.faceColor)+'">'+r.face+'</span></div>'+
       '<p class="d-lead">'+r.lead+'</p>'+
       arriveLine+
       '<div class="facts">'+

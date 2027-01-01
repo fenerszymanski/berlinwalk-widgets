@@ -1,10 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="planner">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Berlin Sick Pay Clock</title>
-<link rel="stylesheet" href="../css/brand.css">
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   :root {
     --green: #1B5E20;
@@ -25,11 +27,11 @@
   .sc-head p { margin: 0; font-size: .78rem; color: var(--muted); line-height: 1.5; }
 
   .sc-box { margin-top: 12px; padding: 11px 12px; background: #fff; border: 1px solid var(--line); border-radius: 10px; }
-  .sc-box h3 { font-size: .63rem; letter-spacing: .07em; text-transform: uppercase; color: var(--deep); margin: 0 0 8px; }
+  .sc-box h3 { font-size: .75rem; letter-spacing: .07em; text-transform: uppercase; color: var(--deep); margin: 0 0 8px; }
   .sc-fields { display: flex; flex-wrap: wrap; gap: 10px 12px; align-items: flex-end; }
   .sc-fields > div { flex: 1 1 140px; min-width: 126px; }
   .sc-fields > .sc-act { flex: 0 0 auto; min-width: 0; }
-  label { font-size: .61rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--deep); display: block; margin-bottom: 5px; }
+  label { font-size: .75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--deep); display: block; margin-bottom: 5px; }
   input {
     font-family: inherit; font-size: .9rem; font-weight: 700; color: var(--deep);
     width: 100%; padding: 7px 8px; border: 1px solid var(--green); border-radius: 8px; background: #fff;
@@ -40,49 +42,55 @@
     font-family: inherit; font-size: .74rem; font-weight: 700; cursor: pointer; white-space: nowrap;
     padding: 9px 14px; border-radius: 8px; border: 1px solid var(--green); background: var(--green); color: #fff;
   }
-  .sc-warn { margin: 8px 2px 0; font-size: .68rem; color: #8a3b12; line-height: 1.5; }
+  .sc-warn { margin: 8px 2px 0; font-size: .75rem; color: #8a3b12; line-height: 1.5; }
   .sc-warn:empty { display: none; }
 
   .sc-rows { list-style: none; margin: 9px 0 0; padding: 0; display: grid; gap: 6px; }
   .sc-rows li { display: flex; align-items: center; gap: 8px; padding: 7px 8px 7px 10px; border: 1px solid var(--line); border-radius: 9px; background: var(--cream); }
-  .sc-rows .nm { flex: 1 1 auto; font-size: .74rem; font-weight: 700; color: var(--deep); line-height: 1.35; }
-  .sc-rows .nm small { display: block; font-weight: 500; font-size: .63rem; color: var(--muted); }
+  .sc-rows .nm { flex: 1 1 auto; font-size: .75rem; font-weight: 700; color: var(--deep); line-height: 1.35; }
+  .sc-rows .nm small { display: block; font-weight: 500; font-size: .75rem; color: var(--muted); }
   .sc-rows .rm {
     flex: 0 0 auto; font-family: inherit; font-size: .85rem; line-height: 1; cursor: pointer;
     width: 26px; height: 26px; border-radius: 7px; border: 1px solid var(--line); background: #fff; color: var(--muted);
   }
-  .sc-empty { margin: 9px 0 0; font-size: .72rem; color: var(--muted); line-height: 1.5; }
+  .sc-empty { margin: 9px 0 0; font-size: .75rem; color: var(--muted); line-height: 1.5; }
   .sc-empty:empty { display: none; }
 
   .sc-chart { margin-top: 12px; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 10px 6px 6px; }
   .sc-chart svg { display: block; width: 100%; height: auto; }
   .sc-chart text { font-family: 'Montserrat', sans-serif; }
 
-  .sc-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 9px 6px 2px; font-size: .66rem; color: var(--muted); }
+  .sc-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 9px 6px 2px; font-size: .75rem; color: var(--muted); }
   .sc-legend span { display: inline-flex; align-items: center; gap: 5px; }
   .sc-key { width: 15px; height: 10px; border-radius: 2px; display: inline-block; border: 1px solid rgba(0,0,0,.14); }
 
   .sc-out { margin-top: 12px; padding: 13px 14px; border-radius: 10px; background: var(--deep); color: #fff; }
   .sc-out .big { display: block; font-size: 1.28rem; font-weight: 700; line-height: 1.15; color: var(--yellow); }
-  .sc-out .cap { display: block; font-size: .61rem; letter-spacing: .07em; text-transform: uppercase; color: rgba(255,255,255,.66); margin-top: 3px; }
+  .sc-out .cap { display: block; font-size: .75rem; letter-spacing: .07em; text-transform: uppercase; color: rgba(255,255,255,.66); margin-top: 3px; }
   .sc-out .run { display: block; margin-top: 11px; font-size: 1.02rem; font-weight: 700; color: #fff; line-height: 1.35; }
   .sc-out .run b { color: var(--yellow); }
   .sc-out p { margin: 9px 0 0; font-size: .78rem; line-height: 1.6; color: rgba(255,255,255,.92); }
-  .sc-out .law { font-size: .65rem; color: rgba(255,255,255,.6); margin-top: 9px; }
+  .sc-out .law { font-size: .75rem; color: rgba(255,255,255,.6); margin-top: 9px; }
 
-  .sc-foot { margin: 11px 2px 0; font-size: .68rem; color: var(--muted); line-height: 1.6; }
+  .sc-foot { margin: 11px 2px 0; font-size: .75rem; color: var(--muted); line-height: 1.6; }
   .sc-foot b { color: var(--deep); }
 
   @media (max-width: 430px) {
     .sc-fields > div { flex: 1 1 100%; }
     .sc-act button { width: 100%; }
   }
+  @media (max-width:760px), (pointer:coarse) {
+    button.rm {min-width:44px;width:auto;min-height:44px;flex-shrink:0}
+  }
+  @media (max-width:760px), (pointer:coarse) {
+    button.rm {min-width:44px !important}
+  }
 </style>
 </head>
 <body>
 <div class="sc">
   <div class="sc-head">
-    <h2>Berlin sick pay clock</h2>
+    <h2 data-bw-heading>Berlin sick pay clock</h2>
     <p>Six weeks of full pay sounds like six weeks every time. It is not. For one and the same illness the clock keeps running until enough calendar has passed. Add every spell you have been off with that illness and the board lays them on one timeline, counts the 42 days you have spent, and marks the day the six weeks start again.</p>
   </div>
 

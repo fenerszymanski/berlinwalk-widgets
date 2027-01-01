@@ -1,12 +1,14 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bw-ui="guide">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <title>Berlin Address Compass | BerlinWalk</title>
+  <title>Berlin Address Compass | Walk of Berlin</title>
   <link rel="icon" type="image/png" href="../tools-home/icons/berlin-address-compass-160.png">
-  <link rel="stylesheet" href="../css/brand.css">
+  <style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
   <style>
     :root {
       --ink: #123d18;
@@ -25,7 +27,7 @@
     button { cursor: pointer; }
     .compass { max-width: 940px; margin: 0 auto; overflow: hidden; border: 1px solid var(--line); border-radius: 28px; background: var(--paper); box-shadow: 0 18px 46px rgba(18, 61, 24, .15); }
     .hero { display: grid; grid-template-columns: minmax(0, 1fr) 188px; gap: 28px; align-items: center; min-height: 296px; padding: 34px; background: linear-gradient(119deg, #0b3415 0%, #123d18 63%, #234e2e 100%); color: #fff; }
-    .eyebrow { margin: 0 0 12px; color: var(--yellow); font-size: 11px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+    .eyebrow { margin: 0 0 12px; color: var(--yellow); font-size: 12px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
     h1 { max-width: 610px; margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: clamp(38px, 5vw, 62px); line-height: .96; letter-spacing: -.055em; }
     .hero-copy { max-width: 600px; margin: 15px 0 0; color: rgba(255,255,255,.91); font-size: 16px; line-height: 1.55; }
     .hero-icon { display: block; width: min(100%, 170px); height: auto; justify-self: end; border-radius: 27px; box-shadow: 0 18px 30px rgba(0,0,0,.26); }
@@ -33,7 +35,7 @@
     .intro { max-width: 720px; margin: 0 auto 24px; font-size: 17px; line-height: 1.58; text-align: center; }
     .workbench { overflow: hidden; border: 1px solid var(--line); border-radius: 24px; background: var(--cream); }
     .entry { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px; padding: 22px; border-bottom: 1px solid var(--line); background: #f0eadb; }
-    .entry label { display: block; margin: 0 0 8px; font-size: 11px; font-weight: 800; letter-spacing: .11em; text-transform: uppercase; }
+    .entry label { display: block; margin: 0 0 8px; font-size: 12px; font-weight: 800; letter-spacing: .11em; text-transform: uppercase; }
     textarea { display: block; width: 100%; min-height: 96px; padding: 14px; resize: vertical; border: 1px solid rgba(18,61,24,.33); border-radius: 14px; background: #fff; color: var(--ink); line-height: 1.48; }
     textarea:focus { outline: 3px solid var(--yellow); outline-offset: 2px; border-color: var(--ink); }
     .entry-actions { display: flex; flex-direction: column; justify-content: end; gap: 10px; min-width: 152px; }
@@ -46,12 +48,12 @@
     .result-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
     .result-head h2 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: 29px; letter-spacing: -.035em; }
     .result-head p { max-width: 420px; margin: 4px 0 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
-    .result-pill { flex: 0 0 auto; padding: 7px 9px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--ink); font-size: 10px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+    .result-pill { flex: 0 0 auto; padding: 7px 9px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--ink); font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
     .result-pill.ready { border-color: rgba(27,94,32,.42); background: var(--soft-green); }
     .result-pill.caution { border-color: rgba(106,85,16,.35); background: #fff5c7; color: #4c3d09; }
     .fold { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
     .clue { min-height: 176px; padding: 17px 15px; border: 1px solid var(--line); border-radius: 18px; background: #fff; box-shadow: 0 8px 17px rgba(18,61,24,.055); }
-    .clue-kicker { display: block; margin-bottom: 14px; color: #6f7e72; font-size: 10px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+    .clue-kicker { display: block; margin-bottom: 14px; color: #5d6a60; font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
     .clue h3 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: 21px; line-height: 1.02; letter-spacing: -.03em; }
     .clue p { margin: 10px 0 0; color: #415443; font-size: 13px; line-height: 1.48; }
     .clue.good { border-color: rgba(27,94,32,.44); }
@@ -96,7 +98,7 @@
     <section class="hero" aria-labelledby="tool-title">
       <div>
         <p class="eyebrow">Berlin arrival · address check</p>
-        <h1 id="tool-title">Berlin Address Compass</h1>
+        <h1 id="tool-title" data-bw-heading>Berlin Address Compass</h1>
         <p class="hero-copy">Paste the address you received. I separate the small clues that get you to the right street, number and entrance without pretending to be a live map.</p>
       </div>
       <img class="hero-icon" src="../tools-home/icons/berlin-address-compass.png" alt="" width="512" height="512">
@@ -120,7 +122,7 @@
         <div class="result" aria-live="polite">
           <div class="result-head">
             <div>
-              <h2 id="check-title">Your four-part address fold</h2>
+              <h2 id="check-title" data-bw-display>Your four-part address fold</h2>
               <p id="result-summary">Add an address to see the details that are present and the one thing to check before you go.</p>
             </div>
             <span class="result-pill" id="result-pill">Waiting</span>

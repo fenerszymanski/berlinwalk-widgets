@@ -1,11 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="guide">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Karl-Marx-Allee Facade Spotter | BerlinWalk</title>
+<title>Karl-Marx-Allee Facade Spotter | Walk of Berlin</title>
 <meta name="description" content="Tap through the real facades of Karl-Marx-Allee: the tiles, the tower domes, the Sputnik and the details most people walk straight past.">
-<link rel="stylesheet" href="../css/brand.css">
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   :root{
     --green:#1B5E20; --deep:#123D18; --yellow:#FFE600; --lime:#7CB342;
@@ -15,27 +17,27 @@
   body{font-family:Montserrat,-apple-system,'Segoe UI',sans-serif;background:var(--cream);color:var(--ink);}
   .kms{max-width:860px;margin:0 auto;padding:14px 12px 20px;}
   .kms-head{background:linear-gradient(135deg,var(--deep),var(--green));border-radius:14px;padding:18px 16px 16px;color:var(--cream);}
-  .kms-kicker{display:inline-block;background:var(--yellow);color:var(--deep);font-weight:700;font-size:11px;letter-spacing:.12em;text-transform:uppercase;border-radius:999px;padding:4px 10px;}
+  .kms-kicker{display:inline-block;background:var(--yellow);color:var(--deep);font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;border-radius:999px;padding:4px 10px;}
   .kms-head h1{font-size:clamp(19px,4.2vw,26px);line-height:1.2;margin:10px 0 8px;}
   .kms-head p{font-size:13.5px;line-height:1.55;color:#E9F2E4;max-width:640px;}
   /* U5 line selector */
   .kms-line{margin:16px 2px 6px;}
-  .kms-line-label{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--green);margin:0 0 8px 2px;}
+  .kms-line-label{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--green);margin:0 0 8px 2px;}
   .kms-stops{display:flex;gap:6px;position:relative;padding-top:14px;}
   .kms-stops::before{content:"";position:absolute;left:4%;right:4%;top:5px;height:5px;border-radius:3px;background:var(--green);}
   .kms-stop{flex:1;min-width:0;border:0;background:none;cursor:pointer;text-align:center;position:relative;padding:6px 2px 8px;border-radius:10px;font-family:inherit;}
   .kms-stop::before{content:"";position:absolute;top:-13px;left:50%;transform:translateX(-50%);width:13px;height:13px;border-radius:50%;background:var(--cream);border:3px solid var(--green);}
   .kms-stop .n{display:block;font-size:12px;font-weight:700;color:var(--deep);line-height:1.25;}
-  .kms-stop .u{display:block;font-size:10px;color:#5c6b58;margin-top:2px;line-height:1.2;}
+  .kms-stop .u{display:block;font-size:12px;color:#5c6b58;margin-top:2px;line-height:1.2;}
   .kms-stop[aria-pressed="true"]{background:var(--lightgreen);}
   .kms-stop[aria-pressed="true"]::before{background:var(--yellow);border-color:var(--deep);}
   .kms-stop:focus-visible{outline:3px solid var(--lime);outline-offset:2px;}
-  .kms-stop .done{display:inline-block;font-size:9.5px;font-weight:700;color:var(--green);}
+  .kms-stop .done{display:inline-block;font-size:12px;font-weight:700;color:var(--green);}
   /* stage */
   .kms-stage{margin-top:10px;background:var(--deep);border-radius:14px;padding:10px;}
   .kms-stagehead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;padding:2px 4px 8px;}
   .kms-stagehead h2{color:var(--cream);font-size:16px;}
-  .kms-stagehead .addr{color:var(--lightgreen);font-size:11.5px;}
+  .kms-stagehead .addr{color:var(--lightgreen);font-size:12px;}
   .kms-imgwrap{position:relative;margin:0 auto;max-width:100%;}
   .kms-imgwrap img{display:block;width:100%;height:100%;object-fit:cover;border-radius:8px;}
   .kms-pin{position:absolute;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:50%;border:2px solid var(--deep);background:var(--yellow);color:var(--deep);font-weight:800;font-size:14px;cursor:pointer;font-family:inherit;box-shadow:0 2px 8px rgba(0,0,0,.45);transition:transform .15s;}
@@ -49,7 +51,7 @@
   .kms-card[hidden]{display:none !important;}
   .kms-card h3{font-size:14px;color:var(--deep);margin-bottom:4px;}
   .kms-card p{font-size:12.5px;line-height:1.5;}
-  .kms-card .stand{margin-top:6px;font-size:11.5px;font-weight:700;color:var(--green);}
+  .kms-card .stand{margin-top:6px;font-size:12px;font-weight:700;color:var(--green);}
   .kms-card .close{position:absolute;top:6px;right:6px;width:30px;height:30px;border-radius:50%;border:0;background:var(--deep);color:var(--cream);font-size:15px;cursor:pointer;line-height:1;}
   .kms-card .close:focus-visible{outline:3px solid var(--lime);}
   /* progress + plan */
@@ -62,7 +64,7 @@
   .kms-plan p{font-size:12.5px;line-height:1.55;}
   .kms-plan a{color:var(--deep);font-weight:700;}
   .kms-foot{display:flex;justify-content:flex-end;margin-top:10px;}
-  .kms-credits-btn{border:1px solid #cfd6c8;background:#fff;color:#5c6b58;font-size:10.5px;border-radius:999px;padding:4px 10px;cursor:pointer;font-family:inherit;}
+  .kms-credits-btn{border:1px solid #cfd6c8;background:#fff;color:#5c6b58;font-size:12px;border-radius:999px;padding:4px 10px;cursor:pointer;font-family:inherit;}
   .kms-credits-btn:focus-visible{outline:2px solid var(--lime);}
   /* credits modal */
   .kms-modal{position:fixed;inset:0;background:rgba(18,61,24,.55);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50;}
@@ -70,14 +72,14 @@
   .kms-modal-box{background:var(--cream);border-radius:12px;max-width:520px;width:100%;max-height:80vh;overflow:auto;padding:16px 16px 14px;position:relative;}
   .kms-modal-box h2{font-size:14px;color:var(--deep);margin-bottom:8px;}
   .kms-modal-box ul{list-style:none;}
-  .kms-modal-box li{font-size:11.5px;line-height:1.5;padding:5px 0;border-bottom:1px solid #e6eadf;}
+  .kms-modal-box li{font-size:12px;line-height:1.5;padding:5px 0;border-bottom:1px solid #e6eadf;}
   .kms-modal-box a{color:var(--green);}
   .kms-modal-close{position:absolute;top:8px;right:8px;width:32px;height:32px;border-radius:50%;border:0;background:var(--deep);color:var(--cream);font-size:16px;cursor:pointer;}
   @media (max-width:520px){
     .kms-imgwrap{width:100% !important;}
     .kms-stops{gap:3px;}
     .kms-stop{padding:6px 3px 8px;}
-    .kms-stop .n{font-size:10px;hyphens:auto;overflow-wrap:anywhere;}
+    .kms-stop .n{font-size:12px;hyphens:auto;overflow-wrap:anywhere;}
     .kms-stop .u{display:none;}
     .kms-pin{width:44px;height:44px;font-size:15px;}
     .kms-card{left:4px;right:4px;bottom:4px;}
@@ -94,7 +96,7 @@
 <div class="kms">
   <header class="kms-head">
     <span class="kms-kicker">Karl-Marx-Allee</span>
-    <h1>Karl-Marx-Allee Facade Spotter</h1>
+    <h1 data-bw-heading>Karl-Marx-Allee Facade Spotter</h1>
     <p>East Berlin built this boulevard to be read like a poster, and most people walk it without reading a single line. Pick a stop on the U5, then tap the numbered pins on the real facades. I have marked the details I point out when friends visit.</p>
   </header>
 

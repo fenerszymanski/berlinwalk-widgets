@@ -1,27 +1,29 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="planner">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Queer History Walk Map: Tiergarten to Nollendorfplatz</title>
-<link rel="stylesheet" href="../css/brand.css">
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #FFFFFF; color: #17241a; padding: 12px; }
   .qh { border: 1px solid #dfe5d6; border-radius: 18px; overflow: hidden; background: #fbfaf4; }
   .qh-head { padding: 18px 18px 12px; border-bottom: 1px solid #e8ecdf; }
-  .qh-kick { font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #1B5E20; }
+  .qh-kick { font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #1B5E20; }
   .qh-head h1 { font-size: 20px; line-height: 1.25; font-weight: 800; margin-top: 5px; color: #123D18; }
   .qh-head p { font-size: 12.5px; line-height: 1.55; color: #44513f; margin-top: 7px; max-width: 680px; }
   .qh-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 12px 18px 4px; }
   .qh-bar label { font-size: 12px; font-weight: 700; color: #123D18; display: inline-flex; align-items: center; gap: 8px; }
   .qh-bar select { font-family: inherit; font-size: 13px; font-weight: 700; color: #123D18; border: 1.5px solid #9fae95; border-radius: 10px; padding: 6px 8px; background: #fff; }
   .qh-presets { display: flex; flex-wrap: wrap; gap: 6px; }
-  .qh-presets button { font-family: inherit; font-size: 11.5px; font-weight: 800; color: #123D18; background: #fff; border: 1.5px solid #9fae95; border-radius: 999px; padding: 6px 11px; cursor: pointer; }
+  .qh-presets button { font-family: inherit; font-size: 13px; font-weight: 800; color: #123D18; background: #fff; border: 1.5px solid #9fae95; border-radius: 999px; padding: 6px 11px; cursor: pointer; }
   .qh-presets button:hover { border-color: #123D18; }
   .qh-body { display: grid; grid-template-columns: 1.15fr 1fr; gap: 14px; padding: 10px 14px 6px; align-items: start; }
   .qh-mapwrap, .qh-side, .qh-tl { background: #ffffff; border: 1px solid #dfe5d6; border-radius: 14px; padding: 8px; }
-  .qh-mapwrap h3, .qh-tl h3, .qh-side h3 { font-size: 10.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #5f6b58; margin: 2px 2px 6px; }
+  .qh-mapwrap h3, .qh-tl h3, .qh-side h3 { font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #5f6b58; margin: 2px 2px 6px; }
   .qh-mapwrap svg, .qh-tl svg { display: block; width: 100%; height: auto; touch-action: manipulation; }
   .qh-stop { cursor: pointer; }
   .qh-stop:focus { outline: none; }
@@ -30,12 +32,12 @@
   .qh-total { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
   .qh-total div { background: #123D18; color: #fff; border-radius: 10px; padding: 8px 6px; text-align: center; }
   .qh-total b { display: block; font-size: 19px; color: #FFE600; line-height: 1.1; }
-  .qh-total span { font-size: 10px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+  .qh-total span { font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
   .qh-list { list-style: none; margin-top: 10px; }
   .qh-list li { border-bottom: 1px dashed #dfe5d6; }
   .qh-list li:last-child { border-bottom: 0; }
   .qh-row { width: 100%; display: grid; grid-template-columns: 26px 1fr auto; gap: 8px; align-items: start; text-align: left; font-family: inherit; background: none; border: 0; padding: 8px 2px; cursor: pointer; color: #2b3828; font-size: 12px; line-height: 1.4; }
-  .qh-row i { font-style: normal; display: inline-flex; width: 22px; height: 22px; border-radius: 50%; background: #123D18; color: #FFE600; font-weight: 800; font-size: 11px; align-items: center; justify-content: center; }
+  .qh-row i { font-style: normal; display: inline-flex; width: 22px; height: 22px; border-radius: 50%; background: #123D18; color: #FFE600; font-weight: 800; font-size: 12px; align-items: center; justify-content: center; }
   .qh-row b { color: #123D18; display: block; }
   .qh-row em { font-style: normal; font-weight: 800; color: #1B5E20; white-space: nowrap; }
   .qh-row[aria-pressed="false"] { opacity: .45; }
@@ -48,20 +50,20 @@
   .qh-tl { margin: 8px 14px 4px; }
   .qh-walk { margin: 6px 14px 4px; }
   .qh-walkbar { display: grid; grid-template-columns: auto 1fr auto; gap: 8px; align-items: center; margin-bottom: 6px; }
-  .qh-walkbar button { font-family: inherit; font-size: 12.5px; font-weight: 800; border-radius: 999px; padding: 9px 14px; cursor: pointer; border: 1.5px solid #123D18; background: #123D18; color: #FFE600; }
+  .qh-walkbar button { font-family: inherit; font-size: 13px; font-weight: 800; border-radius: 999px; padding: 9px 14px; cursor: pointer; border: 1.5px solid #123D18; background: #123D18; color: #FFE600; }
   .qh-walkbar button#prev { background: #fff; color: #123D18; }
   .qh-walkbar button:disabled { opacity: .35; cursor: default; }
   #walkpos { text-align: center; font-size: 12px; font-weight: 800; color: #123D18; }
   .qh-detail { background: #ffffff; border: 1px solid #dfe5d6; border-radius: 14px; padding: 12px 14px; }
-  .qh-detail .c-k { font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #1B5E20; }
+  .qh-detail .c-k { font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #1B5E20; }
   .qh-detail h2 { font-size: 16px; line-height: 1.3; color: #123D18; margin-top: 3px; }
   .qh-detail .c-ev { margin-top: 8px; display: grid; gap: 7px; }
-  .qh-detail .c-ev div { font-size: 12.5px; line-height: 1.5; color: #2b3828; padding-left: 10px; border-left: 3px solid #FFE600; }
+  .qh-detail .c-ev div { font-size: 13px; line-height: 1.5; color: #2b3828; padding-left: 10px; border-left: 3px solid #FFE600; }
   .qh-detail .c-ev b { color: #123D18; }
-  .qh-detail .c-visit { margin-top: 10px; font-size: 12px; line-height: 1.5; background: #f3f6ec; border-radius: 10px; padding: 8px 10px; }
-  .qh-legend { display: flex; flex-wrap: wrap; gap: 12px; padding: 6px 4px 2px; font-size: 10.5px; color: #5f6b58; }
+  .qh-detail .c-visit { margin-top: 10px; font-size: 13px; line-height: 1.5; background: #f3f6ec; border-radius: 10px; padding: 8px 10px; }
+  .qh-legend { display: flex; flex-wrap: wrap; gap: 12px; padding: 6px 4px 2px; font-size: 12px; color: #5f6b58; }
   .qh-legend em { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
-  .qh-foot { padding: 8px 18px 14px; font-size: 10.5px; line-height: 1.5; color: #6b7764; }
+  .qh-foot { padding: 8px 18px 14px; font-size: 12px; line-height: 1.5; color: #6b7764; }
   button:focus-visible, select:focus-visible { outline: 2px solid #1B5E20; outline-offset: 2px; }
   @media (max-width: 680px) {
     .qh-body { grid-template-columns: 1fr; }
@@ -73,7 +75,7 @@
 <div class="qh">
   <div class="qh-head">
     <div class="qh-kick">Walk of Berlin &bull; BerlinTools</div>
-    <h1>Queer History Walk: Tiergarten to Nollendorfplatz</h1>
+    <h1 data-bw-heading>Queer History Walk: Tiergarten to Nollendorfplatz</h1>
     <p>Seven places, from the square where the books burned in 1933 to the corner where the Eldorado club closed. Tap a stop to take it out of your walk or put it back; the route, the distance and the time follow. Pick your day to see what is open, then press Next stop as you go.</p>
   </div>
   <div class="qh-bar">
@@ -186,7 +188,7 @@
   }
 
   function renderMap(r) {
-    var s = '<svg viewBox="0 0 ' + MAP.w + ' ' + MAP.h + '" role="img" aria-label="Street map from Bebelplatz to Motzstrasse with the seven stops">';
+    var s = '<svg viewBox="0 0 ' + MAP.w + ' ' + MAP.h + '" role="group" aria-label="Street map from Bebelplatz to Motzstrasse with the seven stops">';
     s += '<rect width="' + MAP.w + '" height="' + MAP.h + '" fill="#f7f6ef"/>';
     MAP.park.forEach(function (d) { s += '<path d="' + d + '" fill="#dfeccf" stroke="#c7dbb3" stroke-width="1"/>'; });
     MAP.water.forEach(function (d) { s += '<path d="' + d + '" fill="#cfe2ee"/>'; });

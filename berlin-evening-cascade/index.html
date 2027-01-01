@@ -1,15 +1,14 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="planner">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Berlin Evening Cascade</title>
 <meta name="description" content="Drag one playhead across a Berlin evening and watch sixteen central sights close behind you, against the real sunset and blue hour for the date you pick." />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23123D18'/%3E%3Crect x='12' y='16' width='40' height='5' rx='2.5' fill='%23FFE600'/%3E%3Crect x='12' y='28' width='28' height='5' rx='2.5' fill='%237CB342'/%3E%3Crect x='12' y='40' width='16' height='5' rx='2.5' fill='%23C5E1A5'/%3E%3C/svg%3E" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="../css/brand.css" />
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   :root{
     --green:#1B5E20; --deep:#123D18; --lime:#7CB342; --light:#C5E1A5;
@@ -21,20 +20,20 @@
   .wrap{max-width:900px;margin:0 auto;padding:14px}
 
   .head{background:var(--deep);color:#fff;border-radius:14px;padding:16px 18px}
-  .kicker{font:700 11px/1.2 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--yellow)}
+  .kicker{font:700 12px/1.2 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--yellow)}
   h1{margin:8px 0 6px;font-size:21px;line-height:1.2;font-weight:800}
   .sub{margin:0;font-size:13.5px;line-height:1.5;color:#dbe7d6}
 
   .controls{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin:14px 0 10px}
   .field{flex:1 1 170px;min-width:150px}
-  label{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+  label{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
   input[type=date]{width:100%;padding:9px 10px;border:2px solid var(--line);border-radius:9px;font:600 14px Montserrat,Arial,sans-serif;color:var(--ink);background:#fff}
   input[type=date]:focus-visible{outline:3px solid var(--lime);outline-offset:1px}
   .daytag{display:inline-block;background:var(--light);color:var(--deep);font:700 12px 'IBM Plex Mono',monospace;padding:7px 11px;border-radius:8px}
 
   .readout{background:#fff;border:2px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
   .clock{font:800 34px/1 'IBM Plex Mono',monospace;color:var(--deep);letter-spacing:-.02em}
-  .band{display:inline-block;margin-left:10px;font:700 11px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;padding:5px 9px;border-radius:20px;vertical-align:6px}
+  .band{display:inline-block;margin-left:10px;font:700 12px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;padding:5px 9px;border-radius:20px;vertical-align:6px}
   .b-day{background:#FFF3C4;color:#6b4c00}
   .b-dusk{background:#D9E2F5;color:#233766}
   .b-dark{background:#1b2438;color:#cbd6ee}
@@ -65,12 +64,12 @@
   .row.wide .rowname{display:none}
   .rowname em{font-style:normal}
   .rowname b{font-weight:700}
-  .skycap{display:none;margin:0 0 6px;font:600 10.5px 'IBM Plex Mono',monospace;color:var(--muted);letter-spacing:.03em}
-  .closedday{position:absolute;left:8px;top:0;bottom:0;display:flex;align-items:center;font:700 10.5px 'IBM Plex Mono',monospace;color:#8b948a;letter-spacing:.06em;text-transform:uppercase}
+  .skycap{display:none;margin:0 0 6px;font:600 12px 'IBM Plex Mono',monospace;color:var(--muted);letter-spacing:.03em}
+  .closedday{position:absolute;left:8px;top:0;bottom:0;display:flex;align-items:center;font:700 10.5px 'IBM Plex Mono',monospace;color:#616861;letter-spacing:.06em;text-transform:uppercase}
   .head-line{position:absolute;top:0;bottom:0;width:2px;background:#B00020;pointer-events:none;z-index:4}
   .head-line::before{content:'';position:absolute;top:-7px;left:-5px;width:12px;height:12px;border-radius:50%;background:#B00020}
 
-  .legend{display:flex;flex-wrap:wrap;gap:12px;margin:10px 2px 0;font-size:11px;color:var(--muted)}
+  .legend{display:flex;flex-wrap:wrap;gap:12px;margin:10px 2px 0;font-size:12px;color:var(--muted)}
   .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-2px}
 
   .detail{margin-top:14px}
@@ -78,7 +77,7 @@
   .card{background:#fff;border:2px solid var(--line);border-left:5px solid var(--lime);border-radius:11px;padding:11px 13px;margin-bottom:8px}
   .card.gone{border-left-color:#c9d1c4;background:#F7F8F5}
   .card h3{margin:0 0 3px;font-size:14.5px;color:var(--deep)}
-  .card .meta{font:600 11px 'IBM Plex Mono',monospace;color:var(--muted);margin-bottom:5px}
+  .card .meta{font:600 12px 'IBM Plex Mono',monospace;color:var(--muted);margin-bottom:5px}
   .card p{margin:0;font-size:13.5px;line-height:1.55;color:#333}
 
   .free{background:var(--deep);color:#fff;border-radius:14px;padding:15px 17px;margin-top:16px}
@@ -87,10 +86,10 @@
   .free ul{margin:0;padding:0;list-style:none}
   .free li{padding:9px 0;border-top:1px solid rgba(255,255,255,.16)}
   .free li b{display:block;font-size:14px}
-  .free li em{display:block;font-style:normal;font:600 11px 'IBM Plex Mono',monospace;color:var(--light);margin:2px 0 4px}
+  .free li em{display:block;font-style:normal;font:600 12px 'IBM Plex Mono',monospace;color:var(--light);margin:2px 0 4px}
   .free li span{font-size:13px;line-height:1.5;color:#e6efe3}
 
-  .foot{margin:14px 2px 0;font-size:11.5px;line-height:1.55;color:var(--muted)}
+  .foot{margin:14px 2px 0;font-size:13px;line-height:1.55;color:var(--muted)}
   @media (max-width:560px){
     .wrap{padding:10px}
     h1{font-size:18px}
@@ -104,8 +103,8 @@
     .row.wide .rowname{display:flex}
     .bar{top:16px}
     .bar .blab{display:none}
-    .bar .btime{font-size:10px;margin-left:auto}
-    .closedday{top:16px;font-size:9.5px}
+    .bar .btime{font-size:12px;margin-left:auto}
+    .closedday{top:16px;font-size:12px}
     .axis .tick{font-size:9.5px}
   }
 </style>
@@ -114,7 +113,7 @@
 <div class="wrap">
   <header class="head">
     <p class="kicker">Berlin after 18:00</p>
-    <h1>What is still open, and what just shut behind you</h1>
+    <h1 data-bw-heading>What is still open, and what just shut behind you</h1>
     <p class="sub">Pick a date, then drag the playhead through the evening. Rows are sorted by tonight's closing time, so the staircase you see is the order Berlin switches off in.</p>
   </header>
 

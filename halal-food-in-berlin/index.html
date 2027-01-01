@@ -1,14 +1,13 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bw-ui="guide">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Berlin Halal Verification Checklist</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231B5E20'/%3E%3Ccircle cx='32' cy='32' r='20' fill='%23FFE600'/%3E%3C/svg%3E" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="../css/brand.css" />
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   :root{
     --green:#1B5E20;--green-deep:#123D18;--lime:#7CB342;--yellow:#FFE600;
@@ -23,12 +22,12 @@
   .bx{max-width:940px;margin:0 auto;padding:4px}
   .card{background:var(--panel);border:1px solid #e7eee0;border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
   .head{background:linear-gradient(135deg,var(--green) 0%,#2e7d32 100%);color:#fff;padding:18px 22px 16px}
-  .kick{font:700 11px "IBM Plex Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--yellow);margin:0 0 6px}
+  .kick{font:700 12px "IBM Plex Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--yellow);margin:0 0 6px}
   .head h1{margin:0;font-size:21px;font-weight:800;line-height:1.2}
   .head p{margin:8px 0 0;font-size:13.5px;color:#e7f3e2;max-width:760px}
   .body{padding:16px 16px 8px}
   .intro{margin:0 0 14px;font-size:13px;color:#344331}
-  .lab{font:700 11px "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--stone);margin:0 0 7px}
+  .lab{font:700 12px "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--stone);margin:0 0 7px}
   .sig{display:grid;grid-template-columns:1fr 1fr;gap:8px}
   .tile{display:flex;gap:10px;align-items:flex-start;min-height:56px;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:10px 11px;cursor:pointer;text-align:left}
   .tile:hover,.tile:focus-visible{border-color:var(--green);outline:2px solid transparent}
@@ -36,8 +35,8 @@
   .tile[aria-pressed="true"]{border-color:var(--green);background:#f3f9ea}
   .tile[aria-pressed="true"] .box{background:var(--green);border-color:var(--green)}
   .tile .tx{font-size:12.5px;font-weight:800;color:var(--green-deep);line-height:1.25}
-  .tile .tx small{display:block;font-size:10.5px;font-weight:600;color:var(--stone);margin-top:2px}
-  .note{margin:9px 2px 0;font-size:11.5px;color:var(--stone)}
+  .tile .tx small{display:block;font-size:12px;font-weight:600;color:var(--stone);margin-top:2px}
+  .note{margin:9px 2px 0;font-size:13px;color:var(--stone)}
   .verdict{margin:15px 0 5px;border:1px solid var(--line);border-left:5px solid var(--amber);border-radius:12px;padding:13px 15px;background:var(--bone)}
   .verdict.confirmed{border-left-color:var(--green)}
   .verdict .vh{font-size:15.5px;font-weight:800;margin:0 0 4px;color:var(--green-deep)}
@@ -45,14 +44,14 @@
   .next{margin:9px 0 0;padding-left:19px;color:#31402f;font-size:12px}
   .next li+li{margin-top:4px}
   .say{margin:13px 0 4px;border:1px solid #e0ebd2;border-radius:14px;overflow:hidden}
-  .say .sh{background:#eef5e3;padding:8px 14px;font:700 11px "IBM Plex Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--green-deep)}
+  .say .sh{background:#eef5e3;padding:8px 14px;font:700 12px "IBM Plex Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--green-deep)}
   .say .sb{padding:12px 14px;display:grid;gap:10px}
   .phrase{border-bottom:1px solid #edf2e8;padding-bottom:9px}
   .phrase:last-child{border-bottom:0;padding-bottom:0}
   .phrase b{display:block;font-size:14px;color:var(--green-deep);font-weight:800}
-  .phrase span{display:block;font-size:11.5px;color:#42513f;margin-top:2px}
+  .phrase span{display:block;font-size:12px;color:#42513f;margin-top:2px}
   .phrase .arabic{direction:rtl;font-size:16px;margin-top:4px;text-align:left}
-  .foot{font-size:12px;color:var(--stone);margin:14px 2px 4px;line-height:1.55}
+  .foot{font-size:13px;color:var(--stone);margin:14px 2px 4px;line-height:1.55}
   .foot a{color:var(--green);font-weight:800}
   .credits-row{display:flex;justify-content:flex-end;margin:12px 0 2px}
   .credits-trigger{min-height:44px;border:1px solid #d5c300;border-radius:999px;background:var(--yellow);color:var(--green-deep);padding:8px 14px;font-weight:800;font-size:12px;cursor:pointer}
@@ -75,7 +74,7 @@
   <div class="card">
     <div class="head">
       <p class="kick">Walk of Berlin • Verification checklist</p>
-      <h1>Berlin Halal Verification Checklist</h1>
+      <h1 data-bw-repeat data-bw-heading>Berlin Halal Verification Checklist</h1>
       <p>Use these questions at the restaurant. This tool does not certify a venue or guess from its neighbourhood, cuisine, staff or customers.</p>
     </div>
     <div class="body">

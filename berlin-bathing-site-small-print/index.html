@@ -1,10 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="guide">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Berlin Bathing Site Small Print</title>
-<link rel="stylesheet" href="../css/brand.css">
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   :root {
     --green: #1B5E20;
@@ -28,12 +30,12 @@
 
   .bp-rail { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 0; }
   .bp-rail button {
-    font: inherit; font-size: .72rem; font-weight: 700; line-height: 1.25;
+    font: inherit; font-size: .75rem; font-weight: 700; line-height: 1.25;
     padding: 8px 10px; min-height: 40px; border-radius: 9px; cursor: pointer;
     border: 2px solid var(--green); background: #fff; color: var(--deep);
     display: inline-flex; align-items: center; gap: 6px; flex: 1 1 auto;
   }
-  .bp-rail button i { font-style: normal; font-size: .68rem; font-weight: 800; color: var(--slate); }
+  .bp-rail button i { font-style: normal; font-size: .75rem; font-weight: 800; color: var(--slate); }
   .bp-rail button[aria-current="step"] { background: var(--green); color: #fff; border-color: var(--green); }
   .bp-rail button[aria-current="step"] i { color: var(--yellow); }
 
@@ -45,20 +47,20 @@
   .bp-board svg { display: block; width: 100%; height: auto; }
   .bp-board svg .row-hit { cursor: pointer; }
 
-  .bp-legend { display: flex; flex-wrap: wrap; gap: 8px 12px; margin: 8px 6px 4px; font-size: .67rem; color: #555; }
+  .bp-legend { display: flex; flex-wrap: wrap; gap: 8px 12px; margin: 8px 6px 4px; font-size: .75rem; color: #555; }
   .bp-legend span { display: inline-flex; align-items: center; gap: 5px; }
   .bp-key { width: 12px; height: 12px; border-radius: 3px; border: 1px solid rgba(0,0,0,.25); }
 
   .bp-detail { margin: 11px 0 0; padding: 12px 13px; border-radius: 11px; background: #fff; border: 2px solid var(--green); }
   .bp-detail h3 { margin: 0 0 2px; font-size: .95rem; line-height: 1.3; color: var(--green); }
-  .bp-detail .bp-where { margin: 0 0 8px; font-size: .74rem; color: #566; }
+  .bp-detail .bp-where { margin: 0 0 8px; font-size: .75rem; color: #566; }
   .bp-detail ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
   .bp-detail li { font-size: .79rem; line-height: 1.45; display: flex; justify-content: space-between; gap: 12px; color: #333; }
   .bp-detail li b { color: var(--deep); text-align: right; font-weight: 700; }
-  .bp-detail .bp-link { margin: 9px 0 0; font-size: .74rem; }
+  .bp-detail .bp-link { margin: 9px 0 0; font-size: .75rem; }
   .bp-detail .bp-link a { color: var(--green); font-weight: 700; }
 
-  .bp-foot { margin: 11px 0 0; font-size: .68rem; line-height: 1.6; color: #777; }
+  .bp-foot { margin: 11px 0 0; font-size: .75rem; line-height: 1.6; color: #666666; }
 
   @media (max-width: 520px) {
     .bp-rail button { flex: 1 1 100%; }
@@ -69,7 +71,7 @@
 <body>
 <div class="bp">
   <div class="bp-head">
-    <h2>Berlin Bathing Site Small Print</h2>
+    <h2 data-bw-heading>Berlin Bathing Site Small Print</h2>
     <p>All <strong id="bpCount">39</strong> official Berlin bathing sites on one board. Step through what the water grade measures, what it leaves out, and what each shore actually gives you. Tap any row to read that site.</p>
   </div>
 

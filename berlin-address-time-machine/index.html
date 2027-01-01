@@ -1,20 +1,23 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bw-ui="map">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Place a Berlin address on a 1989 map and compare it with today.">
   <link rel="icon" href="data:,">
   <title>Berlin Address Time Machine</title>
-  <link rel="stylesheet" href="../css/brand.css">
+  <style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
   <link rel="stylesheet" href="./styles.css?v=west1979-20261212">
+  <script defer src="../js/tool-tabs.js"></script>
 </head>
 <body>
   <main class="batm" data-tool-slug="berlin-address-time-machine">
     <header class="batm-hero">
       <div class="batm-hero-content">
         <p class="batm-kicker">BERLIN · 1989 ↔ TODAY</p>
-        <h1>Where did this Berlin address sit?</h1>
+        <h1 data-bw-heading>Where did this Berlin address sit?</h1>
         <p class="batm-intro">Type a Berlin address, choose a map point, or use your location. I’ll place it in a reconstructed 1989 East/West side area, estimate its distance to the officially mapped front Wall, and point out a documented trace you can still see today.</p>
       </div>
       <div class="batm-hero-rail" aria-label="What the result contains">
@@ -101,7 +104,7 @@
         <span class="batm-result-number" aria-hidden="true">01</span>
         <div>
           <p class="batm-eyebrow">YOUR READING</p>
-          <h2 id="result-title">Choose an address or map point</h2>
+          <h2 id="result-title" data-bw-display>Choose an address or map point</h2>
           <p>The reconstructed 1989 side, mapped front-Wall distance, and nearest documented trace will appear here.</p>
         </div>
       </div>

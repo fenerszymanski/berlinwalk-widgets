@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bw-ui="planner">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -8,7 +8,9 @@
       content="Check a personal Open Monument Day shortlist for timing and district clashes."
     />
     <title>Open Monument Day Shortlist | Walk of Berlin</title>
-    <link rel="stylesheet" href="../css/brand.css" />
+    <style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
     <style>
       :root {
         --om-ink: #27372d;
@@ -52,7 +54,7 @@
         outline: 1px solid var(--om-green);
         outline-offset: -7px;
         color: var(--om-green);
-        font-size: 11px;
+        font-size: 12px;
         font-weight: 900;
         letter-spacing: 0.13em;
         line-height: 1.4;
@@ -63,7 +65,7 @@
       .om-header p {
         margin: 0 0 5px;
         color: #556455;
-        font-size: 11px;
+        font-size: 12px;
         font-weight: 800;
         letter-spacing: 0.12em;
         text-transform: uppercase;
@@ -121,7 +123,7 @@
         display: block;
         padding: 8px 11px;
         color: #3d4d40;
-        font-size: 12px;
+        font-size: 13px;
         font-weight: 800;
       }
       .om-day-choice input:checked + span { background: var(--om-green); color: #fff; }
@@ -141,7 +143,7 @@
       .om-grid .om-field:first-child,
       .om-grid .om-field:nth-child(3) { grid-column: 1 / -1; }
       .om-field { display: block; }
-      .om-field span { display: block; margin-bottom: 5px; color: #546155; font-size: 10px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
+      .om-field span { display: block; margin-bottom: 5px; color: #546155; font-size: 12px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
       .om-field input, .om-field select {
         width: 100%;
         min-height: 39px;
@@ -190,7 +192,7 @@
 
       .om-agenda { display: grid; gap: 9px; margin: 0; padding: 0; list-style: none; }
       .om-agenda li { display: grid; grid-template-columns: 68px 1fr; gap: 10px; padding: 11px 0; border-bottom: 1px dashed #c9bfa8; }
-      .om-agenda time { color: var(--om-red); font-size: 11px; font-weight: 900; letter-spacing: 0.04em; text-transform: uppercase; }
+      .om-agenda time { color: var(--om-red); font-size: 12px; font-weight: 900; letter-spacing: 0.04em; text-transform: uppercase; }
       .om-agenda b { display: block; font-size: 14px; line-height: 1.25; }
       .om-agenda span { display: block; margin-top: 4px; color: #596359; font-size: 12px; line-height: 1.42; }
 
@@ -207,10 +209,11 @@
       }
       @media (max-width: 570px) {
         .om-header { grid-template-columns: 1fr; gap: 15px; }
-        .om-seal { width: 78px; height: 78px; font-size: 8.5px; letter-spacing: 0.08em; }
+        .om-seal { width: 78px; height: 78px; font-size: 12px; letter-spacing: 0.08em; }
       }
       @media (max-width: 360px) { .om-grid { grid-template-columns: 1fr; } }
-    </style>
+  .om-header .om-seal {width:108px;height:108px;letter-spacing:.015em;font-size:12px}
+</style>
   </head>
   <body>
     <main class="om-tool" aria-labelledby="om-title">
@@ -218,7 +221,7 @@
         <div class="om-seal" aria-hidden="true">Open<br />Monument<br />Day</div>
         <div>
           <p>Personal programme checker · Next: 11-12 September 2027</p>
-          <h1 id="om-title">Shortlist before you cross Berlin</h1>
+          <h1 id="om-title" data-bw-heading>Shortlist before you cross Berlin</h1>
           <p class="om-subtitle">
             Paste up to three choices from the official programme. This checks
             the shape of your own day: possible timing overlaps, district jumps and the

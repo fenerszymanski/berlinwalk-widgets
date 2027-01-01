@@ -1,14 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="map">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Museum Island Lunch Map</title>
 <meta name="description" content="Leaving a museum on Museum Island hungry? Pick your exit, the day and how long your break is, and the map shows which cafés and restaurants are open, how far they are on foot, and which one fits.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Merriweather:wght@700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/brand.css">
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   :root{
     --green:#1B5E20; --green-dark:#123D18; --lime:#7CB342; --light:#C5E1A5;
@@ -23,8 +22,8 @@
   .ml-head p{margin:0 0 12px;font-size:14px;line-height:1.5;color:var(--muted)}
   .ml-steps{display:flex;gap:6px;margin:0 0 10px;flex-wrap:wrap}
   .ml-tab{flex:1 1 0;min-width:96px;border:1px solid #D5DCC9;background:#fff;border-radius:12px;padding:8px 10px;text-align:left;cursor:pointer;font:inherit;color:var(--ink)}
-  .ml-tab small{display:block;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
-  .ml-tab span{display:block;font-size:13px;font-weight:700;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ml-tab small{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .ml-tab span{display:block;font-size:13px;font-weight:700;margin-top:2px;white-space:normal;overflow-wrap:anywhere;line-height:1.25}
   .ml-tab.is-on{border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green);background:#F1F7EA}
   .ml-panel{background:#fff;border:1px solid #E1E6D6;border-radius:14px;padding:12px;margin-bottom:12px}
   .ml-panel legend{font-weight:800;font-size:15px;color:var(--green-dark);padding:0;margin-bottom:8px}
@@ -35,41 +34,47 @@
   .ml-opt label{display:block;border:1.5px solid #CFD8C2;border-radius:999px;padding:8px 13px;font-size:13.5px;font-weight:600;cursor:pointer;background:#fff;color:var(--ink)}
   .ml-opt input:checked + label{background:var(--yellow);border-color:#E0C800;color:var(--green-dark)}
   .ml-opt input:focus-visible + label{outline:3px solid var(--lime);outline-offset:2px}
-  .ml-hint{font-size:12.5px;color:var(--muted);margin:8px 0 0;line-height:1.45}
+  .ml-hint{font-size:13px;color:var(--muted);margin:8px 0 0;line-height:1.45}
   .ml-body{display:grid;grid-template-columns:1.25fr 1fr;gap:12px;align-items:start}
   .ml-map{background:#EEF1E6;border:1px solid #DDE3D2;border-radius:14px;overflow:hidden;position:relative}
   .ml-map svg{display:block;width:100%;height:auto}
-  .ml-legend{display:flex;flex-wrap:wrap;gap:10px;font-size:11.5px;color:var(--muted);padding:8px 10px;border-top:1px solid #DDE3D2;background:#F7F9F2}
+  .ml-legend{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--muted);padding:8px 10px;border-top:1px solid #DDE3D2;background:#F7F9F2}
   .ml-legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
   .ml-verdict{background:var(--green-dark);color:#fff;border-radius:14px;padding:14px;margin-bottom:10px}
-  .ml-verdict small{display:block;color:var(--yellow);font-weight:800;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+  .ml-verdict small{display:block;color:var(--yellow);font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
   .ml-verdict strong{display:block;font-size:19px;margin:4px 0 6px;font-family:'Merriweather',Georgia,serif}
   .ml-verdict p{margin:0;font-size:13.5px;line-height:1.5;color:#E8F2DF}
   .ml-list{list-style:none;margin:0;padding:0;display:grid;gap:7px}
   .ml-item{border:1px solid #E1E6D6;background:#fff;border-radius:12px;padding:9px 11px;display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:start}
   .ml-item .min{font-weight:800;font-size:16px;color:var(--green);text-align:center;line-height:1.1}
-  .ml-item .min em{display:block;font-style:normal;font-size:10px;color:var(--muted);font-weight:600}
+  .ml-item .min em{display:block;font-style:normal;font-size:12px;color:var(--muted);font-weight:600}
   .ml-item b{font-size:14px}
-  .ml-item .area{font-size:11.5px;color:var(--muted)}
+  .ml-item .area{font-size:12px;color:var(--muted)}
   .ml-item p{margin:3px 0 0;font-size:12.5px;line-height:1.45}
-  .ml-item .tag{display:inline-block;font-size:10.5px;font-weight:700;border-radius:999px;padding:2px 7px;margin-top:4px}
+  .ml-item .tag{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:2px 7px;margin-top:4px}
   .tag-fit{background:#E3F1D3;color:var(--green-dark)}
   .tag-far{background:#FFF6B3;color:#5a4a00}
   .tag-shut{background:#ECECEA;color:#555}
   .ml-item.is-shut{opacity:.62}
-  .ml-foot{font-size:11.5px;color:var(--muted);margin:10px 2px 0;line-height:1.45}
+  .ml-foot{font-size:13px;color:var(--muted);margin:10px 2px 0;line-height:1.45}
   @media (max-width:720px){
     .ml-body{grid-template-columns:1fr}
     .ml-head h2{font-size:19px}
     .ml-tab{min-width:0;padding:7px 8px}
     .ml-tab span{font-size:12px}
   }
+  .ml-tab{display:flex;flex-direction:column;justify-content:center;min-height:50px}
+  @media(max-width:465px) {
+    .ml-tab{flex:1 1 100%;display:grid;grid-template-columns:74px 1fr;gap:6px;align-items:center;min-height:44px;padding:7px 10px}
+    .ml-tab span{margin:0}
+  }
 </style>
+  <script defer src="../js/tool-tabs.js"></script>
 </head>
 <body>
 <div class="ml" id="ml">
   <div class="ml-head">
-    <h2>Museum Island Lunch Map</h2>
+    <h2 data-bw-heading>Museum Island Lunch Map</h2>
     <p>Three quick answers: which door you walk out of, which day it is, and how long you want to stop. The map shows what is open around the island and how long the walk is.</p>
   </div>
   <div class="ml-steps" role="tablist" aria-label="Steps">
@@ -77,7 +82,7 @@
     <button class="ml-tab" type="button" data-step="1" role="tab"><small>2 Day</small><span id="tab1">Pick the day</span></button>
     <button class="ml-tab" type="button" data-step="2" role="tab"><small>3 Break</small><span id="tab2">Pick your break</span></button>
   </div>
-  <div class="ml-panel" id="panel"></div>
+  <div class="ml-panel" id="panel" role="tabpanel"></div>
   <div class="ml-body">
     <div class="ml-map">
       <svg id="map" viewBox="0 0 600 470" role="img" aria-label="Map of Museum Island with cafés and restaurants around it"></svg>
@@ -180,10 +185,14 @@
         state[inp.name]=inp.name==='exit'?v:Number(v);
         if(currentStep<2){ currentStep++; }
         render();
+        panel.querySelector('input:checked, input')?.focus({preventScroll:true});
       });
     });
     document.querySelectorAll('.ml-tab').forEach(function(t){
       var on=Number(t.getAttribute('data-step'))===currentStep;
+      t.id='ml-step-'+t.dataset.step;
+      t.setAttribute('aria-controls','panel');
+      if(on)panel.setAttribute('aria-labelledby',t.id);
       t.classList.toggle('is-on',on); t.setAttribute('aria-selected',on?'true':'false');
     });
     document.getElementById('tab0').textContent=exitObj().short;

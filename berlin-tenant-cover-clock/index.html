@@ -1,10 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="planner">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Berlin Tenant Cover Clock</title>
-<link rel="stylesheet" href="../css/brand.css">
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   :root {
     --green: #1B5E20;
@@ -23,7 +25,7 @@
   body { margin: 0; background: #fff; color: var(--ink); font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
   .tc { max-width: 860px; margin: 0 auto; padding: 14px 12px 8px; }
   .tc-head { border-bottom: 3px solid var(--deep); padding-bottom: 10px; }
-  .tc-kicker { font-size: .66rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--green); }
+  .tc-kicker { font-size: .75rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--green); }
   .tc-head h2 { margin: 4px 0 0; font-size: 1.12rem; line-height: 1.28; color: var(--deep); }
   .tc-head p { margin: 5px 0 0; font-size: .78rem; line-height: 1.5; color: var(--muted); max-width: 620px; }
 
@@ -39,7 +41,7 @@
 
   .tc-chart { margin: 12px 0 4px; border: 1px solid var(--line); border-radius: 10px; background: #fff; overflow: hidden; }
   .tc-chart svg { display: block; width: 100%; height: auto; }
-  .tc-legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: .68rem; color: var(--muted); margin: 6px 2px 10px; }
+  .tc-legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: .75rem; color: var(--muted); margin: 6px 2px 10px; }
   .tc-legend i { display: inline-block; width: 14px; height: 9px; border-radius: 2px; vertical-align: -1px; margin-right: 5px; }
 
   .tc-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
@@ -50,10 +52,10 @@
   .tc-verdict { margin: 5px 0 6px; font-size: .78rem; font-weight: 800; line-height: 1.35; }
   .tc-card.is-short .tc-verdict { color: var(--waitInk); }
   .tc-card:not(.is-short) .tc-verdict { color: var(--green); }
-  .tc-card dl { margin: 0; font-size: .7rem; line-height: 1.45; }
+  .tc-card dl { margin: 0; font-size: .75rem; line-height: 1.45; }
   .tc-card dt { color: var(--muted); font-weight: 600; }
   .tc-card dd { margin: 0 0 4px; color: var(--ink); font-weight: 700; }
-  .tc-note { font-size: .7rem; line-height: 1.5; color: var(--muted); margin: 10px 2px 4px; }
+  .tc-note { font-size: .75rem; line-height: 1.5; color: var(--muted); margin: 10px 2px 4px; }
   .tc-note strong { color: var(--deep); }
 
   @media (max-width: 640px) {
@@ -69,7 +71,7 @@
 <main class="tc">
   <header class="tc-head">
     <div class="tc-kicker">Berlin tenant cover clock</div>
-    <h2>Which tenant association would still cover the letter you are expecting?</h2>
+    <h2 data-bw-heading>Which tenant association would still cover the letter you are expecting?</h2>
     <p>Pick the letter, set the day you would join and the day it lands. Each lane shows when the court-cost cover really starts, measured against the published waiting periods of the three big Berlin associations.</p>
   </header>
 

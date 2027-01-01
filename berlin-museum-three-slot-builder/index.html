@@ -1,11 +1,13 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bw-ui="planner">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Berlin Museum Three-Slot Builder | Walk of Berlin</title>
     <meta name="description" content="A calm three-slot Berlin museum planner for first-time visitors." />
-    <link rel="stylesheet" href="../css/brand.css" />
+    <style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
     <style>
       :root {
         --m3-ink: #28302a;
@@ -29,12 +31,12 @@
         box-shadow: 0 12px 35px rgba(24, 61, 34, .09);
       }
       .m3__head { padding: 27px 29px 23px; color: #fff; background: var(--m3-forest); }
-      .m3__eyebrow { margin: 0 0 9px; color: var(--m3-yellow); font-size: 11px; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; }
+      .m3__eyebrow { margin: 0 0 9px; color: var(--m3-yellow); font-size: 12px; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; }
       .m3 h1 { max-width: 830px; margin: 0; font-size: clamp(28px, 4.4vw, 48px); line-height: 1.04; letter-spacing: -.04em; }
       .m3__head p { max-width: 810px; margin: 12px 0 0; color: #dce8c8; font-size: 14px; line-height: 1.58; }
       .m3__form { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 11px; padding: 18px 20px; background: #eff5e8; border-bottom: 1px solid var(--m3-line); }
       .m3__field { display: grid; gap: 6px; }
-      .m3__field span { color: #4e5a4e; font-size: 10px; font-weight: 900; letter-spacing: .09em; text-transform: uppercase; }
+      .m3__field span { color: #4e5a4e; font-size: 12px; font-weight: 900; letter-spacing: .09em; text-transform: uppercase; }
       .m3 select { width: 100%; min-height: 43px; padding: 9px 31px 9px 10px; border: 1px solid #b8cba9; border-radius: 0; color: var(--m3-ink); background: #fff; font: 700 12px Montserrat, Arial, sans-serif; }
       .m3__brief { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 12px; align-items: start; margin: 20px 20px 0; padding: 14px 16px; border-left: 4px solid var(--m3-red); background: #f6eeea; }
       .m3__brief-mark { display: grid; place-items: center; width: 36px; height: 36px; color: #fff; background: var(--m3-red); font-size: 19px; font-weight: 900; }
@@ -51,19 +53,19 @@
       .m3__slot:nth-child(2) { background: #f6f9ef; }
       .m3__slot:nth-child(3) { background: #f1f6f7; }
       .m3__slot-no { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 18px; padding-bottom: 10px; border-bottom: 1px solid #dfe6d7; }
-      .m3__slot-no b { color: var(--m3-green); font-size: 11px; letter-spacing: .11em; text-transform: uppercase; }
-      .m3__slot-no span { color: #59655d; font-size: 11px; font-weight: 800; text-align: right; }
+      .m3__slot-no b { color: var(--m3-green); font-size: 12px; letter-spacing: .11em; text-transform: uppercase; }
+      .m3__slot-no span { color: #59655d; font-size: 12px; font-weight: 800; text-align: right; }
       .m3__slot h3 { margin: 0; color: var(--m3-forest); font-size: 22px; line-height: 1.14; letter-spacing: -.025em; }
-      .m3__kind { display: inline-block; width: fit-content; margin: 10px 0 11px; padding: 4px 7px; color: #1c4f22; background: #dce8c8; font-size: 10px; font-weight: 900; }
+      .m3__kind { display: inline-block; width: fit-content; margin: 10px 0 11px; padding: 4px 7px; color: #1c4f22; background: #dce8c8; font-size: 12px; font-weight: 900; }
       .m3__slot p { margin: 0; color: #48544c; font-size: 12.5px; line-height: 1.56; }
-      .m3__slot .m3__timing { margin-top: 14px; padding-top: 12px; border-top: 1px solid #dfe6d7; color: #506051; font-size: 11px; font-weight: 800; line-height: 1.45; }
+      .m3__slot .m3__timing { margin-top: 14px; padding-top: 12px; border-top: 1px solid #dfe6d7; color: #506051; font-size: 12px; font-weight: 800; line-height: 1.45; }
       .m3__slot .m3__timing strong { color: var(--m3-green); }
       .m3__alt { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; align-items: start; margin-top: 15px; padding: 16px; border: 1px dashed #95ad7f; background: #eef5e7; }
-      .m3__alt-mark { padding: 6px 8px; color: #183d22; background: var(--m3-yellow); font-size: 10px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; }
+      .m3__alt-mark { padding: 6px 8px; color: #183d22; background: var(--m3-yellow); font-size: 12px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; }
       .m3__alt h3 { margin: 0; color: var(--m3-forest); font-size: 17px; }
       .m3__alt p { margin: 5px 0 0; color: #4f5e51; font-size: 12.5px; line-height: 1.54; }
       .m3__bottom { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 17px; padding-top: 17px; border-top: 1px solid var(--m3-line); }
-      .m3__bottom p { flex: 1 1 440px; margin: 0; color: #546055; font-size: 11.5px; line-height: 1.56; }
+      .m3__bottom p { flex: 1 1 440px; margin: 0; color: #546055; font-size: 12px; line-height: 1.56; }
       .m3__bottom a:not(.m3__cta) { color: var(--m3-green); font-weight: 800; }
       .m3__cta { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 11px 14px; color: #123d18 !important; background: var(--m3-yellow); font-size: 12px; font-weight: 900; text-decoration: none; }
       .m3__cta:hover, .m3__cta:focus { color: #123d18 !important; background: #f4da00; outline: 2px solid #123d18; outline-offset: 2px; }
@@ -86,7 +88,7 @@
     <main class="m3">
       <header class="m3__head">
         <p class="m3__eyebrow">Berlin Museum Three-Slot Builder</p>
-        <h1>Pick three museum slots across the trip. Do not lose a whole Berlin day indoors.</h1>
+        <h1 data-bw-heading>Pick three museum slots across the trip. Do not lose a whole Berlin day indoors.</h1>
         <p>This is a calm first-pass structure, not a museum league table. Give each collection a reason to be there, leave breathing space between districts and confirm each museum’s current calendar before you book.</p>
       </header>
 

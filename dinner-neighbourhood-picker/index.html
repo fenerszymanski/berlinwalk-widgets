@@ -1,11 +1,13 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bw-ui="planner">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Dinner Neighbourhood Picker | Walk of Berlin</title>
     <meta name="description" content="Choose a Berlin dinner neighbourhood for one to three evenings without a restaurant ranking." />
-    <link rel="stylesheet" href="../css/brand.css" />
+    <style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
     <style>
       :root {
         --dnp-ink: #26342d;
@@ -27,32 +29,32 @@
         border: 1px solid #e3dac4;
       }
       .dnp__intro { display: grid; grid-template-columns: minmax(0, 1fr) 230px; gap: 24px; align-items: end; padding: 11px 7px 24px; }
-      .dnp__eyebrow { margin: 0 0 8px; color: var(--dnp-berry); font-size: 11px; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; }
+      .dnp__eyebrow { margin: 0 0 8px; color: var(--dnp-berry); font-size: 12px; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; }
       .dnp h1 { max-width: 690px; margin: 0; color: var(--dnp-green); font-size: clamp(28px, 4.7vw, 50px); line-height: 1.04; letter-spacing: -.04em; }
       .dnp__intro p { margin: 10px 0 0; color: #526057; font-size: 14px; line-height: 1.62; }
       .dnp__rule { padding: 13px; border-left: 4px solid var(--dnp-yellow); background: #f0f4e7; color: #304135; font-size: 12px; line-height: 1.55; }
       .dnp__rule strong { display: block; margin-bottom: 4px; color: var(--dnp-green); }
       .dnp__controlbar { display: grid; grid-template-columns: 1.35fr .72fr 1fr 1fr; gap: 10px; padding: 14px; background: var(--dnp-green); }
       .dnp__field { display: grid; gap: 6px; }
-      .dnp__field span { color: #dce8c8; font-size: 10px; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; }
+      .dnp__field span { color: #dce8c8; font-size: 12px; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; }
       .dnp select { width: 100%; min-height: 43px; padding: 9px 32px 9px 10px; border: 1px solid rgba(255,255,255,.33); color: #fff; background: #17491b; border-radius: 0; font: 700 12px Montserrat, Arial, sans-serif; }
       .dnp select option { color: var(--dnp-ink); background: #fff; }
       .dnp__nights { display: grid; gap: 15px; margin-top: 18px; }
       .dnp__night { position: relative; display: grid; grid-template-columns: 128px minmax(0, 1fr); min-height: 181px; overflow: hidden; border: 1px solid var(--dnp-line); background: var(--dnp-paper); }
       .dnp__night::before { content: ""; position: absolute; top: 0; bottom: 0; left: 127px; border-left: 1px dashed #c5baa2; }
       .dnp__stub { display: grid; align-content: space-between; gap: 16px; padding: 18px 16px; color: #fff; background: var(--dnp-berry); }
-      .dnp__stub span { color: #ffe6b8; font-size: 10px; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; }
+      .dnp__stub span { color: #ffe6b8; font-size: 12px; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; }
       .dnp__stub strong { display: block; font-size: 24px; line-height: 1.05; }
-      .dnp__stub small { color: #f5d6cc; font-size: 11px; line-height: 1.45; }
+      .dnp__stub small { color: #f5d6cc; font-size: 12px; line-height: 1.45; }
       .dnp__route { display: grid; grid-template-columns: .9fr 1.35fr .9fr; gap: 0; }
       .dnp__stop { position: relative; padding: 19px 17px 16px 23px; }
       .dnp__stop + .dnp__stop { border-left: 1px solid #eee7d7; }
       .dnp__stop + .dnp__stop::before { content: "→"; position: absolute; z-index: 1; top: 18px; left: -10px; color: #7e9670; font-size: 15px; font-weight: 900; }
-      .dnp__stop label { display: block; margin-bottom: 8px; color: #6d776f; font-size: 10px; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; }
+      .dnp__stop label { display: block; margin-bottom: 8px; color: #6d776f; font-size: 12px; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; }
       .dnp__stop h2 { margin: 0; color: var(--dnp-green); font-size: 17px; line-height: 1.18; }
       .dnp__stop p { margin: 7px 0 0; color: #4e5a52; font-size: 12px; line-height: 1.5; }
       .dnp__stop--food h2 { color: var(--dnp-berry); }
-      .dnp__mood { display: inline-block; margin-top: 11px; padding: 4px 7px; color: #214827; background: var(--dnp-sage); font-size: 10px; font-weight: 900; }
+      .dnp__mood { display: inline-block; margin-top: 11px; padding: 4px 7px; color: #214827; background: var(--dnp-sage); font-size: 12px; font-weight: 900; }
       .dnp__footer { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 19px; padding: 16px 3px 2px; }
       .dnp__footer p { flex: 1 1 420px; margin: 0; color: #59655c; font-size: 12px; line-height: 1.55; }
       .dnp__footer a:not(.dnp__cta) { color: var(--dnp-green); font-weight: 800; }
@@ -86,7 +88,7 @@
       <header class="dnp__intro">
         <div>
           <p class="dnp__eyebrow">Berlin dinner neighbourhood picker</p>
-          <h1>Give each evening one neighbourhood, not three reservations across the city.</h1>
+          <h1 data-bw-heading>Give each evening one neighbourhood, not three reservations across the city.</h1>
           <p>My rule after a long Berlin day: arrive by one station, eat within that pocket, then finish with something you can reach on foot. It is calmer and usually more memorable.</p>
         </div>
         <aside class="dnp__rule"><strong>Not a restaurant ranking.</strong>These are street, market and square clusters. Check the place you choose for current opening hours, allergies and reservations.</aside>

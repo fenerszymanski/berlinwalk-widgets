@@ -1,20 +1,19 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bw-ui="map">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Berlin Ghost Stations Map: 1961 vs Today</title>
 <meta name="description" content="Flip the same Berlin tunnel map between 1961 and today. See 15 closed underground stations plus Bornholmer Straße above ground: 16 closed stations in all, and what stands there now." />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231B5E20'/%3E%3Ccircle cx='32' cy='32' r='13' fill='none' stroke='%23FFE600' stroke-width='6'/%3E%3C/svg%3E" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="../css/brand.css" />
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   :root{
     --green:#1B5E20; --green-deep:#123D18; --lime:#7CB342; --soft:#C5E1A5;
     --yellow:#FFE600; --ink:#1c2a1c; --panel:#ffffff;
-    --bone:#f4f9ec; --line:#e3edd6; --stone:#6d7b66; --red:#E63946;
+    --bone:#f4f9ec; --line:#e3edd6; --stone:#54604e; --red:#E63946;
     --u6:#8C6DAB; --u8:#224F86; --sbahn:#00713B;
     --shadow:0 10px 30px rgba(18,61,24,.14);
   }
@@ -27,7 +26,7 @@
 
   /* ---------- header ---------- */
   .head{background:linear-gradient(135deg,var(--green) 0%,#2e7d32 100%);color:#fff;padding:18px 22px 16px}
-  .head .eyebrow{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--yellow);font-weight:600;margin:0 0 6px}
+  .head .eyebrow{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--yellow);font-weight:600;margin:0 0 6px}
   .head h2{margin:0;font-size:21px;font-weight:800;letter-spacing:-.015em}
   .head p{margin:8px 0 0;font-size:13px;color:#e7f2e3;max-width:660px}
 
@@ -35,25 +34,25 @@
   .switchbar{padding:16px 22px;background:var(--bone);border-bottom:1px solid var(--line);
     display:flex;flex-wrap:wrap;align-items:center;gap:14px;justify-content:space-between}
   .switch{display:inline-flex;background:#e4ecd8;border-radius:999px;padding:4px;gap:2px}
-  .switch button{font-family:inherit;font-weight:700;font-size:12.5px;letter-spacing:.02em;
+  .switch button{font-family:inherit;font-weight:700;font-size:13px;letter-spacing:.02em;
     border:0;border-radius:999px;padding:9px 16px;cursor:pointer;background:transparent;color:#5e6d58;transition:all .25s}
   .switch button[aria-pressed="true"]{background:var(--green);color:#fff;box-shadow:0 3px 10px rgba(18,61,24,.22)}
   .switch button:focus-visible{outline:3px solid var(--green);outline-offset:3px}
-  .tally{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.05em;color:var(--green-deep);font-weight:700;text-align:right}
-  .tally span{display:block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--stone);font-weight:600;margin-bottom:3px}
+  .tally{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.05em;color:var(--green-deep);font-weight:700;text-align:right}
+  .tally span{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--stone);font-weight:600;margin-bottom:3px}
 
   /* ---------- map ---------- */
   .map{padding:20px 22px 6px;transition:background .5s}
   .map[data-era="then"]{background:#101a12}
   .map[data-era="now"]{background:#fff}
-  .mapnote{margin:0;padding:10px 22px;color:var(--stone);font-size:11px;line-height:1.55}
+  .mapnote{margin:0;padding:10px 22px;color:var(--stone);font-size:12px;line-height:1.55}
 
   .lineblock{margin:0 0 22px}
   .lhead{display:flex;align-items:center;gap:9px;margin:0 0 12px;flex-wrap:wrap}
-  .lbadge{font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:11.5px;color:#fff;
+  .lbadge{font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:12px;color:#fff;
     padding:4px 9px;border-radius:6px;letter-spacing:.04em}
   .lname{font-size:12px;font-weight:700;letter-spacing:.01em;transition:color .5s}
-  .lnote{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.09em;text-transform:uppercase;font-weight:600;transition:color .5s}
+  .lnote{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.09em;text-transform:uppercase;font-weight:600;transition:color .5s}
   .map[data-era="then"] .lname{color:#e6efe2}
   .map[data-era="then"] .lnote{color:#8fa389}
   .map[data-era="now"] .lname{color:var(--ink)}
@@ -74,7 +73,7 @@
   .stop{position:absolute;top:34px;transform:translateX(-50%);background:none;border:0;padding:0;cursor:pointer;
     display:flex;flex-direction:column;align-items:center;gap:7px;font-family:inherit;width:74px}
   .stop .dot{width:17px;height:17px;border-radius:50%;border:3px solid #fff;background:#fff;transition:all .4s;position:relative}
-  .stop .nm{font-size:9.5px;font-weight:700;line-height:1.25;text-align:center;transition:color .4s;
+  .stop .nm{font-size:12px;font-weight:700;line-height:1.25;text-align:center;transition:color .4s;
     overflow-wrap:break-word;hyphens:auto}
   .stop:focus-visible{outline:3px solid var(--yellow);outline-offset:4px;border-radius:8px}
 
@@ -112,25 +111,25 @@
   .dtop{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap;margin:0 0 14px}
   .dname{margin:0;font-size:17px;font-weight:800;letter-spacing:-.01em;color:var(--green-deep)}
   .dpills{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
-  .pill{font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:700;letter-spacing:.06em;
+  .pill{font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:700;letter-spacing:.06em;
     padding:4px 8px;border-radius:5px;color:#fff}
   .pill.plain{background:#dbe5cd;color:var(--green-deep)}
 
   .dgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
   .dbox{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 14px}
-  .dbox h4{margin:0 0 7px;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.13em;
+  .dbox h4{margin:0 0 7px;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.13em;
     text-transform:uppercase;font-weight:700;color:var(--stone)}
   .dbox p{margin:0;font-size:13px;line-height:1.55}
   .dbox.then{border-left:4px solid var(--red)}
   .dbox.now{border-left:4px solid var(--lime)}
 
   .verdict{margin:14px 0 0;background:var(--green-deep);color:#eaf3e4;border-radius:12px;padding:13px 15px}
-  .verdict h4{margin:0 0 6px;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.13em;
+  .verdict h4{margin:0 0 6px;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.13em;
     text-transform:uppercase;font-weight:700;color:var(--yellow)}
   .verdict p{margin:0;font-size:13px;line-height:1.55}
 
   .legend{padding:14px 22px 18px;border-top:1px solid var(--line);display:flex;gap:18px;flex-wrap:wrap}
-  .lg{display:flex;align-items:center;gap:7px;font-size:11px;color:var(--stone);font-weight:600}
+  .lg{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--stone);font-weight:600}
   .lg i{width:13px;height:13px;border-radius:50%;display:inline-block;border:3px solid #fff;box-shadow:0 0 0 1px #cfdcc8}
   .lg i.ghost{background:#2b2b2b;border-color:#5c4144}
   .lg i.border{background:var(--yellow);border-color:#e0d36a}
@@ -140,7 +139,7 @@
   /* ---------- historical sources ---------- */
   .creditsbar{padding:0 22px 16px;display:flex;justify-content:flex-end}
   .creditsTrigger{display:inline-flex;align-items:center;gap:7px;border:1px solid #cddbc3;border-radius:999px;
-    background:#fff;color:var(--green-deep);font:700 11px/1 Montserrat,system-ui,sans-serif;padding:8px 11px;cursor:pointer}
+    background:#fff;color:var(--green-deep);font:700 12px/1 Montserrat,system-ui,sans-serif;padding:8px 11px;cursor:pointer}
   .creditsTrigger::before{content:"i";display:grid;place-items:center;width:16px;height:16px;border-radius:50%;
     background:var(--green-deep);color:#fff;font:700 10px/1 'IBM Plex Mono',monospace}
   .creditsTrigger:hover{background:var(--bone);border-color:var(--lime)}
@@ -152,11 +151,11 @@
     background:#fff;border:1px solid #dbe6d1;border-radius:16px;box-shadow:0 18px 48px rgba(10,31,14,.28);padding:17px 18px 18px}
   .creditsTop{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
   .creditsTop h3{margin:0;color:var(--green-deep);font-size:16px;font-weight:800}
-  .creditsIntro{margin:5px 0 13px;color:var(--stone);font-size:11.5px;line-height:1.5}
+  .creditsIntro{margin:5px 0 13px;color:var(--stone);font-size:12px;line-height:1.5}
   .creditsClose{flex:0 0 auto;width:32px;height:32px;border:1px solid #cddbc3;border-radius:50%;background:#fff;
     color:var(--green-deep);font:700 20px/1 Montserrat,system-ui,sans-serif;cursor:pointer}
   .creditsClose:hover{background:var(--bone)}
-  .creditsList{margin:0;padding-left:20px;color:var(--ink);font-size:11.5px;line-height:1.55}
+  .creditsList{margin:0;padding-left:20px;color:var(--ink);font-size:12px;line-height:1.55}
   .creditsList li+li{margin-top:8px}
   .creditsList a{color:var(--green-deep);font-weight:700;text-underline-offset:2px}
 
@@ -170,7 +169,7 @@
     .stops{height:140px}
     .track{top:46px}
     .stop{width:54px;top:38px}
-    .stop .nm{font-size:8.5px}
+    .stop .nm{font-size:12px}
     /* stagger every second label so neighbouring station names cannot collide */
     .stop:nth-of-type(even) .nm{margin-top:26px}
     .stop:nth-of-type(even)::before{content:"";position:absolute;top:17px;left:50%;width:1.5px;height:26px;
@@ -179,7 +178,7 @@
     .map[data-era="now"] .stop:nth-of-type(even)::before{color:var(--stone)}
     /* on narrow screens the West Berlin captions keep their own row above the sector band */
     .endcap i{display:none}
-    .endcap{font-size:8.5px}
+    .endcap{font-size:12px}
     .strip{padding-top:30px}
     .detail{padding:16px 16px 18px}
     .dgrid{grid-template-columns:1fr}
@@ -189,33 +188,23 @@
     .creditsDialog{max-height:420px;padding:15px 14px 16px}
   }
 
-  /* Wix Blog narrows rich-content embeds to about 236px on a 390px phone.
-     Use three label rows there so station names stay readable and tappable. */
-  @media (max-width:260px){
-    .map{padding-left:10px;padding-right:10px}
-    .lhead{gap:6px}
-    .lname{font-size:11px}
-    .lnote{font-size:8px;line-height:1.35}
-    .sectorlab{font-size:8px;letter-spacing:.08em}
-    .endcap{font-size:7.5px;letter-spacing:.05em}
-    .stops{height:184px}
-    .stop{width:44px}
-    .stop .nm{font-size:7.5px;line-height:1.15;overflow-wrap:anywhere}
-    .stop:nth-of-type(even) .nm{margin-top:0}
-    .stop:nth-of-type(even)::before{display:none}
-    .stop:nth-of-type(3n+2) .nm{margin-top:34px}
-    .stop:nth-of-type(3n) .nm{margin-top:68px}
-    .stop:nth-of-type(3n+2)::before,
-    .stop:nth-of-type(3n)::before{
-      content:"";display:block;position:absolute;top:17px;left:50%;width:1.5px;
-      transform:translateX(-50%);background:currentColor;opacity:.28
-    }
-    .stop:nth-of-type(3n+2)::before{height:34px}
-    .stop:nth-of-type(3n)::before{height:68px}
-    .map[data-era="then"] .stop:nth-of-type(3n+2)::before,
-    .map[data-era="then"] .stop:nth-of-type(3n)::before{color:#8fa389}
-    .map[data-era="now"] .stop:nth-of-type(3n+2)::before,
-    .map[data-era="now"] .stop:nth-of-type(3n)::before{color:var(--stone)}
+  .lineblock .strip{padding-top:48px}
+  .lineblock .stops{height:173px}
+  .lineblock .track{top:83px}
+  .lineblock .stop{width:14%;height:44px;min-height:44px;top:64px;display:grid;place-items:center;gap:0;overflow:visible}
+  .lineblock .stop .dot{grid-area:1/1}
+  .lineblock .stop .nm{position:absolute;top:38px;left:50%;transform:translateX(-50%);width:194%;min-width:0;
+    max-width:none;font-size:12px;line-height:1.28;white-space:normal;word-break:break-word;overflow-wrap:anywhere;hyphens:manual}
+  .lineblock .stop:nth-of-type(even) .nm{top:auto;bottom:38px;margin-top:0}
+  .lineblock .stop:nth-of-type(even)::before{display:none}
+  .lineblock .sectorlab{font-size:11px;letter-spacing:.07em}
+  .lineblock .endcap{font-size:11px;letter-spacing:.04em}
+  .map[data-era="then"] .sectorlab{color:#ffb7bd}
+  .map[data-era="now"] .sectorlab,.map[data-era="now"] .endcap{color:#49624a}
+  @media (max-width:350px){
+    .map{padding-inline:7px}
+    .lineblock .stop .nm{font-size:11px}
+    .lineblock .lnote{letter-spacing:.03em}
   }
 </style>
 </head>
@@ -224,7 +213,7 @@
   <div class="card">
     <div class="head">
       <p class="eyebrow">Berlin Ghost Stations</p>
-      <h2>The same routes, two very different cities</h2>
+      <h2 data-bw-heading>The same routes, two very different cities</h2>
       <p>For 28 years West Berlin trains rolled straight through stations that were sealed, dimly lit and guarded. Flip the switch and watch the same map change. Tap any station to see what happened there and what is there now.</p>
     </div>
 
@@ -276,7 +265,7 @@
       noteNow:'Runs normally, one stop missing',
       westLeft:'Wedding', westRight:'Kreuzberg',
       stops:[
-        {n:'Schwartzkopff&shy;straße', kind:'ghost',
+        {n:'Schwartz&shy;kopff&shy;straße', kind:'ghost',
          then:'Sealed on 13 August 1961. West Berlin trains passed the guarded platform at reduced speed without stopping.',
          now:'An ordinary U6 stop again, a few minutes north of the Naturkundemuseum. Nothing dramatic to see at platform level.'},
         {n:'Natur&shy;kunde&shy;museum', kind:'ghost',
@@ -288,7 +277,7 @@
         {n:'Friedrich&shy;straße', kind:'border',
          then:'The exception. Passengers could change between western U-Bahn and S-Bahn services in a separate transfer area without border checks. Entering East Berlin from the station required border controls. The Tränenpalast next door was the departure hall.',
          now:'A busy interchange and one of the few places where the divided-city story is still told on site, at the Tränenpalast museum right outside.'},
-        {n:'Französische Straße', kind:'ghost', closed:true,
+        {n:'Fran&shy;zösi&shy;sche Straße', kind:'ghost', closed:true,
          then:'Sealed with the rest of the U6 stops in the East Berlin sector.',
          now:'Closed again, but for an ordinary reason. It shut permanently on 4 December 2020, the same day the new Unter den Linden station opened as the U5/U6 interchange.'},
         {n:'Stadtmitte', kind:'ghost',
@@ -312,7 +301,7 @@
         {n:'Wein&shy;meister&shy;straße', kind:'ghost',
          then:'Sealed, guarded, and passed at low speed by West Berlin trains several times an hour.',
          now:'The stop for the Hackescher Markt courtyards and the streetwear shops around Münzstraße.'},
-        {n:'Alexander&shy;platz (U8)', kind:'ghost',
+        {n:'Alex&shy;ander&shy;platz (U8)', kind:'ghost',
          then:'The U8 platform was sealed even though Alexanderplatz above it was the busy centre of East Berlin, served by its own East German lines.',
          now:'Part of the biggest interchange in the city, and the square where my walking tour starts.'},
         {n:'Jannowitz&shy;brücke', kind:'ghost',
@@ -342,7 +331,7 @@
         {n:'Friedrich&shy;straße', kind:'border',
          then:'The same interchange shown on the U6 line. Passengers could transfer between western services without border checks in a separate area. Border controls applied when entering East Berlin.',
          now:'A major interchange. The Tränenpalast outside is free to enter and worth twenty minutes.'},
-        {n:'Branden&shy;burger Tor', kind:'ghost',
+        {n:'Bran&shy;den&shy;burger Tor', kind:'ghost',
          then:'Sealed, directly under the death strip. The gate above it stood in no man’s land, unreachable from either side.',
          now:'The stop everyone uses for the Brandenburg Gate. The platform is ordinary. What is above it is not.'},
         {n:'Potsdamer Platz', kind:'ghost',
@@ -366,14 +355,14 @@
     LINES.forEach(function(line, li){
       var n = line.stops.length;
       // stops sit in the middle band so the West Berlin ends stay visible outside the sealed sector
-      var left = 19, span = 62;
+      var left = 14, span = 72;
       var step = span / (n - 1);
       var secPad = step * 0.62;
       var secL = left - secPad, secR = left + span + secPad;
 
       html += '<div class="lineblock">';
       html += '<div class="lhead">';
-      html += '<span class="lbadge" style="background:' + line.color + '">' + line.label + '</span>';
+      html += '<span class="lbadge" style="background:' + (line.id === 'u6' ? '#72518F' : line.color) + '">' + line.label + '</span>';
       html += '<span class="lname">' + line.name + '</span>';
       html += '<span class="lnote" data-note-then="' + line.noteThen + '" data-note-now="' + line.noteNow + '"></span>';
       html += '</div>';

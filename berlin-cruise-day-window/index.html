@@ -1,10 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="planner">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Berlin Cruise Day Window</title>
-<link rel="stylesheet" href="../css/brand.css">
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   :root {
     --green: #1B5E20;
@@ -26,13 +28,13 @@
   .cdw { max-width: 720px; margin: 0 auto; padding: 14px 12px 8px; }
   .cdw-head { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
   .cdw-head h2 { font-size: 1.06rem; margin: 0; color: var(--green); }
-  .cdw-head .cdw-sub { font-size: .74rem; color: #555; }
+  .cdw-head .cdw-sub { font-size: .75rem; color: #555; }
   .cdw-controls {
     display: flex; gap: 10px; flex-wrap: wrap; margin: 10px 0 8px;
   }
   .cdw-field { flex: 1 1 150px; min-width: 140px; }
   .cdw-field label {
-    display: block; font-size: .68rem; font-weight: 700; letter-spacing: .04em;
+    display: block; font-size: .75rem; font-weight: 700; letter-spacing: .04em;
     text-transform: uppercase; color: var(--deep); margin-bottom: 3px;
   }
   .cdw-field select {
@@ -59,14 +61,14 @@
   .cdw-verdict p { margin: 3px 0; font-size: .84rem; line-height: 1.45; }
   .cdw-verdict p strong { color: var(--deep); }
   .cdw-fine {
-    margin-top: 8px; font-size: .68rem; color: #666; line-height: 1.45;
+    margin-top: 8px; font-size: .75rem; color: #666; line-height: 1.45;
   }
 </style>
 </head>
 <body>
 <div class="cdw">
   <div class="cdw-head">
-    <h2>Berlin Cruise Day Window</h2>
+    <h2 data-bw-heading>Berlin Cruise Day Window</h2>
     <span class="cdw-sub">Your ship times against the real Warnemünde trains</span>
   </div>
   <div class="cdw-controls">

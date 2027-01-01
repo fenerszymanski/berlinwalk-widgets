@@ -1,12 +1,14 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bw-ui="calculator">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Berlin Deutschlandticket Checker | Walk of Berlin</title>
   <meta name="description" content="Three numbers and one honest look at the subscription: see whether the 66.80 EUR Deutschlandticket beats normal Berlin tickets for your trip.">
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="../css/brand.css">
+  <style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
   <script defer src="../js/brand.js"></script>
 </head>
 <body>
@@ -31,7 +33,7 @@
       --text: #212121;
       --muted: #536153;
       --border: #D9E7C8;
-      --red: #E63946;
+      --red: #b62436;
       color: var(--text);
       font-family: Montserrat, Arial, sans-serif;
       margin: 20px 0;
@@ -79,7 +81,7 @@
 
     #bw-deutschlandticket .kicker {
       color: var(--lime);
-      font-size: 10.5px;
+      font-size: 12px;
       font-weight: 900;
       letter-spacing: 1.1px;
       line-height: 1.2;
@@ -127,7 +129,7 @@
     #bw-deutschlandticket .dticket small {
       color: var(--light);
       display: block;
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 900;
       letter-spacing: .9px;
       text-transform: uppercase;
@@ -145,7 +147,7 @@
     #bw-deutschlandticket .dticket span {
       color: rgba(255, 255, 255, .88);
       display: block;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 700;
       line-height: 1.4;
       margin-top: 5px;
@@ -220,7 +222,7 @@
     #bw-deutschlandticket .cover span {
       color: var(--muted);
       display: block;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 650;
       line-height: 1.4;
       padding: 0 11px 10px;
@@ -290,7 +292,7 @@
     #bw-deutschlandticket .stepper small {
       color: var(--muted);
       display: block;
-      font-size: 10.5px;
+      font-size: 12px;
       font-weight: 650;
       line-height: 1.35;
       margin-top: 2px;
@@ -334,7 +336,7 @@
 
     #bw-deutschlandticket .row-label {
       color: var(--muted);
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 900;
       letter-spacing: .6px;
       margin: 13px 0 7px;
@@ -354,7 +356,7 @@
       color: var(--text);
       cursor: pointer;
       font: inherit;
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 850;
       line-height: 1;
       min-height: 44px;
@@ -424,7 +426,7 @@
     #bw-deutschlandticket .bar-row small {
       color: var(--muted);
       display: block;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 900;
       letter-spacing: .5px;
       margin-bottom: 5px;
@@ -475,7 +477,7 @@
 
     #bw-deutschlandticket .duel-hint {
       color: var(--muted);
-      font-size: 11.5px;
+      font-size: 13px;
       font-weight: 650;
       line-height: 1.5;
       margin: 0;
@@ -491,10 +493,10 @@
     }
 
     #bw-deutschlandticket .verdict small {
-      font-size: 10.5px;
+      font-size: 12px;
       font-weight: 900;
       letter-spacing: .9px;
-      opacity: .85;
+      opacity: 1;
       text-transform: uppercase;
     }
 
@@ -505,7 +507,7 @@
     }
 
     #bw-deutschlandticket .verdict p {
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 700;
       line-height: 1.5;
       margin: 3px 0 0;
@@ -543,7 +545,7 @@
       border-radius: 6px;
       color: var(--green);
       display: flex;
-      font-size: 10px;
+      font-size: 12px;
       font-style: normal;
       font-weight: 850;
       height: 26px;
@@ -572,7 +574,7 @@
       align-items: center;
       color: var(--muted);
       display: inline-flex;
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 750;
       gap: 6px;
       line-height: 1.3;
@@ -599,7 +601,7 @@
     /* Footer */
     #bw-deutschlandticket .sources {
       color: var(--muted);
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 650;
       line-height: 1.5;
       margin: 0;
@@ -612,7 +614,7 @@
 
     #bw-deutschlandticket .fineprint {
       color: #6B766B;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 650;
       line-height: 1.5;
       margin: 6px 0 0;
@@ -653,13 +655,17 @@
         grid-template-columns: repeat(8, minmax(0, 1fr));
       }
     }
-  </style>
+  @media (max-width:364px) {
+    #bw-deutschlandticket .stepper {grid-template-columns:minmax(0,1fr)}
+    #bw-deutschlandticket .step-ctrl {justify-content:space-between}
+  }
+</style>
 
   <section class="shell" aria-labelledby="dt-title">
     <div class="head">
       <div>
         <div class="kicker">Berlin ticket decision</div>
-        <h2 class="title" id="dt-title">Berlin Deutschlandticket Checker</h2>
+        <h2 class="title" id="dt-title" data-bw-repeat data-bw-heading>Berlin Deutschlandticket Checker</h2>
         <p class="sub">Three numbers and one honest look at the subscription. Count transport days, not attractions, before you buy a monthly ticket for a holiday.</p>
       </div>
       <div class="dticket" aria-label="Deutschlandticket baseline price">

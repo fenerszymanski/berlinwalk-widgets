@@ -1,15 +1,14 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="planner">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Berlin Club Night Timing Checker</title>
 <meta name="description" content="Compare your planned arrival with the published format for a Berghain Klubnacht, Friday event, ticketed show, or another Berlin club night. This tool does not predict admission." />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231B5E20'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%23E8E4D8' stroke-width='4'/%3E%3Crect x='30' y='18' width='4' height='16' rx='2' fill='%23FFE600'/%3E%3Crect x='31' y='31' width='13' height='4' rx='2' fill='%23FFE600' transform='rotate(35 32 32)'/%3E%3C/svg%3E" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="../css/brand.css" />
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   :root{
     --green:#1B5E20; --green-dark:#123D18; --green-mid:#2E7D32;
@@ -35,7 +34,7 @@
     color:#fff; padding:16px 18px 14px;
   }
   .kicker{
-    display:inline-block; font-size:11px; font-weight:800; letter-spacing:.12em;
+    display:inline-block; font-size:12px; font-weight:800; letter-spacing:.12em;
     text-transform:uppercase; color:var(--green-dark);
     background:var(--yellow); padding:3px 9px; border-radius:999px;
   }
@@ -52,7 +51,7 @@
   .chip:hover{border-color:var(--lime)}
   .chip.active{border-color:var(--green); background:#F1F7EC; box-shadow:0 3px 10px rgba(27,94,32,.12)}
   .chip .nm{display:block; font-size:13px; font-weight:800; color:var(--green); letter-spacing:.01em}
-  .chip .ex{display:block; font-size:11.5px; font-weight:600; color:#4b584b; margin-top:1px}
+  .chip .ex{display:block; font-size:13px; font-weight:600; color:#4b584b; margin-top:1px}
 
   /* Night stage */
   .stage-wrap{padding:10px 14px 2px}
@@ -74,7 +73,7 @@
   /* Timeline band */
   .band{position:relative; height:16px; margin:12px 0 4px; border-radius:999px; overflow:hidden; background:#0a0f1c}
   .band .seg{position:absolute; top:0; bottom:0}
-  .marks{display:flex; justify-content:space-between; font-size:10.5px; font-weight:700; color:#9fb0d0; margin-top:3px; letter-spacing:.02em}
+  .marks{display:flex; justify-content:space-between; font-size:12px; font-weight:700; color:#9fb0d0; margin-top:3px; letter-spacing:.02em}
 
   input[type=range]{
     -webkit-appearance:none; appearance:none; width:100%; height:8px; margin:12px 0 0;
@@ -88,7 +87,7 @@
     width:28px; height:28px; border-radius:50%; background:var(--yellow);
     border:3px solid #fff; box-shadow:0 2px 8px rgba(0,0,0,.45); cursor:pointer;
   }
-  .draghint{text-align:center; font-size:11px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:#8FA0BE; margin-top:6px; transition:opacity .25s}
+  .draghint{text-align:center; font-size:12px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:#8FA0BE; margin-top:6px; transition:opacity .25s}
   .draghint.gone{opacity:0}
 
   /* My move callout */
@@ -111,7 +110,7 @@
   .dcol.yes li::before{content:"✓"; position:absolute; left:0; color:var(--green); font-weight:800}
   .dcol.no li::before{content:"✕"; position:absolute; left:0; color:#b23b32; font-weight:800}
 
-  .foot{padding:8px 16px 14px; font-size:12px; color:#5c6b5c}
+  .foot{padding:8px 16px 14px; font-size:13px; color:#5c6b5c}
   .foot a{color:var(--green); font-weight:700; text-decoration:none}
   .foot a:hover{text-decoration:underline}
 
@@ -136,7 +135,7 @@
   <div class="card">
     <div class="head">
       <span class="kicker">Walk of Berlin • Nightlife</span>
-      <h2>Berlin Club Night Timing Checker</h2>
+      <h2 data-bw-repeat data-bw-heading>Berlin Club Night Timing Checker</h2>
       <p>Match your arrival plan to the official event listing. This tool never predicts the door.</p>
     </div>
 

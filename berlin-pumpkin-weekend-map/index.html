@@ -1,10 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="map">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Berlin Pumpkin Weekend Map</title>
-<link rel="stylesheet" href="../css/brand.css">
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -17,18 +19,18 @@
   .pk-head .pk-dot::after { content: ''; position: absolute; left: 13px; top: -5px; width: 4px; height: 8px; background: #1B5E20; border-radius: 2px; }
   .pk-head h1 { font-size: 19px; line-height: 1.25; color: #1B5E20; }
   .pk-head p { font-size: 13px; line-height: 1.5; color: #454d42; margin-top: 4px; }
-  .pk-label { font-size: 10.5px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: #1B5E20; margin: 15px 0 7px; }
+  .pk-label { font-size: 12px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: #1B5E20; margin: 15px 0 7px; }
   .pk-stepper { display: grid; grid-template-columns: 40px 1fr 40px; gap: 6px; align-items: stretch; }
   .pk-arrow { font-family: inherit; font-size: 18px; font-weight: 800; border: 1.5px solid #1B5E20; background: #fff; color: #1B5E20;
     border-radius: 10px; cursor: pointer; }
   .pk-arrow:disabled { opacity: .3; cursor: default; }
   .pk-now { border-radius: 10px; background: #1B5E20; color: #fff; padding: 8px 10px; text-align: center; }
   .pk-now b { display: block; font-size: 16px; }
-  .pk-now span { display: block; font-size: 11.5px; color: #FFE600; margin-top: 2px; font-weight: 700; }
+  .pk-now span { display: block; font-size: 12px; color: #FFE600; margin-top: 2px; font-weight: 700; }
   .pk-strip { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; margin-top: 7px; }
   .pk-wk { font-family: inherit; border: 1.5px solid #dde5d3; background: #fff; border-radius: 8px; padding: 5px 1px 4px; cursor: pointer;
     display: flex; flex-direction: column; align-items: center; gap: 3px; color: #3f473c; min-width: 0; overflow: hidden; }
-  .pk-wk em { font-style: normal; font-size: 9.5px; font-weight: 700; line-height: 1.15; text-align: center; }
+  .pk-wk em { font-style: normal; font-size: 12px; font-weight: 700; line-height: 1.15; text-align: center; }
   .pk-wk .pk-pips { display: flex; gap: 2px; height: 8px; }
   .pk-wk .pk-pips i { width: 6px; height: 8px; border-radius: 2px; background: #e3e8dc; }
   .pk-wk .pk-pips i.E { background: #E8761C; }
@@ -44,7 +46,7 @@
   .pk-map .pk-pin { cursor: pointer; }
   .pk-map .pk-pin:focus { outline: none; }
   .pk-map .pk-pin:focus circle.pk-c { stroke: #123D18; stroke-width: 3; }
-  .pk-key { display: flex; flex-wrap: wrap; gap: 11px; font-size: 11px; color: #4d5649; padding: 7px 10px; border-top: 1px solid #dfe6d6; background: #fcfdf9; }
+  .pk-key { display: flex; flex-wrap: wrap; gap: 11px; font-size: 12px; color: #4d5649; padding: 7px 10px; border-top: 1px solid #dfe6d6; background: #fcfdf9; }
   .pk-key span { display: inline-flex; align-items: center; gap: 5px; }
   .pk-key i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; }
   .pk-card { margin-top: 11px; border: 1.5px solid #1B5E20; border-radius: 12px; padding: 12px 12px 11px; }
@@ -59,19 +61,19 @@
   .pk-card dl { margin-top: 8px; display: grid; grid-template-columns: 62px 1fr; gap: 5px 8px; font-size: 12px; line-height: 1.45; }
   .pk-card dt { font-weight: 800; color: #1B5E20; }
   .pk-card dd { color: #333a30; }
-  .pk-card a { color: #1B5E20; font-weight: 700; font-size: 11.5px; display: inline-block; margin-top: 8px; }
-  .pk-tag { display: inline-block; font-size: 10.5px; font-weight: 800; border-radius: 6px; padding: 2px 6px; margin-left: 6px; vertical-align: 2px; }
+  .pk-card a { color: #1B5E20; font-weight: 700; font-size: 12px; display: inline-block; margin-top: 8px; }
+  .pk-tag { display: inline-block; font-size: 12px; font-weight: 800; border-radius: 6px; padding: 2px 6px; margin-left: 6px; vertical-align: 2px; }
   .pk-tag.abc { background: #1B5E20; color: #fff; }
   .pk-tag.out { background: #fbe3cf; color: #8a3c00; }
   .pk-bars { margin-top: 14px; border-top: 2px solid #1B5E20; padding-top: 10px; }
   .pk-bars h3 { font-size: 13.5px; color: #1B5E20; line-height: 1.35; }
-  .pk-bars .pk-sub { font-size: 11.5px; color: #5d6758; margin-top: 3px; line-height: 1.45; }
+  .pk-bars .pk-sub { font-size: 13px; color: #5d6758; margin-top: 3px; line-height: 1.45; }
   .pk-bars svg { display: block; width: 100%; height: auto; margin-top: 8px; }
-  .pk-src { font-size: 10.5px; color: #7a8475; margin-top: 10px; line-height: 1.5; }
+  .pk-src { font-size: 12px; color: #60685c; margin-top: 10px; line-height: 1.5; }
   @media (max-width: 420px) {
     body { padding: 12px 9px 8px; }
     .pk-head h1 { font-size: 17px; }
-    .pk-wk em { font-size: 8.5px; }
+    .pk-wk em { font-size: 12px; }
     .pk-wk .pk-pips { gap: 1px; }
     .pk-wk .pk-pips i { width: 3px; }
     .pk-card dl { grid-template-columns: 56px 1fr; }
@@ -82,7 +84,7 @@
   <div class="pk-head">
     <div class="pk-dot" aria-hidden="true"></div>
     <div>
-      <h1>Berlin Pumpkin Weekend Map</h1>
+      <h1 data-bw-heading>Berlin Pumpkin Weekend Map</h1>
       <p>Six pumpkin places in and around Berlin, one weekend at a time. Step through the autumn to see which one is worth the trip that Saturday, and how long the train takes from Alexanderplatz.</p>
     </div>
   </div>
@@ -100,7 +102,7 @@
 
   <div class="pk-count" id="pkCount"></div>
   <div class="pk-map">
-    <svg id="pkMap" viewBox="0 0 640 470" role="img" aria-label="Map of Berlin and the surrounding Brandenburg belt with pumpkin places and travel times from Alexanderplatz"></svg>
+    <svg id="pkMap" viewBox="0 0 640 470" role="group" aria-label="Map of Berlin and the surrounding Brandenburg belt with pumpkin places and travel times from Alexanderplatz"></svg>
     <div class="pk-key">
       <span><i style="background:#E8761C"></i>Special event this weekend</span>
       <span><i style="background:#2e7d32"></i>Open as usual</span>

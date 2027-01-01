@@ -1,11 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="planner">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Leipzig Day Trip Planner: what fits in your day window | Walk of Berlin</title>
 <meta name="description" content="Set your Berlin departure and return, pick the fast train or the Deutschlandticket route, and see what realistically fits into one Leipzig day, hour by hour.">
-<link rel="stylesheet" href="../css/brand.css">
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   :root {
     --green: #1B5E20;
@@ -22,17 +24,17 @@
   body { margin: 0; font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--cream); color: var(--ink); }
   .lz-wrap { max-width: 940px; margin: 0 auto; padding: 18px 14px 26px; }
   .lz-head { text-align: center; margin-bottom: 12px; }
-  .lz-kicker { font-size: 11px; letter-spacing: 2px; font-weight: 700; color: var(--lime); text-transform: uppercase; }
+  .lz-kicker { font-size: 12px; letter-spacing: 2px; font-weight: 700; color: #3d6824; text-transform: uppercase; }
   .lz-title { font-size: clamp(22px, 4vw, 30px); font-weight: 800; color: var(--green-dark); margin: 4px 0 6px; }
   .lz-lead { font-size: 14px; line-height: 1.55; max-width: 640px; margin: 0 auto; }
 
   .lz-controls { background: #fff; border: 1px solid #E4E1D5; border-radius: 14px; padding: 14px; margin: 14px 0; }
   .lz-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: center; margin-bottom: 12px; }
   .lz-row:last-child { margin-bottom: 0; }
-  .lz-label { font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--green); width: 100%; text-align: center; }
+  .lz-label { font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--green); width: 100%; text-align: center; }
 
   .lz-ticket { border: 2px solid var(--green); background: #fff; color: var(--green-dark); border-radius: 10px; padding: 9px 14px; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; display: inline-flex; flex-direction: column; align-items: center; gap: 2px; min-width: 150px; }
-  .lz-ticket small { font-weight: 600; font-size: 11px; color: #56604F; }
+  .lz-ticket small { font-weight: 600; font-size: 12px; color: #56604F; }
   .lz-ticket[aria-pressed="true"] { background: var(--green); color: #fff; }
   .lz-ticket[aria-pressed="true"] small { color: var(--light-green); }
 
@@ -53,7 +55,7 @@
   .lz-seg.leipzig { background: var(--lime); color: var(--green-dark); }
   .lz-scale { position: relative; height: 16px; margin-top: 4px; }
   .lz-tick { position: absolute; top: 0; font-size: 9px; color: #AEBDB4; transform: translateX(-50%); }
-  .lz-window-note { text-align: center; font-size: 12px; margin-top: 8px; color: var(--light-green); font-weight: 600; }
+  .lz-window-note { text-align: center; font-size: 13px; margin-top: 8px; color: var(--light-green); font-weight: 600; }
 
   .lz-plan { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 14px 0; }
   @media (max-width: 620px) { .lz-plan { grid-template-columns: 1fr; } }
@@ -65,22 +67,27 @@
   .lz-time { font-variant-numeric: tabular-nums; font-weight: 800; color: var(--green); font-size: 12.5px; flex: 0 0 76px; }
   .lz-what { font-size: 13px; line-height: 1.45; }
   .lz-what b { color: var(--green-dark); }
-  .lz-what small { display: block; color: #56604F; font-size: 11.5px; }
-  .lz-drop-item { font-size: 12.5px; color: #6E6D64; padding: 6px 0; border-bottom: 1px dashed #E4E1D5; }
+  .lz-what small { display: block; color: #56604F; font-size: 12px; }
+  .lz-drop-item { font-size: 13px; color: #6E6D64; padding: 6px 0; border-bottom: 1px dashed #E4E1D5; }
   .lz-drop-item:last-child { border-bottom: none; }
   .lz-empty { font-size: 12.5px; color: #56604F; }
 
   .lz-advice { background: var(--yellow); color: var(--green-dark); border-radius: 12px; padding: 12px 16px; font-size: 13.5px; line-height: 1.5; font-weight: 600; margin: 0 0 8px; }
   .lz-advice b { font-weight: 800; }
-  .lz-foot { font-size: 11px; color: #6E6D64; text-align: center; line-height: 1.5; margin-top: 10px; }
+  .lz-foot { font-size: 12px; color: #6E6D64; text-align: center; line-height: 1.5; margin-top: 10px; }
   .lz-foot a { color: var(--green); }
+  .lz-seg {container-type:inline-size;white-space:normal}
+  .lz-seg span {overflow-wrap:normal;line-height:1.26}
+  @container(max-width:41px) {.lz-seg span {writing-mode:vertical-rl;transform:rotate(180deg)}}
+  @container(max-width:14px) {.lz-seg span {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+  @container(max-width:75px) {.lz-seg.leipzig span {writing-mode:horizontal-tb;position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 </style>
 </head>
 <body>
 <div class="lz-wrap">
   <div class="lz-head">
     <div class="lz-kicker">Berlin Tools</div>
-    <h1 class="lz-title">Leipzig Day Trip Planner</h1>
+    <h1 class="lz-title" data-bw-heading>Leipzig Day Trip Planner</h1>
     <p class="lz-lead">Set when you leave Berlin and when you want to be back, pick your ticket, and watch the day rebuild itself. The ribbon shows your real Leipzig window; the list shows what fits inside it and what falls off.</p>
   </div>
 
@@ -166,7 +173,7 @@
     var left = Math.max(0, (from - DAY_START) / total * 100);
     var width = Math.max(0, (Math.min(to, DAY_END) - Math.max(from, DAY_START)) / total * 100);
     if (width <= 0) return '';
-    return '<div class="lz-seg ' + cls + '" style="left:' + left.toFixed(2) + '%;width:' + width.toFixed(2) + '%">' + (width > 8 ? text : '') + '</div>';
+    return '<div class="lz-seg ' + cls + '" style="left:' + left.toFixed(2) + '%;width:' + width.toFixed(2) + '%"><span>' + text + '</span></div>';
   }
 
   function render() {

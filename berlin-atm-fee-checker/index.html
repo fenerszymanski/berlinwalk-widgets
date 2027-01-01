@@ -1,11 +1,13 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bw-ui="map">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Berlin ATM Finder | Walk of Berlin</title>
   <meta name="description" content="Find nearby ATMs in Berlin, sort by location, and open the best option in Google Maps.">
-  <link rel="stylesheet" href="../css/brand.css">
+  <style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
   <script defer src="../js/brand.js"></script>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <style>
@@ -80,7 +82,7 @@
     .bw-kicker {
       display: block;
       color: var(--bw-yellow);
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 900;
       letter-spacing: 0;
       line-height: 1.2;
@@ -275,7 +277,7 @@
     .bw-panel-sub {
       margin: 4px 0 0;
       color: var(--bw-muted);
-      font-size: 12px;
+      font-size: 13px;
       line-height: 1.45;
       font-weight: 650;
     }
@@ -329,7 +331,7 @@
       border-radius: 8px;
       background: #F8FAF4;
       color: var(--bw-muted);
-      font-size: 11px;
+      font-size: 12px;
       line-height: 1;
       font-weight: 800;
     }
@@ -386,7 +388,7 @@
       border-radius: 8px;
       background: #FFF9E6;
       color: #514008;
-      font-size: 12px;
+      font-size: 13px;
       line-height: 1.45;
       font-weight: 700;
     }
@@ -419,7 +421,7 @@
     .bw-popup-type {
       display: block;
       color: var(--bw-yellow);
-      font-size: 10px;
+      font-size: 12px;
       line-height: 1.2;
       font-weight: 900;
       letter-spacing: 0;
@@ -455,7 +457,7 @@
 
     .bw-popup-label {
       color: var(--bw-green);
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 900;
       text-transform: uppercase;
     }
@@ -575,7 +577,18 @@
         width: 220px !important;
       }
     }
-  </style>
+  .bw-map-container {display:flex;flex-direction:column}
+  .bw-map-container .bw-map {flex:1;min-height:0}
+  .bw-map-dock {display:flex;align-items:center;justify-content:space-between;gap:4px;flex-wrap:wrap;padding:6px;background:#fff;border-top:1px solid #c9dbc6}
+  .bw-map-dock .leaflet-control {float:none;margin:0}
+  .bw-map-dock .leaflet-control-attribution {font:12px/1.5 Arial,sans-serif;color:#123d18;padding:0}
+  .bw-map-dock .leaflet-control-attribution a {color:#18531e;text-decoration:underline;text-underline-offset:2px;display:inline-flex;min-height:32px;align-items:center}
+  .bw-map-dock .leaflet-control-zoom {display:flex;gap:4px;border:0;box-shadow:none}
+  .bw-map-dock .leaflet-control-zoom a {font-size:23px;display:grid;place-items:center;box-sizing:border-box;width:44px;height:44px;border-radius:9px!important;border:1px solid #a6bba1;color:#123d18;background:#f2f7eb}
+  .bw-map-dock .leaflet-control-zoom a:is(:hover,:focus-visible) {background:#ffe600;color:#123d18}
+</style>
+<link rel="stylesheet" href="../css/tools/map-groups.css">
+<script async src="../js/tool-map-groups.js"></script>
 </head>
 <body>
   <div id="bw-atm-finder">
@@ -583,14 +596,14 @@
       <header class="bw-head">
         <div>
           <span class="bw-kicker">Berlin ATM Finder</span>
-          <h1 class="bw-title">Find a cash machine near your route</h1>
+          <h1 class="bw-title" data-bw-heading>Find a cash machine near your route</h1>
         </div>
         <div class="bw-live" aria-live="polite"><span class="bw-live-dot" aria-hidden="true"></span><span id="bw-atm-live">Loading ATM map</span></div>
       </header>
 
       <div class="bw-body">
         <div class="bw-controls">
-          <input class="bw-search" id="bw-atm-search" type="search" placeholder="Search operator, station, area or bank" autocomplete="off">
+          <input class="bw-search" id="bw-atm-search" aria-label="Search for an ATM or bank" type="search" placeholder="Search operator, station, area or bank" autocomplete="off">
           <button class="bw-locate" id="bw-atm-locate" type="button">Use my location</button>
         </div>
 
@@ -690,11 +703,18 @@
         tap: true
       });
 
+      (window.bwToolMaps = window.bwToolMaps || []).push(map);
       L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
         attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
         maxZoom: 19
       }).addTo(map);
 
+      // Keep zoom and attribution visible without covering dense central pins.
+      var dock = document.createElement('div');
+      dock.className = 'bw-map-dock';
+      mapEl.insertAdjacentElement('afterend', dock);
+      dock.append(map.zoomControl.getContainer(), map.attributionControl.getContainer());
+      map.invalidateSize({pan: false});
       map.once('click', function () { map.scrollWheelZoom.enable(); });
       // Far out, the pins would cover each other, so they shrink to dots.
       function sizePins() { mapEl.classList.toggle('is-far', map.getZoom() < 15); }
@@ -931,7 +951,7 @@
       function drawMarkers(items) {
         clearMarkers();
         items.slice(0, 180).forEach(function (item) {
-          var marker = L.marker([item.lat, item.lng], { icon: createMarkerIcon(item) })
+          var marker = L.marker([item.lat, item.lng], { bwPlace: true, title: atmName(item) + (item.tags?.['addr:street'] ? ', ' + item.tags['addr:street'] + ' ' + (item.tags['addr:housenumber'] || '') : ''), icon: createMarkerIcon(item) })
             .bindPopup(popupHtml(item), { closeButton: true, maxWidth: 280 })
             .addTo(map);
           marker.on('click', function () { setActive(item.id, false); });
@@ -982,11 +1002,12 @@
       function updateStatus() {
         var source = state.fallback ? 'fallback area searches' : 'OpenStreetMap ATM points';
         var label = state.reference.label || 'selected point';
-        statusEl.innerHTML = '<strong>' + state.filtered.length + '</strong> matching results near <strong>' + clean(label) + '</strong> from ' + source + '.';
+        statusEl.innerHTML = '<strong>' + state.filtered.length + '</strong> matches from ' + source + '. ' +
+          (state.filtered.length ? 'The map shows the nearest ' + Math.min(state.filtered.length,180) + ' to <strong>' + clean(label) + '</strong>. Select a numbered group to see the places.' : '');
         panelTitle.textContent = state.activeFilter === 'all' ? 'Closest ATMs' : 'Closest matching ATMs';
         panelSub.textContent = state.fallback
           ? 'Live data failed, so these open Google Maps area searches.'
-          : 'Tap an item for the map pin, then open it in Google Maps.';
+          : 'Showing ' + Math.min(24,state.filtered.length) + ' by distance. Select an ATM to see its map pin.';
       }
 
       function applyFilters() {
@@ -997,6 +1018,9 @@
             return Object.assign({}, item, { distance: distanceKm(state.reference, item) });
           })
           .sort(function (a, b) { return a.distance - b.distance; });
+        root.querySelectorAll('.bw-filter,.bw-area').forEach(function (item) {
+          item.setAttribute('aria-pressed',String(item.classList.contains('active')));
+        });
         state.filtered = filtered;
         drawMarkers(filtered);
         renderList(filtered);

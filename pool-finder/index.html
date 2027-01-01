@@ -1,10 +1,12 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bw-ui="map">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Berlin Pool Finder | BerlinWalk</title>
-  <link rel="stylesheet" href="../css/brand.css">
+  <title>Berlin Pool Finder | Walk of Berlin</title>
+  <style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
   <script defer src="../js/brand.js"></script>
   <style>
     body { background: transparent; padding: 0; margin: 0; }
@@ -39,7 +41,7 @@
     }
     #bw-pool-finder .bw-pf-kicker {
       color: var(--yellow);
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 800;
       letter-spacing: 2.5px;
       text-transform: uppercase;
@@ -96,7 +98,7 @@
       line-height: 1.35;
     }
     #bw-pool-finder .bw-pf-step-label {
-      font-size: 11px;
+      font-size: 12px;
       letter-spacing: 1.5px;
       text-transform: uppercase;
       color: var(--muted);
@@ -204,7 +206,7 @@
       padding: 14px 18px;
     }
     #bw-pool-finder .bw-pf-result-label {
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 800;
       letter-spacing: 2px;
       text-transform: uppercase;
@@ -276,7 +278,7 @@
       #bw-pool-finder { margin: 22px auto; border-radius: 12px; }
       #bw-pool-finder .bw-pf-head { padding: 14px 16px; }
       #bw-pool-finder .bw-pf-title { font-size: 17px; }
-      #bw-pool-finder .bw-pf-sub { font-size: 12px; }
+      #bw-pool-finder .bw-pf-sub { font-size: 13px; }
       #bw-pool-finder .bw-pf-progress { padding: 12px 16px 4px; }
       #bw-pool-finder .bw-pf-body { padding: 18px 16px 20px; }
       #bw-pool-finder .bw-pf-q { font-size: 15.5px; margin-bottom: 14px; }
@@ -288,7 +290,9 @@
       #bw-pool-finder .bw-pf-result-name { font-size: 18px; }
       #bw-pool-finder .bw-pf-result-card.is-backup .bw-pf-result-name { font-size: 16px; }
     }
-  </style>
+
+  #bw-pool-finder [hidden] {display:none!important}
+</style>
 </head>
 <body>
 <section id="bw-pool-finder" aria-label="Berlin Pool Finder Quiz">

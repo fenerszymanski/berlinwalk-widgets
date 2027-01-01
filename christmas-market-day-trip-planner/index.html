@@ -1,26 +1,28 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="planner">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Christmas Market Day Trip Planner: Which Market Near Berlin Fits Your Day</title>
-<link rel="stylesheet" href="../css/brand.css">
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #FFFFFF; color: #1c2119; padding: 12px; }
   .xp { border-radius: 18px; overflow: hidden; background: #fbf8ee; border: 1px solid #e3dcc4; }
   .xp-head { padding: 18px 18px 14px; background: #1B5E20; color: #fff; }
-  .xp-kick { font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #FFE600; }
+  .xp-kick { font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #FFE600; }
   .xp-head h1 { font-size: 20px; line-height: 1.25; font-weight: 800; margin-top: 5px; }
   .xp-head p { font-size: 12.5px; line-height: 1.55; color: #dcebd0; margin-top: 7px; max-width: 660px; }
   .xp-controls { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: flex-end; padding: 14px 16px 6px; }
-  .xp-controls label { display: grid; gap: 5px; font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #3c4a34; }
+  .xp-controls label { display: grid; gap: 5px; font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #3c4a34; }
   .xp-controls input, .xp-controls select { font-family: inherit; font-size: 15px; font-weight: 700; color: #123D18; background: #fff; border: 1.5px solid #b9c7a6; border-radius: 10px; padding: 8px 10px; min-width: 170px; }
   .xp-day { font-size: 13px; font-weight: 700; color: #123D18; padding-bottom: 9px; }
   .xp-body { display: grid; grid-template-columns: 1fr 1.1fr; gap: 12px; padding: 8px 14px 14px; align-items: start; }
   .xp-map { background: #f2eedd; border: 1px solid #e0d8bd; border-radius: 14px; padding: 6px; }
   .xp-map canvas { display: block; width: 100%; height: auto; cursor: pointer; }
-  .xp-legend { display: flex; flex-wrap: wrap; gap: 12px; padding: 6px 6px 2px; font-size: 10.5px; color: #55604c; }
+  .xp-legend { display: flex; flex-wrap: wrap; gap: 12px; padding: 6px 6px 2px; font-size: 12px; color: #55604c; }
   .xp-legend em { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
   .xp-panel { background: #fff; border: 1px solid #e3dcc4; border-radius: 14px; padding: 12px; }
   .xp-panel h2 { font-size: 13px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #1B5E20; margin-bottom: 8px; }
@@ -28,13 +30,13 @@
   .xp-list button { width: 100%; font-family: inherit; text-align: left; border: 1px solid #e3dcc4; background: #fbf8ee; color: #1c2119; border-radius: 11px; padding: 9px 10px; cursor: pointer; display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; align-items: center; }
   .xp-list button:hover { border-color: #1B5E20; }
   .xp-list .n { font-size: 13px; font-weight: 800; color: #123D18; line-height: 1.3; }
-  .xp-list .t { font-size: 11.5px; color: #55604c; line-height: 1.35; }
+  .xp-list .t { font-size: 12px; color: #55604c; line-height: 1.35; }
   .xp-list .h { grid-row: 1 / span 2; grid-column: 2; font-size: 15px; font-weight: 800; color: #123D18; background: #FFE600; border-radius: 9px; padding: 6px 9px; text-align: center; min-width: 64px; }
-  .xp-list .h small { display: block; font-size: 9.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+  .xp-list .h small { display: block; font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
   .xp-list .is-shut button { background: #f4f3ef; border-style: dashed; }
   .xp-list .is-shut .n { color: #6b7066; }
   .xp-list .is-shut .h { background: #e7e6df; color: #55604c; }
-  .xp-sub { font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #8a8f80; margin: 12px 0 6px; }
+  .xp-sub { font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #65685d; margin: 12px 0 6px; }
   .xp-plan[hidden], .xp-board[hidden] { display: none; }
   .xp-back { font-family: inherit; font-size: 12px; font-weight: 800; color: #1B5E20; background: none; border: 0; cursor: pointer; padding: 0 0 8px; }
   .xp-plan h3 { font-size: 17px; line-height: 1.3; color: #123D18; }
@@ -45,7 +47,7 @@
   .xp-facts li::before { content: ''; position: absolute; left: 0; top: 7px; width: 7px; height: 7px; border-radius: 50%; background: #7CB342; }
   .xp-facts li.warn::before { background: #FFE600; box-shadow: 0 0 0 1.5px #123D18; }
   .xp-plan a { color: #1B5E20; font-weight: 800; font-size: 12px; }
-  .xp-foot { padding: 0 16px 14px; font-size: 10.5px; line-height: 1.5; color: #6b7066; }
+  .xp-foot { padding: 0 16px 14px; font-size: 12px; line-height: 1.5; color: #6b7066; }
   button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid #1B5E20; outline-offset: 2px; }
   @media (max-width: 700px) {
     .xp-body { grid-template-columns: 1fr; }
@@ -56,10 +58,11 @@
 </style>
 </head>
 <body>
+  <aside class="bw-edition"><strong>2026 archive</strong> These days and hours belong to Advent 2026. Check each town’s programme before buying train tickets.</aside>
 <div class="xp">
   <div class="xp-head">
     <div class="xp-kick">Walk of Berlin &bull; Advent day trips</div>
-    <h1>Christmas market day trips from Berlin: which one fits your day</h1>
+    <h1 data-bw-heading>Christmas market day trips from Berlin: which one fits your day</h1>
     <p>Pick the day you are free and when you want to be back at Berlin Hauptbahnhof. The board ranks the markets outside Berlin by how many hours you really get at the stalls, after the train there and back. Tap one for the day plan.</p>
   </div>
   <div class="xp-controls">

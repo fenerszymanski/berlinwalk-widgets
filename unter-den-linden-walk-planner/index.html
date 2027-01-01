@@ -1,12 +1,14 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bw-ui="planner">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Unter den Linden Walk Planner | Walk of Berlin</title>
   <meta name="description" content="Plan an Unter den Linden walk in Berlin by time, direction and travel mood, from Brandenburg Gate to Museum Island.">
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="../css/brand.css">
+  <style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
   <script defer src="../js/brand.js"></script>
 </head>
 <body>
@@ -72,7 +74,7 @@
 
     #bw-linden-planner .bw-kicker {
       color: var(--bw-yellow);
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 900;
       letter-spacing: 1.8px;
       line-height: 1.2;
@@ -126,7 +128,7 @@
     #bw-linden-planner .bw-label {
       color: var(--bw-green);
       display: block;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 950;
       letter-spacing: 1.1px;
       line-height: 1.25;
@@ -151,7 +153,7 @@
       color: var(--bw-green);
       cursor: pointer;
       font: inherit;
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 900;
       line-height: 1.22;
       min-height: 42px;
@@ -271,7 +273,7 @@
     #bw-linden-planner .bw-mini span {
       color: var(--bw-muted);
       display: block;
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 750;
       line-height: 1.4;
     }
@@ -279,7 +281,7 @@
     #bw-linden-planner .bw-note {
       border-top: 1px solid var(--bw-border);
       color: var(--bw-muted);
-      font-size: 11.5px;
+      font-size: 13px;
       font-weight: 750;
       line-height: 1.45;
       margin: 0;
@@ -315,7 +317,7 @@
   <section class="bw-shell" aria-labelledby="bw-linden-title">
     <header class="bw-head">
       <p class="bw-kicker">Walk of Berlin route helper</p>
-      <h2 class="bw-title" id="bw-linden-title">Unter den Linden Walk Planner</h2>
+      <h2 class="bw-title" id="bw-linden-title" data-bw-repeat data-bw-heading>Unter den Linden Walk Planner</h2>
       <p class="bw-sub">Choose your time, direction and mood. The planner turns Berlin's grand boulevard into a realistic walk instead of a rushed line between photo stops.</p>
     </header>
 

@@ -1,15 +1,14 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="guide">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Berlin Bakery Counter: Rehearse Your Order in German</title>
 <meta name="description" content="Walk through a real Berlin bakery order step by step: what the person behind the counter says, the German words for Schrippe, Pfannkuchen and Brezel, and the full sentence to say back." />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231B5E20'/%3E%3Cpath d='M20 30c0-7 6-12 12-12s12 5 12 12l-4 16H24z' fill='%23F2C879'/%3E%3Ccircle cx='32' cy='24' r='4' fill='%23FFE600'/%3E%3C/svg%3E" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="../css/brand.css" />
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   :root {
     --green: #1B5E20;
@@ -42,7 +41,7 @@
     overflow: hidden;
   }
   .bbc-kicker {
-    display: inline-block; font-size: 10.5px; font-weight: 700; letter-spacing: 0.14em;
+    display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 0.14em;
     color: var(--green-dark); background: var(--yellow); border-radius: 999px;
     padding: 4px 11px; margin-bottom: 11px; text-transform: uppercase;
   }
@@ -61,7 +60,7 @@
     border-radius: 0 0 18px 18px; padding: 18px 18px 20px;
   }
 
-  .bbc-stage-tag { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--green); margin-bottom: 10px; }
+  .bbc-stage-tag { font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--green); margin-bottom: 10px; }
 
   /* Speech bubble from the counter */
   .bbc-says {
@@ -95,8 +94,8 @@
   .bbc-item .ico { font-size: 22px; line-height: 1; flex: 0 0 auto; }
   .bbc-item .txt { min-width: 0; display: block; }
   .bbc-item .name { display: block; font-size: 14px; font-weight: 700; color: var(--green-dark); }
-  .bbc-item .say { display: block; font-size: 11px; color: #7a8471; margin-top: 1px; }
-  .bbc-item .gloss { display: block; font-size: 11.5px; color: #556050; margin-top: 4px; line-height: 1.35; }
+  .bbc-item .say { display: block; font-size: 12px; color: #7a8471; margin-top: 1px; }
+  .bbc-item .gloss { display: block; font-size: 12px; color: #556050; margin-top: 4px; line-height: 1.35; }
   .bbc-qty {
     margin-top: 9px; display: flex; align-items: center; gap: 0;
     border: 1.5px solid var(--green); border-radius: 999px; overflow: hidden; width: fit-content;
@@ -118,15 +117,15 @@
   .bbc-option:hover { border-color: var(--green); background: #F5FAEF; }
   .bbc-option.picked-opt { border-color: var(--green); background: #EEF6E4; box-shadow: 0 0 0 2px rgba(27,94,32,0.12); }
   .bbc-option .de { font-size: 14.5px; font-weight: 700; color: var(--green-dark); }
-  .bbc-option .say { font-size: 11px; color: #7a8471; margin-top: 2px; }
-  .bbc-option .en { font-size: 12px; color: #556050; margin-top: 3px; }
+  .bbc-option .say { font-size: 12px; color: #7a8471; margin-top: 2px; }
+  .bbc-option .en { font-size: 13px; color: #556050; margin-top: 3px; }
 
   /* Order-so-far ticket */
   .bbc-ticket {
     background: #FFFDF3; border: 1.5px dashed var(--crust); border-radius: 12px;
     padding: 12px 14px; margin: 4px 0 15px;
   }
-  .bbc-ticket .cap { font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--crust); margin-bottom: 6px; }
+  .bbc-ticket .cap { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--crust); margin-bottom: 6px; }
   .bbc-ticket .de { font-size: 15px; font-weight: 700; color: var(--green-dark); line-height: 1.4; }
   .bbc-ticket .en { font-size: 12px; color: #6b6252; margin-top: 4px; line-height: 1.4; }
   .bbc-ticket.empty .de { color: #b3ab97; font-weight: 600; font-size: 13.5px; }
@@ -149,20 +148,20 @@
   .bbc-final { text-align: center; padding: 4px 2px 2px; }
   .bbc-final .win { font-size: 30px; }
   .bbc-final h2 { font-size: 18px; font-weight: 800; color: var(--green-dark); margin: 8px 0 4px; }
-  .bbc-final p.sub { font-size: 12.5px; color: #556050; line-height: 1.5; max-width: 44ch; margin: 0 auto 14px; }
+  .bbc-final p.sub { font-size: 13px; color: #556050; line-height: 1.5; max-width: 44ch; margin: 0 auto 14px; }
   .bbc-script {
     text-align: left; background: #F1F5EC; border: 1px solid #DDE7D2; border-radius: 14px;
     padding: 14px 15px; margin: 0 auto;
   }
   .bbc-script .row { padding: 8px 0; border-bottom: 1px solid #E1E9D6; }
   .bbc-script .row:last-child { border-bottom: none; }
-  .bbc-script .who { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--green); }
+  .bbc-script .who { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--green); }
   .bbc-script .who.you { color: var(--crust); }
   .bbc-script .de { font-size: 14.5px; font-weight: 700; color: var(--green-dark); line-height: 1.4; margin-top: 2px; }
-  .bbc-script .say { font-size: 11px; color: #7a8471; margin-top: 2px; }
+  .bbc-script .say { font-size: 12px; color: #7a8471; margin-top: 2px; }
 
   .bbc-note {
-    font-size: 11.5px; color: #6b7563; line-height: 1.5; margin-top: 14px;
+    font-size: 13px; color: #6b7563; line-height: 1.5; margin-top: 14px;
     background: #F7F9F3; border-left: 3px solid var(--lime); border-radius: 0 8px 8px 0; padding: 9px 12px;
   }
   .bbc-note strong { color: var(--green-dark); }
@@ -178,7 +177,7 @@
 <div class="bbc">
   <div class="bbc-head">
     <span class="bbc-kicker">Walk of Berlin · German Language</span>
-    <h1>The Berlin Bakery Counter</h1>
+    <h1 data-bw-heading>The Berlin Bakery Counter</h1>
     <p>Someone behind the glass just said "Der Nächste, bitte!" and it is your turn. Walk the whole exchange once here, and the real counter stops being scary.</p>
     <div class="bbc-steps" id="bbcSteps" aria-hidden="true"></div>
   </div>

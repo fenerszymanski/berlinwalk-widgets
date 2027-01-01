@@ -1,10 +1,12 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bw-ui="planner">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Three-Day Itinerary | BerlinWalk</title>
-  <link rel="stylesheet" href="../css/brand.css">
+  <title>Three-Day Itinerary | Walk of Berlin</title>
+  <style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
   <script defer src="../js/brand.js"></script>
   <style>
     #bw-itinerary {
@@ -77,7 +79,7 @@
     }
     .ic-row {
       display: grid;
-      grid-template-columns: 80px 1fr;
+      grid-template-columns: 92px minmax(0,1fr);
       align-items: start;
       gap: 12px;
       padding: 8px 10px;
@@ -114,24 +116,14 @@
       font-weight: 700;
       text-decoration: underline;
     }
-    .ic-row.cta::after {
-      content: '\203A';
-      color: var(--bw-green);
-      font-weight: 800;
-      font-size: 18px;
-      grid-column: 2 / 3;
-      justify-self: end;
-      align-self: center;
-      padding-right: 4px;
-    }
     .ic-watermark {
       position: absolute;
       right: 8px;
       bottom: -6px;
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 600;
       color: var(--bw-green);
-      opacity: 0.7;
+      opacity: 1;
       letter-spacing: 0.4px;
       pointer-events: none;
     }
@@ -147,23 +139,78 @@
       .ic-subtitle { font-size: 13px; margin-bottom: 16px; }
       .ic-day { padding: 16px; }
       .ic-day-theme { font-size: 16px; }
-      .ic-row { grid-template-columns: 70px 1fr; gap: 10px; padding: 8px; }
-      .ic-time { font-size: 11px; padding: 3px 6px; }
+      .ic-row { grid-template-columns: 85px minmax(0,1fr); gap: 10px; padding: 8px; }
+      .ic-time { font-size: 12px; padding: 3px 4px; }
       .ic-activity { font-size: 13px; }
-      .ic-watermark { font-size: 9px; }
+      .ic-watermark { font-size: 12px; }
     }
-  </style>
+
+  .ic-time {white-space:normal;overflow-wrap:anywhere;line-height:1.35}
+  #bw-itinerary {margin-top:14px}
+  #bw-itinerary .ic-title {font-size:clamp(26px,5vw,32px);line-height:1.13}
+  #bw-itinerary .ic-subtitle {font-size:14px;line-height:1.5;margin:6px 0 15px}
+  #bw-itinerary .ic-watermark {position:static;text-align:right;padding:8px 0}
+  #bw-itinerary .ic-time {font-size:12px}
+  #bw-itinerary .ic-activity {font-size:14px;line-height:1.55}
+  .ic-day[hidden],.ic-chapters[hidden] {display:none!important}
+  #itinerary-status {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0}
+  .ic-filters {display:grid;grid-template-columns:1fr;gap:12px;max-width:800px;margin:10px auto 16px}
+  .ic-chapters {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+  .ic-chapters button,.ic-retry {min-height:46px;padding:8px 3px;border:1px solid #8da78f;border-radius:8px;background:white;color:#123d18;font:700 14px Montserrat,Arial,sans-serif}
+  .ic-chapters button[aria-pressed="true"] {background:#123d18;color:#ffe600;border-color:#123d18}
+  @media(min-width:660px){.ic-filters {grid-template-columns:minmax(230px,1fr) minmax(375px,1.3fr)}}
+  @media(max-width:339px){
+    .ic-chapters {grid-template-columns:1fr 1fr}
+    #bw-itinerary .ic-row {grid-template-columns:minmax(0,1fr);gap:5px}
+    #bw-itinerary .ic-time {justify-self:start}
+  }
+  @media print {
+    .ic-filters {display:none}
+    #bw-itinerary .ic-day[hidden] {display:block!important}
+  }
+</style>
 </head>
 <body>
-<div id="bw-itinerary" aria-live="polite">
+<div class="ic-filters">
+  <div id="itinerary-month" data-month-label="Trip month"></div>
+  <div class="ic-chapters" role="group" aria-label="Choose days to show" hidden>
+    <button type="button" aria-pressed="true" data-day="0">All days</button>
+    <button type="button" aria-pressed="false" data-day="1">Day 1</button>
+    <button type="button" aria-pressed="false" data-day="2">Day 2</button>
+    <button type="button" aria-pressed="false" data-day="3">Day 3</button>
+  </div>
+</div>
+<p id="itinerary-status" aria-live="polite" aria-atomic="true"></p>
+<div id="bw-itinerary">
   <div class="ic-empty">Loading itinerary…</div>
 </div>
 
+<script src="../js/tool-month.js"></script>
 <script>
 (function () {
   var root = document.getElementById('bw-itinerary');
-  var params = new URLSearchParams(window.location.search);
-  var monthKey = (params.get('month') || new Intl.DateTimeFormat('en-GB', { month: 'long', timeZone: 'Europe/Berlin' }).format(new Date())).toLowerCase();
+  var days = document.querySelector('.ic-chapters');
+  var day = 0;
+  function showDay() {
+    var visible = [];
+    root.querySelectorAll('.ic-day').forEach(function (item, i) {
+      item.hidden = day > 0 && day !== i+1;
+      if (!item.hidden) visible.push(item.querySelector('.ic-day-theme').textContent);
+    });
+    days.querySelectorAll('[data-day]').forEach(function (button) {
+      button.setAttribute('aria-pressed',String(Number(button.dataset.day) === day));
+    });
+    if (visible.length) {
+      var date = root.querySelector('.ic-title').textContent;
+      document.getElementById('itinerary-status').textContent = date + '. ' + (day ? 'Day ' + day + '. ' + visible[0] : 'All three days shown.');
+    }
+  }
+  days.addEventListener('click',function (e) {
+    var choice = e.target.closest('button[data-day]');
+    if (!choice) return;
+    day = Number(choice.dataset.day);
+    showDay();
+  });
 
   function escapeHtml(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -179,9 +226,12 @@
 
   function safeUrl(u) {
     if (!u) return '#';
-    if (/^https?:\/\//i.test(u)) return u;
-    if (u.charAt(0) === '/') return 'https://www.berlinwalk.com' + u;
-    return u;
+    try {
+      var url = new URL(u, 'https://walkofberlin.com');
+      if (url.protocol !== 'https:') return '#';
+      if (/^(www\.)?(walkofberlin|berlinwalk)\.com$/.test(url.hostname)) url.hostname='walkofberlin.com';
+      return url.href;
+    } catch (e) { return '#'; }
   }
 
   function render(cfg) {
@@ -214,16 +264,33 @@
     }).join('');
 
     root.innerHTML =
-      '<h2 class="ic-title">' + escapeHtml(cfg.title || '') + '</h2>' +
-      (cfg.subtitle ? '<p class="ic-subtitle">' + escapeHtml(cfg.subtitle) + '</p>' : '') +
+      '<h2 class="ic-title" data-bw-display>' + escapeHtml(cfg.title || '') + '</h2>' +
+      (cfg.subtitle ? '<p class="ic-subtitle">' + escapeHtml(cfg.subtitle.replace('The coldest, cheapest month, built around museums','A winter route with time for museums')) + '</p>' : '') +
       '<div class="ic-days">' + daysHtml + '</div>' +
       '<div class="ic-watermark" aria-hidden="true">@walkofberlin</div>';
   }
 
-  fetch('./data.json', { cache: 'no-store' })
-    .then(function (r) { if (!r.ok) throw new Error('404'); return r.json(); })
-    .then(function (d) { render(d[monthKey]); })
-    .catch(function () { renderEmpty('Itinerary unavailable.'); });
+  async function load() {
+    try {
+      var response = await fetch('./data.json', {cache:'no-cache'});
+      if (!response.ok) throw Error();
+      var data = await response.json();
+      window.BWToolMonth(document.getElementById('itinerary-month'),function (key) {
+        render(data[key]);
+        days.hidden = !root.querySelector('.ic-day');
+        showDay();
+      });
+    } catch (err) {
+      renderEmpty('The three-day plan could not load.');
+      var retry = document.createElement('button');
+      retry.type = 'button';
+      retry.className = 'ic-retry';
+      retry.textContent = 'Try again';
+      retry.onclick = function () {retry.disabled = true;load();};
+      root.appendChild(retry);
+    }
+  }
+  load();
 })();
 </script>
 </body>

@@ -1,10 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="planner">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Berlin to Prague Route Board</title>
-<link rel="stylesheet" href="../css/brand.css">
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   :root {
     --green: #1B5E20;
@@ -21,7 +23,7 @@
   .rb { max-width: 760px; margin: 0 auto; padding: 14px 12px 12px; }
   .rb-head h2 { font-size: 1.08rem; margin: 0; color: var(--green); }
   .rb-head p { margin: 5px 0 0; font-size: .76rem; line-height: 1.55; color: #555; }
-  .rb-label { display: block; font-size: .66rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--deep); margin: 15px 0 5px; }
+  .rb-label { display: block; font-size: .75rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--deep); margin: 15px 0 5px; }
   .rb-datebar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
   .rb-datebar input[type=date] {
     font: inherit; font-size: .86rem; padding: 7px 9px; border: 2px solid var(--green);
@@ -44,7 +46,7 @@
   .rb-runs li.rb-best { border-left-color: var(--green); background: #F2F7EC; }
   .rb-time { font-weight: 700; color: var(--deep); font-variant-numeric: tabular-nums; }
   .rb-off .rb-time { color: #8A8A85; }
-  .rb-note { font-size: .7rem; color: #666; text-decoration: none; }
+  .rb-note { font-size: .75rem; color: #666; text-decoration: none; }
   .rb-verdict { margin: 12px 0 0; padding: 12px 14px; border-radius: 10px; background: var(--yellow); color: var(--deep); }
   .rb-verdict h3 { margin: 0 0 5px; font-size: .95rem; color: var(--deep); }
   .rb-verdict p { margin: 0; font-size: .85rem; line-height: 1.55; color: var(--deep); }
@@ -53,17 +55,17 @@
   .rb-bus { margin: 12px 0 0; padding: 11px 13px; border-radius: 10px; background: #fff; border: 1px solid #E0E4DA; }
   .rb-bus h3 { margin: 0 0 6px; font-size: .84rem; color: var(--green); }
   .rb-bus ul { margin: 0; padding-left: 18px; font-size: .79rem; line-height: 1.6; color: #444; }
-  .rb-legend { display: flex; flex-wrap: wrap; gap: 12px; margin: 9px 0 0; font-size: .71rem; color: #555; }
+  .rb-legend { display: flex; flex-wrap: wrap; gap: 12px; margin: 9px 0 0; font-size: .75rem; color: #555; }
   .rb-legend span { display: inline-flex; align-items: center; gap: 6px; }
   .rb-swatch { width: 13px; height: 13px; border-radius: 3px; border: 1px solid rgba(0,0,0,.22); }
-  .rb-foot { margin: 11px 0 0; font-size: .69rem; line-height: 1.6; color: #777; }
+  .rb-foot { margin: 11px 0 0; font-size: .75rem; line-height: 1.6; color: #666666; }
   .rb-foot a { color: var(--green); }
 </style>
 </head>
 <body>
 <div class="rb">
   <div class="rb-head">
-    <h2>Berlin to Prague Route Board</h2>
+    <h2 data-bw-heading>Berlin to Prague Route Board</h2>
     <p>One line runs south out of Berlin, down the Elbe through Saxon Switzerland and across the border into Bohemia. Pick your travel day to see which direct trains actually run in both directions, where the line is cut on works Mondays, and how many hours you would really get in Prague if you came back the same evening.</p>
   </div>
 

@@ -1,12 +1,11 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bw-ui="guide">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Walk the Soviet War Memorial: Treptower Park, stop by stop</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/tools/controls.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/controls.css"></noscript>
 <style>
   :root{
     --green:#1B5E20; --green-deep:#123D18; --lime:#7CB342; --soft:#C5E1A5;
@@ -20,15 +19,15 @@
   .card{background:var(--panel);border:1px solid #e7eee0;border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
 
   .head{background:linear-gradient(135deg,var(--green) 0%,#2e7d32 100%);color:#fff;padding:18px 22px 16px}
-  .kick{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--yellow);font-weight:700;margin:0 0 6px;font-family:"IBM Plex Mono",monospace}
+  .kick{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--yellow);font-weight:700;margin:0 0 6px;font-family:"IBM Plex Mono",monospace}
   .head h1{margin:0;font-size:21px;font-weight:800;line-height:1.2}
   .head p{margin:8px 0 0;font-size:13.5px;color:#e7f3e2;max-width:660px}
 
   /* progress rail */
   .rail{display:flex;gap:6px;padding:14px 18px 4px;background:var(--bone);border-bottom:1px solid var(--line)}
-  .seg{flex:1;text-align:center;background:none;border:0;padding:0;cursor:pointer;font:inherit}
+  .seg{flex:1;min-height:44px;text-align:center;background:none;border:0;padding:0;cursor:pointer;font:inherit}
   .seg .bar{height:6px;border-radius:6px;background:#dbe7cc;transition:.2s}
-  .seg .lab{display:block;margin-top:6px;font-size:10px;font-weight:700;letter-spacing:.02em;color:#8a9a80;line-height:1.25;text-transform:uppercase}
+  .seg .lab{display:block;margin-top:6px;font-size:12px;font-weight:700;letter-spacing:.02em;color:#5f6a58;line-height:1.25;text-transform:uppercase}
   .seg[aria-current="true"] .bar{background:var(--lime)}
   .seg[aria-current="true"] .lab{color:var(--green)}
   .seg.done .bar{background:var(--green)}
@@ -41,13 +40,13 @@
   .photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 42%,rgba(0,0,0,.62) 100%)}
   .stopbadge{position:absolute;top:12px;left:14px;z-index:2;background:rgba(18,61,24,.86);color:#fff;font-family:"IBM Plex Mono",monospace;font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:5px 9px;border-radius:8px}
   .caption{position:absolute;left:14px;right:14px;bottom:11px;z-index:2;color:#fff}
-  .caption .de{font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--yellow);font-weight:600;letter-spacing:.02em}
+  .caption .de{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--yellow);font-weight:600;letter-spacing:.02em}
   .caption h2{margin:2px 0 0;font-size:20px;font-weight:800;line-height:1.15;text-shadow:0 1px 10px rgba(0,0,0,.45)}
 
   .info{padding:15px 18px 6px}
   .stat{display:inline-flex;align-items:center;gap:8px;background:var(--bone);border:1px solid var(--line);border-radius:11px;padding:7px 12px;margin:0 0 11px}
   .stat .n{font-family:"IBM Plex Mono",monospace;font-weight:700;color:var(--green);font-size:15px;line-height:1}
-  .stat .t{font-size:11.5px;color:#5f7355;font-weight:600;letter-spacing:.02em}
+  .stat .t{font-size:12px;color:#5f7355;font-weight:600;letter-spacing:.02em}
   .desc{margin:0;font-size:14.5px;color:#33452f;line-height:1.6}
   .notice{margin:11px 0 2px;padding:11px 13px;background:#fbfcf6;border:1px solid var(--line);border-left:3px solid var(--lime);border-radius:0 11px 11px 0;font-size:13px;color:#3c4d38;line-height:1.55}
   .notice b{color:var(--green-deep)}
@@ -58,7 +57,7 @@
   .nbtn:disabled{opacity:.4;cursor:default}
   .nbtn.primary{background:var(--yellow);border-color:var(--green);color:var(--green-deep)}
   .nbtn.primary:hover{filter:brightness(.97);border-color:var(--green)}
-  .counter{font-size:12px;color:#8a9a80;font-weight:700;letter-spacing:.03em}
+  .counter{font-size:12px;color:#5f6a58;font-weight:700;letter-spacing:.03em}
 
   .plan{border-top:1px dashed #cddab9;background:var(--bone);padding:12px 18px;display:flex;flex-wrap:wrap;gap:8px 16px}
   .plan span{font-size:12px;color:#4a5a44;display:inline-flex;align-items:center;gap:6px;font-weight:600}
@@ -70,7 +69,7 @@
   <div class="card">
     <div class="head">
       <p class="kick">Walk of Berlin • Treptower Park</p>
-      <h1>Walk the Soviet War Memorial, stop by stop</h1>
+      <h1 data-bw-heading>Walk the Soviet War Memorial, stop by stop</h1>
       <p>The main path runs straight from the grieving mother to the soldier. Move through the five stops below in the order you actually pass them, so the scale and the story land before you go.</p>
     </div>
 
@@ -177,6 +176,7 @@
   STOPS.forEach(function(s, idx){
     var b = document.createElement('button');
     b.className = 'seg';
+    b.setAttribute('aria-label', RAIL_LABELS[idx]);
     b.type = 'button';
     b.innerHTML = '<span class="bar"></span><span class="lab">'+RAIL_LABELS[idx]+'</span>';
     b.addEventListener('click', function(){ go(idx); });

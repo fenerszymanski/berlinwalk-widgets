@@ -1,10 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="map">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Berlin Kita Call List</title>
-<link rel="stylesheet" href="../css/brand.css">
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   :root {
     --green: #1B5E20;
@@ -25,7 +27,7 @@
 
   .kc-controls { margin: 13px 0 0; display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end; }
   .kc-field { flex: 1 1 190px; min-width: 150px; }
-  .kc-field label { display: block; font-size: .62rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--deep); margin: 0 0 5px; }
+  .kc-field label { display: block; font-size: .75rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--deep); margin: 0 0 5px; }
   .kc-field input {
     font: inherit; font-size: .95rem; font-weight: 700; color: var(--deep);
     width: 100%; padding: 9px 11px; border-radius: 9px; border: 2px solid var(--line);
@@ -38,16 +40,16 @@
     background: var(--yellow); cursor: pointer; min-height: 44px;
   }
   .kc-go:focus-visible { outline: 3px solid var(--deep); outline-offset: 2px; }
-  .kc-note { font-size: .7rem; color: var(--muted); margin: 7px 0 0; line-height: 1.5; }
+  .kc-note { font-size: .75rem; color: var(--muted); margin: 7px 0 0; line-height: 1.5; }
   .kc-note.bad { color: #B3261E; font-weight: 700; }
 
   .kc-rings { margin: 12px 0 0; display: flex; gap: 5px; }
   .kc-rings button {
-    flex: 1 1 0; font: inherit; font-size: .74rem; font-weight: 700; color: var(--muted);
+    flex: 1 1 0; font: inherit; font-size: .75rem; font-weight: 700; color: var(--muted);
     padding: 8px 4px; border-radius: 9px; border: 2px solid var(--line);
     background: #fff; cursor: pointer; min-height: 44px; line-height: 1.2;
   }
-  .kc-rings button b { display: block; font-size: .58rem; letter-spacing: .04em; text-transform: uppercase; color: #9aa392; font-weight: 700; }
+  .kc-rings button b { display: block; font-size: .75rem; letter-spacing: .04em; text-transform: uppercase; color: #63685d; font-weight: 700; }
   .kc-rings button[aria-pressed="true"] { background: var(--green); color: #fff; border-color: var(--green); }
   .kc-rings button[aria-pressed="true"] b { color: var(--yellow); }
   .kc-rings button:focus-visible { outline: 3px solid var(--deep); outline-offset: 2px; }
@@ -64,7 +66,7 @@
 
   .kc-listhead { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin: 16px 0 7px; }
   .kc-listhead h3 { margin: 0; font-size: .84rem; color: var(--green); }
-  .kc-clear { font: inherit; font-size: .68rem; font-weight: 700; color: var(--deep); background: none; border: none; border-bottom: 2px solid var(--soft); padding: 2px 0; cursor: pointer; }
+  .kc-clear { font: inherit; font-size: .75rem; font-weight: 700; color: var(--deep); background: none; border: none; border-bottom: 2px solid var(--soft); padding: 2px 0; cursor: pointer; }
   .kc-clear:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
 
   .kc-rows { list-style: none; margin: 0; padding: 0; }
@@ -79,17 +81,17 @@
   .kc-pick:focus-visible { outline: 3px solid var(--deep); outline-offset: 2px; }
   .kc-body { flex: 1 1 auto; min-width: 0; }
   .kc-name { font-size: .81rem; font-weight: 700; color: var(--deep); line-height: 1.3; }
-  .kc-meta { font-size: .7rem; color: var(--muted); line-height: 1.5; margin-top: 2px; }
+  .kc-meta { font-size: .75rem; color: var(--muted); line-height: 1.5; margin-top: 2px; }
   .kc-meta a { color: var(--green); font-weight: 700; }
   .kc-size { flex: 0 0 auto; text-align: right; font-variant-numeric: tabular-nums; }
   .kc-size b { display: block; font-size: .95rem; font-weight: 800; color: var(--deep); line-height: 1.1; }
-  .kc-size span { display: block; font-size: .56rem; letter-spacing: .04em; text-transform: uppercase; color: #9aa392; font-weight: 700; }
+  .kc-size span { display: block; font-size: .75rem; letter-spacing: .04em; text-transform: uppercase; color: #63685d; font-weight: 700; }
 
   .kc-empty { font-size: .78rem; color: var(--muted); line-height: 1.6; padding: 10px 2px; }
-  .kc-src { margin: 14px 0 0; font-size: .66rem; color: var(--muted); line-height: 1.6; }
+  .kc-src { margin: 14px 0 0; font-size: .75rem; color: var(--muted); line-height: 1.6; }
   .kc-src a { color: var(--green); }
   @media (max-width: 420px) {
-    .kc-rings button { font-size: .68rem; }
+    .kc-rings button { font-size: .75rem; }
     .kc-size b { font-size: .86rem; }
   }
 </style>
@@ -97,7 +99,7 @@
 <body>
 <div class="kc">
   <div class="kc-head">
-    <h2>Which Kita doors are actually within a pram walk</h2>
+    <h2 data-bw-repeat data-bw-heading>Which Kita doors are actually within a pram walk</h2>
     <p>Berlin hands you the voucher and leaves the searching to you. Type your postcode, or tap your street on the map, and this shows every Kita in walking range from the Senate's own register, with its licensed size and its phone number, so you can build a call list that is worth the morning.</p>
   </div>
 

@@ -1,20 +1,19 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bw-ui="planner">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Dresden Day Clock: How Much Dresden Do You Actually Get?</title>
 <meta name="description" content="A Dresden day trip from Berlin is an hours problem, not a distance problem. Pick your train, your departure and your return, and see how much time is really left once the journey and the walk in from the station are paid for." />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231B5E20'/%3E%3Ccircle cx='32' cy='32' r='15' fill='%23FFE600'/%3E%3C/svg%3E" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="../css/brand.css" />
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   :root{
     --green:#1B5E20; --green-deep:#123D18; --lime:#7CB342; --soft:#C5E1A5;
     --yellow:#FFE600; --ink:#1c2a1c; --cream:#FAFAF5;
-    --line:#dfe9d4; --stone:#66735f; --dim:#9aa694;
+    --line:#dfe9d4; --stone:#525f4a; --dim:#61695d;
     --rail:#2e6da4; --rail-soft:#dce9f5; --rail-ink:#1d3f5e;
     --shadow:0 10px 30px rgba(18,61,24,.14);
   }
@@ -26,32 +25,32 @@
   .card{position:relative;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
 
   .head{background:linear-gradient(135deg,var(--green) 0%,#2e7d32 100%);color:#fff;padding:18px 22px 16px}
-  .head .kicker{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--yellow);margin:0 0 6px}
+  .head .kicker{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--yellow);margin:0 0 6px}
   .head h1{margin:0 0 6px;font-size:clamp(19px,3.4vw,25px);line-height:1.2;font-weight:800}
   .head p{margin:0;font-size:13.5px;color:#e6f0e2;max-width:660px}
 
   .controls{padding:16px 18px 6px;background:var(--cream);border-bottom:1px solid var(--line)}
   .ctl{margin-bottom:14px}
-  .lab{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--stone);margin:0 0 7px;display:block}
+  .lab{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--stone);margin:0 0 7px;display:block}
   .bar{display:flex;gap:6px;flex-wrap:wrap}
 
   .mode{flex:1 1 210px;min-height:44px;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:9px 11px;cursor:pointer;text-align:left;font-family:inherit;color:var(--ink);transition:.18s}
   .mode b{font-size:12.5px;font-weight:700;display:block;line-height:1.25}
-  .mode em{font-style:normal;font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--rail-ink);display:block;margin-top:3px}
-  .mode span{font-size:10.5px;color:var(--stone);display:block;margin-top:3px;line-height:1.35}
+  .mode em{font-style:normal;font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--rail-ink);display:block;margin-top:3px}
+  .mode span{font-size:12px;color:var(--stone);display:block;margin-top:3px;line-height:1.35}
   .mode[aria-pressed="true"]{border-color:var(--green);background:#f2f8ee;box-shadow:0 0 0 2px rgba(27,94,32,.12)}
 
-  .chip{min-height:44px;border:1.5px solid var(--line);background:#fff;border-radius:11px;padding:5px 10px;cursor:pointer;font-family:'IBM Plex Mono',monospace;font-size:12.5px;font-weight:600;color:var(--ink);transition:.16s;text-align:center;line-height:1.25}
-  .chip small{display:block;font-family:Montserrat,sans-serif;font-size:9px;letter-spacing:.05em;text-transform:uppercase;color:var(--stone);font-weight:600;margin-top:1px}
+  .chip{min-height:44px;border:1.5px solid var(--line);background:#fff;border-radius:11px;padding:5px 10px;cursor:pointer;font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:600;color:var(--ink);transition:.16s;text-align:center;line-height:1.25}
+  .chip small{display:block;font-family:Montserrat,sans-serif;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--stone);font-weight:600;margin-top:1px}
   .chip[aria-pressed="true"]{border-color:var(--green);background:var(--green);color:#fff}
   .chip[aria-pressed="true"] small{color:var(--yellow)}
-  .chip.day{min-width:46px;font-size:12px}
+  .chip.day{min-width:46px;font-size:13px}
 
   .ribbonWrap{padding:18px 18px 6px}
   .ribbonTop{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
   .groundBig{font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:clamp(26px,5.6vw,38px);line-height:1;color:var(--green)}
-  .groundBig small{display:block;font-family:Montserrat,sans-serif;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--stone);font-weight:600;margin-top:5px}
-  .spanNote{font-size:11px;color:var(--stone);text-align:right;font-family:'IBM Plex Mono',monospace;line-height:1.6}
+  .groundBig small{display:block;font-family:Montserrat,sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--stone);font-weight:600;margin-top:5px}
+  .spanNote{font-size:12px;color:var(--stone);text-align:right;font-family:'IBM Plex Mono',monospace;line-height:1.6}
 
   .ribbon{display:flex;height:54px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#eef2ea}
   .seg{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;overflow:hidden;transition:flex-grow .35s ease}
@@ -71,27 +70,27 @@
   .packWrap{padding:6px 18px 18px}
   .packHead{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:14px 0 9px;flex-wrap:wrap}
   .packHead h2{margin:0;font-size:14px;font-weight:800;color:var(--green-deep)}
-  .packHead .hint{font-size:11px;color:var(--stone)}
+  .packHead .hint{font-size:12px;color:var(--stone)}
 
   .row{display:flex;align-items:flex-start;gap:10px;padding:9px 11px;border:1px solid var(--line);border-radius:11px;margin-bottom:6px;background:#fff;transition:.2s}
-  .row .clock{font-family:'IBM Plex Mono',monospace;font-size:11.5px;font-weight:700;color:var(--green);min-width:42px;padding-top:1px}
+  .row .clock{font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:700;color:var(--green);min-width:42px;padding-top:1px}
   .row .body{flex:1 1 auto;min-width:0}
   .row .body b{display:block;font-size:13px;font-weight:700;line-height:1.3}
-  .row .body span{display:block;font-size:11.5px;color:var(--stone);line-height:1.4;margin-top:2px}
+  .row .body span{display:block;font-size:12px;color:var(--stone);line-height:1.4;margin-top:2px}
   .row .mins{font-family:'IBM Plex Mono',monospace;font-size:11.5px;font-weight:600;color:var(--stone);white-space:nowrap;padding-top:1px}
   .row.fits{border-left:4px solid var(--lime)}
   .row.overhead{background:var(--rail-soft);border-color:#c9dcee;border-left:4px solid var(--rail)}
   .row.overhead .clock{color:var(--rail-ink)}
-  .row.out{background:#fbfbf9;border-style:dashed;opacity:.74}
+  .row.out{background:#fbfbf9;border-style:dashed;opacity:1}
   .row.out .clock{color:var(--dim)}
   .row.out .body b{color:var(--stone);font-weight:600}
   .row.pick{cursor:pointer;font-family:inherit;text-align:left;width:100%}
   .row.pick:hover{border-color:var(--lime)}
-  .tagline{display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:.07em;text-transform:uppercase;padding:2px 6px;border-radius:5px;background:#eef2ea;color:var(--stone);margin-top:5px}
+  .tagline{display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.07em;text-transform:uppercase;padding:2px 6px;border-radius:5px;background:#eef2ea;color:var(--stone);margin-top:5px}
   .tagline.paid{background:#fff3cd;color:#6b5300}
   .tagline.shut{background:#fdeeee;color:#8f2f2f}
 
-  .foot{padding:13px 18px;background:var(--cream);border-top:1px solid var(--line);font-size:11.5px;color:var(--stone);line-height:1.55}
+  .foot{padding:13px 18px;background:var(--cream);border-top:1px solid var(--line);font-size:13px;color:var(--stone);line-height:1.55}
   .foot a{color:var(--green);font-weight:700}
   .foot p{margin:0 0 6px}
   .foot p:last-child{margin:0}
@@ -100,12 +99,16 @@
     .head{padding:15px 15px 13px}
     .controls,.ribbonWrap,.packWrap{padding-left:13px;padding-right:13px}
     .foot{padding:12px 13px}
-    .chip{padding:5px 8px;font-size:12px}
+    .chip{padding:5px 8px;font-size:13px}
     .ribbonTop{gap:6px}
     .spanNote{text-align:left}
     .seg span{display:none}
-    .tick:nth-child(even){color:transparent}
+    .ticks{min-height:18px}
   }
+
+  .md .mins, .tick, .mins {color:#495e49}
+
+  .tick{overflow:visible;font-size:11px;white-space:nowrap;box-sizing:border-box}
 </style>
 </head>
 <body>
@@ -114,7 +117,7 @@
 
   <div class="head">
     <p class="kicker">Walk of Berlin &bull; Day trip planner</p>
-    <h1>Dresden Day Clock</h1>
+    <h1 data-bw-heading>Dresden Day Clock</h1>
     <p>A Dresden day trip from Berlin is not a distance problem, it is an hours problem. Pick your train and your two end points, and see how much of Dresden is actually left once the journey and the walk in from the station are paid for.</p>
   </div>
 
@@ -414,10 +417,12 @@
 
     var t = el('ticks'); t.innerHTML = '';
     var hours = Math.max(1, Math.round(c.span/60));
-    for (var i=0;i<hours;i++){
+    var every = Math.max(1, Math.ceil(hours * 49 / Math.max(1,t.clientWidth)));
+    for (var i=0;i<hours;i+=every){
       var d = document.createElement('div');
       d.className='tick';
-      d.textContent = fmtClock(c.o.dep + i*60);
+      d.style.flex = '0 0 ' + (100*Math.min(every,hours-i)/hours) + '%';
+      if (i + every <= hours) d.textContent = fmtClock(c.o.dep + i*60);
       t.appendChild(d);
     }
 

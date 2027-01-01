@@ -1,12 +1,14 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bw-ui="guide">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tempelhof Field Planner | Walk of Berlin</title>
   <meta name="description" content="Choose the right Tempelhof Airport and Tempelhofer Feld plan by time, goal, entrance and weather.">
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="../css/brand.css">
+  <style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
   <script defer src="../js/brand.js"></script>
 </head>
 <body>
@@ -125,7 +127,7 @@
       border-radius: 999px;
       color: var(--bw-white);
       display: inline-flex;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 900;
       line-height: 1.2;
       min-height: 31px;
@@ -181,7 +183,7 @@
 
     #bw-tempelhof-planner .bw-label {
       color: var(--bw-muted);
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 900;
       line-height: 1.3;
       text-transform: uppercase;
@@ -204,7 +206,7 @@
       border-radius: 8px;
       color: var(--bw-text);
       cursor: pointer;
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 850;
       line-height: 1.25;
       min-height: 40px;
@@ -370,7 +372,7 @@
     #bw-tempelhof-planner .bw-moment span {
       color: var(--bw-muted);
       display: block;
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 700;
       line-height: 1.35;
     }
@@ -471,7 +473,7 @@
       align-items: center;
       border-radius: 8px;
       display: inline-flex;
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 950;
       justify-content: center;
       line-height: 1.2;
@@ -497,7 +499,7 @@
       border-left: 4px solid var(--bw-green);
       border-radius: 8px;
       color: #294252;
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 750;
       line-height: 1.5;
       margin: 0;
@@ -549,12 +551,15 @@
         white-space: normal;
       }
     }
-  </style>
+  @media (max-width:760px), (pointer:coarse) {
+    #bw-copy {min-height:44px !important}
+  }
+</style>
 
   <section class="bw-shell" aria-labelledby="bw-tempelhof-title">
     <header class="bw-hero">
       <p class="bw-kicker">Walk of Berlin tool</p>
-      <h1 id="bw-tempelhof-title">Tempelhof Field Planner</h1>
+      <h1 id="bw-tempelhof-title" data-bw-repeat data-bw-heading>Tempelhof Field Planner</h1>
       <p>Pick the version of Tempelhof that fits your day: open runway, airport history, active park time, or a quick first look before you cross Berlin again.</p>
       <div class="bw-hero-tags" aria-label="Tempelhof planner facts">
         <span class="bw-hero-tag">Free field entry</span>

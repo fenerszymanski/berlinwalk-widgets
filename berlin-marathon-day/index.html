@@ -1,20 +1,19 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bw-ui="planner">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Marathon Day Berlin: Hour by Hour</title>
 <meta name="description" content="Play through Berlin Marathon Sunday hour by hour. Watch the closures switch on across Mitte, Kreuzberg and Schoneberg, see where the runners are, and find out when your side of the city opens again." />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231B5E20'/%3E%3Ccircle cx='32' cy='32' r='16' fill='none' stroke='%23FFE600' stroke-width='5'/%3E%3Cpath d='M32 20 L32 32 L41 37' stroke='%23FFE600' stroke-width='5' stroke-linecap='round' fill='none'/%3E%3C/svg%3E" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="../css/brand.css" />
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   :root{
     --green:#1B5E20; --green-deep:#123D18; --lime:#7CB342; --soft:#C5E1A5;
     --yellow:#FFE600; --ink:#1c2a1c; --panel:#ffffff;
-    --bone:#f4f9ec; --line:#e3edd6; --stone:#6d7b66;
+    --bone:#f4f9ec; --line:#e3edd6; --stone:#54604e;
     --shut:#C62828; --warn:#EF8A17; --clear:#2E7D32;
     --shadow:0 10px 30px rgba(18,61,24,.14);
   }
@@ -27,7 +26,7 @@
 
   /* ---------- header ---------- */
   .head{background:linear-gradient(135deg,var(--green) 0%,#2e7d32 100%);color:#fff;padding:18px 22px 16px}
-  .head .eyebrow{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--yellow);font-weight:600;margin:0 0 6px}
+  .head .eyebrow{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--yellow);font-weight:600;margin:0 0 6px}
   .head h2{margin:0;font-size:21px;font-weight:800;letter-spacing:-.015em}
   .head p{margin:8px 0 0;font-size:13px;color:#e7f2e3;max-width:640px}
 
@@ -36,12 +35,12 @@
   .deckTop{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
   .clockWrap{display:flex;align-items:baseline;gap:10px}
   .clock{font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:44px;line-height:1;color:var(--green-deep);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-  .clockTag{font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--stone)}
+  .clockTag{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--stone)}
   .playBtn{font-family:inherit;font-weight:700;font-size:13px;border:0;border-radius:999px;padding:11px 20px;
     min-height:44px;cursor:pointer;background:var(--green);color:#fff;display:inline-flex;align-items:center;gap:8px;transition:background .2s}
   .playBtn:hover{background:#256b2a}
   .playBtn:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
-  .playBtn .ico{font-size:11px;line-height:1}
+  .playBtn .ico{font-size:12px;line-height:1}
   .resetBtn{font-family:inherit;font-weight:700;font-size:12px;border:1px solid #cddcbd;border-radius:999px;padding:10px 15px;
     min-height:44px;cursor:pointer;background:#fff;color:#4b5a46}
   .resetBtn:hover{border-color:var(--lime);color:var(--green)}
@@ -51,7 +50,7 @@
   .scrub{margin:16px 0 0}
   .scrub input[type=range]{width:100%;margin:0;accent-color:var(--green);height:26px;cursor:pointer}
   .scrub input[type=range]:focus-visible{outline:3px solid var(--yellow);outline-offset:2px;border-radius:6px}
-  .scrubMarks{display:flex;justify-content:space-between;font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--stone);font-weight:600;margin-top:2px}
+  .scrubMarks{display:flex;justify-content:space-between;font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--stone);font-weight:600;margin-top:2px}
 
   /* ---------- zones ---------- */
   .sec{padding:18px 22px}
@@ -63,10 +62,10 @@
   .zone{border:1px solid var(--line);border-radius:14px;padding:12px 13px;background:#fff;
     border-left:5px solid #cddcbd;transition:border-color .35s,background .35s}
   .zone .zName{font-size:13px;font-weight:800;margin:0 0 3px;line-height:1.25}
-  .zone .zWhat{font-size:11.5px;color:var(--stone);margin:0 0 9px;line-height:1.4}
-  .zone .zState{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:700;letter-spacing:.08em;
+  .zone .zWhat{font-size:12px;color:var(--stone);margin:0 0 9px;line-height:1.4}
+  .zone .zState{font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:700;letter-spacing:.08em;
     text-transform:uppercase;display:inline-block;padding:4px 9px;border-radius:999px}
-  .zone .zNote{font-size:11.5px;margin:8px 0 0;color:#4b5a46;line-height:1.4;font-weight:600}
+  .zone .zNote{font-size:12px;margin:8px 0 0;color:#4b5a46;line-height:1.4;font-weight:600}
 
   .zone[data-state="clear"]{border-left-color:var(--clear)}
   .zone[data-state="clear"] .zState{background:#e7f3e7;color:#1e5f22}
@@ -86,29 +85,29 @@
   .runner.lead{background:var(--yellow)}
   .runner.mid{background:var(--green)}
   .runner.back{background:var(--lime)}
-  .railTicks{display:flex;justify-content:space-between;font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--stone);font-weight:600;margin-top:5px}
+  .railTicks{display:flex;justify-content:space-between;font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--stone);font-weight:600;margin-top:5px}
   .legend{display:flex;flex-wrap:wrap;gap:14px;margin:12px 0 0}
-  .legend div{display:flex;align-items:center;gap:7px;font-size:11.5px;color:#4b5a46;font-weight:600}
+  .legend div{display:flex;align-items:center;gap:7px;font-size:12px;color:#4b5a46;font-weight:600}
   .dot{width:11px;height:11px;border-radius:50%;flex:0 0 auto;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.25)}
   .dot.lead{background:var(--yellow)} .dot.mid{background:var(--green)} .dot.back{background:var(--lime)}
 
   /* ---------- verdict ---------- */
   .verdict{background:var(--green-deep);color:#fff;padding:18px 22px}
-  .verdict .vTag{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--yellow);font-weight:600;margin:0 0 7px}
+  .verdict .vTag{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--yellow);font-weight:600;margin:0 0 7px}
   .verdict .vLine{margin:0;font-size:15px;font-weight:700;line-height:1.45}
   .verdict .vSub{margin:9px 0 0;font-size:13px;color:#cfe3cd;line-height:1.55}
 
   /* ---------- log ---------- */
   .log{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
   .log li{display:none;gap:14px;padding:9px 22px;border-bottom:1px solid #f0f5e8;font-size:12.5px;align-items:flex-start;
-    color:#8b9686;transition:background .3s,color .3s}
+    color:#61695e;transition:background .3s,color .3s}
   .log li[data-window="1"]{display:flex}
   .log li .t{font-family:'IBM Plex Mono',monospace;font-weight:700;flex:0 0 52px;font-variant-numeric:tabular-nums}
   .log li[data-passed="1"]{color:#3d4b39}
   .log li[data-current="1"]{background:#fffceb;color:var(--green-deep);font-weight:700}
   .log li[data-current="1"] .t{color:var(--green)}
 
-  .foot{padding:14px 22px 16px;background:var(--bone);border-top:1px solid var(--line);font-size:11.5px;color:var(--stone);line-height:1.55}
+  .foot{padding:14px 22px 16px;background:var(--bone);border-top:1px solid var(--line);font-size:13px;color:var(--stone);line-height:1.55}
   .foot strong{color:#4b5a46}
   .footRow{display:flex;align-items:flex-start;gap:14px}
   .footCopy{flex:1 1 auto;min-width:0}
@@ -146,10 +145,10 @@
   @media (max-width:400px){
     .zones{grid-template-columns:1fr 1fr;gap:6px}
     .zone{padding:8px}
-    .zone .zName{font-size:10.5px;margin:0 0 6px}
+    .zone .zName{font-size:12px;margin:0 0 6px}
     .zone .zWhat,.zone .zNote{display:none}
     .zone .zState{font-size:8px;letter-spacing:.03em;padding:3px 5px}
-    .log li{gap:8px;padding-left:12px;padding-right:12px;font-size:11px}
+    .log li{gap:8px;padding-left:12px;padding-right:12px;font-size:12px}
     .log li .t{flex-basis:42px}
   }
   @media (prefers-reduced-motion:reduce){
@@ -163,7 +162,7 @@
 
     <div class="head">
       <p class="eyebrow">Sunday 26 September 2027</p>
-      <h2>Marathon day, hour by hour</h2>
+      <h2 data-bw-heading>Marathon day, hour by hour</h2>
       <p>Press play to see the published 2027 starts against Berlin&rsquo;s 2025 closure pattern. Use it to understand the day, then check the live 2027 map before you travel.</p>
     </div>
 

@@ -1,10 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="planner">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Berlin Room Heat Check</title>
-<link rel="stylesheet" href="../css/brand.css" />
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   :root{
     --green:#1B5E20; --green-d:#123f16; --yellow:#FFE600; --lime:#7CB342;
@@ -16,7 +18,7 @@
   .wrap{max-width:940px;margin:0 auto;padding:16px;}
   .card{background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(18,63,22,.08);}
   .head{background:linear-gradient(135deg,var(--green),var(--green-d));color:#fff;padding:18px 20px;}
-  .head .kick{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--yellow);font-weight:800;}
+  .head .kick{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--yellow);font-weight:800;}
   .head h1{margin:.25em 0 .2em;font-size:22px;line-height:1.15;}
   .head p{margin:0;font-size:13.5px;opacity:.92;line-height:1.5;}
   .grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:0;}
@@ -33,7 +35,7 @@
   .panel{padding:16px 18px;}
   .q{margin:0 0 13px;}
   .q > .lab{font-size:12px;font-weight:800;letter-spacing:.02em;color:#3c4a30;margin-bottom:6px;display:flex;gap:6px;align-items:center;}
-  .q .lab .n{background:var(--soft);color:var(--green-d);border-radius:6px;font-size:10.5px;padding:1px 6px;font-weight:800;}
+  .q .lab .n{background:var(--soft);color:var(--green-d);border-radius:6px;font-size:12px;padding:1px 6px;font-weight:800;}
   .opts{display:flex;flex-wrap:wrap;gap:6px;}
   .opt{flex:1 1 auto;min-width:0;border:1.5px solid var(--line);background:#fff;color:#2c3722;border-radius:11px;padding:8px 9px;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;transition:.14s;line-height:1.25;text-align:center;}
   .opt:hover{border-color:var(--lime);}
@@ -44,7 +46,7 @@
   .gauge{display:flex;align-items:center;gap:12px;margin-bottom:10px;}
   .badge{flex:0 0 auto;width:74px;height:74px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-weight:800;box-shadow:0 6px 16px rgba(0,0,0,.16);}
   .badge .t{font-size:24px;line-height:1;}
-  .badge .s{font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;opacity:.9;margin-top:2px;}
+  .badge .s{font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.9;margin-top:2px;}
   .verdict h2{margin:0 0 2px;font-size:17px;}
   .verdict p{margin:0;font-size:13px;color:#45543a;line-height:1.45;}
   .tips{list-style:none;margin:8px 0 0;padding:0;}
@@ -54,7 +56,7 @@
   .tips li b{color:var(--green-d);}
   .tonight{margin-top:9px;font-size:12.5px;color:#3c4a30;background:var(--soft);border-radius:10px;padding:9px 11px;line-height:1.45;}
   .tonight b{color:var(--green-d);}
-  .foot{font-size:11px;color:#6a765d;margin:2px 18px 16px;line-height:1.45;}
+  .foot{font-size:12px;color:#5f6a54;margin:2px 18px 16px;line-height:1.45;}
   .foot a{color:var(--green);font-weight:700;}
 </style>
 </head>
@@ -63,7 +65,7 @@
   <div class="card">
     <div class="head">
       <div class="kick">Walk of Berlin · Berlin summer tool</div>
-      <h1>Will your Berlin room be too hot?</h1>
+      <h1 data-bw-heading>Will your Berlin room be too hot?</h1>
       <p>Most Berlin rooms have no air conditioning. Answer six quick things about where you are staying and the forecast, and this shows your room's heat risk plus the moves that matter most for it.</p>
     </div>
 

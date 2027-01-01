@@ -1,10 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="planner">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Berlin Heating Log</title>
-<link rel="stylesheet" href="../css/brand.css">
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   :root {
     --green: #1B5E20;
@@ -27,16 +29,16 @@
 
   .hl-rooms { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 0; }
   .hl-rooms button {
-    font-family: inherit; font-size: .74rem; font-weight: 700; cursor: pointer;
+    font-family: inherit; font-size: .75rem; font-weight: 700; cursor: pointer;
     padding: 7px 12px; border-radius: 999px; border: 1px solid var(--green);
     background: #fff; color: var(--deep);
   }
   .hl-rooms button[aria-pressed="true"] { background: var(--green); color: #fff; }
   .hl-rooms button:focus-visible { outline: 3px solid var(--yellow); outline-offset: 1px; }
-  .hl-roomnote { margin: 7px 2px 0; font-size: .7rem; color: var(--muted); line-height: 1.5; }
+  .hl-roomnote { margin: 7px 2px 0; font-size: .75rem; color: var(--muted); line-height: 1.5; }
 
   .hl-bar { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px; margin: 11px 0 0; padding: 11px 12px; background: #fff; border: 1px solid var(--line); border-radius: 10px; }
-  .hl-bar label { font-size: .63rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--deep); display: block; margin-bottom: 5px; }
+  .hl-bar label { font-size: .75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--deep); display: block; margin-bottom: 5px; }
   .hl-bar input { font-family: inherit; font-size: 1rem; font-weight: 700; color: var(--deep); width: 88px; padding: 6px 8px; border: 1px solid var(--green); border-radius: 8px; background: #fff; }
   .hl-bar input:focus-visible { outline: 3px solid var(--yellow); outline-offset: 1px; }
   .hl-bar .go {
@@ -50,7 +52,7 @@
   .hl-chart svg { display: block; width: 100%; height: auto; }
   .hl-chart text { font-family: 'Montserrat', sans-serif; }
 
-  .hl-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 9px 4px 2px; font-size: .67rem; color: var(--muted); }
+  .hl-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 9px 4px 2px; font-size: .75rem; color: var(--muted); }
   .hl-legend span { display: inline-flex; align-items: center; gap: 5px; }
   .hl-key { width: 15px; height: 10px; border-radius: 2px; display: inline-block; border: 1px solid rgba(0,0,0,.12); }
 
@@ -58,12 +60,12 @@
   .hl-read .grid { display: flex; flex-wrap: wrap; gap: 14px 26px; }
   .hl-read .cell { min-width: 90px; }
   .hl-read .n { font-size: 1.5rem; font-weight: 700; line-height: 1.05; display: block; }
-  .hl-read .k { font-size: .61rem; letter-spacing: .07em; text-transform: uppercase; color: rgba(255,255,255,.66); display: block; margin-top: 2px; }
+  .hl-read .k { font-size: .75rem; letter-spacing: .07em; text-transform: uppercase; color: rgba(255,255,255,.66); display: block; margin-top: 2px; }
   .hl-read .say { font-size: .78rem; line-height: 1.55; color: rgba(255,255,255,.92); margin: 10px 0 0; }
   .hl-read .say.bad { color: var(--yellow); font-weight: 600; }
 
   .hl-rows { margin-top: 12px; }
-  .hl-rows h3 { font-size: .64rem; letter-spacing: .07em; text-transform: uppercase; color: var(--deep); margin: 0 0 8px; }
+  .hl-rows h3 { font-size: .75rem; letter-spacing: .07em; text-transform: uppercase; color: var(--deep); margin: 0 0 8px; }
   .hl-rows ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
   .hl-rows li { display: flex; align-items: center; gap: 10px; padding: 8px 10px; background: #fff; border: 1px solid var(--line); border-radius: 9px; font-size: .76rem; }
   .hl-rows li.under { border-color: rgba(180, 71, 46, .5); }
@@ -79,15 +81,15 @@
   .hl-rows .empty { color: var(--muted); font-size: .76rem; padding: 10px 2px; border: 0; background: none; }
 
   .hl-proto { margin-top: 12px; }
-  .hl-proto h3 { font-size: .64rem; letter-spacing: .07em; text-transform: uppercase; color: var(--deep); margin: 0 0 8px; }
+  .hl-proto h3 { font-size: .75rem; letter-spacing: .07em; text-transform: uppercase; color: var(--deep); margin: 0 0 8px; }
   .hl-proto textarea {
     width: 100%; min-height: 118px; font-family: 'SFMono-Regular', Menlo, Consolas, monospace;
-    font-size: .72rem; line-height: 1.6; color: var(--ink); background: #fff;
+    font-size: .75rem; line-height: 1.6; color: var(--ink); background: #fff;
     border: 1px solid var(--line); border-radius: 9px; padding: 10px 11px; resize: vertical;
   }
   .hl-proto textarea:focus-visible { outline: 3px solid var(--yellow); outline-offset: 1px; }
 
-  .hl-foot { margin: 11px 2px 0; font-size: .68rem; color: var(--muted); line-height: 1.55; }
+  .hl-foot { margin: 11px 2px 0; font-size: .75rem; color: var(--muted); line-height: 1.55; }
 
   @media (max-width: 420px) {
     .hl { padding: 12px 10px 14px; }
@@ -101,7 +103,7 @@
 <body>
 <div class="hl">
   <div class="hl-head">
-    <h2>Berlin heating log</h2>
+    <h2 data-bw-heading>Berlin heating log</h2>
     <p>Berlin tenant advice asks for a written record, because the tenant has to prove the flat was cold. The chart compares each reading with the usual heating-season guidance for that room and hour.</p>
   </div>
 

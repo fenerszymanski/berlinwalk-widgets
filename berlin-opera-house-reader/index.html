@@ -1,12 +1,14 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bw-ui="guide">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <title>Berlin Opera House Reader | BerlinWalk</title>
+  <title>Berlin Opera House Reader | Walk of Berlin</title>
   <link rel="icon" type="image/png" href="../tools-home/icons/berlin-opera-house-reader-160.png">
-  <link rel="stylesheet" href="../css/brand.css">
+  <style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
   <style>
     :root {
       --ink: #123d18;
@@ -26,7 +28,7 @@
     .reader { max-width: 940px; margin: 0 auto; overflow: hidden; border: 1px solid var(--line); border-radius: 28px; background: var(--paper); box-shadow: 0 20px 52px rgba(18, 61, 24, .16); }
     .curtain { position: relative; overflow: hidden; padding: 38px 38px 34px; background: radial-gradient(circle at 76% 18%, rgba(255, 230, 0, .2), transparent 24%), linear-gradient(135deg, #08250f 0%, #123d18 56%, #315b37 100%); color: #fff; }
     .curtain::after { content: ''; position: absolute; right: -86px; bottom: -126px; width: 330px; height: 330px; border: 30px solid rgba(255,255,255,.06); border-radius: 50%; }
-    .eyebrow { position: relative; z-index: 1; margin: 0 0 13px; color: var(--yellow); font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+    .eyebrow { position: relative; z-index: 1; margin: 0 0 13px; color: var(--yellow); font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
     h1 { position: relative; z-index: 1; max-width: 680px; margin: 0; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(39px, 6vw, 67px); line-height: .94; letter-spacing: -.055em; }
     .hero-copy { position: relative; z-index: 1; max-width: 660px; margin: 17px 0 0; color: rgba(255,255,255,.9); font-size: 16px; line-height: 1.58; }
     .sealed-programme { position: absolute; z-index: 1; right: 38px; bottom: 28px; width: 150px; height: auto; border-radius: 22px; box-shadow: 0 18px 30px rgba(0,0,0,.28); }
@@ -39,7 +41,7 @@
     .fold { overflow: hidden; border: 1px solid rgba(18, 61, 24, .28); border-radius: 20px; background: var(--cream); box-shadow: 0 9px 20px rgba(18,61,24,.08); }
     .fold-visual { display: block; width: 100%; height: 180px; object-fit: cover; }
     .fold-heading { min-height: 132px; padding: 18px 17px 15px; background: linear-gradient(150deg, #fffdf8, #eee3c9); }
-    .number { display: inline-flex; align-items: center; justify-content: center; width: 25px; height: 25px; border-radius: 50%; background: var(--ink); color: #fff; font-size: 11px; font-weight: 800; }
+    .number { display: inline-flex; align-items: center; justify-content: center; width: 25px; height: 25px; border-radius: 50%; background: var(--ink); color: #fff; font-size: 12px; font-weight: 800; }
     .fold h2 { margin: 12px 0 5px; font-family: Georgia, 'Times New Roman', serif; font-size: 25px; line-height: .97; letter-spacing: -.035em; }
     .fold .place { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.45; }
     .fold-trigger { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 13px 17px; border: 0; border-top: 1px solid rgba(18,61,24,.17); background: var(--yellow); color: var(--ink-deep); font-size: 13px; font-weight: 800; text-align: left; }
@@ -54,8 +56,8 @@
     .next-mark { display: grid; width: 36px; height: 36px; place-items: center; border-radius: 50%; background: var(--wine); color: #fff; font-weight: 800; }
     .next-move h2 { margin: 2px 0 5px; font-family: Georgia, 'Times New Roman', serif; font-size: 25px; letter-spacing: -.035em; }
     .next-move p { margin: 0; color: #4e4138; font-size: 14px; line-height: 1.56; }
-    .footnote { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin: 22px 0 0; color: var(--muted); font-size: 12px; line-height: 1.55; }
-    .credits-button { flex: 0 0 auto; padding: 8px 10px; border: 1px solid var(--ink); border-radius: 999px; background: #fff; color: var(--ink); font-size: 12px; font-weight: 800; }
+    .footnote { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin: 22px 0 0; color: var(--muted); font-size: 13px; line-height: 1.55; }
+    .credits-button { flex: 0 0 auto; padding: 8px 10px; border: 1px solid var(--ink); border-radius: 999px; background: #fff; color: var(--ink); font-size: 13px; font-weight: 800; }
     .credits-button:hover { background: var(--ink); color: #fff; }
     .modal-backdrop { position: fixed; z-index: 9999; inset: 0; display: grid; place-items: center; padding: 18px; background: rgba(5, 22, 9, .66); }
     .modal { position: relative; width: min(610px, 100%); max-height: min(700px, 88vh); overflow: auto; padding: 27px; border-radius: 20px; background: #fffdf8; color: var(--ink); box-shadow: 0 28px 60px rgba(0,0,0,.36); }
@@ -96,7 +98,7 @@
   <main class="reader" id="bw-opera-reader">
     <section class="curtain" aria-labelledby="tool-title">
       <p class="eyebrow">Berlin evening reader</p>
-      <h1 id="tool-title">Berlin Opera House Reader</h1>
+      <h1 id="tool-title" data-bw-heading>Berlin Opera House Reader</h1>
       <p class="hero-copy">Open three programme folds. Each one gives you the physical place, the current visitor cue and one calmer next move before you choose an evening.</p>
       <img class="sealed-programme" src="../tools-home/icons/berlin-opera-house-reader.png" alt="" width="512" height="512">
     </section>
@@ -114,7 +116,7 @@
           <img class="fold-visual" src="assets/staatsoper.jpg" alt="Front of Staatsoper Unter den Linden on Unter den Linden">
           <div class="fold-heading">
             <span class="number">01</span>
-            <h2>Staatsoper</h2>
+            <h2 data-bw-display>Staatsoper</h2>
             <p class="place">Mitte · Unter den Linden 7</p>
           </div>
           <button class="fold-trigger" type="button" aria-expanded="false" aria-controls="fold-staatsoper" data-house="staatsoper"><span>Open the Mitte fold</span><span class="mark" aria-hidden="true">+</span></button>
@@ -129,7 +131,7 @@
           <img class="fold-visual" src="assets/deutsche-oper.jpg" alt="Deutsche Oper Berlin exterior in Charlottenburg">
           <div class="fold-heading">
             <span class="number">02</span>
-            <h2>Deutsche Oper</h2>
+            <h2 data-bw-display>Deutsche Oper</h2>
             <p class="place">Charlottenburg · Bismarckstraße 35</p>
           </div>
           <button class="fold-trigger" type="button" aria-expanded="false" aria-controls="fold-deutsche" data-house="deutsche"><span>Open the west fold</span><span class="mark" aria-hidden="true">+</span></button>
@@ -144,7 +146,7 @@
           <img class="fold-visual" src="assets/schillertheater.jpg" alt="Schillertheater facade on Bismarckstraße in Charlottenburg">
           <div class="fold-heading">
             <span class="number">03</span>
-            <h2>Komische Oper</h2>
+            <h2 data-bw-display>Komische Oper</h2>
             <p class="place">Current main venue · Schillertheater</p>
           </div>
           <button class="fold-trigger" type="button" aria-expanded="false" aria-controls="fold-komische" data-house="komische"><span>Open the venue fold</span><span class="mark" aria-hidden="true">+</span></button>
@@ -159,7 +161,7 @@
       <aside class="next-move" id="next-move" aria-live="polite">
         <span class="next-mark" aria-hidden="true">✓</span>
         <div>
-          <h2 id="next-title">Your useful next move</h2>
+          <h2 id="next-title" data-bw-display>Your useful next move</h2>
           <p id="next-copy">Read at least one fold, then use the exact production page for language, surtitles, running time and the final venue address.</p>
         </div>
       </aside>
@@ -174,7 +176,7 @@
   <div class="modal-backdrop" id="credits-modal" role="dialog" aria-modal="true" aria-labelledby="credits-title" hidden>
     <section class="modal">
       <button class="close" id="credits-close" type="button" aria-label="Close tool visual credits">×</button>
-      <h2 id="credits-title">Tool visual credits</h2>
+      <h2 id="credits-title" data-bw-display>Tool visual credits</h2>
       <p>Source and licence details for the three photographs rendered in this tool.</p>
       <ul>
         <li><a href="https://commons.wikimedia.org/wiki/File:Berlin_-_Staatsoper_Unter_den_Linden.jpg" target="_blank" rel="noopener">Staatsoper Unter den Linden</a>: Marek Śliwecki, CC BY-SA 4.0.</li>

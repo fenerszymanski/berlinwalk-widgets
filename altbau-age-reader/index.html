@@ -1,41 +1,43 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="planner">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Altbau Age Reader: When Was Your Berlin Building Built?</title>
-<link rel="stylesheet" href="../css/brand.css">
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { overflow-x: hidden; }
   body { font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #FFFFFF; color: #22201c; padding: 12px; }
   .ar { border-radius: 16px; overflow: hidden; border: 1px solid #cfd8c9; background: #f3f6ef; }
   .ar-head { padding: 18px 18px 6px; }
-  .ar-kick { display: inline-block; font-size: 10.5px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #123D18; background: #FFE600; padding: 3px 8px; border-radius: 4px; }
+  .ar-kick { display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #123D18; background: #FFE600; padding: 3px 8px; border-radius: 4px; }
   .ar-head h1 { font-family: 'Merriweather', Georgia, serif; font-size: 21px; line-height: 1.3; margin-top: 9px; color: #1B5E20; }
   .ar-head p { font-size: 13px; line-height: 1.6; color: #45493f; margin-top: 7px; max-width: 760px; }
   .ar-rail { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; margin: 10px 12px 0; }
-  .ar-rail button { font-family: inherit; font-size: 11.5px; font-weight: 800; padding: 8px 4px; border-radius: 10px; border: 2px solid #c3cdbb; background: #fff; color: #5b6352; cursor: pointer; line-height: 1.2; min-width: 0; overflow-wrap: anywhere; }
+  .ar-rail button { font-family: inherit; font-size: 13px; font-weight: 800; padding: 8px 4px; border-radius: 10px; border: 2px solid #c3cdbb; background: #fff; color: #5b6352; cursor: pointer; line-height: 1.2; min-width: 0; overflow-wrap: anywhere; }
   .ar-rail button[aria-current=step] { background: #1B5E20; border-color: #1B5E20; color: #fff; }
   .ar-rail button.done { border-color: #7CB342; color: #1B5E20; }
   .ar-rail button:focus-visible, .ar-opt input:focus-visible + span, .ar-nav button:focus-visible { outline: 3px solid #FFE600; outline-offset: 1px; }
   .ar-box { margin: 12px 12px 0; background: #fff; border: 1px solid #d9e1d2; border-radius: 14px; padding: 12px 14px; }
   .ar-box[hidden] { display: none; }
   .ar-q { font-family: 'Merriweather', Georgia, serif; font-size: 15px; color: #123D18; line-height: 1.4; }
-  .ar-hint { font-size: 12px; color: #5b6352; line-height: 1.5; margin: 4px 0 10px; }
+  .ar-hint { font-size: 13px; color: #5b6352; line-height: 1.5; margin: 4px 0 10px; }
   .ar-opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .ar-opt { display: block; position: relative; cursor: pointer; }
   .ar-opt input { position: absolute; opacity: 0; width: 1px; height: 1px; }
   .ar-opt span { display: block; height: 100%; padding: 10px 11px; border-radius: 12px; border: 2px solid #d3dccb; background: #fbfcf9; font-size: 12.5px; line-height: 1.45; color: #393d33; }
   .ar-opt span b { display: block; font-size: 13.5px; color: #123D18; margin-bottom: 2px; }
-  .ar-opt span i { display: block; font-style: normal; font-size: 11px; font-weight: 800; color: #5b6352; margin-top: 4px; letter-spacing: .02em; }
+  .ar-opt span i { display: block; font-style: normal; font-size: 12px; font-weight: 800; color: #5b6352; margin-top: 4px; letter-spacing: .02em; }
   .ar-opt input:checked + span { border-color: #1B5E20; background: #E8F5E9; }
   .ar-nav { display: flex; justify-content: space-between; gap: 8px; margin-top: 12px; }
   .ar-nav button { font-family: inherit; font-size: 13px; font-weight: 800; padding: 10px 14px; border-radius: 10px; border: 2px solid #1B5E20; background: #1B5E20; color: #fff; cursor: pointer; }
   .ar-nav button.ghost { background: #fff; color: #1B5E20; }
   .ar-viz { margin: 12px 12px 0; background: #fff; border: 1px solid #d9e1d2; border-radius: 14px; padding: 10px; }
   #tl { display: block; width: 100%; height: 250px; }
-  .ar-key { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 11px; color: #45493f; margin: 6px 4px 0; }
+  .ar-key { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; color: #45493f; margin: 6px 4px 0; }
   .ar-key span { display: inline-flex; align-items: center; gap: 5px; }
   .ar-key i { width: 14px; height: 10px; border-radius: 3px; display: inline-block; }
   .ar-out { margin: 12px 12px 0; padding: 13px 15px; border-radius: 14px; background: #123D18; color: #eef3ea; font-size: 13px; line-height: 1.6; }
@@ -43,11 +45,11 @@
   .ar-out p + p { margin-top: 7px; }
   .ar-out strong { color: #fff; }
   .ar-out a { color: #FFE600; }
-  .ar-foot { padding: 12px 16px 16px; font-size: 11px; line-height: 1.55; color: #5b6352; }
+  .ar-foot { padding: 12px 16px 16px; font-size: 12px; line-height: 1.55; color: #5b6352; }
   .ar-foot a { color: #1B5E20; }
   @media (max-width: 560px) {
     .ar-opts { grid-template-columns: 1fr; }
-    .ar-rail button { font-size: 10.5px; padding: 7px 2px; }
+    .ar-rail button { font-size: 12px; padding: 7px 2px; }
     .ar-head h1 { font-size: 18.5px; }
     #tl { height: 270px; }
   }
@@ -57,7 +59,7 @@
 <div class="ar">
   <div class="ar-head">
     <span class="ar-kick">Altbau Age Reader</span>
-    <h1>When was your Berlin building built?</h1>
+    <h1 data-bw-heading>When was your Berlin building built?</h1>
     <p>Stand on the pavement, then in the stairwell, the courtyard and your own hallway. Pick what you see at each stop. Every clue has a span of years when Berlin built that way, and the timeline keeps only the years all your clues agree on.</p>
   </div>
   <div class="ar-rail" id="rail"></div>

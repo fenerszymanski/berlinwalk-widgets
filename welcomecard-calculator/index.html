@@ -1,10 +1,12 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bw-ui="calculator">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Berlin WelcomeCard Calculator | BerlinWalk</title>
-  <link rel="stylesheet" href="../css/brand.css">
+  <title>Berlin WelcomeCard Calculator | Walk of Berlin</title>
+  <style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
   <script defer src="../js/brand.js"></script>
 </head>
 <body>
@@ -44,7 +46,7 @@
 
     #bw-wc-calc .bw-kicker {
       color: var(--bw-yellow);
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 800;
       letter-spacing: 2.5px;
       text-transform: uppercase;
@@ -73,7 +75,7 @@
     }
 
     #bw-wc-calc .bw-label {
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 800;
       letter-spacing: 1.5px;
       text-transform: uppercase;
@@ -96,7 +98,7 @@
       background: var(--bw-white);
       color: var(--bw-green);
       font-family: inherit;
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 700;
       border-radius: 8px;
       cursor: pointer;
@@ -247,7 +249,7 @@
     }
 
     #bw-wc-calc .bw-toggle-sub {
-      font-size: 11px;
+      font-size: 12px;
       color: var(--bw-muted);
       margin-top: 1px;
     }
@@ -277,7 +279,7 @@
     }
 
     #bw-wc-calc .bw-verdict-kicker {
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 800;
       letter-spacing: 2px;
       text-transform: uppercase;
@@ -346,20 +348,28 @@
       #bw-wc-calc .bw-title { font-size: 17px; }
       #bw-wc-calc .bw-body { padding: 14px 16px; }
       #bw-wc-calc .bw-section { margin-bottom: 14px; }
-      #bw-wc-calc .bw-label { font-size: 10px; }
-      #bw-wc-calc .bw-duration button { font-size: 11px; padding: 9px 6px; }
+      #bw-wc-calc .bw-label { font-size: 12px; }
+      #bw-wc-calc .bw-duration button { font-size: 12px; padding: 9px 6px; }
       #bw-wc-calc .bw-attraction { padding: 9px 11px; gap: 10px; }
       #bw-wc-calc .bw-attr-name { font-size: 12.5px; }
-      #bw-wc-calc .bw-attr-price { font-size: 11px; }
+      #bw-wc-calc .bw-attr-price { font-size: 12px; }
       #bw-wc-calc .bw-result { padding: 16px; }
       #bw-wc-calc .bw-verdict { font-size: 16px; }
     }
-  </style>
+  #bw-wc-calc button.bw-attraction,#bw-wc-calc button.bw-toggle{width:100%;min-height:46px;color:inherit;font:inherit;text-align:left;overflow-wrap:anywhere}
+  #bw-wc-calc .bw-toggle-name,#bw-wc-calc .bw-toggle-sub{display:block}
+  #bw-wc-calc .bw-toggle-text{min-width:0}
+  #bw-wc-calc #bw-duration button{min-height:44px}
+  @media(max-width:330px){#bw-wc-calc .bw-attraction{padding-inline:7px;gap:6px;flex-wrap:wrap}
+    #bw-wc-calc .bw-attr-name{min-width:86px}
+    #bw-wc-calc .bw-attr-price{margin-left:auto}
+  }
+</style>
 
   <div class="bw-wrap">
     <div class="bw-head">
       <div class="bw-kicker">🧮 Decision Tool</div>
-      <h3 class="bw-title">Is the WelcomeCard Worth It for You?</h3>
+      <h3 class="bw-title" data-bw-heading>Is the WelcomeCard Worth It for You?</h3>
     </div>
 
     <div class="bw-body">
@@ -377,55 +387,55 @@
       <div class="bw-section">
         <span class="bw-label">Paid attractions you plan to visit</span>
         <div class="bw-attractions" id="bw-attractions">
-          <div class="bw-attraction" data-id="museum-island" data-price="24" data-free-with-mi="true">
-            <div class="bw-checkbox"><svg viewBox="0 0 16 16"><polyline points="3,8 7,12 13,4" fill="none" stroke="#FFE600" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-            <div class="bw-attr-name">Museum Island (day pass)</div>
-            <div class="bw-attr-price">€24</div>
-          </div>
-          <div class="bw-attraction" data-id="tv-tower" data-price="28.50" data-discount="25">
-            <div class="bw-checkbox"><svg viewBox="0 0 16 16"><polyline points="3,8 7,12 13,4" fill="none" stroke="#FFE600" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-            <div class="bw-attr-name">TV Tower observation deck</div>
-            <div class="bw-attr-price">from €28.50 at desk</div>
-          </div>
-          <div class="bw-attraction" data-id="ddr-museum" data-price="13.90" data-discount="25">
-            <div class="bw-checkbox"><svg viewBox="0 0 16 16"><polyline points="3,8 7,12 13,4" fill="none" stroke="#FFE600" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-            <div class="bw-attr-name">DDR Museum</div>
-            <div class="bw-attr-price">€13.90</div>
-          </div>
-          <div class="bw-attraction" data-id="spree-tour" data-price="22" data-discount="25">
-            <div class="bw-checkbox"><svg viewBox="0 0 16 16"><polyline points="3,8 7,12 13,4" fill="none" stroke="#FFE600" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-            <div class="bw-attr-name">Spree River boat tour</div>
-            <div class="bw-attr-price">€22</div>
-          </div>
-          <div class="bw-attraction" data-id="madame" data-price="29.50" data-discount="25">
-            <div class="bw-checkbox"><svg viewBox="0 0 16 16"><polyline points="3,8 7,12 13,4" fill="none" stroke="#FFE600" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-            <div class="bw-attr-name">Madame Tussauds</div>
-            <div class="bw-attr-price">€29.50 at desk</div>
-          </div>
-          <div class="bw-attraction" data-id="aquadom" data-price="20" data-discount="25" data-unavailable="true" aria-disabled="true">
-            <div class="bw-checkbox"><svg viewBox="0 0 16 16"><polyline points="3,8 7,12 13,4" fill="none" stroke="#FFE600" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-            <div class="bw-attr-name">SEA LIFE Berlin · permanently closed</div>
-            <div class="bw-attr-price">Unavailable</div>
-          </div>
+          <button type="button" aria-pressed="false" class="bw-attraction" data-id="museum-island" data-price="24" data-free-with-mi="true">
+            <span class="bw-checkbox" aria-hidden="true"><svg viewBox="0 0 16 16"><polyline points="3,8 7,12 13,4" fill="none" stroke="#FFE600" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="bw-attr-name">Museum Island (day pass)</span>
+            <span class="bw-attr-price">€24</span>
+          </button>
+          <button type="button" aria-pressed="false" class="bw-attraction" data-id="tv-tower" data-price="28.50" data-discount="25">
+            <span class="bw-checkbox" aria-hidden="true"><svg viewBox="0 0 16 16"><polyline points="3,8 7,12 13,4" fill="none" stroke="#FFE600" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="bw-attr-name">TV Tower observation deck</span>
+            <span class="bw-attr-price">from €28.50 at desk</span>
+          </button>
+          <button type="button" aria-pressed="false" class="bw-attraction" data-id="ddr-museum" data-price="13.90" data-discount="25">
+            <span class="bw-checkbox" aria-hidden="true"><svg viewBox="0 0 16 16"><polyline points="3,8 7,12 13,4" fill="none" stroke="#FFE600" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="bw-attr-name">DDR Museum</span>
+            <span class="bw-attr-price">€13.90</span>
+          </button>
+          <button type="button" aria-pressed="false" class="bw-attraction" data-id="spree-tour" data-price="22" data-discount="25">
+            <span class="bw-checkbox" aria-hidden="true"><svg viewBox="0 0 16 16"><polyline points="3,8 7,12 13,4" fill="none" stroke="#FFE600" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="bw-attr-name">Spree River boat tour</span>
+            <span class="bw-attr-price">€22</span>
+          </button>
+          <button type="button" aria-pressed="false" class="bw-attraction" data-id="madame" data-price="29.50" data-discount="25">
+            <span class="bw-checkbox" aria-hidden="true"><svg viewBox="0 0 16 16"><polyline points="3,8 7,12 13,4" fill="none" stroke="#FFE600" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="bw-attr-name">Madame Tussauds</span>
+            <span class="bw-attr-price">€29.50 at desk</span>
+          </button>
+          <button type="button" aria-pressed="false" class="bw-attraction" data-id="aquadom" data-price="20" data-discount="25" data-unavailable="true" disabled>
+            <span class="bw-checkbox" aria-hidden="true"><svg viewBox="0 0 16 16"><polyline points="3,8 7,12 13,4" fill="none" stroke="#FFE600" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="bw-attr-name">SEA LIFE Berlin · permanently closed</span>
+            <span class="bw-attr-price">Unavailable</span>
+          </button>
         </div>
       </div>
 
       <div class="bw-section">
         <span class="bw-label">Also consider</span>
-        <div class="bw-toggle" id="bw-toggle-transport">
-          <div class="bw-toggle-switch"></div>
-          <div class="bw-toggle-text">
-            <div class="bw-toggle-name">I'll use public transport daily</div>
-            <div class="bw-toggle-sub" id="bw-daypass-label">Day pass €11.20 × trip length</div>
-          </div>
-        </div>
+        <button type="button" aria-pressed="false" class="bw-toggle" id="bw-toggle-transport">
+          <span class="bw-toggle-switch"></span>
+          <span class="bw-toggle-text">
+            <span class="bw-toggle-name">I'll use public transport daily</span>
+            <span class="bw-toggle-sub" id="bw-daypass-label">Day pass €11.20 × trip length</span>
+          </span>
+        </button>
       </div>
 
       <p class="bw-toggle-sub">Estimated savings only: the TV Tower uses a ticket-desk starting price, with the 25% discount available on site, not online. Recheck the current price for your visit. DDR Museum discounts are also redeemed at its ticket desk. Madame Tussauds uses its €29.50 ticket-desk price; online offers may cost less. SEA LIFE Berlin closed on 13 December 2024 and is excluded.</p>
 
       <div class="bw-result" id="bw-result">
         <div class="bw-verdict-kicker" id="bw-verdict-kicker">YOUR VERDICT</div>
-        <div class="bw-verdict" id="bw-verdict-text">Pick your trip length and attractions above.</div>
+        <div class="bw-verdict" id="bw-verdict-text" role="status" aria-atomic="true">Pick your trip length and attractions above.</div>
         <div class="bw-breakdown" id="bw-breakdown"></div>
         <div class="bw-tip" id="bw-tip"></div>
       </div>
@@ -555,6 +565,9 @@
       }
 
       function update() {
+        durationBtns.forEach(function (b) { b.setAttribute('aria-pressed',String(b.classList.contains('active'))); });
+        attractionEls.forEach(function (b) { b.setAttribute('aria-pressed',String(b.classList.contains('active'))); });
+        transportToggle.setAttribute('aria-pressed',String(state.transport));
         var r = calculate();
 
         // No attractions, no transport

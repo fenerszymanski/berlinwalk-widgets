@@ -1,10 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="calculator">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>BER Flight Compensation Line</title>
-<link rel="stylesheet" href="../css/brand.css">
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   :root {
     --green: #1B5E20;
@@ -22,8 +24,8 @@
   .fc { max-width: 760px; margin: 0 auto; padding: 14px 12px 12px; }
   .fc-head h2 { font-size: 1.08rem; margin: 0; color: var(--green); }
   .fc-head p { margin: 5px 0 0; font-size: .76rem; line-height: 1.55; color: #555; }
-  .fc-step { display: block; font-size: .66rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--deep); margin: 15px 0 6px; }
-  .fc-step em { font-style: normal; color: #7a7a7a; }
+  .fc-step { display: block; font-size: .75rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--deep); margin: 15px 0 6px; }
+  .fc-step em { font-style: normal; color: #666666; }
 
   .fc-search { position: relative; }
   .fc-search input {
@@ -34,7 +36,7 @@
   .fc-clear {
     position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
     border: 0; background: transparent; font: inherit; font-size: 1rem; line-height: 1;
-    color: #777; cursor: pointer; padding: 4px 6px;
+    color: #666666; cursor: pointer; padding: 4px 6px;
   }
   .fc-results { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 4px; max-height: 208px; overflow: auto; }
   .fc-results li { margin: 0; }
@@ -48,13 +50,13 @@
   .fc-results button.b600 { border-left-color: var(--red); }
   .fc-results button:hover, .fc-results button:focus-visible { background: #F2F7EC; }
   .fc-rname { font-weight: 700; color: var(--deep); }
-  .fc-rmeta { font-size: .71rem; color: #666; }
+  .fc-rmeta { font-size: .75rem; color: #666; }
   .fc-rkm { font-variant-numeric: tabular-nums; font-weight: 700; color: var(--green); white-space: nowrap; }
-  .fc-none { margin: 8px 2px 0; font-size: .76rem; color: #777; }
+  .fc-none { margin: 8px 2px 0; font-size: .76rem; color: #666666; }
 
   .fc-plotwrap { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 8px 6px 4px; margin-top: 12px; overflow: hidden; }
   .fc-plot { display: block; width: 100%; height: auto; }
-  .fc-legend { display: flex; flex-wrap: wrap; gap: 10px; margin: 6px 4px 3px; font-size: .68rem; color: #555; }
+  .fc-legend { display: flex; flex-wrap: wrap; gap: 10px; margin: 6px 4px 3px; font-size: .75rem; color: #555; }
   .fc-legend span { display: inline-flex; align-items: center; gap: 5px; }
   .fc-key { width: 11px; height: 11px; border-radius: 3px; border: 1px solid rgba(0,0,0,.25); }
 
@@ -73,14 +75,14 @@
   .fc-out p + p { margin-top: 6px; }
   .fc-out .fc-big { font-size: 1.5rem; font-weight: 800; display: block; margin: 2px 0 4px; color: var(--deep); }
   .fc-note { margin: 10px 0 0; padding: 10px 12px; border-radius: 9px; background: #FFF6E0; border: 1px solid #EBD08A; color: #6B4B00; font-size: .77rem; line-height: 1.5; }
-  .fc-foot { margin: 11px 0 0; font-size: .68rem; line-height: 1.6; color: #777; }
+  .fc-foot { margin: 11px 0 0; font-size: .75rem; line-height: 1.6; color: #666666; }
   .fc-hide { display: none; }
 </style>
 </head>
 <body>
 <div class="fc">
   <div class="fc-head">
-    <h2>BER Flight Compensation Line</h2>
+    <h2 data-bw-heading>BER Flight Compensation Line</h2>
     <p>157 destinations from the September 2026 BER list, shown by great circle distance. The distance, whether the other airport is inside the EU and your arrival delay decide whether the tool shows 250, 300, 400 or 600 euro.</p>
   </div>
 

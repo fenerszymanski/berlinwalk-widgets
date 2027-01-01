@@ -1,15 +1,14 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="guide">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Berlin: Reserve or Just Walk In?</title>
 <meta name="description" content="Do you need to book a table in Berlin, or can you just show up? Pick the size of your group, the night and the type of place, and get a clear reserve-or-walk-in call, plus how that kind of Berlin restaurant actually takes bookings." />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231B5E20'/%3E%3Ccircle cx='32' cy='32' r='19' fill='%23FFE600'/%3E%3Cpath d='M24 21h16M24 29h16M24 37h10' stroke='%231B5E20' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="../css/brand.css" />
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   :root{
     --green:#1B5E20; --green-dark:#123D18; --green-mid:#2E7D32;
@@ -32,7 +31,7 @@
   .q-label{font-weight:800;font-size:13.5px;color:var(--green-dark);margin:0 0 8px}
   .pills{display:flex;flex-wrap:wrap;gap:8px}
   .pill{appearance:none;border:2px solid var(--line);background:#fff;border-radius:999px;padding:9px 13px;cursor:pointer;font-family:inherit;font-size:13px;font-weight:700;color:var(--green-dark);transition:border-color .15s,background .15s,color .15s,transform .05s;flex:1 1 auto;min-width:0;text-align:center}
-  .pill small{display:block;font-size:10.5px;font-weight:600;color:var(--muted);margin-top:2px}
+  .pill small{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-top:2px}
   .pill:hover{border-color:var(--lime)}
   .pill:active{transform:translateY(1px)}
   .pill.sel{border-color:var(--green);background:var(--green);color:#fff}
@@ -44,27 +43,27 @@
   .vhead.same{background:var(--same)}
   .vhead.few{background:var(--few)}
   .vhead.weeks{background:var(--weeks)}
-  .vtag{font-size:11px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;opacity:.9;display:block;margin-bottom:3px}
+  .vtag{font-size:12px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;opacity:.9;display:block;margin-bottom:3px}
   .vtitle{font-size:19px;font-weight:800;margin:0;line-height:1.15}
   .vbody{padding:14px 16px 15px}
   .reason{font-size:14.5px;color:#2b352f;margin:0 0 12px;line-height:1.5}
   .reason b{color:var(--green-dark)}
   .howto{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--lime);border-radius:10px;padding:11px 13px;margin:0}
-  .howto .ht-label{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--green-mid);margin:0 0 4px}
+  .howto .ht-label{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--green-mid);margin:0 0 4px}
   .howto p{font-size:13.5px;color:#33403a;margin:0;line-height:1.5}
   .extra{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:7px}
   .extra li{font-size:13px;color:#33403a;line-height:1.45;padding-left:20px;position:relative}
   .extra li::before{content:"→";position:absolute;left:0;top:0;color:var(--green-mid);font-weight:800}
 
   .placeholder{margin:18px 0 4px;border:1px dashed var(--line);border-radius:14px;padding:20px 16px;text-align:center;color:var(--muted);font-size:14px;background:#fff}
-  .foot{font-size:12px;color:var(--muted);margin-top:16px;border-top:1px dashed var(--line);padding-top:12px;line-height:1.45}
+  .foot{font-size:13px;color:var(--muted);margin-top:16px;border-top:1px dashed var(--line);padding-top:12px;line-height:1.45}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="card">
     <p class="kicker">Walk of Berlin tool</p>
-    <h1>Berlin: Reserve or Just Walk In?</h1>
+    <h1 data-bw-heading>Berlin: Reserve or Just Walk In?</h1>
     <p class="lede">The honest default in Berlin is that you can just turn up. But a handful of situations flip that. Tell me your table and I will give you a clear call, plus how that kind of place actually takes bookings.</p>
 
     <p class="context">You can usually walk in at neighbourhood restaurants and Imbiss places. Some Imbiss places also take bookings. Booking matters for big groups, buzzy names, special meals, warm-evening terraces and Sundays.</p>

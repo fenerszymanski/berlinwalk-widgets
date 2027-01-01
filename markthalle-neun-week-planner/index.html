@@ -1,11 +1,13 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bw-ui="planner">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Markthalle Neun Week Planner: Which Day Should You Go?</title>
 <meta name="description" content="Markthalle Neun in Berlin is a different place every day of the week. Pick a day to see if the hall is open, what market or street food is on, the hours, and whether it is worth the trip." />
-<link rel="stylesheet" href="../css/brand.css" />
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   .mn {
     font-family: 'Montserrat', system-ui, sans-serif;
@@ -23,7 +25,7 @@
     padding: 18px 20px 16px;
   }
   .mn__kicker {
-    font-size: 11px; font-weight: 700; letter-spacing: .12em;
+    font-size: 12px; font-weight: 700; letter-spacing: .12em;
     text-transform: uppercase; color: var(--bw-yellow); margin: 0 0 6px;
   }
   .mn__title { font-size: 21px; font-weight: 800; margin: 0 0 4px; line-height: 1.2; }
@@ -95,7 +97,7 @@
 
   .mn__foot {
     display: flex; flex-wrap: wrap; gap: 8px 16px; justify-content: center;
-    margin: 13px 2px 0; font-size: 11.5px; font-weight: 700; color: var(--bw-muted);
+    margin: 13px 2px 0; font-size: 13px; font-weight: 700; color: var(--bw-muted);
   }
   .mn__foot span { display: inline-flex; align-items: center; gap: 5px; }
   .mn__legdot { width: 8px; height: 8px; border-radius: 50%; }
@@ -104,17 +106,21 @@
     .mn__title { font-size: 19px; }
     .mn__week { gap: 4px; }
     .mn__day { padding: 8px 1px 7px; border-radius: 10px; }
-    .mn__dname { font-size: 10.5px; }
+    .mn__dname { font-size: 12px; }
     .mn__pday { font-size: 15px; }
-    .mn__verdict { font-size: 10.5px; padding: 4px 8px; }
+    .mn__verdict { font-size: 12px; padding: 4px 8px; }
+  }
+  @media (max-width:362px) {
+    .mn__body {padding-inline:6px} .mn__week {gap:2px}
   }
 </style>
+  <script defer src="../js/tool-tabs.js"></script>
 </head>
 <body>
 <div class="mn" role="group" aria-label="Markthalle Neun week planner">
   <div class="mn__head">
     <p class="mn__kicker">Walk of Berlin • Markthalle Neun</p>
-    <h2 class="mn__title">Which day should you go?</h2>
+    <h2 class="mn__title" data-bw-heading>Which day should you go?</h2>
     <p class="mn__sub">Markthalle Neun is a different place every day of the week. Pick a day to see what is actually on before you cross the city for it.</p>
   </div>
   <div class="mn__body">

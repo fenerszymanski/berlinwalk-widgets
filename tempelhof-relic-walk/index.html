@@ -1,28 +1,30 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="planner">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Tempelhof Relic Walk</title>
 <meta name="description" content="Pick your gate on Tempelhofer Feld and set the minutes you have. The tool draws a walking loop on the real field plan past the old airport relics and ends at a gate you can still leave by after 17:00.">
-<link rel="stylesheet" href="../css/brand.css">
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { overflow-x: hidden; }
   body { font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #fff; color: #1f2a2e; padding: 12px; }
   .rw { border-radius: 16px; border: 1px solid #d3d9cf; background: #f4f5ef; overflow: hidden; }
   .rw-head { padding: 18px 18px 6px; }
-  .rw-kick { display: inline-block; font-size: 10.5px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #1f2a2e; background: #FFE600; padding: 3px 8px; border-radius: 4px; }
+  .rw-kick { display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #1f2a2e; background: #FFE600; padding: 3px 8px; border-radius: 4px; }
   .rw-head h1 { font-family: 'Merriweather', Georgia, serif; font-size: 21px; line-height: 1.3; margin-top: 9px; color: #1B5E20; }
   .rw-head p { font-size: 13px; line-height: 1.6; color: #3c4a50; margin-top: 7px; max-width: 760px; }
   .rw-day { padding: 6px 18px 0; }
-  .rw-day h2 { font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #1B5E20; }
+  .rw-day h2 { font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #1B5E20; }
   .rw-day h2 span { font-size: 18px; letter-spacing: 0; text-transform: none; color: #1f2a2e; margin-left: 4px; }
   svg.day { width: 100%; height: auto; display: block; margin-top: 6px; touch-action: none; cursor: pointer; }
   svg.day .hdl { cursor: grab; }
   svg.day .hdl:focus { outline: none; }
   svg.day .hdl:focus-visible circle { stroke: #1f2a2e; stroke-width: 3; }
-  .rw-day .hint { font-size: 11.5px; color: #4b585c; line-height: 1.45; margin-top: 2px; }
+  .rw-day .hint { font-size: 13px; color: #4b585c; line-height: 1.45; margin-top: 2px; }
   .rw-main { display: grid; grid-template-columns: 1fr; gap: 12px; padding: 12px; align-items: start; }
   .plan-grid { display: grid; grid-template-columns: minmax(220px, 1fr) minmax(0, 2fr); gap: 14px; align-items: start; }
   svg.field text.n { stroke: none; }
@@ -30,13 +32,13 @@
   ol.stops { columns: 2 260px; column-gap: 18px; }
   ol.stops li { break-inside: avoid; }
   .mapbox { background: #fff; border: 1px solid #dde3da; border-radius: 14px; padding: 10px; min-width: 0; }
-  .mapbox h2, .plan h2 { font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #1B5E20; margin-bottom: 8px; }
+  .mapbox h2, .plan h2 { font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #1B5E20; margin-bottom: 8px; }
   svg.field { width: 100%; height: auto; display: block; border-radius: 10px; background: #e3ecd9; touch-action: manipulation; }
   svg.field path, svg.field .base { pointer-events: none; }
   .gate { cursor: pointer; }
   .gate:focus { outline: none; }
   .gate:focus-visible circle.ring { stroke: #1f2a2e; stroke-width: 3; }
-  .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 11.5px; font-weight: 700; color: #3c4a50; margin-top: 8px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; font-weight: 700; color: #3c4a50; margin-top: 8px; }
   .legend i { display: inline-block; vertical-align: middle; margin-right: 5px; }
   .legend .l-route { width: 22px; border-top: 5px solid #FFE600; box-shadow: 0 0 0 1px #1B5E20; }
   .legend .l-rel { width: 12px; height: 12px; border-radius: 50%; background: #1B5E20; }
@@ -58,7 +60,7 @@
   ol.stops h3 span { font-weight: 700; color: #1B5E20; font-size: 12px; margin-left: 4px; }
   ol.stops p { font-size: 12.5px; line-height: 1.5; color: #3c4a50; margin-top: 2px; }
   .missed { margin-top: 10px; font-size: 12px; line-height: 1.5; color: #4b585c; }
-  .foot { padding: 4px 18px 16px; font-size: 11.5px; line-height: 1.5; color: #4b585c; }
+  .foot { padding: 4px 18px 16px; font-size: 13px; line-height: 1.5; color: #4b585c; }
   @media (max-width: 720px) {
       .plan-grid { grid-template-columns: 1fr; }
     ol.stops { columns: 1; }
@@ -70,7 +72,7 @@
 <div class="rw" id="rw">
   <div class="rw-head">
     <span class="rw-kick">Tempelhofer Feld · relic walk</span>
-    <h1>Tempelhof Relic Walk</h1>
+    <h1 data-bw-heading>Tempelhof Relic Walk</h1>
     <p>Tap the gate you come in by on the map, then mark on the daylight bar when you arrive and when you want to be out. I draw a loop on the real field plan that reaches as many airport relics as fit, and end it at a gate you can still leave through after closing.</p>
   </div>
   <div class="rw-day">

@@ -1,11 +1,13 @@
 <!doctype html>
-<html lang="en" data-bw-resize-pending>
+<html lang="en" data-bw-ui="guide" data-bw-resize-pending>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>What's Open in Berlin Today? | Walk of Berlin</title>
   <meta name="description" content="Live daily check: what's open and closed in Berlin today, public holidays, Sunday rules and museum closing days. Written by a local Berlin guide.">
-  <link rel="stylesheet" href="../css/brand.css">
+  <style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
   <script defer src="../js/brand.js"></script>
   <script>
     // The first narrow-phone measurement must include the real font metrics
@@ -283,7 +285,11 @@
       #bw-berlin-today .bw-cta { flex-direction: column; align-items: stretch; text-align: center; padding: 14px; }
       #bw-berlin-today .bw-cta-btn { align-self: center; padding: 12px 22px; }
     }
-  </style>
+  html[data-bw-host="tool"] #bw-berlin-today .bw-head {display:none}
+  html[data-bw-host="tool"] #bw-berlin-today .bw-today {padding-top:20px}
+  #bw-berlin-today .bw-today-day {font:400 36px/1.1 Wobby,Montserrat,sans-serif}
+  #bw-berlin-today .bw-today-label {font-size:12px;letter-spacing:.1em}
+</style>
 
   <div class="bw-wrap">
     <div class="bw-head">

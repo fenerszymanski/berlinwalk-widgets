@@ -1,14 +1,13 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bw-ui="planner">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Berlin Train Station First Move | Walk of Berlin</title>
   <meta name="description" content="Choose your Berlin arrival station and get the first move: city centre, BER airport, luggage, late arrival or Berlin Then and Now meeting point.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700&family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/brand.css">
+  <style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
   <style>
     :root {
       --green: #1B5E20;
@@ -311,7 +310,7 @@
       display: block;
       margin-top: 6px;
       color: #52604e;
-      font-size: 11px;
+      font-size: 12px;
       line-height: 1.35;
       font-weight: 800;
     }
@@ -410,7 +409,7 @@
     .source-note {
       margin: 15px 0 0;
       color: #66715f;
-      font-size: 11px;
+      font-size: 12px;
       line-height: 1.45;
       font-weight: 650;
     }
@@ -468,7 +467,7 @@
       <div class="hero-media" role="img" aria-label="S-Bahn train arriving inside Berlin Hauptbahnhof"></div>
       <div class="hero-copy">
         <span class="kicker">Berlin arrival switchboard</span>
-        <h1 id="tool-title">Berlin train station first move</h1>
+        <h1 id="tool-title" data-bw-repeat data-bw-heading>Berlin train station first move</h1>
         <p>Pick the station on your ticket and what matters next. I will give you the first move, the common trap, and the route logic before the station makes the decision for you.</p>
         <div class="rail" aria-label="Tool facts">
           <span>Hbf, Ostbahnhof, Südkreuz, Gesundbrunnen and Spandau</span>
@@ -495,7 +494,7 @@
         <div class="result-top">
           <div>
             <span class="station-label" id="station-label">Berlin Hauptbahnhof</span>
-            <h2 id="result-title">Start central, then go east with purpose.</h2>
+            <h2 id="result-title" data-bw-display>Start central, then go east with purpose.</h2>
           </div>
           <div class="meter">
             <div>

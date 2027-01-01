@@ -1,19 +1,18 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bw-ui="planner">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Berlin Beer Season Calendar: Oktoberfest and Beer Dates</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231B5E20'/%3E%3Crect x='18' y='16' width='28' height='32' rx='5' fill='%23FFE600'/%3E%3C/svg%3E" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="../css/brand.css" />
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   :root{
     --green:#1B5E20;--green-deep:#123D18;--lime:#7CB342;--soft:#C5E1A5;
     --yellow:#FFE600;--amber:#F0A500;--red:#E63946;
-    --ink:#1c2a1c;--stone:#6d7b66;--bone:#f4f9ec;--line:#e3edd6;
+    --ink:#1c2a1c;--stone:#54604e;--bone:#f4f9ec;--line:#e3edd6;
     --night:#0f2412;
   }
   *{box-sizing:border-box}
@@ -26,16 +25,16 @@
 
   /* Date controls */
   .dates{background:var(--night);border-radius:18px 18px 0 0;padding:17px 18px 16px;color:#fff}
-  .dates .kicker{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;
+  .dates .kicker{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;
     color:var(--yellow);font-weight:600;margin:0 0 5px}
   .dates h2{margin:0 0 13px;font-size:19px;line-height:1.25;letter-spacing:-.02em;color:#fff}
   .dates .row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
   .fld{display:flex;flex-direction:column;gap:4px;flex:1 1 180px;min-width:0}
-  .fld span{font-size:11px;font-weight:700;color:#b9d4b6;letter-spacing:.02em}
+  .fld span{font-size:12px;font-weight:700;color:#b9d4b6;letter-spacing:.02em}
   .fld input{font-family:inherit;font-size:14px;font-weight:700;color:var(--green-deep);background:#fff;
     border:2px solid transparent;border-radius:10px;padding:9px 10px;width:100%;min-width:0;min-height:44px}
   .fld input:focus{outline:none;border-color:var(--yellow)}
-  .dates .note{margin:10px 0 0;font-size:11.5px;color:#b9cbb7}
+  .dates .note{margin:10px 0 0;font-size:13px;color:#b9cbb7}
 
   /* Timeline */
   .band{background:linear-gradient(180deg,#16341a 0%,#122b16 100%);padding:6px 0 20px;position:relative}
@@ -59,7 +58,7 @@
     align-items:center;text-align:center;pointer-events:none;white-space:nowrap}
   .blabel b{display:flex;align-items:center;justify-content:center;gap:5px;font-size:12px;font-weight:800;color:#fff;
     letter-spacing:-.01em;line-height:1.25}
-  .blabel i{font-style:normal;font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:.04em;color:#a9c7a6}
+  .blabel i{font-style:normal;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.04em;color:#a9c7a6}
   .blabel .pin{font-size:7.5px;font-family:'IBM Plex Mono',monospace;font-weight:700;letter-spacing:.07em;
     background:rgba(255,230,0,.16);color:var(--yellow);padding:2px 4px;border-radius:4px}
   .blabel.away b{color:#e2e6df}
@@ -72,7 +71,7 @@
   .axis{position:absolute;left:0;right:0;bottom:0;height:30px;border-top:1px solid rgba(197,225,165,.22)}
   .tick{position:absolute;top:5px;font-family:'IBM Plex Mono',monospace;font-size:10px;color:#8fae8d;
     transform:translateX(-50%);white-space:nowrap}
-  .hint{margin:8px 18px 0;font-size:11px;color:#9bb498;font-family:'IBM Plex Mono',monospace;letter-spacing:.04em}
+  .hint{margin:8px 18px 0;font-size:12px;color:#9bb498;font-family:'IBM Plex Mono',monospace;letter-spacing:.04em}
 
   /* Result */
   .verdict{background:#fff;border:1px solid var(--line);border-top:none;padding:18px}
@@ -92,7 +91,7 @@
   .hit.away{border-left-color:var(--amber);background:#fdfaf1}
   .hit.guide{border-left-color:var(--green);background:#f3f9ec}
   .hit h4{margin:0 0 3px;font-size:14px;font-weight:800;color:var(--green-deep)}
-  .hit .when{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;
+  .hit .when{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.05em;text-transform:uppercase;
     color:var(--stone);font-weight:600}
   .hit p{margin:5px 0 0;font-size:13px;color:#3c4c3a}
   .hit p b{color:var(--green-deep)}
@@ -101,7 +100,7 @@
 
   /* Practical fallback */
   .always{background:var(--bone);border:1px solid var(--line);border-top:none;border-radius:0 0 18px 18px;padding:16px 18px 18px}
-  .always .lbl{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;
+  .always .lbl{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;
     color:var(--green);font-weight:600;margin:0 0 4px}
   .always h3{margin:0 0 10px;font-size:15px;font-weight:800;color:var(--green-deep)}
   .gardens{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -110,16 +109,16 @@
   .gd summary::-webkit-details-marker{display:none}
   .gd summary:focus-visible{outline:3px solid var(--yellow);outline-offset:4px;border-radius:5px}
   .gd h4{margin:0;font-size:13.5px;font-weight:800;color:var(--green-deep)}
-  .gd .st{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.05em;text-transform:uppercase;
+  .gd .st{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.05em;text-transform:uppercase;
     color:var(--stone);font-weight:600;display:block;margin-top:2px}
   .gd p{margin:5px 0 0;font-size:12.5px;color:#41533f}
-  .foot{margin:12px 0 0;font-size:11.5px;color:var(--stone)}
+  .foot{margin:12px 0 0;font-size:13px;color:var(--stone)}
   .foot a{color:var(--green-deep);font-weight:700}
 
   /* Credits overlay does not alter document or iframe height. */
   .creditsbar{display:flex;justify-content:flex-end;margin-top:12px}
   .creditsTrigger{display:inline-flex;align-items:center;gap:7px;min-height:44px;border:1px solid #c6d8bb;border-radius:999px;
-    background:var(--yellow);color:var(--green-deep);font:800 11.5px/1 Montserrat,system-ui,sans-serif;padding:10px 14px;cursor:pointer}
+    background:var(--yellow);color:var(--green-deep);font:800 12px/1 Montserrat,system-ui,sans-serif;padding:10px 14px;cursor:pointer}
   .creditsTrigger::before{content:"i";display:grid;place-items:center;width:17px;height:17px;border-radius:50%;
     background:var(--green-deep);color:#fff;font:700 10px/1 'IBM Plex Mono',monospace}
   .creditsTrigger:hover{background:#f4dc00}
@@ -130,11 +129,11 @@
     background:#fff;border:1px solid #dbe6d1;border-radius:16px;box-shadow:0 18px 48px rgba(10,31,14,.28);padding:17px 18px 18px}
   .creditsTop{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
   .creditsTop h3{margin:0;color:var(--green-deep);font-size:17px;font-weight:800}
-  .creditsIntro{margin:5px 0 13px;color:var(--stone);font-size:11.5px;line-height:1.5}
+  .creditsIntro{margin:5px 0 13px;color:var(--stone);font-size:12px;line-height:1.5}
   .creditsClose{flex:0 0 auto;width:44px;height:44px;border:1px solid #cddbc3;border-radius:50%;background:var(--yellow);
     color:var(--green-deep);font:800 23px/1 Montserrat,system-ui,sans-serif;cursor:pointer}
   .creditsClose:hover{background:#f4dc00}
-  .creditsList{margin:0;padding-left:20px;color:var(--ink);font-size:11.5px;line-height:1.55}
+  .creditsList{margin:0;padding-left:20px;color:var(--ink);font-size:12px;line-height:1.55}
   .creditsList li+li{margin-top:10px}
   .creditsList a{color:var(--green-deep);font-weight:700;text-underline-offset:2px}
   .change{display:block;color:var(--stone);margin-top:2px}
@@ -165,7 +164,7 @@
 <main class="wrap">
   <section class="dates" aria-labelledby="toolTitle">
     <p class="kicker">Berlin beer season 2027</p>
-    <h2 id="toolTitle">What is on during your Berlin dates?</h2>
+    <h2 id="toolTitle" data-bw-heading>What is on during your Berlin dates?</h2>
     <div class="row">
       <label class="fld"><span>I arrive in Berlin</span><input type="date" id="from" value="2027-09-24" min="2026-12-24" max="2027-11-30" aria-describedby="dateNote" /></label>
       <label class="fld"><span>I leave Berlin</span><input type="date" id="to" value="2027-09-29" min="2026-12-25" max="2027-12-01" aria-describedby="dateNote" /></label>
@@ -174,7 +173,7 @@
   </section>
 
   <section class="band" aria-label="2027 event timeline">
-    <div class="scroller">
+    <div class="scroller" tabindex="0" role="region" aria-label="Beer seasons by month">
       <div class="track" id="track" aria-hidden="true">
         <div class="months" id="months"></div>
         <div class="weeks" id="weeks"></div>

@@ -1,13 +1,17 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bw-ui="map">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Köpenick Waterside Route | Walk of Berlin</title>
-  <link rel="stylesheet" href="../css/brand.css">
+  <style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
   <script defer src="../js/brand.js"></script>
 <script defer src="../js/holiday-note.js"></script>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="../css/tools/map-groups.css">
+<script async src="../js/tool-map-groups.js"></script>
 </head>
 <body>
 <div id="bw-koep-route">
@@ -42,7 +46,7 @@
     }
     #bw-koep-route .kr-kicker {
       color: var(--bw-yellow);
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 800;
       letter-spacing: 2.5px;
       text-transform: uppercase;
@@ -66,7 +70,7 @@
       padding: 14px 16px 12px;
     }
     #bw-koep-route .kr-label {
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 800;
       letter-spacing: 1.6px;
       text-transform: uppercase;
@@ -105,7 +109,7 @@
       z-index: 0;
     }
     #bw-koep-route .kr-mapnote {
-      font-size: 11px;
+      font-size: 12px;
       color: var(--bw-muted);
       padding: 6px 16px;
       background: var(--bw-cream);
@@ -141,7 +145,7 @@
       flex: 0 0 auto;
       width: 58px;
       text-align: center;
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 800;
       letter-spacing: .6px;
       text-transform: uppercase;
@@ -168,7 +172,7 @@
     }
     #bw-koep-route .kr-foot {
       padding: 10px 16px 14px;
-      font-size: 12px;
+      font-size: 13px;
       color: var(--bw-muted);
       line-height: 1.55;
       background: var(--bw-cream);
@@ -179,12 +183,16 @@
       #bw-koep-route .kr-title { font-size: 17px; }
       #bw-koep-route .kr-mode { width: 50px; }
     }
-  </style>
+  @media (max-width:760px), (pointer:coarse) {
+    #bw-koep-route .kr-toggle {min-height:44px !important}
+  }
+  #bw-koep-route .kr-toggle input {flex-shrink:0;width:20px;height:20px}
+</style>
 
   <div class="kr-wrap">
     <div class="kr-head">
       <div class="kr-kicker">WALK OF BERLIN &bull; KÖPENICK</div>
-      <h2 class="kr-title">Köpenick Waterside Route</h2>
+      <h2 class="kr-title" data-bw-heading>Köpenick Waterside Route</h2>
       <p class="kr-sub">Pick how much time you have. The map builds your loop through the old town island and shows how far down the water it is worth going.</p>
     </div>
     <div class="kr-controls">
@@ -199,7 +207,7 @@
         <label class="kr-toggle" id="kr-turm-wrap"><input type="checkbox" id="kr-turm"> Add the Müggelturm forest climb (+1.5 h)</label>
       </div>
     </div>
-    <div id="kr-map" role="img" aria-label="Map of the Köpenick waterside route"></div>
+    <div id="kr-map" role="group" aria-label="Map of the Köpenick waterside route"></div>
     <p class="kr-mapnote">Lines are schematic connections between real stops, not turn-by-turn navigation. Tap a stop for details.</p>
     <div class="kr-total"><span id="kr-total-text"></span><span class="kr-fit" id="kr-fit"></span></div>
     <ol class="kr-legs" id="kr-legs"></ol>
@@ -253,6 +261,7 @@
     var state = { budget: 'short', palace: false, turm: false };
 
     var map = L.map('kr-map', { scrollWheelZoom: false, tap: true }).setView([52.4435, 13.5850], 13);
+    (window.bwToolMaps = window.bwToolMaps || []).push(map);
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 18,
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
@@ -309,6 +318,7 @@
       seen.forEach(function (id, i) {
         var s = STOPS[id];
         var marker = L.marker([s.lat, s.lon], {
+          bwPlace: true, title: (i + 1) + '. ' + s.name,
           icon: L.divIcon({
             className: '',
             html: '<div style="background:#1B5E20;color:#FFE600;border:2px solid #fff;border-radius:50%;width:26px;height:26px;display:flex;align-items:center;justify-content:center;font:800 12px Montserrat,Arial,sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.4)">' + (i + 1) + '</div>',

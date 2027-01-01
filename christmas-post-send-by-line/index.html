@@ -1,22 +1,24 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="planner">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Christmas Post Send-By Line: The Last Day to Post From Berlin</title>
-<meta name="description" content="Pick the country and what you are sending. The line shows every Deutsche Post and DHL Christmas deadline between now and 24 December, the last safe day for your item, and what changes outside the EU.">
-<link rel="stylesheet" href="../css/brand.css">
+<meta name="description" content="Pick the country and what you are sending. The line shows the 2026 Deutsche Post and DHL Christmas deadlines, the last posting date for your item, and what changes outside the EU.">
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { overflow-x: hidden; }
   body { font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #FFFFFF; color: #20241d; padding: 12px; }
   .sl { border-radius: 16px; overflow: hidden; border: 1px solid #d8dfd0; background: #fbfaf4; }
   .sl-head { padding: 18px 18px 8px; }
-  .sl-kick { display: inline-block; font-size: 10.5px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #123D18; background: #FFE600; padding: 3px 8px; border-radius: 4px; }
+  .sl-kick { display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #123D18; background: #FFE600; padding: 3px 8px; border-radius: 4px; }
   .sl-head h1 { font-family: 'Merriweather', Georgia, serif; font-size: 21px; line-height: 1.3; margin-top: 9px; color: #1B5E20; }
   .sl-head p { font-size: 13px; line-height: 1.6; color: #43493f; margin-top: 7px; max-width: 760px; }
   .controls { display: flex; flex-wrap: wrap; gap: 10px 14px; padding: 10px 18px 6px; align-items: end; }
-  .controls label.f { display: flex; flex-direction: column; gap: 5px; font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #3c4437; flex: 1 1 220px; min-width: 0; }
+  .controls label.f { display: flex; flex-direction: column; gap: 5px; font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #3c4437; flex: 1 1 220px; min-width: 0; }
   .controls select { font-family: inherit; font-size: 15px; font-weight: 700; color: #123D18; background: #fff; border: 2px solid #123D18; border-radius: 10px; padding: 8px 10px; min-height: 44px; width: 100%; }
   .controls select:focus-visible, .chk input:focus-visible { outline: 3px solid #FFE600; outline-offset: 2px; }
   .chk { display: flex; align-items: center; gap: 9px; font-size: 13px; font-weight: 700; color: #123D18; padding: 0 18px 12px; cursor: pointer; }
@@ -26,15 +28,15 @@
   .verdict p { font-size: 14px; line-height: 1.55; margin-top: 6px; }
   .verdict p b { color: #FFE600; }
   .linebox { margin: 12px; background: #fff; border: 1px solid #dfe5d8; border-radius: 14px; padding: 10px 8px 6px; }
-  .linebox h2 { font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #3c4437; padding: 2px 8px 6px; }
+  .linebox h2 { font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #3c4437; padding: 2px 8px 6px; }
   #line { width: 100%; height: auto; display: block; }
-  .key { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 11.5px; color: #43493f; padding: 4px 8px 4px; }
+  .key { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: #43493f; padding: 4px 8px 4px; }
   .key span::before { content: ''; display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; background: var(--c); }
   .notes { margin: 0 12px 12px; display: grid; gap: 8px; }
   .note { background: #fff; border: 1px solid #dfe5d8; border-radius: 12px; padding: 11px 13px; font-size: 13px; line-height: 1.55; color: #2f352b; }
   .note.warn { background: #fff7b8; border-color: #f1df5a; color: #123D18; }
   .note b { color: #123D18; }
-  .foot { font-size: 11px; line-height: 1.5; color: #5b6255; padding: 0 18px 16px; }
+  .foot { font-size: 12px; line-height: 1.5; color: #5b6255; padding: 0 18px 16px; }
   .foot a { color: #1B5E20; }
   @media (max-width: 560px) {
     .sl-head h1 { font-size: 18px; }
@@ -43,11 +45,12 @@
 </style>
 </head>
 <body>
+  <aside class="bw-edition"><strong>2026 archive</strong> These Deutsche Post and DHL deadlines applied in 2026. Check the new dates before posting a gift.</aside>
 <div class="sl">
   <div class="sl-head">
     <span class="sl-kick">Christmas post from Berlin</span>
-    <h1>The last day to post it, on one line</h1>
-    <p>Pick where it is going and what you are sending. The line runs from today to Christmas Eve and marks every Deutsche Post and DHL deadline for that country, with yours in yellow.</p>
+    <h1 data-bw-heading>The last day to post it, on one line</h1>
+    <p>Choose a country and an item to see the 2026 Deutsche Post and DHL deadlines. The yellow marker shows the date for your item.</p>
   </div>
   <div class="controls">
     <label class="f">Where is it going?
@@ -112,12 +115,11 @@
   <div class="verdict" id="verdict" aria-live="polite"></div>
 
   <div class="linebox">
-    <h2 id="lineTitle">Deadlines between now and Christmas Eve</h2>
+    <h2 id="lineTitle">Christmas post deadlines in 2026</h2>
     <svg id="line" viewBox="0 0 720 236" role="img" aria-labelledby="lineTitle"></svg>
     <div class="key">
       <span style="--c:#FFE600">Your item</span>
       <span style="--c:#1B5E20">Other ways to send it</span>
-      <span style="--c:#c9cfc2">Deadline already gone</span>
     </div>
   </div>
 
@@ -178,7 +180,7 @@
     var start = parse('2026-11-21');
     if (today > start) start = today;
     var end = parse(D.xmas);
-    if (start > end) start = parse('2026-12-01');
+    if (start > end) start = parse('2026-11-21');
     var span = Math.max(1, dayDiff(start, end));
     var dl = parse(zone[kind]);
     var left = dayDiff(today, dl);
@@ -201,7 +203,7 @@
     if (left < 0) {
       var later = ['letter', 'parcel', 'express'].filter(function (k) { return k !== kind && dayDiff(today, parse(zone[k])) >= 0; });
       if (later.length) fallback = ' Still possible: <b>' + later.map(function (k) { return KINDS[k] + ' until ' + nice(parse(zone[k])); }).join('</b>, <b>') + '</b>.';
-      else fallback = ' Every Christmas date for ' + place + ' has passed. Send it so it arrives for New Year instead, or give something that does not travel.';
+      else fallback = '';
     }
     var onl = '';
     if (online && intl && kind !== 'express') onl = ' Franked online, Deutsche Post says an international item can go in 1 to 2 days later than this. I treat that as a cushion, not a plan.';
@@ -233,7 +235,7 @@
       }
     }
     el('circle', { cx: X(start), cy: y, r: 6, fill: '#123D18' });
-    el('text', { x: x0, y: 28, 'text-anchor': 'start', 'font-size': 12, 'font-weight': 800, fill: '#123D18', 'font-family': FONT }, today > end ? 'Christmas has passed' : 'Today');
+    el('text', { x: x0, y: 28, 'text-anchor': 'start', 'font-size': 12, 'font-weight': 800, fill: '#123D18', 'font-family': FONT }, today > end ? '21 Nov' : 'Today');
     el('line', { x1: X(start), y1: 34, x2: X(start), y2: y - 8, stroke: '#123D18', 'stroke-width': 1, 'stroke-dasharray': '3 3' });
     el('rect', { x: x1 - 5, y: y - 11, width: 10, height: 22, rx: 3, fill: '#c62828' });
     el('text', { x: x1, y: 28, 'text-anchor': 'end', 'font-size': 12, 'font-weight': 800, fill: '#c62828', 'font-family': FONT }, 'Christmas Eve');
@@ -242,12 +244,12 @@
     var marks = ['letter', 'parcel', 'express'].map(function (k) { return { k: k, d: parse(zone[k]) }; });
     // markers on the line: yours drawn last so it sits on top
     marks.filter(function (m) { return m.k !== kind; }).concat(marks.filter(function (m) { return m.k === kind; })).forEach(function (m) {
-      var past = dayDiff(today, m.d) < 0, mine = m.k === kind;
+      var past = today <= end && dayDiff(today, m.d) < 0, mine = m.k === kind;
       el('circle', { cx: X(m.d), cy: y, r: mine ? 10 : 7, fill: past ? '#c9cfc2' : (mine ? '#FFE600' : '#1B5E20'), stroke: mine ? '#123D18' : '#ffffff', 'stroke-width': mine ? 3 : 2 });
     });
     // labels as a list under the line, each with its marker colour
     marks.forEach(function (m, idx) {
-      var past = dayDiff(today, m.d) < 0, mine = m.k === kind;
+      var past = today <= end && dayDiff(today, m.d) < 0, mine = m.k === kind;
       var ly = 150 + idx * 28;
       el('circle', { cx: x0 + 7, cy: ly - 4, r: mine ? 8 : 6, fill: past ? '#c9cfc2' : (mine ? '#FFE600' : '#1B5E20'), stroke: mine ? '#123D18' : '#ffffff', 'stroke-width': mine ? 2.5 : 1.5 });
       el('text', { x: x0 + 22, y: ly, 'text-anchor': 'start', 'font-size': 14, 'font-weight': mine ? 800 : 600, fill: past ? '#8b9284' : '#123D18', 'font-family': FONT },

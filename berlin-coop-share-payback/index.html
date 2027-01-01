@@ -1,10 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="calculator">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Berlin Co-op Share Payback Plotter</title>
-<link rel="stylesheet" href="../css/brand.css">
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   :root {
     --green: #1B5E20;
@@ -27,14 +29,14 @@
 
   .cp-stage { margin: 11px 0 0; padding: 13px 13px 14px; background: #fff; border: 1px solid #E2E2D8; border-radius: 10px; }
   .cp-stage[hidden] { display: none; }
-  .cp-num { display: inline-block; font-size: .62rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #fff; background: var(--green); border-radius: 999px; padding: 3px 9px; }
+  .cp-num { display: inline-block; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #fff; background: var(--green); border-radius: 999px; padding: 3px 9px; }
   .cp-stage h3 { margin: 9px 0 3px; font-size: .95rem; color: var(--deep); }
-  .cp-note { margin: 0 0 10px; font-size: .74rem; line-height: 1.55; color: #666; }
+  .cp-note { margin: 0 0 10px; font-size: .75rem; line-height: 1.55; color: #666; }
 
   .cp-field { margin: 10px 0 0; }
   .cp-field label { display: block; font-size: .8rem; font-weight: 700; color: var(--deep); margin: 0 0 4px; }
   .cp-field input { width: 100%; font: inherit; font-size: .9rem; padding: 9px 10px; border: 2px solid var(--green); border-radius: 8px; background: #fff; color: var(--ink); }
-  .cp-field small { display: block; margin: 5px 0 0; font-size: .7rem; line-height: 1.5; color: #6B6B60; }
+  .cp-field small { display: block; margin: 5px 0 0; font-size: .75rem; line-height: 1.5; color: #6B6B60; }
 
   .cp-ladder { margin: 11px 0 0; padding: 10px 12px; border-radius: 9px; background: var(--lightgreen); color: var(--deep); font-size: .76rem; line-height: 1.55; }
   .cp-ladder b { font-size: .9rem; }
@@ -45,14 +47,14 @@
 
   .cp-plotwrap { margin: 13px 0 0; }
   canvas { display: block; width: 100%; height: auto; }
-  .cp-legend { display: flex; flex-wrap: wrap; gap: 12px; margin: 8px 0 0; font-size: .71rem; color: #444; }
+  .cp-legend { display: flex; flex-wrap: wrap; gap: 12px; margin: 8px 0 0; font-size: .75rem; color: #444; }
   .cp-legend span { display: inline-flex; align-items: center; gap: 6px; }
   .cp-key { width: 16px; height: 4px; border-radius: 2px; }
 
   .cp-figures { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; }
   .cp-fig { flex: 1 1 150px; padding: 11px 12px; border-radius: 10px; border: 1px solid #E2E2D8; background: #fff; }
   .cp-fig b { display: block; font-size: 1.28rem; line-height: 1.15; color: var(--deep); }
-  .cp-fig i { display: block; font-style: normal; font-size: .69rem; letter-spacing: .04em; text-transform: uppercase; color: #6B6B60; margin-top: 3px; }
+  .cp-fig i { display: block; font-style: normal; font-size: .75rem; letter-spacing: .04em; text-transform: uppercase; color: #6B6B60; margin-top: 3px; }
   .cp-fig.cp-warn b { color: #8A2B14; }
 
   .cp-verdict { margin: 12px 0 0; padding: 12px 14px; border-radius: 10px; background: var(--yellow); color: var(--deep); }
@@ -63,14 +65,17 @@
   .cp-lock h4 { margin: 0 0 4px; font-size: .88rem; }
   .cp-lock p { margin: 0; font-size: .79rem; line-height: 1.55; }
 
-  .cp-foot { margin: 11px 0 0; font-size: .69rem; line-height: 1.6; color: #777; }
+  .cp-foot { margin: 11px 0 0; font-size: .75rem; line-height: 1.6; color: #777; }
   .cp-foot a { color: #4A6B2A; }
+  @media (max-width:760px), (pointer:coarse) {
+    .cp-go {min-height:44px !important}
+  }
 </style>
 </head>
 <body>
 <div class="cp">
   <div class="cp-head">
-    <h2>Berlin Co-op Share Payback Plotter</h2>
+    <h2 data-bw-heading>Berlin Co-op Share Payback Plotter</h2>
     <p>A Berlin housing cooperative asks for share money before you get the keys, and that money sits with the cooperative for as long as you stay. This plots the two routes side by side: the share payment plus a low cooperative rent, against the open-market rent you would otherwise sign. Checked on 23 September 2026.</p>
   </div>
 

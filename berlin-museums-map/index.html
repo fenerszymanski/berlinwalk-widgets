@@ -1,12 +1,14 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bw-ui="map">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Berlin Museums Map | Walk of Berlin</title>
   <meta name="description" content="Filter Berlin museums by price, opening status and location on a live map.">
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="../css/brand.css">
+  <style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <script defer src="../js/brand.js"></script>
 <script defer src="../js/holiday-note.js"></script>
@@ -104,7 +106,7 @@
       padding: 6px 10px;
       background: rgba(255,255,255,.12);
       color: var(--bw-white);
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 900;
       letter-spacing: 0;
       backdrop-filter: blur(5px);
@@ -165,7 +167,7 @@
       background: var(--bw-white);
       color: var(--bw-ink);
       cursor: pointer;
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 850;
       text-align: center;
       transition: transform .16s ease, border-color .16s ease, background .16s ease;
@@ -217,7 +219,7 @@
     #bw-berlin-museums-map .bw-note {
       margin: 8px 0 0;
       color: var(--bw-muted);
-      font-size: 12px;
+      font-size: 13px;
       line-height: 1.45;
     }
 
@@ -286,7 +288,7 @@
       padding: 4px 8px;
       background: var(--bw-soft);
       color: var(--bw-green);
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 900;
       line-height: 1;
       text-transform: uppercase;
@@ -313,7 +315,7 @@
       padding: 7px 10px;
       background: var(--bw-green);
       color: var(--bw-white);
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 900;
       text-decoration: none;
     }
@@ -388,7 +390,7 @@
     #bw-berlin-museums-map .bw-popup-type {
       display: block;
       margin: 0 0 3px;
-      font-size: 9px;
+      font-size: 12px;
       font-weight: 900;
       letter-spacing: 1.2px;
       text-transform: uppercase;
@@ -460,13 +462,16 @@
       #bw-berlin-museums-map .bw-map { min-height: 370px; }
       #bw-berlin-museums-map .leaflet-popup-content { width: 226px !important; }
     }
-  </style>
+  @media (max-width:760px), (pointer:coarse) {
+    .bw-buttons button {min-height:44px !important}
+  }
+</style>
 
   <div class="bw-shell">
     <header class="bw-hero">
       <div>
         <p class="bw-kicker">Berlin Museums Map</p>
-        <h1>Find a museum that fits today.</h1>
+        <h1 data-bw-heading>Find a museum that fits today.</h1>
         <p>Filter Berlin museums by entry price, opening status and location, then jump straight to tickets or directions.</p>
         <div class="bw-hero-stats" aria-label="Map quick facts">
           <span class="bw-hero-stat">93 museums</span>

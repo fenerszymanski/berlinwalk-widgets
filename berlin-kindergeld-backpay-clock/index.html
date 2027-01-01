@@ -1,10 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="calculator">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Berlin Kindergeld Back-Pay Clock</title>
-<link rel="stylesheet" href="../css/brand.css">
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   :root {
     --green: #1B5E20;
@@ -21,9 +23,9 @@
   .kg-head p { margin: 5px 0 0; font-size: .76rem; line-height: 1.55; color: #555; }
   .kg-step { margin: 14px 0 0; padding: 12px 12px 13px; background: #fff; border: 1px solid #E2E2D8; border-radius: 10px; }
   .kg-step[hidden] { display: none; }
-  .kg-num { display: inline-block; font-size: .62rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #fff; background: var(--green); border-radius: 999px; padding: 3px 9px; }
+  .kg-num { display: inline-block; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #fff; background: var(--green); border-radius: 999px; padding: 3px 9px; }
   .kg-step label.kg-q { display: block; font-size: .9rem; font-weight: 700; color: var(--deep); margin: 9px 0 3px; }
-  .kg-hint { margin: 0 0 8px; font-size: .73rem; line-height: 1.5; color: #666; }
+  .kg-hint { margin: 0 0 8px; font-size: .75rem; line-height: 1.5; color: #666; }
   .kg-step input[type=date], .kg-step select {
     width: 100%; font: inherit; font-size: .88rem; padding: 9px 10px;
     border: 2px solid var(--green); border-radius: 8px; background: #fff; color: var(--ink);
@@ -32,13 +34,13 @@
   .kg-go:disabled { background: #9E9E9E; cursor: not-allowed; }
   .kg-gridwrap { margin: 14px 0 0; }
   canvas { display: block; width: 100%; height: auto; }
-  .kg-legend { display: flex; flex-wrap: wrap; gap: 11px; margin: 8px 0 0; font-size: .71rem; color: #444; }
+  .kg-legend { display: flex; flex-wrap: wrap; gap: 11px; margin: 8px 0 0; font-size: .75rem; color: #444; }
   .kg-legend span { display: inline-flex; align-items: center; gap: 6px; }
   .kg-swatch { width: 13px; height: 13px; border-radius: 3px; border: 1px solid rgba(0,0,0,.25); }
   .kg-figures { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; }
   .kg-fig { flex: 1 1 150px; padding: 11px 12px; border-radius: 10px; border: 1px solid #E2E2D8; background: #fff; }
   .kg-fig b { display: block; font-size: 1.3rem; line-height: 1.15; color: var(--deep); }
-  .kg-fig i { display: block; font-style: normal; font-size: .69rem; letter-spacing: .04em; text-transform: uppercase; color: #6B6B60; margin-top: 3px; }
+  .kg-fig i { display: block; font-style: normal; font-size: .75rem; letter-spacing: .04em; text-transform: uppercase; color: #6B6B60; margin-top: 3px; }
   .kg-fig.kg-gone b { color: #8A2B14; }
   .kg-verdict { margin: 12px 0 0; padding: 12px 14px; border-radius: 10px; background: var(--yellow); color: var(--deep); }
   .kg-verdict h3 { margin: 0 0 5px; font-size: .95rem; }
@@ -46,15 +48,18 @@
   .kg-status { margin: 10px 0 0; padding: 11px 13px; border-radius: 10px; background: var(--lightgreen); color: var(--deep); }
   .kg-status h3 { margin: 0 0 4px; font-size: .88rem; }
   .kg-status p { margin: 0; font-size: .8rem; line-height: 1.55; }
-  .kg-foot { margin: 11px 0 0; font-size: .69rem; line-height: 1.6; color: #777; }
+  .kg-foot { margin: 11px 0 0; font-size: .75rem; line-height: 1.6; color: #666666; }
   .kg-foot a { color: #4A6B2A; }
   .kg-back { margin: 10px 0 0; font: inherit; font-size: .76rem; font-weight: 600; cursor: pointer; padding: 7px 12px; border: 2px solid var(--green); border-radius: 999px; background: #fff; color: var(--green); }
+  @media (max-width:760px), (pointer:coarse) {
+    .kg-go {min-height:44px !important}
+  }
 </style>
 </head>
 <body>
 <div class="kg">
   <div class="kg-head">
-    <h2>Berlin Kindergeld Back-Pay Clock</h2>
+    <h2 data-bw-heading>Berlin Kindergeld Back-Pay Clock</h2>
     <p>Kindergeld is paid backwards for six months and not a day more. Put in the month your entitlement began and this marks every month that is still within reach, every month that has already gone, and what each month of waiting costs you.</p>
   </div>
 

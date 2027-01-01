@@ -16,6 +16,12 @@
 
   try {
     var params = new URLSearchParams(window.location.search);
+    // Tool-page presentation is independent of footer opt-in. Preserve content
+    // and attribution on standalone tools and all other embed surfaces.
+    if (document.documentElement.hasAttribute('data-bw-ui') &&
+        (params.get('surface') === 'tool-page' || window.name === 'bw-fast-tool')) {
+      document.documentElement.setAttribute('data-bw-host', 'tool');
+    }
     if (params.get('resize') === 'none' || params.get('autoresize') === 'none') return;
   } catch (e) { /* old browser, proceed with resize reporting */ }
 

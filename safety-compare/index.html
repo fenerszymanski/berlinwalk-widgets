@@ -1,10 +1,12 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bw-ui="map">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>European Capitals Safety Comparison | Walk of Berlin</title>
-  <link rel="stylesheet" href="../css/brand.css">
+  <style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
   <script defer src="../js/brand.js"></script>
 </head>
 <body>
@@ -51,7 +53,7 @@
 
     #bw-safety-compare .bw-kicker {
       color: var(--bw-yellow);
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 800;
       letter-spacing: 2.5px;
       text-transform: uppercase;
@@ -71,7 +73,7 @@
     #bw-safety-compare thead th {
       background: #FAFAF5;
       color: var(--bw-muted);
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 800;
       letter-spacing: 1.2px;
       text-transform: uppercase;
@@ -116,7 +118,7 @@
     }
 
     #bw-safety-compare .bw-score.moderate {
-      color: var(--bw-moderate);
+      color: #874e00;
     }
 
     #bw-safety-compare .bw-score.high {
@@ -125,7 +127,7 @@
 
     #bw-safety-compare .bw-label {
       display: inline-block;
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 800;
       letter-spacing: 0.8px;
       text-transform: uppercase;
@@ -161,7 +163,7 @@
       display: inline-block;
       background: var(--bw-yellow);
       color: var(--bw-green);
-      font-size: 9px;
+      font-size: 12px;
       font-weight: 800;
       letter-spacing: 1px;
       text-transform: uppercase;
@@ -175,7 +177,7 @@
       padding: 12px 20px;
       background: #FAFAF5;
       border-top: 1px solid var(--bw-border);
-      font-size: 11px;
+      font-size: 12px;
       color: var(--bw-muted);
       line-height: 1.5;
     }
@@ -189,7 +191,7 @@
       #bw-safety-compare { margin: 22px 0; }
       #bw-safety-compare .bw-head { padding: 12px 16px; gap: 8px; }
       #bw-safety-compare .bw-icon { font-size: 16px; }
-      #bw-safety-compare .bw-kicker { font-size: 10px; letter-spacing: 2px; }
+      #bw-safety-compare .bw-kicker { font-size: 12px; letter-spacing: 2px; }
       #bw-safety-compare .bw-body { padding: 12px 14px; }
 
       #bw-safety-compare table,
@@ -226,7 +228,7 @@
 
       #bw-safety-compare tbody td::before {
         content: attr(data-label);
-        font-size: 10px;
+        font-size: 12px;
         font-weight: 800;
         letter-spacing: 0.8px;
         text-transform: uppercase;
@@ -244,7 +246,7 @@
         border-bottom: 1px solid var(--bw-border);
       }
 
-      #bw-safety-compare .bw-footer { padding: 10px 14px; font-size: 10.5px; }
+      #bw-safety-compare .bw-footer { padding: 10px 14px; font-size: 12px; }
     }
   </style>
 

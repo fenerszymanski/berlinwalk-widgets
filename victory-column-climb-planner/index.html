@@ -1,12 +1,14 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bw-ui="guide">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Victory Column Climb Planner | Walk of Berlin</title>
   <meta name="description" content="Decide whether the Berlin Victory Column climb fits your day: weather, stairs, timing, mobility and route pairings.">
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="../css/brand.css">
+  <style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
   <script defer src="../js/brand.js"></script>
 
 </head>
@@ -125,7 +127,7 @@
       border-radius: 999px;
       color: var(--bw-white);
       display: inline-flex;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 900;
       line-height: 1.2;
       min-height: 31px;
@@ -164,7 +166,7 @@
 
     #bw-victory-planner .bw-label {
       color: var(--bw-muted);
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 950;
       line-height: 1.3;
       text-transform: uppercase;
@@ -187,7 +189,7 @@
       border-radius: 8px;
       color: var(--bw-text);
       cursor: pointer;
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 850;
       line-height: 1.25;
       min-height: 42px;
@@ -240,7 +242,7 @@
 
     #bw-victory-planner .bw-score span {
       color: rgba(27, 94, 32, .72);
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 950;
       letter-spacing: 0;
       text-transform: uppercase;
@@ -294,7 +296,7 @@
 
     #bw-victory-planner .bw-step span {
       color: var(--bw-muted);
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 700;
       line-height: 1.42;
     }
@@ -343,7 +345,7 @@
       border-radius: 8px;
       color: var(--bw-white);
       display: inline-flex;
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 950;
       justify-content: center;
       line-height: 1.2;
@@ -358,7 +360,7 @@
       border: 1px solid rgba(158, 90, 0, .22);
       border-radius: 8px;
       color: #4E3B00;
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 750;
       line-height: 1.55;
       padding: 12px;
@@ -412,7 +414,7 @@
   <div class="bw-shell">
     <section class="bw-hero" aria-labelledby="bw-victory-title">
       <p class="bw-kicker">Walk of Berlin Tool</p>
-      <h1 id="bw-victory-title">Victory Column Climb Planner</h1>
+      <h1 id="bw-victory-title" data-bw-repeat data-bw-heading>Victory Column Climb Planner</h1>
       <p>Decide whether the Siegessäule climb fits today's weather, your legs, your timing and the rest of your Berlin route.</p>
       <div class="bw-hero-facts" aria-label="Victory Column facts">
         <span class="bw-chip">285 steps</span>

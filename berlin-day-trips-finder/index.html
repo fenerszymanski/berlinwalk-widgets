@@ -1,10 +1,12 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bw-ui="planner">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Berlin Day Trip Finder | BerlinWalk</title>
-  <link rel="stylesheet" href="../css/brand.css">
+  <title>Berlin Day Trip Finder | Walk of Berlin</title>
+  <style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
   <script defer src="../js/brand.js"></script>
 </head>
 <body>
@@ -48,7 +50,7 @@
 
     #bw-day-trips .bw-kicker {
       color: var(--bw-yellow);
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 800;
       letter-spacing: 2.5px;
       text-transform: uppercase;
@@ -114,7 +116,7 @@
     #bw-day-trips .bw-map-hint {
       margin: 2px 0 0;
       color: var(--bw-muted);
-      font-size: 12px;
+      font-size: 13px;
       line-height: 1.45;
     }
 
@@ -200,7 +202,7 @@
     #bw-day-trips .bw-popup-type {
       color: var(--bw-yellow);
       display: block;
-      font-size: 9px;
+      font-size: 12px;
       font-weight: 800;
       letter-spacing: 1.2px;
       margin-bottom: 2px;
@@ -218,7 +220,7 @@
 
     #bw-day-trips .bw-popup-note {
       color: var(--bw-text);
-      font-size: 12px;
+      font-size: 13px;
       line-height: 1.5;
       margin: 0 0 9px;
     }
@@ -227,7 +229,7 @@
       border-top: 1px dashed var(--bw-border);
       color: var(--bw-text);
       display: flex;
-      font-size: 11.5px;
+      font-size: 12px;
       gap: 8px;
       line-height: 1.45;
       padding-top: 7px;
@@ -237,7 +239,7 @@
     #bw-day-trips .bw-popup-label {
       color: var(--bw-green);
       flex: 0 0 50px;
-      font-size: 9px;
+      font-size: 12px;
       font-weight: 800;
       letter-spacing: 0.4px;
       text-transform: uppercase;
@@ -252,7 +254,7 @@
       background: var(--bw-yellow);
       color: var(--bw-green);
       font-weight: 800;
-      font-size: 11px;
+      font-size: 12px;
       text-decoration: none;
       border-radius: 8px;
       transition: background 0.15s ease;
@@ -265,7 +267,7 @@
       flex-wrap: wrap;
       gap: 6px 14px;
       margin-top: 9px;
-      font-size: 11px;
+      font-size: 12px;
       color: var(--bw-muted);
       line-height: 1.4;
     }
@@ -303,7 +305,7 @@
     #bw-day-trips .bw-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 
     #bw-day-trips .bw-card-tag {
-      font-size: 9px;
+      font-size: 12px;
       font-weight: 800;
       letter-spacing: 1.2px;
       text-transform: uppercase;
@@ -314,7 +316,7 @@
     }
 
     #bw-day-trips .bw-card-time {
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 800;
       letter-spacing: 0.4px;
       text-transform: uppercase;
@@ -328,7 +330,7 @@
     #bw-day-trips .bw-card-row {
       display: flex;
       gap: 8px;
-      font-size: 11.5px;
+      font-size: 12px;
       color: var(--bw-text);
       line-height: 1.45;
       border-top: 1px dashed var(--bw-border);
@@ -339,7 +341,7 @@
     #bw-day-trips .bw-card-label {
       color: var(--bw-green);
       font-weight: 800;
-      font-size: 10px;
+      font-size: 12px;
       letter-spacing: 0.4px;
       text-transform: uppercase;
       min-width: 52px;
@@ -357,7 +359,7 @@
       background: var(--bw-yellow);
       color: var(--bw-green);
       font-weight: 800;
-      font-size: 11px;
+      font-size: 12px;
       text-decoration: none;
       border-radius: 8px;
       transition: background 0.15s ease;
@@ -373,7 +375,7 @@
       line-height: 1.55;
     }
 
-    #bw-day-trips .bw-count { font-size: 11px; color: var(--bw-muted); margin: 14px 0 0; text-align: center; }
+    #bw-day-trips .bw-count { font-size: 12px; color: var(--bw-muted); margin: 14px 0 0; text-align: center; }
     #bw-day-trips .bw-count strong { color: var(--bw-green); font-weight: 800; }
 
     #bw-day-trips .bw-tour-note {
@@ -382,7 +384,7 @@
       background: var(--bw-lime-soft);
       border: 1px solid var(--bw-border);
       border-radius: 10px;
-      font-size: 12px;
+      font-size: 13px;
       line-height: 1.55;
       color: var(--bw-text);
     }
@@ -393,13 +395,15 @@
       #bw-day-trips .bw-head { padding: 12px 16px; }
       #bw-day-trips .bw-body { padding: 14px; }
       #bw-day-trips .bw-grid { grid-template-columns: 1fr; }
-      #bw-day-trips .bw-filter { font-size: 11px; padding: 7px 12px; }
+      #bw-day-trips .bw-filter { font-size: 12px; padding: 7px 12px; }
       #bw-day-trips .bw-map-copy { display: block; }
       #bw-day-trips .bw-map-count { display: inline-flex; margin-top: 7px; }
       #bw-day-trips .bw-map-container { height: 310px; }
       #bw-day-trips .leaflet-popup-content { width: 215px !important; }
     }
-  </style>
+
+  #bw-day-trips .bw-filter.time.active {background:#ffe600; color:#123d18}
+</style>
 
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 

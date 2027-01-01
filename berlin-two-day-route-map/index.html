@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bw-ui="planner">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,9 +7,14 @@
   <meta name="description" content="Follow a practical two-day Berlin route from Alexanderplatz to the Reichstag, then Nordbahnhof to the East Side Gallery and Kreuzberg.">
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
-  <link rel="stylesheet" href="../css/brand.css">
+  <style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
   <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
   <script defer src="../js/brand.js"></script>
+<link rel="stylesheet" href="../css/tools/map-groups.css">
+<script async src="../js/tool-map-groups.js"></script>
+  <script defer src="../js/tool-tabs.js"></script>
 </head>
 <body>
   <main class="bw-two-day" aria-labelledby="route-title">
@@ -43,7 +48,7 @@
           radial-gradient(circle at 82% 12%, rgba(255,230,0,.20), transparent 28%),
           linear-gradient(130deg, var(--green-dark), var(--green));
       }
-      .route-kicker { margin: 0 0 8px; color: var(--yellow); font-size: 11px; font-weight: 900; letter-spacing: 2.2px; text-transform: uppercase; }
+      .route-kicker { margin: 0 0 8px; color: var(--yellow); font-size: 12px; font-weight: 900; letter-spacing: 2.2px; text-transform: uppercase; }
       .route-head h1 { margin: 0; max-width: 720px; color: var(--white); font-size: clamp(30px, 5vw, 56px); line-height: 1.02; letter-spacing: -.035em; }
       .route-head p { margin: 13px 0 0; max-width: 690px; color: #e5f0e2; font-size: 15px; line-height: 1.62; }
       .route-rule { padding: 16px 18px; border: 1px solid rgba(255,255,255,.24); border-radius: 16px; background: rgba(4,24,8,.34); backdrop-filter: blur(5px); }
@@ -64,7 +69,7 @@
       .day-button:hover, .day-button:focus-visible { border-color: var(--lime); outline: 3px solid rgba(124,179,66,.22); outline-offset: 1px; }
       .day-button[aria-selected="true"] { border-color: var(--green); background: var(--green); color: var(--white); }
       .day-button b { display: block; font-size: 15px; line-height: 1.25; }
-      .day-button span { display: block; margin-top: 3px; color: var(--muted); font-size: 11px; line-height: 1.35; }
+      .day-button span { display: block; margin-top: 3px; color: var(--muted); font-size: 12px; line-height: 1.35; }
       .day-button[aria-selected="true"] span { color: #dcebd8; }
       .route-grid { display: grid; grid-template-columns: minmax(0, 1.18fr) minmax(310px, .82fr); gap: 14px; align-items: stretch; }
       .map-panel { position: relative; min-width: 0; min-height: 580px; overflow: hidden; border: 1px solid var(--line); border-radius: 18px; background: #dfe8d6; }
@@ -75,28 +80,28 @@
       .day-meta { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px; }
       .meta-card { min-width: 0; padding: 11px; border: 1px solid var(--line); border-radius: 12px; background: var(--white); }
       .meta-card b { display: block; color: var(--green); font-size: 16px; line-height: 1.1; }
-      .meta-card span { display: block; margin-top: 4px; color: var(--muted); font-size: 9px; font-weight: 800; letter-spacing: .6px; line-height: 1.25; text-transform: uppercase; }
+      .meta-card span { display: block; margin-top: 4px; color: var(--muted); font-size: 12px; font-weight: 800; letter-spacing: .6px; line-height: 1.25; text-transform: uppercase; }
       .stop-strip { display: flex; gap: 6px; min-width: 0; overflow-x: auto; padding: 2px 2px 7px; scrollbar-width: thin; }
-      .stop-dot { flex: 0 0 36px; width: 36px; height: 36px; border: 1px solid var(--line); border-radius: 50%; cursor: pointer; background: var(--white); color: var(--green); font-weight: 900; }
+      .stop-dot { flex: 0 0 44px; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 50%; cursor: pointer; background: var(--white); color: var(--green); font-weight: 900; }
       .stop-dot:hover, .stop-dot:focus-visible { border-color: var(--lime); outline: 3px solid rgba(124,179,66,.22); }
       .stop-dot[aria-current="step"] { border-color: var(--yellow); background: var(--yellow); color: var(--green-dark); box-shadow: 0 0 0 3px rgba(255,230,0,.28); }
       .stop-card { position: relative; min-width: 0; padding: 20px; border: 1px solid var(--line); border-radius: 18px; background: var(--white); overflow: hidden; }
       .stop-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 5px; background: linear-gradient(90deg, var(--yellow), var(--lime), var(--green)); }
-      .stop-time { margin: 0 0 7px; color: var(--green); font-size: 11px; font-weight: 900; letter-spacing: 1.5px; text-transform: uppercase; }
+      .stop-time { margin: 0 0 7px; color: var(--green); font-size: 12px; font-weight: 900; letter-spacing: 1.5px; text-transform: uppercase; }
       .stop-card h2 { margin: 0; color: var(--green-dark); font-size: clamp(22px, 3vw, 31px); line-height: 1.08; letter-spacing: -.02em; }
       .stop-context { margin: 11px 0 0; color: var(--ink); font-size: 13px; line-height: 1.58; }
       .action-block { display: grid; gap: 8px; margin-top: 16px; }
       .action-row { display: grid; grid-template-columns: 62px minmax(0,1fr); gap: 9px; align-items: start; padding-top: 9px; border-top: 1px solid var(--line); }
-      .action-row b { color: var(--green); font-size: 10px; letter-spacing: .8px; text-transform: uppercase; }
-      .action-row span { color: var(--muted); font-size: 12px; line-height: 1.48; }
-      .map-link, .map-link:visited { display: inline-flex; align-items: center; justify-content: center; margin-top: 16px; min-height: 42px; padding: 10px 14px; border-radius: 10px; background: var(--yellow); color: var(--green-dark); font-size: 12px; font-weight: 900; text-decoration: none; }
+      .action-row b { color: var(--green); font-size: 12px; letter-spacing: .8px; text-transform: uppercase; }
+      .action-row span { color: var(--muted); font-size: 13px; line-height: 1.48; }
+      .map-link, .map-link:visited { display: inline-flex; align-items: center; justify-content: center; margin-top: 16px; min-height: 42px; padding: 10px 14px; border-radius: 10px; background: var(--yellow); color: var(--green-dark); font-size: 13px; font-weight: 900; text-decoration: none; }
       .map-link:hover, .map-link:focus-visible { background: #f4dc00; color: var(--green-dark); outline: 3px solid rgba(124,179,66,.26); outline-offset: 2px; }
       .route-controls { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; }
       .route-control { min-height: 44px; border: 1px solid var(--green); border-radius: 11px; cursor: pointer; background: var(--white); color: var(--green); font-weight: 900; }
       .route-control:hover, .route-control:focus-visible { background: var(--soft); outline: 3px solid rgba(124,179,66,.22); }
       .route-control:disabled { cursor: default; opacity: .42; }
-      .route-foot { margin: 14px 2px 0; color: var(--muted); font-size: 11px; line-height: 1.5; }
-      .credits-button, .credits-button:visited { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; margin-top: 12px; padding: 9px 13px; border: 1px solid var(--green); border-radius: 999px; cursor: pointer; background: var(--white); color: var(--green-dark); font-size: 11px; font-weight: 900; }
+      .route-foot { margin: 14px 2px 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
+      .credits-button, .credits-button:visited { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; margin-top: 12px; padding: 9px 13px; border: 1px solid var(--green); border-radius: 999px; cursor: pointer; background: var(--white); color: var(--green-dark); font-size: 12px; font-weight: 900; }
       .credits-button:hover, .credits-button:focus-visible { background: var(--soft); outline: 3px solid rgba(124,179,66,.22); outline-offset: 2px; }
       .credits-backdrop[hidden] { display: none !important; }
       .credits-backdrop { position: fixed; z-index: 9999; inset: 0; display: grid; place-items: center; padding: 18px; background: rgba(2,13,7,.72); }
@@ -133,12 +138,16 @@
         .action-row { grid-template-columns: 52px minmax(0,1fr); }
       }
       @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; } }
-    </style>
+  @media (max-width:295px) {
+    .meta-card span {letter-spacing:0;overflow-wrap:anywhere}
+    .meta-card {padding-inline:1px}
+  }
+</style>
 
     <header class="route-head">
       <div>
         <p class="route-kicker">Walk of Berlin route board</p>
-        <h1 id="route-title">Two days. Two clear Berlin stories.</h1>
+        <h1 id="route-title" data-bw-heading>Two days. Two clear Berlin stories.</h1>
         <p>Day 1 reads the historic centre from Alexanderplatz to the Reichstag. Day 2 follows the Wall from Nordbahnhof, then crosses to the East Side Gallery and Kreuzberg.</p>
       </div>
       <div class="route-rule">
@@ -277,6 +286,7 @@
       function ensureMap() {
         if (map || !window.L) return;
         map = L.map('route-map', { scrollWheelZoom: false, zoomControl: true });
+        (window.bwToolMaps = window.bwToolMaps || []).push(map);
         L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
           maxZoom: 19,
           attribution: '&copy; OpenStreetMap contributors'
@@ -302,7 +312,7 @@
         }
 
         day.stops.forEach(function (stop, index) {
-          var marker = L.marker([stop.lat, stop.lng], { icon: markerIcon(index, index === activeStop) })
+          var marker = L.marker([stop.lat, stop.lng], { bwPlace: true, title: (index + 1) + '. ' + stop.name, icon: markerIcon(index, index === activeStop) })
             .addTo(map)
             .bindPopup('<b>' + (index + 1) + '. ' + stop.name + '</b><br>' + stop.time);
           marker.on('click', function () { setStop(index, false); });

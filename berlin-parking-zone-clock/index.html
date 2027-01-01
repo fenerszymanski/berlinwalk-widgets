@@ -1,10 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="map">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Berlin Parking Zone Clock</title>
-<link rel="stylesheet" href="../css/brand.css">
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   :root {
     --green: #1B5E20;
@@ -25,7 +27,7 @@
 
   .pz-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 10px; margin: 13px 0 0; }
   .pz-controls .pz-wide { grid-column: 1 / -1; }
-  .pz-controls label { display: block; font-size: .63rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--deep); margin: 0 0 4px; }
+  .pz-controls label { display: block; font-size: .75rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--deep); margin: 0 0 4px; }
   .pz-controls select {
     font: inherit; font-size: .81rem; font-weight: 600; color: var(--deep);
     width: 100%; padding: 8px 9px; border-radius: 9px; border: 2px solid var(--green);
@@ -41,28 +43,28 @@
   .pz-card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 7px; }
   .pz-canvas { display: block; width: 100%; height: auto; border-radius: 8px; cursor: pointer; }
   .pz-weekcanvas { display: block; width: 100%; height: auto; border-radius: 6px; }
-  .pz-legend { display: flex; flex-wrap: wrap; gap: 9px; margin: 7px 3px 2px; font-size: .67rem; color: #555; }
+  .pz-legend { display: flex; flex-wrap: wrap; gap: 9px; margin: 7px 3px 2px; font-size: .75rem; color: #555; }
   .pz-legend span { display: inline-flex; align-items: center; gap: 5px; }
   .pz-swatch { width: 12px; height: 12px; border-radius: 3px; border: 1px solid rgba(0,0,0,.22); }
   .pz-side { min-width: 0; display: grid; gap: 11px; }
-  .pz-weekhead { margin: 0 0 6px; font-size: .63rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--deep); }
+  .pz-weekhead { margin: 0 0 6px; font-size: .75rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--deep); }
 
   .pz-detail { padding: 12px 13px; border-radius: 11px; background: var(--yellow); color: var(--deep); }
   .pz-detail h3 { margin: 0 0 3px; font-size: .95rem; color: var(--deep); line-height: 1.3; }
-  .pz-where { margin: 0 0 8px; font-size: .74rem; line-height: 1.45; color: #3A4A2E; }
+  .pz-where { margin: 0 0 8px; font-size: .75rem; line-height: 1.45; color: #3A4A2E; }
   .pz-facts { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
   .pz-facts li { font-size: .8rem; line-height: 1.45; color: var(--deep); display: flex; justify-content: space-between; gap: 10px; }
   .pz-facts li span:last-child { font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
   .pz-note { margin: 8px 0 0; padding: 7px 9px; border-radius: 7px; background: rgba(18,61,24,.1); font-size: .76rem; line-height: 1.45; color: var(--deep); font-weight: 600; }
   .pz-verdict { margin: 9px 0 0; padding-top: 8px; border-top: 2px solid rgba(18,61,24,.28); font-size: .81rem; line-height: 1.5; color: var(--deep); font-weight: 600; }
 
-  .pz-foot { margin: 11px 0 0; font-size: .68rem; line-height: 1.6; color: #777; }
+  .pz-foot { margin: 11px 0 0; font-size: .75rem; line-height: 1.6; color: #666666; }
 </style>
 </head>
 <body>
 <div class="pz">
   <div class="pz-head">
-    <h2>Berlin Parking Zone Clock</h2>
+    <h2 data-bw-heading>Berlin Parking Zone Clock</h2>
     <p>All <strong id="pzCount">105</strong> managed parking zones in Berlin, with the hour each one actually stops charging. Pick a moment and the map repaints. Tap a zone on the map to read its week.</p>
   </div>
 

@@ -1,11 +1,13 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bw-ui="planner">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Berlin Transport Backup Planner | Walk of Berlin</title>
   <meta name="description" content="A Berlin transport disruption planner that helps tourists make the city smaller, find the working layer, and protect flights, trains or tour timing.">
-  <link rel="stylesheet" href="../css/brand.css">
+  <style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
   <style>
     :root {
       --green: #1B5E20;
@@ -17,7 +19,7 @@
       --ink: #212121;
       --muted: #5a665b;
       --line: rgba(27, 94, 32, 0.18);
-      --red: #E63946;
+      --red: #b62436;
       --white: #ffffff;
       color-scheme: light;
       font-family: Montserrat, Arial, sans-serif;
@@ -136,7 +138,7 @@
       display: block;
       margin-top: 5px;
       color: rgba(255, 255, 255, 0.84);
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 800;
       line-height: 1.35;
     }
@@ -257,7 +259,7 @@
 
     .bw-situation span {
       color: #526258;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 750;
       line-height: 1.35;
     }
@@ -276,7 +278,7 @@
       background: #f8fbf3;
       color: var(--green);
       cursor: pointer;
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 900;
       line-height: 1.25;
       text-align: center;
@@ -451,7 +453,7 @@
     .bw-action p {
       margin-top: 6px;
       color: #4a5a50;
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 720;
       line-height: 1.43;
     }
@@ -492,7 +494,7 @@
       border-radius: 8px;
       background: rgba(255, 255, 255, 0.1);
       color: var(--white);
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 900;
       line-height: 1.28;
       text-decoration: none;
@@ -528,7 +530,7 @@
       display: block;
       margin-top: 7px;
       color: #48564e;
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 720;
       line-height: 1.45;
     }
@@ -627,7 +629,7 @@
       .bw-link-grid a {
         min-height: 52px;
         padding: 9px;
-        font-size: 11px;
+        font-size: 12px;
       }
     }
   </style>
@@ -637,7 +639,7 @@
     <header class="bw-hero">
       <div class="bw-hero-copy">
         <p class="bw-kicker">Berlin disruption day</p>
-        <h1>Make the city smaller first</h1>
+        <h1 data-bw-heading>Make the city smaller first</h1>
         <p>When the station board goes red, do not fight the whole map. Pick what needs saving, find the transport layer that still works, then make one practical Berlin move.</p>
         <div class="bw-hero-rules" aria-label="Planner rules">
           <div class="bw-hero-rule">
@@ -673,7 +675,7 @@
     <div class="bw-board">
       <aside class="bw-controls" aria-label="Planner controls">
         <div class="bw-control-head">
-          <h2>What is the real problem?</h2>
+          <h2 data-bw-display>What is the real problem?</h2>
           <p>A loose museum day, a flight and a tour start should not use the same backup. Choose the pressure first.</p>
         </div>
 
@@ -730,7 +732,7 @@
 
         <div class="bw-result-copy">
           <p class="bw-mode" id="resultMode">Best move: make central Berlin the plan</p>
-          <h2 id="resultTitle">Walk the city that is already near you</h2>
+          <h2 id="resultTitle" data-bw-display>Walk the city that is already near you</h2>
           <p class="bw-lead" id="resultLead">If you are already around Alexanderplatz or Museum Island and the day is flexible, stop forcing the same train. Walk west, keep the official app open, and rejoin transport from a calmer hub.</p>
 
           <section class="bw-route" aria-label="Suggested route">

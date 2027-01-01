@@ -1,15 +1,14 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="planner">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Brandenburg Gate Food Escape</title>
 <meta name="description" content="Standing hungry at the Brandenburg Gate? Say what you want and how far you will walk, and get the direction, the walk time, and an honest verdict for a better meal than the ones on Pariser Platz." />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231B5E20'/%3E%3Ccircle cx='32' cy='32' r='20' fill='%23FFE600'/%3E%3Cpath d='M24 20v24M24 20c-3 0-3 8 0 8M28 20v24M40 20l-2 14h6l-2-14 2-2v26' stroke='%231B5E20' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="../css/brand.css" />
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   :root{
     --green:#1B5E20; --green-dark:#123D18; --green-mid:#2E7D32;
@@ -27,7 +26,7 @@
   .wrap{max-width:700px;margin:0 auto;padding:4px 4px 12px}
   .card{background:var(--cream);border:1px solid var(--line);border-radius:18px;overflow:hidden}
   .head{background:var(--green);color:#fff;padding:18px 18px 16px}
-  .kicker{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--yellow);font-weight:700;margin:0 0 6px}
+  .kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--yellow);font-weight:700;margin:0 0 6px}
   .head h1{margin:0 0 6px;font-size:21px;line-height:1.15;font-weight:800}
   .head p{margin:0;font-size:13.5px;color:#e8f0e4;line-height:1.5}
   .body{padding:16px 16px 6px}
@@ -54,20 +53,20 @@
   .move h3{margin:0;font-size:15.5px;font-weight:800;color:var(--green-dark);line-height:1.25}
   .walk{flex:0 0 auto;background:var(--yellow);color:var(--green-dark);font-weight:800;font-size:11.5px;
     border-radius:999px;padding:5px 10px;white-space:nowrap}
-  .dir{font-size:11.5px;font-weight:700;color:var(--green-mid);text-transform:uppercase;letter-spacing:.05em;margin:8px 0 6px}
+  .dir{font-size:12px;font-weight:700;color:var(--green-mid);text-transform:uppercase;letter-spacing:.05em;margin:8px 0 6px}
   .move p{margin:0;font-size:13.2px;color:var(--ink);line-height:1.55}
-  .verdict{margin-top:9px;font-size:12.6px;color:var(--muted);font-style:italic;border-top:1px dashed var(--line);padding-top:8px}
-  .flag{display:inline-block;margin-top:9px;font-size:11.5px;font-weight:700;border-radius:8px;padding:3px 8px}
+  .verdict{margin-top:9px;font-size:13px;color:var(--muted);font-style:italic;border-top:1px dashed var(--line);padding-top:8px}
+  .flag{display:inline-block;margin-top:9px;font-size:12px;font-weight:700;border-radius:8px;padding:3px 8px}
   .flag.ok{background:#e5f2e0;color:#2e5b2a}
   .flag.no{background:#fbeceb;color:#8a2e25}
   .none{background:var(--panel);border:1px dashed var(--line);border-radius:12px;padding:14px;font-size:13px;color:var(--muted)}
   .local{margin:6px 0 2px;background:var(--green);color:#fff;border-radius:14px;padding:14px 15px}
   .local .qlabel{color:var(--yellow);margin-bottom:6px}
   .local p{margin:0;font-size:13.4px;color:#eaf1e6;line-height:1.6}
-  .foot{font-size:11.5px;color:var(--muted);margin:12px 2px 2px;line-height:1.5}
+  .foot{font-size:13px;color:var(--muted);margin:12px 2px 2px;line-height:1.5}
   @media (max-width:430px){
     .head h1{font-size:19px}
-    .chip{font-size:12.5px;padding:8px 12px}
+    .chip{font-size:13px;padding:8px 12px}
   }
 </style>
 </head>
@@ -76,7 +75,7 @@
   <div class="card">
     <div class="head">
       <p class="kicker">Walk of Berlin · Free tool</p>
-      <h1>Hungry at the Brandenburg Gate?</h1>
+      <h1 data-bw-heading>Hungry at the Brandenburg Gate?</h1>
       <p>Pariser Platz is one of the worst places in Berlin to eat: a handful of photo-menu restaurants charging landmark prices. Tell me what you want and how far you will walk, and I will point you at something better. Walk times are from the Gate itself.</p>
     </div>
     <div class="body">
@@ -101,7 +100,7 @@
       </div>
 
       <div class="toggle">
-        <label class="switch"><input type="checkbox" id="sun" /><span class="slider"></span></label>
+        <label class="switch"><input type="checkbox" id="sun" aria-label="It is Sunday" /><span class="slider"></span></label>
         <span>It is Sunday (shops and malls are shut)</span>
       </div>
 

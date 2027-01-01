@@ -1,10 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="map">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Berlin Church Tax Map</title>
-<link rel="stylesheet" href="../css/brand.css">
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -13,7 +15,7 @@
   }
   .ct-head h1 { font-size: 19px; line-height: 1.25; color: #1B5E20; }
   .ct-head p { font-size: 13px; line-height: 1.5; color: #454d42; margin-top: 5px; }
-  .ct-label { font-size: 10.5px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: #1B5E20; margin: 16px 0 7px; }
+  .ct-label { font-size: 12px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: #1B5E20; margin: 16px 0 7px; }
 
   .ct-map { border: 1px solid #dfe6d6; border-radius: 12px; overflow: hidden; background: #f7f9f3; }
   .ct-map svg { display: block; width: 100%; height: auto; touch-action: manipulation; }
@@ -21,10 +23,10 @@
   .ct-area:focus { outline: none; }
   .ct-area.is-on { stroke: #10230f; stroke-width: 2.4; }
   .ct-pin { pointer-events: none; }
-  .ct-hint { font-size: 11.5px; color: #4d5649; padding: 7px 10px; border-top: 1px solid #dfe6d6; background: #fcfdf9; line-height: 1.45; }
+  .ct-hint { font-size: 13px; color: #4d5649; padding: 7px 10px; border-top: 1px solid #dfe6d6; background: #fcfdf9; line-height: 1.45; }
 
   .ct-key { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 9px; }
-  .ct-kb { font-family: inherit; font-size: 11.5px; font-weight: 700; border: 1.5px solid #dde5d3; background: #fff; color: #3f473c;
+  .ct-kb { font-family: inherit; font-size: 12px; font-weight: 700; border: 1.5px solid #dde5d3; background: #fff; color: #3f473c;
     border-radius: 999px; padding: 5px 10px 5px 7px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
   .ct-kb i { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
   .ct-kb.is-on { border-color: #10230f; background: #FFE600; color: #123D18; }
@@ -50,12 +52,12 @@
   .ct-chart { margin-top: 10px; border: 1px solid #dfe6d6; border-radius: 12px; background: #fcfdf9; padding: 6px 4px 2px; }
   .ct-chart svg { display: block; width: 100%; height: auto; }
   .ct-months { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; margin-top: 9px; }
-  .ct-mo { font-family: inherit; font-size: 10.5px; font-weight: 700; border: 1.5px solid #dde5d3; background: #fff; color: #3f473c;
+  .ct-mo { font-family: inherit; font-size: 12px; font-weight: 700; border: 1.5px solid #dde5d3; background: #fff; color: #3f473c;
     border-radius: 8px; padding: 6px 1px; cursor: pointer; min-width: 0; overflow: hidden; }
   .ct-mo.is-on { border-color: #10230f; background: #1B5E20; color: #fff; }
   .ct-fee { margin-top: 11px; font-size: 12.5px; line-height: 1.5; color: #454d42; }
   .ct-fee b { color: #1B5E20; }
-  .ct-src { margin-top: 14px; font-size: 11px; line-height: 1.5; color: #6b7366; }
+  .ct-src { margin-top: 14px; font-size: 12px; line-height: 1.5; color: #6b7366; }
   .ct-src a { color: #1B5E20; }
   @media (max-width: 420px) {
     .ct-head h1 { font-size: 17px; }
@@ -65,13 +67,13 @@
 </head>
 <body>
   <div class="ct-head">
-    <h1>Which Berlin court takes your church exit, and what waiting costs</h1>
+    <h1 data-bw-heading>Which Berlin court takes your church exit, and what waiting costs</h1>
     <p>Berlin runs the declaration through ten Amtsgerichte, and their map is the old district map, not today's twelve Bezirke. Tap where you live, then put your own payslip figure in.</p>
   </div>
 
   <div class="ct-label">Tap your Ortsteil</div>
   <div class="ct-map">
-    <svg id="ctMap" viewBox="0 0 640 530" role="img" aria-label="Map of Berlin coloured by the Amtsgericht that takes a church exit declaration"></svg>
+    <svg id="ctMap" viewBox="0 0 640 530" role="group" aria-label="Map of Berlin coloured by the Amtsgericht that takes a church exit declaration"></svg>
     <div class="ct-hint" id="ctHint"></div>
   </div>
   <div class="ct-key" id="ctKey"></div>

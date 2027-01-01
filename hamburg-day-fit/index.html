@@ -1,15 +1,14 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="planner">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Hamburg in a Day: Does Your Plan Actually Fit?</title>
 <meta name="description" content="A Hamburg day trip from Berlin is a time problem. Set when your train gets you in and out, tick the sights you want, and see honestly whether the day fits or whether you should commit to one zone." />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231B5E20'/%3E%3Crect x='10' y='34' width='44' height='8' rx='4' fill='%23C5E1A5'/%3E%3Crect x='10' y='34' width='27' height='8' rx='4' fill='%23FFE600'/%3E%3C/svg%3E" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="../css/brand.css" />
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   :root {
     --green: #1B5E20;
@@ -37,7 +36,7 @@
     padding: 22px 20px 20px;
   }
   .hdf-kicker {
-    display: inline-block; font-size: 10.5px; font-weight: 700; letter-spacing: 0.14em;
+    display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 0.14em;
     color: var(--green-dark); background: var(--yellow); border-radius: 999px;
     padding: 4px 10px; margin-bottom: 11px; text-transform: uppercase;
   }
@@ -50,15 +49,15 @@
   }
   .hdf-group { margin-top: 15px; }
   .hdf-group:first-child { margin-top: 0; }
-  .hdf-label { font-size: 11px; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--green); margin-bottom: 8px; }
+  .hdf-label { font-size: 12px; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--green); margin-bottom: 8px; }
   .hdf-chips { display: flex; flex-wrap: wrap; gap: 8px; }
   .hdf-chip {
-    font-family: inherit; font-size: 12.5px; font-weight: 600; color: var(--green-dark);
+    font-family: inherit; font-size: 13px; font-weight: 600; color: var(--green-dark);
     background: #F1F5EC; border: 1.5px solid #D9E3CF; border-radius: 12px;
     padding: 8px 12px; cursor: pointer; transition: background 0.15s, border-color 0.15s, color 0.15s;
     text-align: left; line-height: 1.25; min-height: 44px;
   }
-  .hdf-chip small { display: block; font-size: 10.5px; font-weight: 600; color: #6C7A63; margin-top: 2px; }
+  .hdf-chip small { display: block; font-size: 12px; font-weight: 600; color: #5e6a56; margin-top: 2px; }
   .hdf-chip:hover { border-color: var(--lime); }
   .hdf-chip[aria-pressed="true"] {
     background: var(--green); border-color: var(--green); color: #fff;
@@ -69,10 +68,10 @@
   .hdf-exp .hdf-chip { position: relative; padding-right: 34px; }
   .hdf-exp .hdf-chip .hdf-cost {
     position: absolute; top: 8px; right: 10px; font-size: 10.5px; font-weight: 700;
-    color: #6C7A63;
+    color: #5e6a56;
   }
   .hdf-exp .hdf-chip[aria-pressed="true"] .hdf-cost { color: var(--yellow); }
-  .hdf-exp .hdf-chip .hdf-book-flag { display: block; width: fit-content; font-size: 10px; font-weight: 700; color: var(--green-dark) !important; background: var(--yellow); border-radius: 5px; padding: 1px 6px; margin-top: 5px; }
+  .hdf-exp .hdf-chip .hdf-book-flag { display: block; width: fit-content; font-size: 12px; font-weight: 700; color: var(--green-dark) !important; background: var(--yellow); border-radius: 5px; padding: 1px 6px; margin-top: 5px; }
 
   /* Result */
   .hdf-result {
@@ -87,11 +86,11 @@
   .hdf-verdict.over { background: #FDECEA; border-color: #E6A9A1; }
   .hdf-verdict h2 { font-size: 16px; font-weight: 800; color: var(--green-dark); line-height: 1.3; }
   .hdf-verdict.over h2 { color: #922B21; }
-  .hdf-verdict p { font-size: 12.5px; line-height: 1.55; margin-top: 6px; color: #3a4636; }
+  .hdf-verdict p { font-size: 13px; line-height: 1.55; margin-top: 6px; color: #3a4636; }
 
   .hdf-bar-wrap { margin-top: 16px; }
   .hdf-bar-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
-  .hdf-bar-top .lab { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--green); }
+  .hdf-bar-top .lab { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--green); }
   .hdf-bar-top .win { font-size: 12.5px; font-weight: 700; color: var(--ink); }
   .hdf-bar {
     display: flex; width: 100%; height: 30px; border-radius: 9px; overflow: hidden;
@@ -102,30 +101,30 @@
   .hdf-seg.base { background: #90A4AE; }
   .hdf-seg.exp1 { background: var(--green); }
   .hdf-seg.exp2 { background: var(--lime); }
-  .hdf-seg.free { background: transparent; color: #8B937F; }
+  .hdf-seg.free { background: transparent; color: #63685a; }
   .hdf-seg.over { background: var(--red); }
-  .hdf-scale { display: flex; justify-content: space-between; margin-top: 5px; font-size: 10px; color: #8B937F; font-weight: 600; }
+  .hdf-scale { display: flex; justify-content: space-between; margin-top: 5px; font-size: 10px; color: #63685a; font-weight: 600; }
 
   .hdf-flow { margin-top: 16px; }
-  .hdf-flow h3 { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--green); margin-bottom: 9px; }
+  .hdf-flow h3 { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--green); margin-bottom: 9px; }
   .hdf-step { display: flex; gap: 10px; padding: 8px 0; border-top: 1px dashed #E3E8DC; }
   .hdf-step:first-of-type { border-top: none; }
   .hdf-step .dot { flex: 0 0 auto; width: 9px; height: 9px; border-radius: 50%; background: var(--green); margin-top: 5px; }
   .hdf-step .txt { flex: 1; font-size: 12.5px; line-height: 1.45; }
   .hdf-step .txt b { color: var(--green-dark); }
-  .hdf-step .txt span { display: block; font-size: 11.5px; color: #6C7A63; margin-top: 1px; }
-  .hdf-step .mins { flex: 0 0 auto; font-size: 11px; font-weight: 700; color: #6C7A63; margin-top: 1px; }
+  .hdf-step .txt span { display: block; font-size: 12px; color: #5e6a56; margin-top: 1px; }
+  .hdf-step .mins { flex: 0 0 auto; font-size: 12px; font-weight: 700; color: #5e6a56; margin-top: 1px; }
 
   .hdf-note {
-    margin-top: 14px; font-size: 11.5px; line-height: 1.55; color: #4a5544;
+    margin-top: 14px; font-size: 13px; line-height: 1.55; color: #4a5544;
     background: #F7FAF3; border-left: 3px solid var(--lime); border-radius: 0 8px 8px 0; padding: 10px 12px;
   }
   .hdf-note b { color: var(--green-dark); }
 
-  .hdf-foot { margin-top: 14px; font-size: 10.5px; color: #8B937F; line-height: 1.5; text-align: center; }
+  .hdf-foot { margin-top: 14px; font-size: 12px; color: #63685a; line-height: 1.5; text-align: center; }
   .hdf-foot a { color: var(--green); font-weight: 700; text-decoration: none; }
 
-  .hdf-empty { margin-top: 16px; font-size: 12.5px; color: #6C7A63; line-height: 1.5; text-align: center; padding: 18px 10px; border: 1px dashed #DDE5D2; border-radius: 12px; }
+  .hdf-empty { margin-top: 16px; font-size: 12.5px; color: #5e6a56; line-height: 1.5; text-align: center; padding: 18px 10px; border: 1px dashed #DDE5D2; border-radius: 12px; }
 
   @media (max-width: 430px) {
     body { padding: 10px 10px 20px; }
@@ -138,7 +137,7 @@
 <div class="hdf">
   <div class="hdf-head">
     <span class="hdf-kicker">Walk of Berlin • Hamburg day trip</span>
-    <h1>Hamburg in a day: does your plan actually fit?</h1>
+    <h1 data-bw-heading>Hamburg in a day: does your plan actually fit?</h1>
     <p>The fast train gets you to Hamburg in about two hours, but the sights are strung out along the water. Set your train times, tick what you want to see, and I will tell you honestly whether the day fits or whether it is time to commit to one zone.</p>
   </div>
 
@@ -169,7 +168,7 @@
   function chipRow(el, list, group) {
     el.innerHTML = list.map(function (o) {
       var on = state[group] === o.key;
-      return '<button class="hdf-chip" role="radio" aria-pressed="' + on + '" data-group="' + group + '" data-key="' + o.key + '">' +
+      return '<button class="hdf-chip" type="button" aria-pressed="' + on + '" data-group="' + group + '" data-key="' + o.key + '">' +
         o.label + '<small>' + o.sub + '</small></button>';
     }).join('');
   }

@@ -1,10 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="guide">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>What Locals Wear in Berlin Rain</title>
-<link rel="stylesheet" href="../css/brand.css">
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -20,7 +22,7 @@
     padding: 24px 20px;
   }
   .rw-kicker {
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 700;
     letter-spacing: 1.5px;
     color: #1B5E20;
@@ -52,7 +54,7 @@
   .rw-figure-card.local { border-top: 3px solid #1B5E20; }
   .rw-badge {
     display: inline-block;
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 700;
     letter-spacing: 1.5px;
     padding: 4px 10px;
@@ -64,7 +66,7 @@
   .rw-badge.local { background: #EAF3DE; color: #27500A; }
   .rw-figure-svg { width: 70px; height: 130px; display: block; margin: 0 auto; }
   .rw-figure-caption {
-    font-size: 11px;
+    font-size: 12px;
     color: #666;
     margin-top: 10px;
     font-weight: 500;
@@ -82,12 +84,12 @@
     padding: 10px 14px;
     background: #1B5E20;
     color: #fff;
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 700;
     letter-spacing: 1.5px;
     text-transform: uppercase;
   }
-  .rw-table-head .vs { text-align: center; opacity: 0.55; }
+  .rw-table-head .vs { text-align: center; opacity: 1; }
   .rw-table-head .right { text-align: right; }
   .rw-row {
     border-top: 1px solid rgba(0,0,0,0.06);
@@ -182,13 +184,17 @@
     .rw-headline { font-size: 18px; }
     .rw-figure-card { padding: 12px 8px; }
     .rw-figure-svg { width: 56px; height: 110px; }
-    .rw-figure-caption { font-size: 10.5px; }
-    .rw-table-head { padding: 8px 10px; font-size: 9px; }
+    .rw-figure-caption { font-size: 12px; }
+    .rw-table-head { padding: 8px 10px; font-size: 12px; }
     .rw-row-main { padding: 12px 10px; gap: 4px; }
     .rw-cell { font-size: 12.5px; }
-    .rw-detail-inner { padding: 4px 14px 14px 14px; font-size: 12.5px; }
+    .rw-detail-inner { padding: 4px 14px 14px 14px; font-size: 13px; }
     .rw-mark { width: 14px; height: 14px; line-height: 14px; font-size: 9px; }
   }
+  .rw-row .rw-row-main{font:inherit;background:transparent;border:0;text-align:left;color:inherit;width:100%;min-height:52px}
+  .rw-row.expanded .rw-detail{max-height:none;overflow:visible}
+  .rw-row.expanded .rw-toggle{transform:none}
+  .rw-row .rw-mark.x{color:#9e1d23}
 </style>
 </head>
 <body>
@@ -196,7 +202,7 @@
 <div class="rw-wrap">
 
   <div class="rw-kicker">Rain gear — what works, what doesn't</div>
-  <h2 class="rw-headline">What Berlin locals actually wear in the rain</h2>
+  <h2 class="rw-headline" data-bw-heading>What Berlin locals actually wear in the rain</h2>
 
   <div class="rw-figures">
     <div class="rw-figure-card tourist">
@@ -243,11 +249,11 @@
     </div>
 
     <div class="rw-row" data-expanded="false">
-      <div class="rw-row-main">
-        <div class="rw-cell"><span class="rw-mark x">✕</span>Umbrella</div>
-        <div class="rw-toggle">+</div>
-        <div class="rw-cell right"><span class="rw-mark check">✓</span>Hooded rain jacket</div>
-      </div>
+      <button type="button" class="rw-row-main">
+        <span class="rw-cell"><span aria-hidden="true" class="rw-mark x">✕</span>Umbrella</span>
+        <span class="rw-toggle" aria-hidden="true">+</span>
+        <span class="rw-cell right"><span aria-hidden="true" class="rw-mark check">✓</span>Hooded rain jacket</span>
+      </button>
       <div class="rw-detail">
         <div class="rw-detail-inner">
           Berlin's wind, especially around open squares like Alexanderplatz and the Lustgarten, will turn most umbrellas inside out within minutes. A hooded waterproof jacket keeps your hands free and works even when you are walking briskly between stops.
@@ -256,11 +262,11 @@
     </div>
 
     <div class="rw-row" data-expanded="false">
-      <div class="rw-row-main">
-        <div class="rw-cell"><span class="rw-mark x">✕</span>Sneakers / canvas shoes</div>
-        <div class="rw-toggle">+</div>
-        <div class="rw-cell right"><span class="rw-mark check">✓</span>Waterproof boots, grippy sole</div>
-      </div>
+      <button type="button" class="rw-row-main">
+        <span class="rw-cell"><span aria-hidden="true" class="rw-mark x">✕</span>Sneakers / canvas shoes</span>
+        <span class="rw-toggle" aria-hidden="true">+</span>
+        <span class="rw-cell right"><span aria-hidden="true" class="rw-mark check">✓</span>Waterproof boots, grippy sole</span>
+      </button>
       <div class="rw-detail">
         <div class="rw-detail-inner">
           The cobblestones around Museum Island, Nikolaiviertel, and Hackescher Markt get glossy and slick when wet. The streetcar tracks near Hackescher Markt are especially treacherous. Smooth-soled boots and unsealed sneakers are the two most common reasons tourists slip in central Berlin.
@@ -269,11 +275,11 @@
     </div>
 
     <div class="rw-row" data-expanded="false">
-      <div class="rw-row-main">
-        <div class="rw-cell"><span class="rw-mark x">✕</span>Tote bag / open shoulder bag</div>
-        <div class="rw-toggle">+</div>
-        <div class="rw-cell right"><span class="rw-mark check">✓</span>Backpack, hands free</div>
-      </div>
+      <button type="button" class="rw-row-main">
+        <span class="rw-cell"><span aria-hidden="true" class="rw-mark x">✕</span>Tote bag / open shoulder bag</span>
+        <span class="rw-toggle" aria-hidden="true">+</span>
+        <span class="rw-cell right"><span aria-hidden="true" class="rw-mark check">✓</span>Backpack, hands free</span>
+      </button>
       <div class="rw-detail">
         <div class="rw-detail-inner">
           A tote bag in Berlin rain soaks through within minutes, strains your shoulder, and ties up one hand you need for balance on wet cobblestones. A small backpack keeps your gear dry, your weight balanced, and both hands free for your phone, jacket zipper, and museum tickets.
@@ -282,11 +288,11 @@
     </div>
 
     <div class="rw-row" data-expanded="false">
-      <div class="rw-row-main">
-        <div class="rw-cell"><span class="rw-mark x">✕</span>Single layer / cotton hoodie</div>
-        <div class="rw-toggle">+</div>
-        <div class="rw-cell right"><span class="rw-mark check">✓</span>Layers + waterproof shell</div>
-      </div>
+      <button type="button" class="rw-row-main">
+        <span class="rw-cell"><span aria-hidden="true" class="rw-mark x">✕</span>Single layer / cotton hoodie</span>
+        <span class="rw-toggle" aria-hidden="true">+</span>
+        <span class="rw-cell right"><span aria-hidden="true" class="rw-mark check">✓</span>Layers + waterproof shell</span>
+      </button>
       <div class="rw-detail">
         <div class="rw-detail-inner">
           When rain starts in Berlin, the temperature can drop several degrees in minutes. A single layer leaves you either too hot inside museums or freezing outside on the Liebknecht Bridge. Layering — a base layer, a warm mid-layer, and a waterproof shell — lets you adjust on the move without going back to the hotel.
@@ -295,11 +301,11 @@
     </div>
 
     <div class="rw-row" data-expanded="false">
-      <div class="rw-row-main">
-        <div class="rw-cell"><span class="rw-mark x">✕</span>Phone in your hand</div>
-        <div class="rw-toggle">+</div>
-        <div class="rw-cell right"><span class="rw-mark check">✓</span>Phone in inner pocket</div>
-      </div>
+      <button type="button" class="rw-row-main">
+        <span class="rw-cell"><span aria-hidden="true" class="rw-mark x">✕</span>Phone in your hand</span>
+        <span class="rw-toggle" aria-hidden="true">+</span>
+        <span class="rw-cell right"><span aria-hidden="true" class="rw-mark check">✓</span>Phone in inner pocket</span>
+      </button>
       <div class="rw-detail">
         <div class="rw-detail-inner">
           Rain plus slippery cobblestones plus a phone in your hand is one slipped grip away from a screen repair. An inner jacket pocket or a zippered chest pocket keeps your phone dry, secure, and out of pickpocket reach in busier areas like Hackescher Markt and Alexanderplatz.
@@ -316,12 +322,19 @@
 </div>
 
 <script>
-  document.querySelectorAll('.rw-row').forEach(function(row) {
-    row.addEventListener('click', function() {
-      var isExpanded = row.classList.toggle('expanded');
-      row.setAttribute('aria-expanded', isExpanded ? 'true' : 'false');
-      var toggle = row.querySelector('.rw-toggle');
-      if (toggle) toggle.textContent = isExpanded ? '×' : '+';
+  document.querySelectorAll('.rw-row').forEach(function(row,i) {
+    var button = row.querySelector('.rw-row-main');
+    var details = row.querySelector('.rw-detail');
+    var sign = row.querySelector('.rw-toggle');
+    details.id = 'outfit-details-' + i;
+    button.setAttribute('aria-controls',details.id);
+    button.setAttribute('aria-expanded','false');
+    details.hidden = true;
+    button.addEventListener('click',function() {
+      details.hidden = !details.hidden;
+      row.classList.toggle('expanded',!details.hidden);
+      button.setAttribute('aria-expanded',String(!details.hidden));
+      sign.textContent = details.hidden ? '+' : '−';
     });
   });
 </script>

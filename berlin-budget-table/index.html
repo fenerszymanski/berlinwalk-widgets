@@ -1,10 +1,12 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bw-ui="calculator">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Berlin Daily Budget Calculator 2027 | Walk of Berlin</title>
-  <link rel="stylesheet" href="../css/brand.css">
+  <style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
   <script defer src="../js/brand.js"></script>
 </head>
 <body>
@@ -52,7 +54,7 @@
 
     #bw-budget-calc .bw-kicker {
       color: var(--bw-yellow);
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 800;
       letter-spacing: 2px;
       text-transform: uppercase;
@@ -113,7 +115,7 @@
 
     #bw-budget-calc .bw-total-label {
       color: var(--bw-yellow);
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 800;
       letter-spacing: 1.7px;
       text-transform: uppercase;
@@ -159,7 +161,7 @@
       border: 1px solid rgba(255,255,255,0.16);
       border-radius: 10px;
       color: rgba(255,255,255,0.92);
-      font-size: 12.5px;
+      font-size: 13px;
       line-height: 1.55;
       min-height: 94px;
       position: relative;
@@ -260,7 +262,7 @@
 
     #bw-budget-calc .bw-preset span {
       display: block;
-      font-size: 11px;
+      font-size: 12px;
       line-height: 1.35;
       color: inherit;
       opacity: 0.82;
@@ -300,7 +302,7 @@
       justify-content: space-between;
       gap: 12px;
       color: var(--bw-muted);
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 800;
       letter-spacing: 1.15px;
       text-transform: uppercase;
@@ -331,7 +333,7 @@
       min-height: 42px;
       padding: 8px 9px;
       cursor: pointer;
-      font-size: 12px;
+      font-size: 13px;
       line-height: 1.2;
       font-weight: 700;
       text-align: center;
@@ -450,7 +452,7 @@
 
     #bw-budget-calc .bw-toggle-sub {
       color: var(--bw-muted);
-      font-size: 11px;
+      font-size: 12px;
       line-height: 1.35;
       margin-top: 2px;
     }
@@ -493,7 +495,7 @@
       margin: 0 0 8px;
       padding-left: 18px;
       color: var(--bw-muted);
-      font-size: 12.5px;
+      font-size: 13px;
       line-height: 1.45;
     }
 
@@ -526,7 +528,7 @@
       min-height: 42px;
       padding: 10px 14px;
       cursor: pointer;
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 800;
       line-height: 1;
     }
@@ -552,7 +554,7 @@
       background: #FAFAF5;
       color: var(--bw-muted);
       padding: 12px 18px;
-      font-size: 11px;
+      font-size: 12px;
       line-height: 1.5;
     }
 
@@ -595,23 +597,71 @@
       #bw-budget-calc .bw-segments.four {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
-      #bw-budget-calc .bw-choice { min-height: 40px; font-size: 11.5px; }
+      #bw-budget-calc .bw-choice { min-height: 40px; font-size: 13px; }
       #bw-budget-calc .bw-bar-row {
         grid-template-columns: 108px minmax(0, 1fr) 48px;
-        font-size: 11.5px;
+        font-size: 12px;
       }
       #bw-budget-calc .bw-total { padding: 16px; }
       #bw-budget-calc .bw-euro-main { font-size: 42px; }
     }
-  </style>
+    html[data-bw-host="tool"] #bw-budget-calc {margin:0}
+    html[data-bw-host="tool"] #bw-budget-calc .bw-head {display:none}
+    #bw-budget-calc .bw-head {background:#123d18;padding-bottom:0}
+    #bw-budget-calc .bw-title {font-size:29px}
+    #bw-budget-calc .bw-sub {font-size:15px}
+    #bw-budget-calc .bw-now {
+      display:flex;align-items:center;justify-content:space-between;
+      background:#123d18;color:#fff;gap:12px;padding:18px 20px;
+    }
+    #bw-budget-calc .bw-now strong {font-size:30px;color:#ffe600;font-weight:750}
+    #bw-budget-calc .bw-now p {margin:0;font-size:14px;line-height:1.4;font-weight:600}
+    #bw-budget-calc #bw-preview-trip {display:block;margin-top:3px}
+    #bw-budget-calc .bw-result-grid {scroll-margin-top:130px}
+    #bw-budget-calc .bw-label {font-size:12px;line-height:1.45}
+    #bw-budget-calc .bw-choice {min-height:44px;font-size:13px}
+    #bw-budget-calc .bw-preset strong {font-size:14px}
+    #bw-budget-calc .bw-preset span {font-size:13px}
+    #bw-budget-calc .bw-preset,#bw-budget-calc .bw-choice {overflow-wrap:anywhere}
+    @media (max-width:390px) {
+      #bw-budget-calc .bw-now {padding:14px;gap:8px}
+      #bw-budget-calc .bw-now p {font-size:13px}
+      #bw-budget-calc .bw-now strong {font-size:26px}
+      #bw-budget-calc .bw-preset {padding:10px}
+    }
+  #bw-budget-calc .bw-now strong {display:block}
+  #bw-budget-calc .bw-bar-row {grid-template-columns:minmax(0,1fr) minmax(24px,1.4fr) minmax(74px,max-content)}
+  #bw-budget-calc .bw-bar-value {white-space:nowrap}
+  #bw-budget-calc .bw-euro-main {font-size:clamp(34px,9vw,50px)}
+  #bw-budget-calc .bw-jump {font-size:14px;font-weight:700}
+  @media(max-width:420px) {
+    #bw-budget-calc .bw-bar-row {grid-template-columns:minmax(90px,1fr) minmax(20px,1fr) max-content;gap:6px}
+    #bw-budget-calc .bw-bar-value {font-size:13px}
+    #bw-budget-calc .bw-now {flex-wrap:wrap}
+    #bw-budget-calc .bw-now p {flex:1 1 142px}
+  }
+  @media(max-width:420px) {
+    #bw-budget-calc .bw-bar-row{grid-template-columns:minmax(0,1fr) max-content;gap:5px 7px;margin-bottom:14px}
+    #bw-budget-calc .bw-bar-track{grid-column:1/-1;grid-row:2}
+    #bw-budget-calc .bw-bar-label{overflow-wrap:anywhere}
+    #bw-budget-calc .bw-bar-value{grid-column:2;grid-row:1;text-align:right}
+  }
+</style>
 
   <div class="bw-wrap">
     <div class="bw-head">
-      <div class="bw-kicker">Berlin Daily Budget - 2027</div>
-      <h3 class="bw-title">Build a realistic Berlin day budget</h3>
-      <p class="bw-sub">Adjust your stay, food, transport, sightseeing, nightlife, and buffer. The calculator shows a per-person daily budget plus the full trip total.</p>
+      <div class="bw-kicker">Berlin Daily Budget 2027</div>
+      <h3 class="bw-title" data-bw-display>Build a realistic Berlin day budget</h3>
+      <p class="bw-sub">Pick a travel style, then adjust the costs for your stay.</p>
     </div>
 
+    <div class="bw-now">
+      <p role="status" aria-atomic="true">
+        <strong id="bw-preview-day"></strong> daily average
+        <span id="bw-preview-trip"></span>
+      </p>
+      <button type="button" class="bw-jump" aria-controls="bw-result">Breakdown</button>
+    </div>
     <div class="bw-body">
       <div class="bw-presets" aria-label="Budget presets">
         <button type="button" class="bw-preset active" data-preset="balanced">
@@ -745,12 +795,12 @@
         </section>
       </div>
 
-      <div class="bw-result-grid" aria-live="polite">
+      <div class="bw-result-grid" id="bw-result" role="region" aria-label="Trip budget" tabindex="-1">
         <section class="bw-total" aria-label="Budget result">
           <div class="bw-total-label" id="bw-tier-label">Balanced tourist day</div>
           <div class="bw-euro">
             <span class="bw-euro-main" id="bw-daily-total">€145</span>
-            <span class="bw-euro-unit">per day</span>
+            <span class="bw-euro-unit">daily average</span>
           </div>
           <div class="bw-trip-total" id="bw-trip-total">€435 for 3 days, per person</div>
           <div class="bw-verdict" id="bw-verdict">This is a comfortable, realistic tourist budget if you stay central and mix restaurants with cheaper meals.</div>
@@ -868,7 +918,7 @@
       };
 
       function euro(value) {
-        return '€' + Math.round(value).toLocaleString('en-US');
+        return '€' + value.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
       }
 
       function clamp(num, min, max) {
@@ -1000,6 +1050,12 @@
         els.premiumToggle.setAttribute('aria-pressed', state.premium ? 'true' : 'false');
       }
 
+      root.querySelector('.bw-jump').addEventListener('click', function () {
+        var breakdown = root.querySelector('#bw-result');
+        breakdown.focus({preventScroll:true});
+        breakdown.scrollIntoView({block:'start'});
+      });
+
       function update() {
         state.days = clamp(parseInt(state.days, 10) || 1, 1, 14);
         state.sights = clamp(parseInt(state.sights, 10) || 0, 0, 4);
@@ -1013,6 +1069,8 @@
 
         els.dailyTotal.textContent = euro(values.daily);
         els.tripTotal.textContent = euro(values.trip) + ' for ' + state.days + (state.days === 1 ? ' day' : ' days') + ', per person';
+        root.querySelector('#bw-preview-day').textContent = els.dailyTotal.textContent;
+        root.querySelector('#bw-preview-trip').textContent = els.tripTotal.textContent;
         els.tierLabel.textContent = tier.label;
         els.verdict.textContent = tier.text + ' ' + stay + ' The rest is ' + PRICES.food[state.food].label + ' and ' + PRICES.transport[state.transport].label + '.';
         els.compareTitle.textContent = tier.label;

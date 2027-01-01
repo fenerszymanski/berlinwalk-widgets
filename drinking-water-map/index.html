@@ -1,10 +1,12 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bw-ui="map">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Berlin Free Drinking Water Fountains | Walk of Berlin</title>
-  <link rel="stylesheet" href="../css/brand.css">
+  <style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
   <script defer src="../js/brand.js"></script>
 </head>
 <body>
@@ -55,7 +57,7 @@
     #bw-water-map .bw-kicker {
       color: var(--bw-yellow);
       display: block;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 800;
       letter-spacing: 2.2px;
       line-height: 1.25;
@@ -283,7 +285,7 @@
 
     #bw-water-map .bw-panel-sub {
       color: var(--bw-muted);
-      font-size: 11.5px;
+      font-size: 13px;
       line-height: 1.45;
       margin: 4px 0 0;
     }
@@ -320,7 +322,7 @@
       color: var(--bw-muted);
       display: flex;
       flex-wrap: wrap;
-      font-size: 11px;
+      font-size: 12px;
       gap: 5px;
       line-height: 1.45;
       margin-top: 6px;
@@ -332,7 +334,7 @@
       border-radius: 999px;
       color: var(--bw-muted);
       display: inline-flex;
-      font-size: 10.5px;
+      font-size: 12px;
       font-weight: 700;
       line-height: 1;
       padding: 5px 7px;
@@ -363,7 +365,7 @@
       color: var(--bw-muted);
       display: flex;
       flex-wrap: wrap;
-      font-size: 11.5px;
+      font-size: 12px;
       gap: 8px;
       justify-content: space-between;
       line-height: 1.45;
@@ -378,12 +380,12 @@
     #bw-water-map .leaflet-popup-content { font-family: inherit; margin: 0; width: 250px !important; max-width: calc(100vw - 50px); overflow-wrap: anywhere; }
 
     #bw-water-map .bw-popup-head { background: var(--bw-green); border-radius: 11px 11px 0 0; padding: 10px 14px; }
-    #bw-water-map .bw-popup-type { color: var(--bw-yellow); display: block; font-size: 9px; font-weight: 800; letter-spacing: 1.5px; line-height: 1.25; margin-bottom: 3px; text-transform: uppercase; }
+    #bw-water-map .bw-popup-type { color: var(--bw-yellow); display: block; font-size: 12px; font-weight: 800; letter-spacing: 1.5px; line-height: 1.25; margin-bottom: 3px; text-transform: uppercase; }
     #bw-water-map .bw-popup-name { color: var(--bw-white); font-size: 14.5px; font-weight: 800; line-height: 1.25; }
     #bw-water-map .bw-popup-body { color: var(--bw-text); font-size: 12px; line-height: 1.5; padding: 12px 14px 14px; }
     #bw-water-map .bw-popup-row { display: grid; gap: 7px; grid-template-columns: 68px minmax(0, 1fr); margin-bottom: 6px; }
     #bw-water-map .bw-popup-row:last-child { margin-bottom: 0; }
-    #bw-water-map .bw-popup-label { color: var(--bw-green); font-size: 10px; font-weight: 800; letter-spacing: 0.5px; text-transform: uppercase; }
+    #bw-water-map .bw-popup-label { color: var(--bw-green); font-size: 12px; font-weight: 800; letter-spacing: 0.5px; text-transform: uppercase; }
 
     #bw-water-map .leaflet-popup-close-button {
       color: #FFFFFF !important; font-size: 18px !important; width: 32px !important; height: 32px !important;
@@ -393,7 +395,7 @@
 
     #bw-water-map .bw-popup-route {
       background: var(--bw-yellow); border-radius: 8px; color: var(--bw-green); display: inline-flex;
-      font-size: 11px; font-weight: 800; line-height: 1; margin-top: 9px; padding: 9px 11px; text-decoration: none;
+      font-size: 12px; font-weight: 800; line-height: 1; margin-top: 9px; padding: 9px 11px; text-decoration: none;
     }
 
     #bw-water-map .bw-user-marker {
@@ -416,7 +418,12 @@
       #bw-water-map .bw-nearest-list { height: 240px; }
       #bw-water-map .leaflet-popup-content { width: 220px !important; }
     }
-  </style>
+  .bw-nearest-list > li {list-style:none;padding-inline:0;margin:0}
+  .bw-nearest-list button.bw-nearest-item{display:block;width:100%;margin:0;border:0;border-bottom:1px solid #dce8c8;
+    color:inherit;background:#fff;cursor:pointer;text-align:left;font:inherit;min-height:44px}
+  .bw-nearest-list button.bw-nearest-item:is(:hover,:focus-visible){background:#f2f7ed}
+  .bw-nearest-list button.bw-nearest-item:focus-visible {outline-offset:-4px!important}
+</style>
 
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 
@@ -424,7 +431,7 @@
     <div class="bw-head">
       <div class="bw-title-group">
         <span class="bw-kicker">Berlin Drinking Water Map</span>
-        <div class="bw-title">Find the nearest free drinking fountain</div>
+        <div class="bw-title" data-bw-heading>Find the nearest free drinking fountain</div>
       </div>
       <div class="bw-live" aria-live="polite"><span class="bw-live-dot" aria-hidden="true"></span><span id="bw-water-live">Loading live data</span></div>
     </div>
@@ -435,7 +442,7 @@
       </div>
 
       <div class="bw-controls">
-        <input class="bw-search" id="bw-water-search" type="search" placeholder="Search by park, street, or district" autocomplete="off">
+        <input class="bw-search" id="bw-water-search" aria-label="Search drinking water points by place or district" type="search" placeholder="Search by park, street, or district" autocomplete="off">
         <button class="bw-locate" id="bw-water-locate" type="button">
           <span class="bw-locate-icon" aria-hidden="true"></span>
           <span>Use my location</span>
@@ -646,25 +653,29 @@
         var top = state.filtered.slice(0, 9);
         listEl.innerHTML = '';
         if (!top.length) {
-          listEl.innerHTML = '<p class="bw-empty">No fountains match your search. Clear the filter or search to see all Berlin fountains.</p>';
+          listEl.innerHTML = '<li class="bw-empty">No fountains match your search. Clear the filter or search to see all Berlin fountains.</li>';
           return;
         }
         top.forEach(function (f) {
-          var item = document.createElement('li');
+          var line = document.createElement('li');
+          var item = document.createElement('button');
+          item.type = 'button';
           item.className = 'bw-nearest-item' + (state.activeId === f.id ? ' active' : '');
-          item.tabIndex = 0;
-          item.setAttribute('role', 'button');
+          item.setAttribute('aria-pressed',String(state.activeId === f.id));
           item.innerHTML = '<span class="bw-nearest-name">' + escapeHtml(f.name) + '</span>'
             + '<span class="bw-nearest-meta">'
             + (state.userLocation ? chip(formatDistance(f.distance), 'water') : '')
             + (f.issue ? chip('Out of service', 'warn') : chip(isWinter ? 'Off in winter' : 'Free water', isWinter ? 'warn' : 'water'))
             + (f.district ? chip(f.district) : '')
             + '</span>';
-          item.addEventListener('click', function () { selectFountain(f.id, true); });
-          item.addEventListener('keydown', function (e) {
-            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectFountain(f.id, true); }
+          item.addEventListener('click', function () {
+            var restore = document.activeElement === item;
+            selectFountain(f.id, true);
+            var active = listEl.querySelector('.bw-nearest-item.active');
+            if (restore && active) active.focus({preventScroll:true});
           });
-          listEl.appendChild(item);
+          line.appendChild(item);
+          listEl.appendChild(line);
         });
       }
 
@@ -813,7 +824,7 @@
             loadingEl.textContent = 'Could not load the live fountain map. Please try again in a moment.';
             liveEl.textContent = 'Data unavailable';
             statusEl.textContent = 'Berlin Open Data did not respond.';
-            listEl.innerHTML = '<p class="bw-empty">Could not load fountain locations. Please check your connection and reload the page.</p>';
+            listEl.innerHTML = '<li class="bw-empty">Could not load fountain locations. Please check your connection and reload the page.</li>';
             retryButton.hidden = false;
           });
       }

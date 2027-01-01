@@ -1,11 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="map">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Café Achteck Survivor Map: Berlin's Green Iron Toilets Near You</title>
 <meta name="description" content="A map of every green octagonal cast-iron Café Achteck still standing in Berlin. Pick where you start or tap the map, and the list ranks the nearest ones by walking time and shows which you can still use.">
-<link rel="stylesheet" href="../css/brand.css">
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -13,11 +15,11 @@
   body { font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #FFFFFF; color: #20241d; padding: 12px; }
   .ca { border-radius: 16px; overflow: hidden; border: 1px solid #d8dfd0; background: #f4f6ef; }
   .ca-head { padding: 18px 18px 8px; }
-  .ca-kick { display: inline-block; font-size: 10.5px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #123D18; background: #FFE600; padding: 3px 8px; border-radius: 4px; }
+  .ca-kick { display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #123D18; background: #FFE600; padding: 3px 8px; border-radius: 4px; }
   .ca-head h1 { font-family: 'Merriweather', Georgia, serif; font-size: 21px; line-height: 1.3; margin-top: 9px; color: #1B5E20; }
   .ca-head p { font-size: 13px; line-height: 1.6; color: #43493f; margin-top: 7px; max-width: 760px; }
   .ctrl { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: end; padding: 8px 18px 14px; }
-  .ctrl label.sel { display: flex; flex-direction: column; gap: 5px; font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #123D18; flex: 1 1 260px; }
+  .ctrl label.sel { display: flex; flex-direction: column; gap: 5px; font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #123D18; flex: 1 1 260px; }
   .ctrl select { font-family: inherit; font-size: 15px; font-weight: 700; color: #123D18; background: #fff; border: 2px solid #123D18; border-radius: 10px; padding: 9px 10px; min-height: 44px; width: 100%; }
   .ctrl select:focus-visible, .ctrl input:focus-visible { outline: 3px solid #FFE600; outline-offset: 2px; }
   .ctrl .chk { display: flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 700; color: #123D18; min-height: 44px; cursor: pointer; }
@@ -26,12 +28,12 @@
   .mapbox { background: #fff; border: 1px solid #dfe5d8; border-radius: 14px; padding: 8px; min-width: 0; }
   #map { width: 100%; height: 560px; border-radius: 10px; background: #efeee6; cursor: crosshair; }
   #map .leaflet-tile-pane { filter: saturate(.4) brightness(1.05); }
-  .oct { width: 22px; height: 22px; background: #1B5E20; clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%); display: flex; align-items: center; justify-content: center; color: #FFE600; font-size: 10px; font-weight: 800; }
+  .oct { width: 22px; height: 22px; background: #1B5E20; clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%); display: flex; align-items: center; justify-content: center; color: #FFE600; font-size: 12px; font-weight: 800; }
   .oct.off { background: #9aa192; color: #fff; }
   .oct.top { background: #FFE600; color: #123D18; outline: none; }
   .octwrap { filter: drop-shadow(0 1px 2px rgba(0,0,0,.45)); }
   .me { width: 18px; height: 18px; border-radius: 50%; background: #E63946; border: 3px solid #fff; box-shadow: 0 0 0 2px #E63946; }
-  .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 11px; color: #555c50; padding: 8px 4px 2px; line-height: 1.4; align-items: center; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: #555c50; padding: 8px 4px 2px; line-height: 1.4; align-items: center; }
   .legend i { display: inline-block; width: 12px; height: 12px; vertical-align: middle; margin-right: 5px; clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%); }
   .legend .l-on { background: #1B5E20; } .legend .l-off { background: #9aa192; } .legend .l-top { background: #FFE600; outline: 1px solid #123D18; }
   .legend .l-me { border-radius: 50%; clip-path: none; background: #E63946; }
@@ -46,18 +48,21 @@
   .row.off .n { background: #9aa192; color: #fff; }
   .row h2 { font-family: 'Merriweather', Georgia, serif; font-size: 14.5px; line-height: 1.35; color: #123D18; }
   .row .where { font-size: 12px; color: #5b6356; margin-top: 2px; }
-  .row .note { font-size: 12.5px; line-height: 1.5; color: #43493f; margin-top: 5px; }
-  .row .tag { display: inline-block; margin-top: 6px; font-size: 10.5px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; padding: 2px 7px; border-radius: 4px; }
+  .row .note { font-size: 13px; line-height: 1.5; color: #43493f; margin-top: 5px; }
+  .row .tag { display: inline-block; margin-top: 6px; font-size: 12px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; padding: 2px 7px; border-radius: 4px; }
   .tag.on { background: #FFE600; color: #123D18; } .tag.off { background: #e4e7df; color: #4a5145; } .tag.unk { background: #fff1c2; color: #5a4300; }
   .row .t { font-size: 13px; font-weight: 800; color: #123D18; text-align: right; white-space: nowrap; }
-  .row .t small { display: block; font-size: 10.5px; font-weight: 600; color: #6a7264; }
-  .scrollnote { font-size: 11.5px; font-weight: 700; color: #1B5E20; }
-  .foot { font-size: 11px; color: #6a7264; padding: 0 18px 14px; line-height: 1.5; }
+  .row .t small { display: block; font-size: 12px; font-weight: 600; color: #6a7264; }
+  .scrollnote { font-size: 12px; font-weight: 700; color: #1B5E20; }
+  .foot { font-size: 12px; color: #6a7264; padding: 0 18px 14px; line-height: 1.5; }
   @media (max-width: 720px) {
     .ca-body { grid-template-columns: minmax(0, 1fr); }
     #map { height: 320px; }
     .rank { max-height: 330px; }
     .ca-head h1 { font-size: 19px; }
+  }
+  @media (max-width:319px) {
+    .where {overflow-wrap:anywhere}
   }
 </style>
 </head>
@@ -65,7 +70,7 @@
 <div class="ca">
   <div class="ca-head">
     <span class="ca-kick">Café Achteck map</span>
-    <h1>Where Berlin's green iron toilets still stand</h1>
+    <h1 data-bw-heading>Where Berlin's green iron toilets still stand</h1>
     <p>Pick where you start, or tap anywhere on the map. The list ranks every surviving Café Achteck by walking time from that spot and tells you which ones you can still use.</p>
   </div>
   <div class="ctrl">
@@ -127,7 +132,7 @@
 
   function setMe(ll) {
     if (meMarker) map.removeLayer(meMarker);
-    meMarker = L.marker(ll, { icon: L.divIcon({ className: '', html: '<div class="me"></div>', iconSize: [18, 18], iconAnchor: [9, 9] }), interactive: false }).addTo(map);
+    meMarker = L.marker(ll, { icon: L.divIcon({ className: '', html: '<div class="me"></div>', iconSize: [18, 18], iconAnchor: [9, 9] }), interactive: false, keyboard: false, title: 'Your starting point' }).addTo(map);
   }
 
   function ranked() {

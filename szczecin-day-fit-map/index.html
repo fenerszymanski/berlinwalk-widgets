@@ -1,11 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="planner">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Szczecin Day Fit Map: How Much of Szczecin Fits Your Day | Walk of Berlin</title>
 <meta name="description" content="Slide the hours you want on the ground in Szczecin and see which walking stops fit, with the 2027 Berlin trains, RB66 and RB66X replacement buses, and the rail route via Pasewalk.">
-<link rel="stylesheet" href="../css/brand.css">
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   :root {
     --bw-green: #1B5E20;
@@ -20,7 +22,7 @@
   * { box-sizing: border-box; }
   body { margin: 0; font-family: 'Montserrat', -apple-system, 'Segoe UI', sans-serif; background: var(--bw-cream); color: var(--bw-ink); }
   .szfm-wrap { max-width: 960px; margin: 0 auto; padding: 18px 14px 26px; }
-  .szfm-kicker { font-size: 11px; letter-spacing: 0.14em; font-weight: 700; color: var(--bw-lime); text-transform: uppercase; }
+  .szfm-kicker { font-size: 12px; letter-spacing: 0.14em; font-weight: 700; color: #3d6824; text-transform: uppercase; }
   h1 { font-size: 24px; line-height: 1.2; margin: 6px 0 8px; color: var(--bw-dark); }
   .szfm-lead { font-size: 14px; line-height: 1.55; margin: 0 0 16px; max-width: 680px; }
   .szfm-slider-card { background: #fff; border: 1.5px solid var(--bw-light); border-radius: 14px; padding: 14px 16px 10px; margin-bottom: 12px; }
@@ -49,7 +51,7 @@
   .szfm-stop .why { margin: 1px 0 0; }
   .szfm-stop .skip { color: var(--bw-red); font-weight: 600; }
   .szfm-verdict { border-left: 3px solid var(--bw-lime); padding: 7px 11px; background: #F4F8EE; border-radius: 0 8px 8px 0; margin-top: 10px; font-size: 13.5px; line-height: 1.55; }
-  .szfm-foot { font-size: 11.5px; color: #5c6157; line-height: 1.5; margin-top: 12px; }
+  .szfm-foot { font-size: 13px; color: #5c6157; line-height: 1.5; margin-top: 12px; }
   @media (max-width: 540px) {
     h1 { font-size: 20px; }
     .szfm-trains { grid-template-columns: 1fr; }
@@ -60,7 +62,7 @@
 <body>
 <div class="szfm-wrap">
   <div class="szfm-kicker">Berlin Tools · Free</div>
-  <h1>Szczecin Day Fit Map</h1>
+  <h1 data-bw-heading>Szczecin Day Fit Map</h1>
   <p class="szfm-lead">Szczecin sits one region away from Berlin, and the Angermünde to Szczecin railway rebuild keeps replacement buses running through 2027. Slide how many hours you want on the ground. I match the closest real train pair from Berlin Gesundbrunnen and light up the walking stops that honestly fit.</p>
 
   <div class="szfm-slider-card">

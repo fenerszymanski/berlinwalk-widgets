@@ -1,23 +1,25 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="planner">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Berlin Christmas Opening Chart: What Is Open from 24 to 27 December</title>
-<link rel="stylesheet" href="../css/brand.css">
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #FFFFFF; color: #1c2119; padding: 12px; }
   .cc { border-radius: 18px; overflow: hidden; background: #fbfaf4; border: 1px solid #e2dcc6; }
   .cc-head { padding: 18px 18px 14px; background: #123D18; color: #fff; }
-  .cc-kick { font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #FFE600; }
+  .cc-kick { font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #FFE600; }
   .cc-head h1 { font-size: 20px; line-height: 1.25; font-weight: 800; margin-top: 5px; }
   .cc-head p { font-size: 12.5px; line-height: 1.55; color: #d6e6cc; margin-top: 7px; max-width: 680px; }
   .cc-days { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; padding: 14px 14px 4px; }
   .cc-days input { position: absolute; opacity: 0; pointer-events: none; }
   .cc-days label { display: block; text-align: center; border: 1.5px solid #c9d3b6; background: #fff; border-radius: 12px; padding: 8px 4px; cursor: pointer; }
   .cc-days label b { display: block; font-size: 15px; font-weight: 800; color: #123D18; }
-  .cc-days label span { display: block; font-size: 10.5px; font-weight: 700; color: #5b6652; letter-spacing: .03em; margin-top: 1px; }
+  .cc-days label span { display: block; font-size: 12px; font-weight: 700; color: #5b6652; letter-spacing: .03em; margin-top: 1px; }
   .cc-days input:checked + label { background: #FFE600; border-color: #123D18; }
   .cc-days input:checked + label b, .cc-days input:checked + label span { color: #123D18; }
   .cc-days input:focus-visible + label { outline: 2px solid #1B5E20; outline-offset: 2px; }
@@ -25,27 +27,27 @@
   .cc-dayline strong { color: #123D18; }
   .cc-chart { margin: 10px 12px 0; background: #fff; border: 1px solid #e2dcc6; border-radius: 14px; padding: 6px 6px 2px; }
   .cc-chart canvas { display: block; width: 100%; height: auto; cursor: crosshair; touch-action: pan-y; }
-  .cc-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; padding: 6px 6px 6px; font-size: 10.5px; color: #4b5444; }
+  .cc-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; padding: 6px 6px 6px; font-size: 12px; color: #4b5444; }
   .cc-legend i { display: inline-block; width: 16px; height: 9px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
   .cc-strip { margin: 10px 12px 0; background: #f2f0e4; border: 1px solid #e2dcc6; border-radius: 14px; padding: 8px 10px 6px; }
-  .cc-strip h2, .cc-panel h2 { font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #1B5E20; }
+  .cc-strip h2, .cc-panel h2 { font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #1B5E20; }
   .cc-strip svg { display: block; width: 100%; height: 70px; margin-top: 4px; }
   .cc-strip svg rect { cursor: pointer; }
   .cc-nudge { display: flex; gap: 8px; align-items: center; padding: 10px 14px 0; }
   .cc-nudge button { font-family: inherit; font-size: 13px; font-weight: 800; color: #123D18; background: #fff; border: 1.5px solid #c9d3b6; border-radius: 10px; padding: 6px 12px; cursor: pointer; }
   .cc-nudge button:hover { border-color: #123D18; }
   .cc-nudge .clock { font-size: 15px; font-weight: 800; color: #123D18; background: #FFE600; border-radius: 9px; padding: 5px 10px; }
-  .cc-nudge .hint { font-size: 11px; color: #5b6652; }
+  .cc-nudge .hint { font-size: 12px; color: #5b6652; }
   .cc-panel { margin: 10px 12px 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .cc-col { background: #fff; border: 1px solid #e2dcc6; border-radius: 14px; padding: 10px 12px; }
   .cc-col ul { list-style: none; margin-top: 7px; display: grid; gap: 7px; }
   .cc-col li { font-size: 12.5px; line-height: 1.45; color: #2b3326; border-left: 3px solid #1B5E20; padding-left: 8px; }
   .cc-col li b { color: #123D18; }
-  .cc-col li small { display: block; font-size: 11px; color: #5b6652; }
+  .cc-col li small { display: block; font-size: 12px; color: #5b6652; }
   .cc-col li.q { border-left-color: #a8a497; }
   .cc-col li.off { border-left-color: #d8d4c6; color: #646b5d; }
   .cc-empty { font-size: 12px; color: #646b5d; margin-top: 7px; }
-  .cc-foot { padding: 0 16px 14px; font-size: 10.5px; line-height: 1.5; color: #5b6652; }
+  .cc-foot { padding: 0 16px 14px; font-size: 12px; line-height: 1.5; color: #5b6652; }
   button:focus-visible { outline: 2px solid #1B5E20; outline-offset: 2px; }
   @media (max-width: 640px) {
     .cc-head h1 { font-size: 17px; }
@@ -55,10 +57,11 @@
 </style>
 </head>
 <body>
+  <aside class="bw-edition"><strong>2026 archive</strong> These hours cover 24 to 27 December 2026. Check the venue’s holiday hours for your visit.</aside>
 <div class="cc">
   <div class="cc-head">
     <div class="cc-kick">Walk of Berlin &bull; Christmas 2026</div>
-    <h1>What is open in Berlin from 24 to 27 December</h1>
+    <h1 data-bw-heading>What is open in Berlin from 24 to 27 December</h1>
     <p>Pick a day. The chart shows the opening hours of the markets, sights, museums, shops and trains a visitor actually plans around. Tap the chart or the strip below it to set a time and see what is open at that hour.</p>
   </div>
   <div class="cc-days" role="radiogroup" aria-label="Day">

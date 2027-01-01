@@ -1,15 +1,14 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="map">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Berlin Twin City Map</title>
 <meta name="description" content="Berlin has two of almost everything because the divided city built each half its own. Pick your side of each pair and the map draws the day you have just made." />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231B5E20'/%3E%3Ccircle cx='22' cy='32' r='7' fill='%23FFE600'/%3E%3Ccircle cx='42' cy='32' r='7' fill='%23FFE600'/%3E%3Cpath d='M22 32h20' stroke='%23FFE600' stroke-width='3'/%3E%3C/svg%3E" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="../css/brand.css" />
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   :root{
     --green:#1B5E20; --green-dark:#123D18; --green-mid:#2E7D32;
@@ -21,13 +20,13 @@
   html,body{margin:0;padding:0;overflow-x:hidden}
   body{font-family:'Montserrat',system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink);background:transparent;line-height:1.5}
   .wrap{max-width:780px;margin:0 auto;padding:4px 14px 20px}
-  .kicker{font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--green-mid);margin:0 0 6px}
+  .kicker{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--green-mid);margin:0 0 6px}
   h1{font-size:22px;font-weight:800;line-height:1.16;margin:0 0 8px;color:var(--green-dark)}
   .lede{font-size:14.5px;color:var(--muted);margin:0 0 14px}
 
   .mapcard{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 10px 8px;margin:0 0 12px}
   .maphead{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:0 0 6px;padding:0 3px}
-  .legend{display:flex;flex-wrap:wrap;gap:10px;font-size:11px;font-weight:700;color:var(--muted)}
+  .legend{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;font-weight:700;color:var(--muted)}
   .legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
   .legend .w{background:var(--west)} .legend .e{background:var(--east)} .legend .d{background:var(--dead)}
   svg.map{display:block;width:100%;height:auto;background:#fff;border-radius:10px;border:1px solid var(--line);touch-action:manipulation}
@@ -47,37 +46,37 @@
   .maplabel{font-size:6.4px;font-weight:800;fill:var(--green-dark);paint-order:stroke;stroke:#fff;stroke-width:1.8px;stroke-linejoin:round;pointer-events:none}
   .sectorname{font-size:8px;font-weight:800;letter-spacing:.1em;opacity:.5;pointer-events:none}
   .insetbox{fill:none;stroke:var(--green-mid);stroke-width:1.2;stroke-dasharray:5 4}
-  .insetcap{font-size:11px;color:var(--muted);margin:8px 3px 6px;line-height:1.45}
+  .insetcap{font-size:12px;color:var(--muted);margin:8px 3px 6px;line-height:1.45}
   svg.inset{margin-top:0}
   .leader{stroke:#b6c0b6;stroke-width:.7}
 
   .readout{background:var(--green-dark);color:#fff;border-radius:12px;padding:12px 14px;margin:0 0 12px}
-  .readout .rl{font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--yellow);margin:0 0 5px}
+  .readout .rl{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--yellow);margin:0 0 5px}
   .readout .rv{font-size:15px;font-weight:600;margin:0}
   .tally{display:flex;gap:8px;flex-wrap:wrap;margin:9px 0 0}
-  .chip{background:rgba(255,255,255,.13);border-radius:999px;padding:3px 11px;font-size:12px;font-weight:700}
+  .chip{background:rgba(255,255,255,.13);border-radius:999px;padding:3px 11px;font-size:13px;font-weight:700}
   .chip b{font-family:'IBM Plex Mono',monospace}
 
   .pairs{display:grid;gap:8px;margin:0 0 12px}
   .pair{border:1px solid var(--line);border-radius:12px;background:#fff;padding:9px 10px}
   .pair.retired{background:#F7F7F5;border-style:dashed}
-  .ptheme{font-size:10.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--green-mid);margin:0 0 6px}
+  .ptheme{font-size:12px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--green-mid);margin:0 0 6px}
   .opts{display:grid;grid-template-columns:1fr 1fr;gap:6px}
   .opt{appearance:none;border:2px solid var(--line);background:#fff;border-radius:10px;padding:7px 9px;text-align:left;
        font-family:inherit;color:var(--green-dark);cursor:pointer;transition:.13s;line-height:1.25;width:100%}
   .opt:hover{border-color:var(--lime)}
   .opt:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
   .opt b{display:block;font-size:12.5px;font-weight:800}
-  .opt span{display:block;font-size:10.5px;font-weight:600;opacity:.72;margin-top:1px}
-  .opt .side{display:inline-block;font-size:9px;font-weight:800;letter-spacing:.08em;padding:1px 5px;border-radius:4px;margin-bottom:3px}
-  .opt .side.w{background:#FBF1DE;color:var(--west)} .opt .side.e{background:#EAF3E1;color:var(--east)}
+  .opt span{display:block;font-size:12px;font-weight:600;opacity:1;margin-top:1px}
+  .opt .side{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.08em;padding:1px 5px;border-radius:4px;margin-bottom:3px}
+  .opt .side.w{background:#FBF1DE;color:#834f00} .opt .side.e{background:#EAF3E1;color:var(--east)}
   .opt[aria-pressed="true"]{border-color:var(--green);background:var(--green);color:#fff}
   .opt[aria-pressed="true"] span{opacity:.85}
   .opt[aria-pressed="true"] .side{background:var(--yellow);color:var(--green-dark)}
   .why{font-size:12.5px;color:var(--muted);margin:7px 0 0;line-height:1.5}
   .why b{color:var(--green-dark)}
   .settled{font-size:12.5px;color:var(--muted);margin:0}
-  .settled .now{display:inline-block;background:var(--yellow);color:var(--green-dark);font-weight:800;border-radius:5px;padding:1px 6px;margin-right:5px;font-size:11.5px}
+  .settled .now{display:inline-block;background:var(--yellow);color:var(--green-dark);font-weight:800;border-radius:5px;padding:1px 6px;margin-right:5px;font-size:12px}
   .pairnames{font-size:12.5px;font-weight:700;color:var(--green-dark);margin:0 0 5px}
 
   .foot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
@@ -85,7 +84,7 @@
          font-size:12px;font-weight:800;color:var(--green-dark);cursor:pointer}
   .reset:hover{border-color:var(--lime)}
   .reset:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
-  .note{font-size:11px;color:var(--muted);margin:0}
+  .note{font-size:12px;color:var(--muted);margin:0}
 
   @media (max-width:520px){
     h1{font-size:19.5px}
@@ -97,8 +96,8 @@
 </head>
 <body>
 <div class="wrap">
-  <p class="kicker">BerlinWalk tool</p>
-  <h1>Berlin Twin City Map</h1>
+  <p class="kicker">Walk of Berlin tool</p>
+  <h1 data-bw-heading>Berlin Twin City Map</h1>
   <p class="lede">Forty years of division left Berlin with two of almost everything, and the copies are still standing on opposite sides of a border that is no longer there. Pick the one you would actually go to and the map draws the day you have just made.</p>
 
   <div class="mapcard">
@@ -109,9 +108,9 @@
         <span><i class="d"></i>Retired</span>
       </div>
     </div>
-    <svg class="map" id="map" viewBox="0 0 700 430" role="img" aria-label="Map of Berlin showing paired institutions on the former East and West sides"></svg>
+    <svg class="map" id="map" viewBox="0 0 700 430" role="group" aria-label="Map of Berlin showing paired institutions on the former East and West sides"></svg>
     <p class="insetcap">The dashed box is the centre, where nine of the pairs sit almost on top of each other. Same data, zoomed in.</p>
-    <svg class="map inset" id="inset" viewBox="0 0 700 372" role="img" aria-label="Zoomed map of central Berlin showing the paired institutions around the former border"></svg>
+    <svg class="map inset" id="inset" viewBox="0 0 700 372" role="group" aria-label="Zoomed map of central Berlin showing the paired institutions around the former border"></svg>
   </div>
 
   <div class="readout" id="readout" aria-live="polite">

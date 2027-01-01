@@ -1,18 +1,17 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bw-ui="calculator">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Berlin Sightseeing Bus Value Calculator: is the hop-on hop-off worth it?</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="../css/brand.css" />
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   :root{
     --green:#1B5E20; --green-deep:#123D18; --lime:#7CB342; --soft:#C5E1A5;
     --yellow:#FFE600; --ink:#1c2a1c; --panel:#ffffff; --bone:#f4f9ec;
-    --line:#e3edd6; --stone:#6d7b66; --shadow:0 10px 30px rgba(18,61,24,.14);
+    --line:#e3edd6; --stone:#54604e; --shadow:0 10px 30px rgba(18,61,24,.14);
     --busred:#C0392B; --busyellow:#E1A100;
   }
   *{box-sizing:border-box}
@@ -22,7 +21,7 @@
   .card{background:var(--panel);border:1px solid #e7eee0;border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
 
   .head{background:linear-gradient(135deg,var(--green) 0%,#2e7d32 100%);color:#fff;padding:18px 22px 16px}
-  .kick{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--yellow);font-weight:700;margin:0 0 6px;font-family:"IBM Plex Mono",monospace}
+  .kick{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--yellow);font-weight:700;margin:0 0 6px;font-family:"IBM Plex Mono",monospace}
   .head h1{margin:0;font-size:21px;font-weight:800;line-height:1.2}
   .head p{margin:8px 0 0;font-size:13.5px;color:#e7f3e2;max-width:700px}
 
@@ -30,7 +29,7 @@
 
   .ctrls{display:grid;gap:14px}
   .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-  .lab{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--stone);font-weight:700;font-family:"IBM Plex Mono",monospace;flex:0 0 100%;margin-bottom:-4px}
+  .lab{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--stone);font-weight:700;font-family:"IBM Plex Mono",monospace;flex:0 0 100%;margin-bottom:-4px}
 
   .seg{display:inline-flex;border:1.5px solid var(--line);border-radius:999px;background:#fff;overflow:hidden}
   .seg button{border:0;background:#fff;font-family:Montserrat,sans-serif;font-size:13.5px;font-weight:700;color:var(--green-deep);padding:8px 15px;cursor:pointer}
@@ -41,7 +40,7 @@
   .step button{border:0;background:#f0f7e6;color:var(--green-deep);font-size:19px;font-weight:800;width:38px;height:38px;cursor:pointer;line-height:1}
   .step button:active{background:#e3f0d2}
   .step .val{min-width:56px;text-align:center;font-weight:800;font-size:15px;color:var(--green-deep)}
-  .step .cap{font-size:11px;color:var(--stone);font-weight:600;display:block;letter-spacing:.02em}
+  .step .cap{font-size:12px;color:var(--stone);font-weight:600;display:block;letter-spacing:.02em}
   .steps{display:flex;gap:14px;flex-wrap:wrap}
   .stepgroup{display:flex;flex-direction:column;gap:5px}
   .stepgroup .name{font-size:12px;font-weight:700;color:var(--ink)}
@@ -56,7 +55,7 @@
   .verdict{margin:16px 0 6px;border-radius:16px;padding:16px 16px 15px;border:1.5px solid var(--line);background:var(--bone)}
   .verdict.ride{background:#fff6e2;border-color:#f2d98a}
   .verdict.local{background:#eef7e1;border-color:#c9e3a4}
-  .vtag{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;font-family:"IBM Plex Mono",monospace;color:var(--stone);margin:0 0 6px}
+  .vtag{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;font-family:"IBM Plex Mono",monospace;color:var(--stone);margin:0 0 6px}
   .verdict h2{margin:0;font-size:17px;font-weight:800;color:var(--green-deep);line-height:1.25}
   .verdict.ride h2{color:#8a5a00}
   .verdict p{margin:8px 0 0;font-size:13.5px;color:#33402f}
@@ -67,7 +66,7 @@
   .barrow{background:#fff;border:1px solid #eef2e6;border-radius:13px;padding:11px 12px}
   .bartop{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px}
   .bartop .n{font-size:13.5px;font-weight:800;color:var(--ink);line-height:1.2}
-  .bartop .n small{display:block;font-size:11.5px;font-weight:600;color:var(--stone);margin-top:2px}
+  .bartop .n small{display:block;font-size:12px;font-weight:600;color:var(--stone);margin-top:2px}
   .bartop .money{font-size:16px;font-weight:800;color:var(--green-deep);white-space:nowrap;font-family:"IBM Plex Mono",monospace}
   .track{height:16px;border-radius:999px;background:#eef2e6;overflow:hidden}
   .fill{height:100%;border-radius:999px;width:0;transition:width .5s cubic-bezier(.22,.61,.36,1)}
@@ -75,11 +74,14 @@
   .fill.hundred{background:linear-gradient(90deg,var(--green),var(--lime))}
   .fill.walk{background:linear-gradient(90deg,#2e7d32,#9ccc65)}
   .pick{box-shadow:0 0 0 2px var(--green) inset;border-color:var(--green)}
-  .picktag{font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--green);border-radius:999px;padding:2px 8px;margin-left:8px;vertical-align:middle}
+  .picktag{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--green);border-radius:999px;padding:2px 8px;margin-left:8px;vertical-align:middle}
 
-  .foot{margin:6px 2px 2px;font-size:12px;color:var(--stone);line-height:1.5}
+  .foot{margin:6px 2px 2px;font-size:13px;color:var(--stone);line-height:1.5}
   .foot b{color:var(--ink)}
-  .disc{margin:10px 2px 4px;font-size:11px;color:#8a978a;line-height:1.45}
+  .disc{margin:10px 2px 4px;font-size:12px;color:#5f685f;line-height:1.45}
+  @media (max-width:760px), (pointer:coarse) {
+    .step button {min-width:44px;width:auto;min-height:44px;flex-shrink:0}
+  }
 </style>
 </head>
 <body>
@@ -87,7 +89,7 @@
   <div class="card">
     <div class="head">
       <p class="kick">Walk of Berlin • Tourist Tips</p>
-      <h1>Is the Hop-On Hop-Off Worth It for Your Trip?</h1>
+      <h1 data-bw-heading>Is the Hop-On Hop-Off Worth It for Your Trip?</h1>
       <p>Set up your Berlin trip and see the honest cost of the sightseeing bus against two better ways to see the centre: the €4 Bus 100/200 corridor and a walking tour on foot. The numbers move as you change your plan.</p>
     </div>
 

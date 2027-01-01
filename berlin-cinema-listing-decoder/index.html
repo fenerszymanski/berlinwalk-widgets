@@ -1,15 +1,14 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="guide">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Berlin Cinema Listing Decoder</title>
 <meta name="description" content="Standing in front of a Berlin cinema and unsure if you will understand the film? Pick the label you see (OV, OmU, OmeU, DF) and whether the film is in English, and get a plain verdict, plus the cinemas that reliably screen films you can follow." />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231B5E20'/%3E%3Ccircle cx='32' cy='32' r='20' fill='%23FFE600'/%3E%3Cpath d='M20 24h24v18H20z' fill='%231B5E20'/%3E%3Cpath d='M20 24l6 6M28 24l6 6M36 24l6 6' stroke='%23FFE600' stroke-width='2'/%3E%3C/svg%3E" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="../css/brand.css" />
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   :root{
     --green:#1B5E20; --green-dark:#123D18; --green-mid:#2E7D32;
@@ -53,15 +52,15 @@
   .venue .where{font-size:12px;color:var(--green-mid);font-weight:700;text-transform:uppercase;letter-spacing:.05em}
   .venue p{font-size:13px;color:var(--muted);margin:5px 0 0}
   .listrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-  .chip{font-size:12.5px;font-weight:700;color:var(--green-dark);background:var(--light);border-radius:999px;padding:6px 12px}
-  .foot{font-size:12px;color:var(--muted);margin-top:16px;border-top:1px dashed var(--line);padding-top:12px}
+  .chip{font-size:13px;font-weight:700;color:var(--green-dark);background:var(--light);border-radius:999px;padding:6px 12px}
+  .foot{font-size:13px;color:var(--muted);margin-top:16px;border-top:1px dashed var(--line);padding-top:12px}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="card">
     <p class="kicker">Walk of Berlin tool</p>
-    <h1>Berlin Cinema Listing Decoder</h1>
+    <h1 data-bw-repeat data-bw-heading>Berlin Cinema Listing Decoder</h1>
     <p class="lede">You are standing in front of a Berlin cinema, the listing says <b>OmU</b>, and you have no idea whether you will understand a word. Pick what you see and what the film is, and I will tell you straight.</p>
 
     <div class="step">

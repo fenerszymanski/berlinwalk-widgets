@@ -1,21 +1,23 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="map">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Berlin Photo Museum Clock: Which Photography Museum Is Open When You Are Free</title>
 <meta name="description" content="Pick a day, a time and a ticket type. A real map of Berlin's four photography venues shows which are open, how long you have and what you pay.">
-<link rel="stylesheet" href="../css/brand.css">
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #FFFFFF; color: #202420; padding: 12px; }
   .pm { border-radius: 18px; overflow: hidden; background: #f7f6f1; border: 1px solid #dcd9cb; }
   .pm-head { padding: 16px 16px 13px; background: #16241a; color: #fff; }
-  .pm-eyebrow { font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #FFE600; }
+  .pm-eyebrow { font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #FFE600; }
   .pm-head h1 { font-size: 19px; line-height: 1.25; font-weight: 800; margin-top: 4px; }
   .pm-head p { font-size: 12.5px; line-height: 1.5; color: #d6dfd4; margin-top: 5px; }
   .pm-controls { padding: 14px 16px 4px; display: grid; gap: 12px; }
-  .pm-lab { display: block; font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #565a4e; margin-bottom: 6px; }
+  .pm-lab { display: block; font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #565a4e; margin-bottom: 6px; }
   .pm-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; border: 0; }
   .pm-days legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .pm-day { position: relative; }
@@ -29,7 +31,7 @@
   .pm-verdict { margin: 10px 16px 0; padding: 12px 14px; border-radius: 14px; background: #1B5E20; color: #fff; }
   .pm-verdict b { color: #FFE600; }
   .pm-verdict .v-main { font-size: 15px; font-weight: 800; line-height: 1.35; }
-  .pm-verdict .v-sub { font-size: 12.5px; line-height: 1.5; color: #e2eedf; margin-top: 4px; }
+  .pm-verdict .v-sub { font-size: 13px; line-height: 1.5; color: #e2eedf; margin-top: 4px; }
   .pm-map { padding: 10px 10px 0; }
   .pm-map svg { display: block; width: 100%; max-width: 660px; margin: 0 auto; height: auto; background: #eceadf; border-radius: 14px; }
   .m-line { fill: none; stroke: #8d8a78; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
@@ -57,7 +59,7 @@
   .pm-row.is-closed .r-dot { background: #a7a493; }
   .r-price { font-size: 15px; font-weight: 800; color: #1B5E20; white-space: nowrap; }
   .pm-row.is-closed .r-price { color: #8b8977; }
-  .r-where { font-size: 11.5px; color: #66695c; margin-top: 2px; line-height: 1.4; }
+  .r-where { font-size: 12px; color: #66695c; margin-top: 2px; line-height: 1.4; }
   .r-bar { margin-top: 7px; }
   .r-bar svg { display: block; width: 100%; max-width: 460px; height: auto; }
   .b-track { fill: #ecebe3; }
@@ -69,11 +71,11 @@
   .pm-row.is-closed .r-status { color: #7a3a2e; }
   .r-shows { font-size: 12px; color: #3d4037; margin-top: 5px; line-height: 1.45; }
   .r-shows a { color: #1B5E20; font-weight: 700; }
-  .pm-foot { padding: 4px 16px 14px; font-size: 11px; line-height: 1.5; color: #6b6d61; }
+  .pm-foot { padding: 4px 16px 14px; font-size: 12px; line-height: 1.5; color: #6b6d61; }
   @media (max-width: 420px) {
     .pm-selects { grid-template-columns: 1fr 1fr; }
     .pm-selects .pm-sel-period { grid-column: 1 / -1; }
-    .pm-day span { font-size: 11.5px; padding: 8px 0; }
+    .pm-day span { font-size: 12px; padding: 8px 0; }
   }
 </style>
 </head>
@@ -81,7 +83,7 @@
 <div class="pm" id="pm">
   <div class="pm-head">
     <div class="pm-eyebrow">Berlin photography, checked on 24 December 2026</div>
-    <h1>Which photography museum is open when you are free?</h1>
+    <h1 data-bw-heading>Which photography museum is open when you are free?</h1>
     <p>Four venues, two corners of the city. Pick your day, the time you can walk in and your ticket, and the map shows what is open, how long you get and what you pay.</p>
   </div>
 

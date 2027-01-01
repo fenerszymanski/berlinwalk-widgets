@@ -1,12 +1,14 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bw-ui="calculator">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Berlin Tip Calculator | Walk of Berlin</title>
   <meta name="description" content="Calculate a normal Berlin tip for restaurants, cafes, bars, taxis, hotels, and walking tours.">
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="../css/brand.css">
+  <style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
   <script defer src="../js/brand.js"></script>
 </head>
 <body>
@@ -67,7 +69,7 @@
 
     #bw-tip-calculator .bw-kicker {
       color: var(--bw-yellow);
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 900;
       letter-spacing: 2.2px;
       line-height: 1.2;
@@ -125,7 +127,7 @@
     #bw-tip-calculator .bw-label {
       color: var(--bw-green);
       display: block;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 900;
       letter-spacing: 1.2px;
       line-height: 1.3;
@@ -199,7 +201,7 @@
     #bw-tip-calculator .bw-option strong {
       color: var(--bw-green);
       display: block;
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 900;
       line-height: 1.2;
       margin-bottom: 3px;
@@ -208,7 +210,7 @@
     #bw-tip-calculator .bw-option span {
       color: var(--bw-muted);
       display: block;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 700;
       line-height: 1.35;
     }
@@ -237,7 +239,7 @@
       border-radius: 999px;
       color: var(--bw-green);
       display: inline-flex;
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 900;
       letter-spacing: 1px;
       line-height: 1.2;
@@ -271,7 +273,7 @@
     #bw-tip-calculator .bw-money span {
       color: var(--bw-muted);
       display: block;
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 900;
       letter-spacing: 1px;
       margin-bottom: 4px;
@@ -300,7 +302,7 @@
     #bw-tip-calculator .bw-phrase span {
       color: var(--bw-yellow);
       display: block;
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 900;
       letter-spacing: 1px;
       margin-bottom: 5px;
@@ -310,7 +312,7 @@
     #bw-tip-calculator .bw-note,
     #bw-tip-calculator .bw-tip-list li {
       color: var(--bw-muted);
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 650;
       line-height: 1.55;
     }
@@ -373,7 +375,7 @@
   <div class="bw-wrap">
     <header class="bw-head">
       <p class="bw-kicker">Walk of Berlin Tool</p>
-      <h2 class="bw-title">Berlin Tip Calculator</h2>
+      <h2 class="bw-title" data-bw-repeat data-bw-heading>Berlin Tip Calculator</h2>
       <p class="bw-sub">Choose the situation, bill size, and service level. Get a Berlin-style tip, total amount, and the exact phrase to say when paying.</p>
     </header>
 
@@ -393,7 +395,7 @@
         <div class="bw-panel" id="bw-bill-panel">
           <label class="bw-label" for="bw-tip-bill">Bill amount</label>
           <div class="bw-input-row">
-            <input id="bw-tip-range" type="range" min="5" max="250" value="38" step="1">
+            <input id="bw-tip-range" aria-label="Bill amount in euros" type="range" min="5" max="250" value="38" step="1">
             <input id="bw-tip-bill" type="number" min="1" max="1000" value="38" inputmode="decimal" aria-label="Bill amount in euros">
           </div>
         </div>

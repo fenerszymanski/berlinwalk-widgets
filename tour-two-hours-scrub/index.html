@@ -1,10 +1,12 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bw-ui="guide">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>The Berlin Tour, Minute by Minute | BerlinWalk</title>
-  <link rel="stylesheet" href="../css/brand.css">
+  <title>The Berlin Tour, Minute by Minute | Walk of Berlin</title>
+  <style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
   <script defer src="../js/brand.js"></script>
 </head>
 <body>
@@ -35,14 +37,19 @@
     .ts-of{font-size:.82rem; color:var(--bw-muted); font-weight:600;}
 
     /* route ribbon */
-    .ts-ribbon{position:relative; height:38px; margin:2px 4px 6px;}
-    .ts-track{position:absolute; top:17px; left:0; right:0; height:4px; border-radius:4px; background:var(--bw-border);}
-    .ts-fill{position:absolute; top:17px; left:0; height:4px; border-radius:4px; background:var(--bw-lime); width:0;}
-    .ts-dots{position:absolute; inset:0; display:flex; justify-content:space-between; align-items:center;}
-    .ts-dot{width:11px; height:11px; border-radius:50%; background:var(--bw-white);
-      border:2.5px solid var(--bw-border); transition:transform .12s ease, border-color .12s ease, background .12s ease; cursor:pointer;}
-    .ts-dot.done{border-color:var(--bw-lime); background:var(--bw-lime);}
-    .ts-dot.active{border-color:var(--bw-green); background:var(--bw-yellow); transform:scale(1.7);}
+    .ts-select{display:block;color:var(--bw-green-dark);font-weight:700;font-size:14px;margin:12px 0}
+    .ts-select select {display:block;width:100%;margin-top:5px;border:1px solid #718c70;border-radius:8px;padding:8px;background:#fff;color:#123d18;font:600 16px/1.3 "Space Grotesk",sans-serif}
+    .ts-ribbon {position:relative;margin:16px 0 8px;display:none}
+    .ts-track,.ts-fill {position:absolute;top:20px;left:0;right:0;height:4px;border-radius:4px;background:var(--bw-border)}
+    .ts-fill{background:var(--bw-lime);width:0}
+    .ts-dots {position:relative;display:flex;justify-content:space-between}
+    .ts-dot {border:1px solid #819878;width:44px;height:44px;cursor:pointer;border-radius:50%;color:#123d18;background:#fff;font:700 15px/1 Montserrat,sans-serif}
+    .ts-dot.done{background:#e8f4dc}
+    .ts-dot.active{border:2px solid #123d18;background:#ffe600;color:#123d18}
+    @media(min-width:626px){
+      .ts-ribbon {display:block}
+      .ts-select {display:none}
+    }
 
     /* slider */
     .ts-slider{width:100%; margin:2px 0 4px; -webkit-appearance:none; appearance:none;
@@ -69,7 +76,7 @@
 
     /* stop card */
     .ts-stop{border:1px solid var(--bw-border); border-radius:14px; background:var(--bw-lime-soft); padding:14px 15px;}
-    .ts-stopnum{display:inline-block; font-size:.72rem; font-weight:800; letter-spacing:.6px; text-transform:uppercase;
+    .ts-stopnum{display:inline-block; font-size:.75rem; font-weight:800; letter-spacing:.6px; text-transform:uppercase;
       color:var(--bw-green); background:var(--bw-yellow); border-radius:6px; padding:3px 8px;}
     .ts-stopname{margin:9px 0 2px; font-size:1.12rem; font-weight:800; color:var(--bw-text); line-height:1.2;}
     .ts-stopwhere{font-size:.82rem; color:var(--bw-muted); font-weight:600; margin-bottom:8px;}
@@ -82,14 +89,20 @@
     @media (max-width:420px){
       .ts-head h2{font-size:1.02rem;}
       .ts-clock{font-size:1.45rem;}
-      .ts-dot{width:9px; height:9px; border-width:2px;}
       .ts-stopname{font-size:1.02rem;}
     }
-  </style>
+  .ts-btn{min-height:44px}
+  .ts-btn:disabled {background:#fff;color:#53634e;border-color:#cdd8c8;cursor:default}
+  @media (max-width:540px) {
+    .ts-ctrls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+    .ts-hint{margin-left:0;text-align:center;grid-column:2;grid-row:1}
+    .ts-btn{padding:9px 5px;line-height:1.28;white-space:normal}
+  }
+</style>
 
   <div class="ts-card">
     <div class="ts-head">
-      <h2>Berlin Then and Now, minute by minute</h2>
+      <h2 data-bw-heading>Berlin Then and Now, minute by minute</h2>
       <p>Drag the slider to walk the whole route, about 2.5 hours, before you book. I stop 11 times, talk about 16 places and hold up an archive photo at each one, Alexanderplatz to Hackescher Markt.</p>
     </div>
 
@@ -99,25 +112,26 @@
         <div class="ts-of">of about 2.5 hours</div>
       </div>
 
+      <label class="ts-select">Jump to a stop<select id="ts-select"></select></label>
       <div class="ts-ribbon">
         <div class="ts-track"></div>
         <div class="ts-fill" id="ts-fill"></div>
-        <div class="ts-dots" id="ts-dots"></div>
+        <div class="ts-dots" id="ts-dots" role="group" aria-label="Jump to a stop"></div>
       </div>
 
       <input class="ts-slider" id="ts-slider" type="range" min="0" max="150" value="0" step="1"
         aria-label="Minutes into the walking tour">
 
       <div class="ts-ctrls">
-        <button class="ts-btn primary" id="ts-play" type="button">▶ Play the walk</button>
-        <button class="ts-btn" id="ts-prev" type="button" aria-label="Previous stop">‹ Prev stop</button>
-        <button class="ts-btn" id="ts-next" type="button" aria-label="Next stop">Next stop ›</button>
+        <button class="ts-btn primary" id="ts-play" type="button">Play the walk</button>
+        <button class="ts-btn" id="ts-prev" type="button" aria-label="Previous stop">Previous</button>
+        <button class="ts-btn" id="ts-next" type="button" aria-label="Next stop">Next stop</button>
         <span class="ts-hint" id="ts-hint">Stop 1 of 11</span>
       </div>
 
       <div class="ts-stop">
-        <span class="ts-stopnum" id="ts-num">Stop 0</span>
-        <div class="ts-stopname" id="ts-name">World Clock, Alexanderplatz</div>
+        <span class="ts-stopnum" id="ts-num">Stop 1</span>
+        <div class="ts-stopname" id="ts-name" aria-live="polite">World Clock, Alexanderplatz</div>
         <div class="ts-stopwhere" id="ts-where">Where we meet</div>
         <p class="ts-stophook" id="ts-hook"></p>
       </div>
@@ -171,16 +185,18 @@
     var prevBtn = document.getElementById('ts-prev');
     var nextBtn = document.getElementById('ts-next');
 
-    // build dots
+    var stopList = document.getElementById('ts-select');
+    stopList.addEventListener('change', function(){ goToStop(Number(stopList.value)); });
     STOPS.forEach(function(s, i){
-      var d = document.createElement('div');
+      var d = document.createElement('button');
+      d.type = 'button';
       d.className = 'ts-dot';
-      d.setAttribute('role','button');
-      d.setAttribute('tabindex','0');
-      d.setAttribute('aria-label','Stop ' + i + ', ' + s.n);
+      d.textContent = String(i + 1);
+      d.setAttribute('aria-label','Stop ' + (i + 1) + ', ' + s.n);
+      d.title = s.n;
       d.addEventListener('click', function(){ goToStop(i); });
-      d.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); goToStop(i); }});
       dotsWrap.appendChild(d);
+      stopList.add(new Option((i + 1) + '. ' + s.n, String(i)));
     });
     var dotEls = Array.prototype.slice.call(dotsWrap.children);
 
@@ -200,13 +216,18 @@
       clock.innerHTML = fmt(min) + ' <small>into the walk</small>';
       var idx = currentIndex(min);
       var s = STOPS[idx];
-      elNum.textContent = 'Stop ' + idx;
-      elName.textContent = s.n;
+      elNum.textContent = 'Stop ' + (idx + 1);
+      stopList.value = String(idx);
+      slider.setAttribute('aria-valuetext', min + ' minutes, stop ' + (idx + 1) + ', ' + s.n);
+      prevBtn.disabled = idx === 0;
+      nextBtn.disabled = idx === LAST;
+      if (elName.textContent !== s.n) elName.textContent = s.n;
       elWhere.textContent = s.where;
       elHook.textContent = s.hook;
       elHint.textContent = 'Stop ' + (idx+1) + ' of ' + STOPS.length;
       dotEls.forEach(function(d,i){
         d.classList.toggle('active', i===idx);
+        d.setAttribute('aria-current',i===idx ? 'step' : 'false');
         d.classList.toggle('done', i<idx);
       });
     }
@@ -222,9 +243,9 @@
 
     // play: advance stop to stop, pausing on each
     var timer = null;
-    function stop(){ if(timer){ clearTimeout(timer); timer=null; playBtn.textContent='▶ Play the walk'; playBtn.classList.add('primary'); } }
+    function stop(){ if(timer){ clearTimeout(timer); timer=null; playBtn.textContent='Play the walk'; playBtn.classList.add('primary'); } }
     function play(){
-      playBtn.textContent = '❚❚ Pause';
+      playBtn.textContent = 'Pause';
       playBtn.classList.remove('primary');
       function step(){
         var idx = currentIndex(parseInt(slider.value,10));
@@ -232,6 +253,7 @@
         var next = STOPS[idx+1].m;
         slider.value = next;
         render(next);
+        if (next === STOPS[LAST].m) {stop(); return;}
         timer = setTimeout(step, 2600);
       }
       // if at the end, restart from 0
@@ -240,7 +262,7 @@
     }
     playBtn.addEventListener('click', function(){ if(timer) stop(); else play(); });
 
-    foot.innerHTML = 'That is the whole route. Nothing to book blind. ' +
+    foot.innerHTML = 'Want to walk it with me? ' +
       '<a href="https://www.walkofberlin.com/book-berlin-walking-tour/berlin-then-and-now" target="_top">See dates and book ›</a>';
 
     render(0);

@@ -1,18 +1,20 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="planner">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Berlin New Year Open-Hours Planner</title>
 <meta name="description" content="Step through 31 December and 1 January in Berlin, add the museums, markets and sights you want, and see their real opening hours drawn on one 38-hour timeline next to the shops.">
-<link rel="stylesheet" href="../css/brand.css">
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { overflow-x: hidden; }
   body { font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #fff; color: #1f2a2e; padding: 12px; }
   .np { border-radius: 16px; border: 1px solid #d3d9cf; background: #f4f5ef; overflow: hidden; }
   .np-head { padding: 18px 18px 4px; }
-  .kick { display: inline-block; font-size: 10.5px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #1f2a2e; background: #FFE600; padding: 3px 8px; border-radius: 4px; }
+  .kick { display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #1f2a2e; background: #FFE600; padding: 3px 8px; border-radius: 4px; }
   .np-head h1 { font-family: 'Merriweather', Georgia, serif; font-size: 21px; line-height: 1.3; margin-top: 9px; color: #1B5E20; }
   .np-head p { font-size: 13px; line-height: 1.6; color: #3c4a50; margin-top: 7px; max-width: 780px; }
   .body { padding: 12px; display: grid; gap: 12px; }
@@ -22,16 +24,16 @@
   .nav:disabled { opacity: .35; cursor: default; }
   .nav:focus-visible, .add:focus-visible, .drop:focus-visible { outline: 3px solid #FFE600; outline-offset: 1px; }
   .stage { text-align: center; min-width: 0; }
-  .stage .n { font-size: 10.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #5d6a6e; }
+  .stage .n { font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #5d6a6e; }
   .stage .t { font-size: 16px; font-weight: 800; color: #1B5E20; line-height: 1.3; }
   .dots { display: flex; justify-content: center; gap: 6px; margin-top: 5px; }
   .dots i { width: 22px; height: 4px; border-radius: 2px; background: #d6dad1; }
   .dots i.on { background: #1B5E20; }
-  .hint { font-size: 12.5px; line-height: 1.55; color: #3c4a50; margin: 10px 2px 8px; }
+  .hint { font-size: 13px; line-height: 1.55; color: #3c4a50; margin: 10px 2px 8px; }
   .cands { display: grid; grid-template-columns: repeat(auto-fill, minmax(205px, 1fr)); gap: 7px; }
   .add { font: inherit; text-align: left; border: 1.5px solid #cfd8cb; background: #fff; border-radius: 10px; padding: 8px 10px; cursor: pointer; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 8px; align-items: center; min-width: 0; }
   .add .nm { font-size: 13px; font-weight: 800; color: #1f2a2e; line-height: 1.3; }
-  .add .hr { font-size: 11.5px; font-weight: 700; color: #1B5E20; grid-column: 1; }
+  .add .hr { font-size: 12px; font-weight: 700; color: #1B5E20; grid-column: 1; }
   .add .hr.shut { color: #9a3b2e; }
   .add .pl { grid-row: 1 / span 2; grid-column: 2; font-size: 18px; font-weight: 800; color: #1B5E20; width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid #1B5E20; display: grid; place-items: center; line-height: 1; }
   .add.in { background: #eef5ea; border-color: #1B5E20; }
@@ -53,38 +55,45 @@
   svg.tl .shut { fill: #b0473a; font-size: 10.5px; font-weight: 800; }
   svg.tl .pt { fill: #FFE600; stroke: #1f2a2e; stroke-width: 1.3; }
   svg.tl .lane { font-size: 11px; font-weight: 700; fill: #3c4a50; }
-  .key { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 8px; font-size: 11px; color: #5d6a6e; font-weight: 700; }
+  .key { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 8px; font-size: 12px; color: #5d6a6e; font-weight: 700; }
   .key i { display: inline-block; width: 18px; height: 10px; border-radius: 3px; vertical-align: middle; margin-right: 5px; }
   .plan { border-radius: 12px; background: #1B5E20; color: #fff; padding: 13px 14px; }
   .plan .t { font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #c8e6c9; }
   .plan ul { list-style: none; margin-top: 8px; display: grid; gap: 7px; }
   .plan li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: start; font-size: 13px; line-height: 1.5; }
   .plan li b { color: #FFE600; }
-  .drop { font: inherit; font-size: 11px; font-weight: 800; color: #1f2a2e; background: #FFE600; border: 0; border-radius: 6px; padding: 3px 8px; cursor: pointer; }
+  .drop { font: inherit; font-size: 12px; font-weight: 800; color: #1f2a2e; background: #FFE600; border: 0; border-radius: 6px; padding: 3px 8px; cursor: pointer; }
   .plan .empty { font-size: 13px; line-height: 1.55; color: #e8f2e6; margin-top: 6px; }
   .move { font-size: 12.5px; line-height: 1.55; color: #3c4a50; padding: 0 2px; }
   .move b { color: #1B5E20; }
-  .src { font-size: 11px; line-height: 1.5; color: #5d6a6e; padding: 0 2px 4px; }
+  .src { font-size: 12px; line-height: 1.5; color: #5d6a6e; padding: 0 2px 4px; }
   @media (max-width: 560px) {
     .np-head h1 { font-size: 18px; }
     .stage .t { font-size: 14px; }
     .nav { padding: 8px 9px; font-size: 12px; }
     .cands { grid-template-columns: minmax(0, 1fr); }
   }
+  @media (max-width:359px) {
+    .steps {grid-template-columns:1fr 1fr}
+    .steps .stage {grid-column:1/-1;grid-row:1;text-align:center}
+    .steps button {min-height:44px}
+  }
 </style>
 </head>
 <body>
+  <aside class="bw-edition" hidden data-bw-archive-from="2027-01-02T00:00:00+01:00"><strong>Winter 2026/27 archive</strong> These holiday hours cover 31 December 2026 and 1 January 2027. Check the venue for your dates.</aside>
+  <script defer src="../js/tool-edition.js"></script>
 <div class="np">
   <div class="np-head">
-    <span class="kick">31 Dec to 1 Jan</span>
-    <h1>Berlin New Year open-hours planner</h1>
+    <span class="kick">31 Dec 2026 to 1 Jan 2027</span>
+    <h1 data-bw-heading>Berlin New Year open-hours planner</h1>
     <p>Step through the two days, add the places you want, and they land on one timeline next to the shops. Hours checked on 16 December 2026 on each venue's own page.</p>
   </div>
   <div class="body">
     <div class="box">
       <div class="steps">
         <button class="nav" id="prev" type="button">&larr; Back</button>
-        <div class="stage"><div class="n" id="stageNo"></div><div class="t" id="stageTitle"></div><div class="dots" id="dots"></div></div>
+        <div class="stage"><div class="n" id="stageNo"></div><div class="t" id="stageTitle" aria-live="polite"></div><div class="dots" id="dots"></div></div>
         <button class="nav" id="next" type="button">Next &rarr;</button>
       </div>
       <p class="hint" id="stageHint"></p>
@@ -149,7 +158,8 @@
   ];
   var byId = {};
   PLACES.forEach(function (p) { byId[p.id] = p; });
-  var stageIndex = 0;
+  var berlinDate = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Berlin', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+  var stageIndex = berlinDate === '2027-01-01' ? 2 : 0;
   var picked = ['neues', 'pergamon-main'];
 
   function hh(h) {
@@ -182,7 +192,7 @@
       var h = hoursOn(p, s.day);
       var shut = h === 'closed' || h === 'not on';
       var inPlan = picked.indexOf(p.id) >= 0;
-      html += '<button class="add' + (inPlan ? ' in' : '') + '" type="button" data-id="' + p.id + '">' +
+      html += '<button class="add' + (inPlan ? ' in' : '') + '" type="button" aria-pressed="' + inPlan + '" data-id="' + p.id + '">' +
         '<span class="nm">' + p.name + '</span><span class="pl">' + (inPlan ? '&#10003;' : '+') + '</span>' +
         '<span class="hr' + (shut ? ' shut' : '') + '">' + (s.day === 31 ? '31 Dec ' : '1 Jan ') + h + '</span></button>';
     });
@@ -271,7 +281,7 @@
       box.innerHTML = '<div class="t">Your two days, ' + picked.length + (picked.length === 1 ? ' place' : ' places') + '</div><ul>' +
         picked.map(function (id) {
           var p = byId[id];
-          return '<li><span>' + p.name + ': ' + verdict(p) + '</span><button class="drop" type="button" data-remove="' + id + '">Remove</button></li>';
+          return '<li><span>' + p.name + ': ' + verdict(p) + '</span><button class="drop" type="button" data-remove="' + id + '" aria-label="Remove ' + p.name + '">Remove</button></li>';
         }).join('') + '</ul>';
     }
     var shut31 = picked.filter(function (id) { var p = byId[id]; return !p.pts && !p.d31.length && p.d1.length; }).length;
@@ -291,6 +301,8 @@
     var id = b.getAttribute('data-id'), at = picked.indexOf(id);
     if (at >= 0) picked.splice(at, 1); else picked.push(id);
     renderAll();
+    var changed = document.querySelector('#cands [data-id="' + id + '"]');
+    if (changed) changed.focus({ preventScroll: true });
   });
   document.getElementById('plan').addEventListener('click', function (e) {
     var b = e.target.closest('[data-remove]');
@@ -298,6 +310,9 @@
     var at = picked.indexOf(b.getAttribute('data-remove'));
     if (at >= 0) picked.splice(at, 1);
     renderAll();
+    var options = document.querySelectorAll('#plan [data-remove]');
+    var target = options[Math.min(at, options.length - 1)] || document.querySelector('#cands .add');
+    if (target) target.focus({ preventScroll: true });
   });
   var rt;
   window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(renderPlot, 120); });

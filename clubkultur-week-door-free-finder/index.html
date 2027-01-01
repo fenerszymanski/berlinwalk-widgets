@@ -1,15 +1,14 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bw-ui="guide">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Tag der Clubkultur: Format Filter</title>
   <link rel="icon" href="data:," />
   <meta name="description" content="Use three preferences to make a short, format-only reading list for Tag der Clubkultur 2026. It does not recommend venues or predict admission." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Merriweather:wght@700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/brand.css" />
+  <style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
   <style>
     :root {
       --green: #1B5E20;
@@ -34,13 +33,13 @@
     .club-tool { max-width: 760px; margin: 0 auto; padding: 6px; }
     .shell { overflow: hidden; border: 1px solid var(--line); border-radius: 20px; background: var(--cream); box-shadow: var(--shadow); }
     .masthead { padding: 20px 20px 18px; background: var(--green); color: #fff; }
-    .eyebrow { margin: 0 0 7px; color: var(--yellow); font-size: 11px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+    .eyebrow { margin: 0 0 7px; color: var(--yellow); font-size: 12px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
     h1 { margin: 0; max-width: 610px; font-family: Merriweather, Georgia, serif; font-size: clamp(22px, 5.4vw, 31px); line-height: 1.16; }
     .masthead p { margin: 10px 0 0; max-width: 650px; color: #E2F0DD; font-size: 13px; }
     .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 15px; }
     .fact { min-width: 0; padding: 9px 10px; border: 1px solid rgba(255, 255, 255, .23); border-radius: 10px; background: rgba(0, 0, 0, .09); }
     .fact b { display: block; color: var(--yellow); font-size: 13px; line-height: 1.15; }
-    .fact span { display: block; margin-top: 2px; color: #EFF7EC; font-size: 10.5px; font-weight: 700; line-height: 1.3; }
+    .fact span { display: block; margin-top: 2px; color: #EFF7EC; font-size: 12px; font-weight: 700; line-height: 1.3; }
     .main { padding: 18px; }
     .intro { margin: 0 0 17px; color: var(--muted); font-size: 13px; }
     .intro strong { color: var(--green-deep); }
@@ -50,22 +49,22 @@
     .choice {
       flex: 1 1 138px; min-height: 43px; padding: 9px 10px; cursor: pointer;
       border: 1.5px solid var(--line); border-radius: 10px; background: var(--paper); color: var(--green-deep);
-      font-size: 12px; font-weight: 800; text-align: left; transition: transform .16s ease, border-color .16s ease, background .16s ease;
+      font-size: 13px; font-weight: 800; text-align: left; transition: transform .16s ease, border-color .16s ease, background .16s ease;
     }
     .choice:hover { border-color: var(--lime); transform: translateY(-1px); }
     .choice[aria-pressed="true"] { border-color: var(--green); background: #EAF4E4; box-shadow: inset 0 0 0 1px var(--green); }
-    .choice small { display: block; margin-top: 1px; color: var(--muted); font-size: 10px; font-weight: 700; line-height: 1.3; }
+    .choice small { display: block; margin-top: 1px; color: var(--muted); font-size: 12px; font-weight: 700; line-height: 1.3; }
     .actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 17px; }
     .deal { min-height: 45px; padding: 11px 15px; cursor: pointer; border: 0; border-radius: 10px; background: var(--yellow); color: var(--green-deep); font-size: 13px; font-weight: 800; }
     .deal:hover { background: #F2D900; }
     .deal:disabled { cursor: not-allowed; opacity: .54; }
     .reset { padding: 8px 2px; cursor: pointer; border: 0; background: transparent; color: var(--green); font-size: 12px; font-weight: 800; text-decoration: underline; }
-    .status { margin: 0; color: var(--muted); font-size: 11px; font-weight: 700; text-align: right; }
+    .status { margin: 0; color: var(--muted); font-size: 12px; font-weight: 700; text-align: right; }
     .results { margin-top: 20px; padding-top: 17px; border-top: 1px dashed #BCD2B4; }
     .result-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
     h3 { margin: 0; color: var(--green-deep); font-size: 16px; line-height: 1.2; }
-    .count { color: var(--muted); font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; }
-    .deck-note { margin: 6px 0 12px; color: var(--muted); font-size: 11.5px; }
+    .count { color: var(--muted); font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; }
+    .deck-note { margin: 6px 0 12px; color: var(--muted); font-size: 13px; }
     .kept-stack { display: grid; gap: 9px; }
     .format-card { position: relative; overflow: hidden; min-height: 76px; padding: 14px 15px 13px 17px; border: 1px solid var(--line); border-left: 6px solid var(--lime); border-radius: 13px; background: var(--paper); box-shadow: 0 5px 13px rgba(18, 61, 24, .06); }
     .format-card::after { content: attr(data-label); position: absolute; top: 11px; right: 12px; color: #49733C; font-size: 10px; font-weight: 800; letter-spacing: .11em; text-transform: uppercase; }
@@ -74,15 +73,15 @@
     .format-card:nth-child(2) { transform: translateX(5px); }
     .format-card:nth-child(3) { transform: translateX(10px); }
     .format-name { margin: 0; padding-right: 48px; color: var(--green-deep); font-size: 15px; font-weight: 800; }
-    .format-card p { margin: 4px 0 0; color: var(--muted); font-size: 11.5px; }
+    .format-card p { margin: 4px 0 0; color: var(--muted); font-size: 12px; }
     .discard-heading { margin: 19px 0 8px; color: var(--discard); font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
     .discard-pile { display: grid; gap: 7px; }
     .discard-card { padding: 10px 12px; border: 1px solid #F0CABE; border-left: 5px solid #B45C4A; border-radius: 9px; background: var(--discard-bg); color: #593129; }
     .discard-card b { display: block; font-size: 12px; }
-    .discard-card span { display: block; margin-top: 2px; font-size: 10.5px; line-height: 1.4; }
-    .honesty { margin-top: 17px; padding: 12px 13px; border: 1px solid #E3D87C; border-radius: 11px; background: #FFFCE5; color: #3B3A21; font-size: 11.5px; line-height: 1.5; }
+    .discard-card span { display: block; margin-top: 2px; font-size: 12px; line-height: 1.4; }
+    .honesty { margin-top: 17px; padding: 12px 13px; border: 1px solid #E3D87C; border-radius: 11px; background: #FFFCE5; color: #3B3A21; font-size: 12px; line-height: 1.5; }
     .honesty b { color: var(--green-deep); }
-    .source { margin: 14px 0 0; color: var(--muted); font-size: 11.5px; line-height: 1.5; }
+    .source { margin: 14px 0 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
     .source a { color: var(--green); font-weight: 800; }
     @media (max-width: 460px) {
       .club-tool { padding: 0; }
@@ -99,11 +98,12 @@
   </style>
 </head>
 <body>
+  <aside class="bw-edition"><strong>2026 archive</strong> These events took place in October 2026. Check the next programme before heading to a venue.</aside>
   <main class="club-tool">
     <section class="shell" aria-labelledby="tool-title">
       <header class="masthead">
         <p class="eyebrow">Tag der Clubkultur 2026 · 3–11 October</p>
-        <h1 id="tool-title">Make a format list, not a door gamble.</h1>
+        <h1 id="tool-title" data-bw-heading>Make a format list, not a door gamble.</h1>
         <p>STAY CORE brings a citywide festival week. This is a preference filter for how you want an evening to feel, not a venue finder or an admission forecast.</p>
         <div class="facts" aria-label="Confirmed festival facts">
           <div class="fact"><b>STAY CORE</b><span>2026 festival-week motto</span></div>

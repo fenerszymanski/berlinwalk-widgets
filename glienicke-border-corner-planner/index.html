@@ -1,52 +1,54 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="map">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Glienicke Border Corner Planner: Bridge of Spies and Steinstücken Half-Day</title>
 <meta name="description" content="Pick your stops and day and see how long the plan takes around Glienicke Bridge: the Steinstücken exclave, Villa Schöningen, Schloss Glienicke and Klein-Glienicke, drawn on the 1989 Wall line.">
-<link rel="stylesheet" href="../css/brand.css">
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { overflow-x: hidden; }
   body { font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #FFFFFF; color: #22261f; padding: 12px; }
   .gp { border-radius: 16px; overflow: hidden; border: 1px solid #d9e2d2; background: #f6f8f2; }
   .gp-head { padding: 18px 18px 8px; }
-  .gp-kick { display: inline-block; font-size: 10.5px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #123D18; background: #FFE600; padding: 3px 8px; border-radius: 4px; }
+  .gp-kick { display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #123D18; background: #FFE600; padding: 3px 8px; border-radius: 4px; }
   .gp-head h1 { font-family: 'Merriweather', Georgia, serif; font-size: 21px; line-height: 1.3; margin-top: 9px; color: #1B5E20; }
   .gp-head p { font-size: 13px; line-height: 1.6; color: #444b40; margin-top: 7px; max-width: 780px; }
   .ctrl { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr); gap: 12px; padding: 8px 14px 4px; }
-  .ctrl label, .ctrl .lab { display: block; font-size: 10.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #5d6657; margin-bottom: 6px; }
+  .ctrl label, .ctrl .lab { display: block; font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #5d6657; margin-bottom: 6px; }
   .chips { display: flex; flex-wrap: wrap; gap: 6px; }
-  .chips button { min-height: 36px; border: 2px solid #d3dccb; background: #fff; color: #123D18; border-radius: 999px; font-family: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer; padding: 0 11px; }
+  .chips button { min-height: 36px; border: 2px solid #d3dccb; background: #fff; color: #123D18; border-radius: 999px; font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer; padding: 0 11px; }
   .chips button[aria-pressed="true"] { background: #1B5E20; border-color: #1B5E20; color: #fff; }
   .chips button:focus-visible { outline: 3px solid #FFE600; outline-offset: 2px; }
   .time-out { font-family: 'Merriweather', Georgia, serif; font-size: 22px; color: #123D18; font-weight: 700; }
   input[type=range] { width: 100%; accent-color: #1B5E20; height: 28px; }
   .seg { display: flex; gap: 4px; background: #e7ede1; border-radius: 999px; padding: 3px; }
-  .seg button { flex: 1; min-width: 0; min-height: 38px; border: 0; border-radius: 999px; background: transparent; font-family: inherit; font-size: 12.5px; font-weight: 800; color: #123D18; cursor: pointer; padding: 0 6px; }
+  .seg button { flex: 1; min-width: 0; min-height: 38px; border: 0; border-radius: 999px; background: transparent; font-family: inherit; font-size: 13px; font-weight: 800; color: #123D18; cursor: pointer; padding: 0 6px; }
   .seg button[aria-pressed="true"] { background: #123D18; color: #FFE600; }
   .seg button:focus-visible, input:focus-visible { outline: 3px solid #FFE600; outline-offset: 2px; }
   .gp-body { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 12px; padding: 12px; align-items: start; }
   .mapbox { background: #fff; border: 1px solid #dfe6d8; border-radius: 14px; padding: 8px; min-width: 0; }
   #map { display: block; width: 100%; height: auto; border-radius: 10px; background: #eef1e6; }
-  .legend { display: flex; flex-wrap: wrap; gap: 10px; font-size: 11px; color: #555c50; padding: 6px 4px 2px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 10px; font-size: 12px; color: #555c50; padding: 6px 4px 2px; }
   .legend i { display: inline-block; width: 14px; height: 4px; border-radius: 2px; margin-right: 5px; vertical-align: 2px; }
   .card { background: #fff; border: 1px solid #dfe6d8; border-radius: 14px; padding: 14px; min-width: 0; }
   .verdict { font-family: 'Merriweather', Georgia, serif; font-size: 16px; line-height: 1.4; color: #123D18; }
   .bar { display: flex; height: 14px; border-radius: 7px; overflow: hidden; background: #e7ede1; margin: 12px 0 4px; }
   .bar span { display: block; height: 100%; }
   .bar .s { background: #2e7d32; } .bar .t { background: #9fb894; } .bar .f { background: transparent; }
-  .barkey { font-size: 11px; color: #5d6657; }
+  .barkey { font-size: 12px; color: #5d6657; }
   ol.steps { list-style: none; margin-top: 12px; }
   ol.steps li { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; gap: 8px; align-items: start; padding: 8px 0; border-top: 1px solid #eef1ea; font-size: 12.5px; line-height: 1.5; }
-  ol.steps li .n { width: 22px; height: 22px; border-radius: 50%; background: #123D18; color: #FFE600; font-weight: 800; font-size: 11.5px; display: flex; align-items: center; justify-content: center; }
+  ol.steps li .n { width: 22px; height: 22px; border-radius: 50%; background: #123D18; color: #FFE600; font-weight: 800; font-size: 12px; display: flex; align-items: center; justify-content: center; }
   ol.steps li.tr .n { background: #e7ede1; color: #123D18; }
   ol.steps li b { color: #123D18; }
   ol.steps li .m { font-weight: 800; color: #1B5E20; white-space: nowrap; }
   .skip { margin-top: 10px; font-size: 12px; line-height: 1.55; color: #6b3b1f; background: #f4ede6; border-radius: 10px; padding: 8px 10px; }
   .look { font-size: 12.5px; line-height: 1.55; color: #123D18; background: #FFE600; border-radius: 10px; padding: 8px 10px; margin-top: 10px; }
-  .gp-foot { padding: 4px 16px 16px; font-size: 11.5px; line-height: 1.55; color: #5a6155; }
+  .gp-foot { padding: 4px 16px 16px; font-size: 13px; line-height: 1.55; color: #5a6155; }
   .gp-foot a { color: #1B5E20; }
   svg text { font-family: 'Montserrat', sans-serif; }
   svg text.lb { font-size: 17px; }
@@ -64,7 +66,7 @@
 <div class="gp">
   <div class="gp-head">
     <span class="gp-kick">Glienicke Border Corner Planner</span>
-    <h1>How much of the border corner fits into your afternoon?</h1>
+    <h1 data-bw-heading>How much of the border corner fits into your afternoon?</h1>
     <p>Pick the stops you want and the day you are going. The map shows the Wall as it stood in 1989 and the water it followed, then draws your stops in the order that saves a bus ride and adds up the time on the ground. Tap a stop on the map to add or drop it.</p>
   </div>
   <div class="ctrl">

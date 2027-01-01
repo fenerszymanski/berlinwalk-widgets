@@ -1,15 +1,14 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="guide">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Berlin Early Hours Board</title>
 <meta name="description" content="Give it the date you are in Berlin and see, on one timeline, when it gets light and when fourteen real Berlin places actually let you in that morning." />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231B5E20'/%3E%3Cpath d='M10 42h44' stroke='%23FFE600' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='42' r='11' fill='none' stroke='%23FFE600' stroke-width='4'/%3E%3C/svg%3E" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Montserrat:wght@500;600;700;800&family=IBM+Plex+Mono:wght@600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="../css/brand.css" />
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   :root{
     --green:#1B5E20; --green-dark:#123D18; --green-mid:#2E7D32; --lime:#7CB342;
@@ -20,10 +19,10 @@
   html,body{margin:0;padding:0}
   body{font-family:'Montserrat',system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink);background:transparent;line-height:1.5}
   .wrap{max-width:760px;margin:0 auto;padding:4px 14px 18px}
-  .kicker{font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--green-mid);margin:0 0 6px}
+  .kicker{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--green-mid);margin:0 0 6px}
   h1{font-size:21px;font-weight:800;line-height:1.18;margin:0 0 8px;color:var(--green-dark)}
   .lede{font-size:14.5px;color:var(--muted);margin:0 0 14px}
-  .lbl{font-size:11px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--green-mid);margin:0 0 6px;display:block}
+  .lbl{font-size:12px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--green-mid);margin:0 0 6px;display:block}
 
   .ctrl{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 13px 13px;margin:0 0 12px;
         display:flex;flex-wrap:wrap;gap:10px 18px;align-items:flex-end}
@@ -39,7 +38,7 @@
   .filterbar{flex:1 1 100%;min-width:0;display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;padding-top:2px}
   .filter-label{font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--green-mid);white-space:nowrap}
   .filter-buttons{display:flex;flex:1 1 auto;flex-wrap:wrap;gap:6px}
-  .filter-button{border:1px solid var(--green-dark);border-radius:999px;background:#fff;color:var(--green-dark);cursor:pointer;font:700 11px/1.2 'Montserrat',system-ui,sans-serif;min-height:44px;padding:8px 11px;transition:background .15s ease,color .15s ease,border-color .15s ease}
+  .filter-button{border:1px solid var(--green-dark);border-radius:999px;background:#fff;color:var(--green-dark);cursor:pointer;font:700 12px/1.2 'Montserrat',system-ui,sans-serif;min-height:44px;padding:8px 11px;transition:background .15s ease,color .15s ease,border-color .15s ease}
   .filter-button:hover{background:var(--light);color:var(--green-dark)}
   .filter-button[aria-pressed="true"]{background:var(--yellow);border-color:var(--yellow);color:var(--green-dark)}
   .filter-button:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
@@ -56,7 +55,7 @@
   .stage{border:2px solid var(--green-dark);border-radius:14px;overflow:hidden;background:#fff;margin:0 0 9px}
   .stage svg{display:block;width:100%;height:auto}
 
-  .legend{display:flex;flex-wrap:wrap;gap:5px 14px;font-size:11.5px;color:var(--muted);margin:0 0 13px}
+  .legend{display:flex;flex-wrap:wrap;gap:5px 14px;font-size:12px;color:var(--muted);margin:0 0 13px}
   .legend i{display:inline-block;width:12px;height:9px;border-radius:2px;margin-right:5px;vertical-align:0}
 
   .verdict{border:2px solid var(--green-dark);border-radius:14px;padding:12px 14px 13px;margin:0 0 12px;background:#FBFDF7}
@@ -64,17 +63,17 @@
   .verdict p{font-size:14px;margin:0 0 8px;color:var(--ink)}
   .verdict p:last-child{margin-bottom:0}
   .verdict b{color:var(--green-dark)}
-  .flag{display:inline-block;background:var(--yellow);color:var(--green-dark);font-size:11px;font-weight:800;
+  .flag{display:inline-block;background:var(--yellow);color:var(--green-dark);font-size:12px;font-weight:800;
         letter-spacing:.05em;text-transform:uppercase;border-radius:6px;padding:2px 7px;margin-right:6px}
 
-  .note{font-size:11.5px;color:#5c655c;margin:0}
+  .note{font-size:13px;color:#5c655c;margin:0}
   .note b{color:var(--green-dark)}
 </style>
 </head>
 <body>
 <div class="wrap">
   <p class="kicker">Berlin Tools</p>
-  <h1>Berlin Early Hours Board</h1>
+  <h1 data-bw-heading>Berlin Early Hours Board</h1>
   <p class="lede">Berlin gets light long before it opens. Give it the date you are here and the board shows, on one timeline, when there is usable light and when fourteen real places actually let you in that morning.</p>
 
   <div class="ctrl">

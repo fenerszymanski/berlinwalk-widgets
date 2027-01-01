@@ -1,10 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="planner">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Berlin Dark Ride Window</title>
-<link rel="stylesheet" href="../css/brand.css">
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   :root {
     --green: #1B5E20;
@@ -25,7 +27,7 @@
 
   .dw-pick { margin-top: 12px; padding: 12px; background: #fff; border: 1px solid var(--line); border-radius: 10px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   @media (max-width: 460px) { .dw-pick { grid-template-columns: 1fr; gap: 10px; } }
-  .dw-field label { display: block; font-size: .61rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--deep); margin-bottom: 5px; }
+  .dw-field label { display: block; font-size: .75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--deep); margin-bottom: 5px; }
   .dw-field select { width: 100%; font-family: inherit; font-size: .95rem; font-weight: 700; color: var(--green); background: var(--cream); border: 1px solid var(--line); border-radius: 8px; padding: 9px 10px; -webkit-appearance: none; appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--green) 50%), linear-gradient(135deg, var(--green) 50%, transparent 50%); background-position: calc(100% - 17px) 55%, calc(100% - 12px) 55%; background-size: 5px 5px, 5px 5px; background-repeat: no-repeat; }
   .dw-field select:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
 
@@ -33,30 +35,30 @@
   .dw-board svg { display: block; width: 100%; height: auto; }
 
   .dw-key { display: flex; flex-wrap: wrap; gap: 4px 14px; padding: 8px 8px 4px; }
-  .dw-key span { display: inline-flex; align-items: center; gap: 6px; font-size: .64rem; color: var(--muted); }
+  .dw-key span { display: inline-flex; align-items: center; gap: 6px; font-size: .75rem; color: var(--muted); }
   .dw-key i { width: 14px; height: 10px; border-radius: 2px; display: inline-block; }
 
   .dw-read { margin-top: 12px; display: grid; gap: 8px; }
   .dw-card { background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--green); border-radius: 8px; padding: 10px 12px; }
   .dw-card.hi { background: var(--yellow); border-color: rgba(0,0,0,.14); border-left-color: var(--deep); }
-  .dw-card b { display: block; font-size: .61rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--deep); margin-bottom: 4px; }
+  .dw-card b { display: block; font-size: .75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--deep); margin-bottom: 4px; }
   .dw-card p { margin: 0; font-size: .85rem; line-height: 1.55; color: var(--ink); }
   .dw-card p em { font-style: normal; font-weight: 700; color: var(--green); }
   .dw-card.hi p em { color: var(--deep); }
 
   .dw-strip { margin-top: 12px; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 10px 10px 4px; }
-  .dw-strip h3 { margin: 0 0 2px; font-size: .68rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--deep); }
-  .dw-strip p { margin: 0 0 6px; font-size: .68rem; color: var(--muted); line-height: 1.5; }
+  .dw-strip h3 { margin: 0 0 2px; font-size: .75rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--deep); }
+  .dw-strip p { margin: 0 0 6px; font-size: .75rem; color: var(--muted); line-height: 1.5; }
   .dw-strip svg { display: block; width: 100%; height: auto; }
 
-  .dw-foot { margin: 10px 2px 0; font-size: .64rem; color: var(--muted); line-height: 1.6; }
+  .dw-foot { margin: 10px 2px 0; font-size: .75rem; color: var(--muted); line-height: 1.6; }
   .dw-foot a { color: var(--green); }
 </style>
 </head>
 <body>
 <div class="dw">
   <div class="dw-head">
-    <h2>When your Berlin ride home goes dark</h2>
+    <h2 data-bw-heading>When your Berlin ride home goes dark</h2>
     <p>Berlin is far enough north that the evening light drains faster here than in Munich or Stuttgart, and most of the change lands inside a few weeks. Pick the two times you actually travel and the board below shows the dates your own commute crosses into the hours when lights are required by law.</p>
   </div>
 

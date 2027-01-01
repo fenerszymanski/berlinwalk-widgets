@@ -1,18 +1,17 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bw-ui="guide">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>A day in Friedrichshain, hour by hour — plan your east-Berlin loop</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="../css/brand.css" />
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   :root{
     --green:#1B5E20; --green-deep:#123D18; --lime:#7CB342; --soft:#C5E1A5;
     --yellow:#FFE600; --ink:#1c2a1c; --panel:#ffffff; --bone:#f4f9ec;
-    --line:#e3edd6; --stone:#6d7b66; --shadow:0 10px 30px rgba(18,61,24,.14);
+    --line:#e3edd6; --stone:#54604e; --shadow:0 10px 30px rgba(18,61,24,.14);
   }
   *{box-sizing:border-box}
   html,body{margin:0}
@@ -21,17 +20,17 @@
   .card{background:var(--panel);border:1px solid #e7eee0;border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
 
   .head{background:linear-gradient(135deg,var(--green) 0%,#2e7d32 100%);color:#fff;padding:18px 22px 16px}
-  .kick{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--yellow);font-weight:700;margin:0 0 6px;font-family:"IBM Plex Mono",monospace}
+  .kick{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--yellow);font-weight:700;margin:0 0 6px;font-family:"IBM Plex Mono",monospace}
   .head h1{margin:0;font-size:21px;font-weight:800;line-height:1.2}
   .head p{margin:8px 0 0;font-size:13.5px;color:#e7f3e2;max-width:680px}
 
   /* district ribbon */
   .ribbon{background:var(--bone);border-bottom:1px solid var(--line);padding:13px 16px 12px}
-  .ribbon .cap{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--stone);font-weight:700;margin:0 0 8px;font-family:"IBM Plex Mono",monospace}
+  .ribbon .cap{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--stone);font-weight:700;margin:0 0 8px;font-family:"IBM Plex Mono",monospace}
   .zones{display:flex;gap:6px}
   .zone{flex:1;min-width:0;border-radius:10px;background:#e6efd8;padding:8px 7px;text-align:center;transition:.22s;border:1px solid transparent}
-  .zone .zn{display:block;font-size:11px;font-weight:800;color:#7f8d75;line-height:1.2}
-  .zone .zs{display:block;font-size:9.5px;color:#9aa891;margin-top:3px;font-weight:600}
+  .zone .zn{display:block;font-size:12px;font-weight:800;color:#5e6857;line-height:1.2}
+  .zone .zs{display:block;font-size:12px;color:#9aa891;margin-top:3px;font-weight:600}
   .zone.on{background:var(--green);border-color:var(--green-deep)}
   .zone.on .zn{color:#fff}
   .zone.on .zs{color:var(--soft)}
@@ -41,7 +40,7 @@
   .bands{display:flex;gap:7px;padding:15px 16px 4px;flex-wrap:wrap}
   .band{flex:1;min-width:132px;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:10px 8px;cursor:pointer;text-align:center;font:inherit;transition:.18s}
   .band .bt{display:block;font-size:13px;font-weight:800;color:var(--green-deep)}
-  .band .bh{display:block;font-size:10.5px;color:var(--stone);margin-top:2px;font-weight:600;font-family:"IBM Plex Mono",monospace}
+  .band .bh{display:block;font-size:12px;color:var(--stone);margin-top:2px;font-weight:600;font-family:"IBM Plex Mono",monospace}
   .band:hover{border-color:var(--lime)}
   .band[aria-pressed="true"]{background:var(--green);border-color:var(--green)}
   .band[aria-pressed="true"] .bt{color:#fff}
@@ -57,8 +56,8 @@
   .stop .nm{margin:0;font-size:15px;font-weight:800;color:var(--green-deep);line-height:1.2}
   .stop .bl{margin:6px 0 0;font-size:12.8px;color:#42513c;line-height:1.5}
   .stop .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
-  .chip{display:inline-block;background:var(--soft);color:var(--green-deep);font-size:10.5px;font-weight:800;letter-spacing:.02em;padding:4px 9px;border-radius:999px;font-family:"IBM Plex Mono",monospace}
-  .maps{display:inline-block;background:var(--yellow);color:#123D18;text-decoration:none;font-size:11.5px;font-weight:800;padding:5px 11px;border-radius:999px;border:1px solid #d9c400}
+  .chip{display:inline-block;background:var(--soft);color:var(--green-deep);font-size:12px;font-weight:800;letter-spacing:.02em;padding:4px 9px;border-radius:999px;font-family:"IBM Plex Mono",monospace}
+  .maps{display:inline-block;background:var(--yellow);color:#123D18;text-decoration:none;font-size:12px;font-weight:800;padding:5px 11px;border-radius:999px;border:1px solid #d9c400}
   .maps:hover{filter:brightness(.97)}
   @media (max-width:520px){
     .stop{grid-template-columns:1fr}
@@ -67,7 +66,7 @@
   }
 
   .toolCreditsRow{padding:0 16px 16px}
-  .toolCreditsTrigger{appearance:none;border:1.5px solid #bfd8b7;border-radius:999px;background:#fff;color:var(--green-deep);cursor:pointer;font:800 11px/1 Montserrat,system-ui,sans-serif;padding:8px 12px}
+  .toolCreditsTrigger{appearance:none;border:1.5px solid #bfd8b7;border-radius:999px;background:#fff;color:var(--green-deep);cursor:pointer;font:800 12px/1 Montserrat,system-ui,sans-serif;padding:8px 12px}
   .toolCreditsTrigger:hover{background:#f1f7e8;border-color:var(--green)}
   .toolCreditsTrigger:focus-visible,.toolCreditsClose:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
   .toolCreditsBackdrop[hidden],.toolCreditsPanel[hidden]{display:none!important}
@@ -76,11 +75,13 @@
   .toolCreditsHead{display:flex;align-items:center;justify-content:space-between;gap:12px}
   .toolCreditsPanel h2{color:var(--green-deep);font-size:18px;margin:0}
   .toolCreditsPanel ul{margin:14px 0 0;padding-left:20px}
-  .toolCreditsPanel li{color:#4f514a;font-size:11.5px;line-height:1.55;margin-bottom:7px}
+  .toolCreditsPanel li{color:#4f514a;font-size:12px;line-height:1.55;margin-bottom:7px}
   .toolCreditsPanel a{color:var(--green-deep);font-weight:700}
   .toolCreditsClose{appearance:none;border:0;border-radius:999px;background:var(--yellow);color:var(--green-deep);cursor:pointer;flex:none;font:800 12px/1 Montserrat,system-ui,sans-serif;padding:9px 12px}
-  .note{margin:4px 16px 16px;background:#fbfdf6;border:1px solid var(--line);border-left:4px solid var(--lime);border-radius:0 12px 12px 0;padding:11px 14px;font-size:12.6px;color:#3c4a37;line-height:1.55}
+  .note{margin:4px 16px 16px;background:#fbfdf6;border:1px solid var(--line);border-left:4px solid var(--lime);border-radius:0 12px 12px 0;padding:11px 14px;font-size:13px;color:#3c4a37;line-height:1.55}
   .note b{color:var(--green-deep)}
+
+  @media(max-width:480px){.zones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.zone .zn{font-size:12px}}
 </style>
 </head>
 <body>
@@ -88,7 +89,7 @@
   <div class="card">
     <div class="head">
       <p class="kick">Walk of Berlin • Friedrichshain</p>
-      <h1>A day in Friedrichshain, hour by hour</h1>
+      <h1 data-bw-repeat data-bw-heading>A day in Friedrichshain, hour by hour</h1>
       <p>Berlin's east-side district works differently depending on when you show up. Pick a time of day and I will point you to the spots that are actually good then, and where they sit in the Kiez.</p>
     </div>
 

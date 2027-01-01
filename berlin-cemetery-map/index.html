@@ -1,31 +1,30 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="map">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Berlin Cemetery Clock</title>
 <meta name="description" content="Pick the date you are in Berlin and the hour you leave Alexanderplatz, and see on a real map which of five historic cemeteries would still be open, including Berlin public holidays and the Shabbat closure at Weißensee." />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231B5E20'/%3E%3Ccircle cx='32' cy='32' r='16' fill='none' stroke='%23FFE600' stroke-width='4'/%3E%3Cpath d='M32 22v11l7 5' stroke='%23FFE600' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="../css/brand.css" />
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   :root{
     --green:#1B5E20; --green-dark:#123D18; --green-mid:#2E7D32;
     --lime:#7CB342; --light:#C5E1A5; --yellow:#FFE600;
     --ink:#212121; --muted:#4b584b; --line:#E3E8DC; --panel:#F4F7F0;
-    --grey:#8b948a; --amber:#B87400; --shut:#8d8d8d;
+    --grey:#8b948a; --amber:#B87400; --shut:#575f58;
     --land:#EFF1E7; --water:#BFD8E6;
   }
   *{box-sizing:border-box}
   html,body{margin:0;padding:0}
   body{font-family:'Montserrat',system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink);background:transparent;line-height:1.5}
   .wrap{max-width:760px;margin:0 auto;padding:4px 14px 20px}
-  .kicker{font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--green-mid);margin:0 0 6px}
+  .kicker{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--green-mid);margin:0 0 6px}
   h1{font-size:22px;font-weight:800;line-height:1.16;margin:0 0 8px;color:var(--green-dark)}
   .lede{font-size:14.5px;color:var(--muted);margin:0 0 16px}
-  .lbl{font-size:11px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--green-mid);margin:0 0 6px;display:block}
+  .lbl{font-size:12px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--green-mid);margin:0 0 6px;display:block}
 
   .clock{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 13px 14px;margin:0 0 12px}
   .clock-top{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 16px;margin:0 0 12px}
@@ -45,12 +44,12 @@
 
   .stage{border:2px solid var(--green-dark);border-radius:14px;overflow:hidden;background:var(--land);margin:0 0 8px;position:relative}
   .stage svg{display:block;width:100%;height:auto}
-  .mapcred{font-size:9.5px;color:#5c655c;padding:4px 8px 5px;background:#fff;border-top:1px solid var(--line);margin:0}
+  .mapcred{font-size:12px;color:#5c655c;padding:4px 8px 5px;background:#fff;border-top:1px solid var(--line);margin:0}
   .mapcred a{color:var(--green)}
   .pin{cursor:pointer}
   .pin:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
 
-  .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:11.5px;color:var(--muted);margin:0 0 16px}
+  .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--muted);margin:0 0 16px}
   .legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
 
   .rows{display:flex;flex-direction:column;gap:7px;margin:0 0 14px}
@@ -62,24 +61,24 @@
   .dot{flex:0 0 auto;width:13px;height:13px;border-radius:50%}
   .rmain{flex:1 1 auto;min-width:0}
   .rname{display:block;font-size:13.5px;font-weight:800;color:var(--green-dark);overflow-wrap:anywhere}
-  .rmeta{display:block;font-size:11.5px;color:var(--muted);margin-top:2px}
+  .rmeta{display:block;font-size:12px;color:var(--muted);margin-top:2px}
   .rtime{flex:0 0 auto;text-align:right}
   .rbig{display:block;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:16px;font-weight:700;line-height:1.1}
-  .rsmall{display:block;font-size:10px;letter-spacing:.05em;text-transform:uppercase;font-weight:700;color:var(--muted)}
+  .rsmall{display:block;font-size:12px;letter-spacing:.05em;text-transform:uppercase;font-weight:700;color:var(--muted)}
 
   .panel{border:2px solid var(--green);border-radius:14px;background:#fff;padding:13px 14px 14px}
   .p-head{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;margin:0 0 3px}
   .p-head h2{font-size:16.5px;font-weight:800;color:var(--green-dark);margin:0}
-  .p-head em{font-style:normal;font-size:11.5px;color:var(--muted)}
+  .p-head em{font-style:normal;font-size:12px;color:var(--muted)}
   .verdict{font-size:13.5px;font-weight:700;color:var(--green-mid);margin:6px 0 10px}
   .facts{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 11px}
-  .fact{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:5px 9px;font-size:11.5px;color:var(--muted)}
+  .fact{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:5px 9px;font-size:12px;color:var(--muted)}
   .fact b{color:var(--green-dark);font-family:'IBM Plex Mono',ui-monospace,monospace;font-weight:700}
   .p-body p{font-size:13.5px;margin:0 0 10px;color:var(--ink)}
   .p-body p.small{font-size:12.5px;color:var(--muted)}
-  .p-body h3{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--green-mid);margin:0 0 5px}
+  .p-body h3{font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--green-mid);margin:0 0 5px}
   .names{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 11px;padding:0;list-style:none}
-  .names li{background:#F1F6EC;border:1px solid var(--line);border-radius:8px;padding:4px 8px;font-size:11.5px;font-weight:700;color:var(--green-dark)}
+  .names li{background:#F1F6EC;border:1px solid var(--line);border-radius:8px;padding:4px 8px;font-size:12px;font-weight:700;color:var(--green-dark)}
   .callout{border-left:4px solid var(--yellow);background:#FFFDF0;padding:8px 11px;border-radius:0 9px 9px 0;font-size:12.5px;margin:0}
   .callout b{color:var(--green-dark)}
   .empty{font-size:13px;color:var(--muted);padding:14px;border:2px dashed var(--line);border-radius:12px}
@@ -93,7 +92,7 @@
 <body>
 <div class="wrap">
   <p class="kicker">Berlin Tools</p>
-  <h1>Berlin Cemetery Clock</h1>
+  <h1 data-bw-heading>Berlin Cemetery Clock</h1>
   <p class="lede">Five historic Berlin cemeteries, five different closing rules. Give it the date you are actually in Berlin and the hour you leave Alexanderplatz, and the map answers the only question that matters: would you still get in, and for how long.</p>
 
   <div class="clock">
@@ -109,13 +108,13 @@
     </div>
     <p class="dayline" id="dayline">Pick the day you are actually in Berlin. Weekday, season and Berlin public holidays all change which gates are open.</p>
     <div class="stage">
-      <svg id="map" viewBox="0 0 700 700" role="img" aria-labelledby="maptitle"><title id="maptitle">Map of five historic Berlin cemeteries with the transit route from Alexanderplatz to each one</title></svg>
+      <svg id="map" viewBox="0 0 700 700" role="group" aria-labelledby="maptitle"><title id="maptitle">Map of five historic Berlin cemeteries with the transit route from Alexanderplatz to each one</title></svg>
       <p class="mapcred">Cemetery outlines and waterways from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>, ODbL. Route lines from live VBB journey data.</p>
     </div>
     <div class="legend">
       <span><i style="background:#2E7D32"></i>Enough time</span>
       <span><i style="background:#E8A400"></i>Tight, go anyway</span>
-      <span><i style="background:#8d8d8d"></i>Gate shut when you arrive</span>
+      <span><i style="background:#575f58"></i>Gate shut when you arrive</span>
       <span><i style="background:#123D18;border-radius:2px"></i>Alexanderplatz</span>
     </div>
   </div>
@@ -129,7 +128,7 @@
   'use strict';
   var MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
   var DAYS = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
-  var COLOR = { good:'#2E7D32', tight:'#E8A400', shut:'#8d8d8d' };
+  var COLOR = { good:'#2E7D32', tight:'#E8A400', shut:'#575f58' };
 
   var ddEl = document.getElementById('dd');
   var ttEl = document.getElementById('tt');

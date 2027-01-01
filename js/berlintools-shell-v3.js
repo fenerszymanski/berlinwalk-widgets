@@ -2,7 +2,7 @@
    on allow-listed slugs and loads this file only then, so this script runs only when that class is already there.
    It adds one reserved icon per related card and the notes accordion state. Layout and first paint come from CSS: the
    accordion's first-paint state and the empty sections are CSS rules, so this script only sets attributes that CSS
-   already matches (no layout change). It writes no text nodes and fetches nothing (fonts are in <head>). */
+   already matches (no layout change). The catalog link and notes shortcut share the line reserved above the title. */
 (function () {
   'use strict';
   var root = document.documentElement;
@@ -13,6 +13,41 @@
   var NOTES = 'comp-mozn27df';
 
   function byId(id) { return document.getElementById(id); }
+  function navigation() {
+    var heading = byId('comp-mozch2i3');
+    if (!heading || !heading.querySelector('h1')) return;
+    var nav = heading.querySelector('.bw-tool-nav');
+    if (!nav) {
+      nav = document.createElement('nav');
+      nav.className = 'bw-tool-nav';
+      nav.setAttribute('aria-label', 'Berlin tools');
+      var back = document.createElement('a');
+      back.href = '/berlin-tools';
+      back.textContent = 'All Berlin tools';
+      nav.appendChild(back);
+      heading.insertBefore(nav, heading.firstChild);
+    }
+    // A mobile visitor can skip the controls to read contextual notes.
+    var notes = byId('comp-mozmt2at');
+    if (notes && notes.textContent.trim() && !nav.querySelector('.bw-tool-notes')) {
+      var skip = document.createElement('a');
+      skip.href = '#comp-mozmt2at';
+      skip.className = 'bw-tool-notes';
+      skip.textContent = 'Read notes';
+      skip.addEventListener('click', function (e) {
+        var current = byId('comp-mozmt2at');
+        if (!current || !current.getBoundingClientRect().height) return;
+        e.preventDefault();
+        current.tabIndex = -1;
+        current.focus({preventScroll:true});
+        current.scrollIntoView({block:'start'});
+      });
+      nav.appendChild(skip);
+    }
+    var frame = document.querySelector('iframe[name="bw-fast-tool"]');
+    var title = heading.querySelector('h1').textContent.trim();
+    if (frame && title && frame.title !== title) frame.title = title;
+  }
   function icons() {
     CARDS.forEach(function (id) {
       var card = byId(id);
@@ -90,6 +125,7 @@
     });
   }
   function apply() {
+    navigation();
     icons();
     var v = byId(NOTES);
     if (v) sync(v);

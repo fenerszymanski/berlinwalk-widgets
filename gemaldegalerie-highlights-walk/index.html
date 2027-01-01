@@ -1,11 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="planner">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Gemäldegalerie Highlights Walk | BerlinWalk</title>
+<title>Gemäldegalerie Highlights Walk | Walk of Berlin</title>
 <meta name="description" content="Pick up to five masterpieces from the Gemäldegalerie's wall, and get them back as a walk in room order, with the one detail to look for in front of each painting.">
-<link rel="stylesheet" href="../css/brand.css">
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   :root{
     --green:#1B5E20; --deep:#123D18; --yellow:#FFE600; --lime:#7CB342;
@@ -15,28 +17,28 @@
   body{font-family:Montserrat,-apple-system,'Segoe UI',sans-serif;background:var(--cream);color:var(--ink);}
   .gg{max-width:880px;margin:0 auto;padding:14px 12px 20px;}
   .gg-head{background:linear-gradient(135deg,var(--deep),var(--green));border-radius:14px;padding:18px 16px 16px;color:var(--cream);}
-  .gg-kicker{display:inline-block;background:var(--yellow);color:var(--deep);font-weight:700;font-size:11px;letter-spacing:.12em;text-transform:uppercase;border-radius:999px;padding:4px 10px;}
+  .gg-kicker{display:inline-block;background:var(--yellow);color:var(--deep);font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;border-radius:999px;padding:4px 10px;}
   .gg-head h1{font-size:clamp(19px,4.2vw,26px);line-height:1.2;margin:10px 0 8px;}
   .gg-head p{font-size:13.5px;line-height:1.55;color:#E9F2E4;max-width:660px;}
   .gg-counter{display:inline-block;margin-top:10px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:var(--cream);border-radius:999px;padding:4px 12px;font-size:12px;font-weight:700;}
   /* gallery wall */
   .gg-wall{margin-top:12px;background:linear-gradient(160deg,#15290F,#1C3A16 55%,#15290F);border-radius:14px;padding:16px 12px 14px;}
-  .gg-wall-label{color:#BCd6A8;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin:0 4px 12px;}
+  .gg-wall-label{color:#BCd6A8;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin:0 4px 12px;}
   .gg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:14px;}
   .gg-card{position:relative;border:0;background:none;cursor:pointer;font-family:inherit;text-align:center;padding:0;}
   .gg-frame{height:170px;background:#241f15;border:6px solid var(--gold);border-radius:3px;box-shadow:0 3px 10px rgba(0,0,0,.45), inset 0 0 0 2px #8a6d1c;display:flex;align-items:center;justify-content:center;overflow:hidden;transition:transform .15s ease;}
   .gg-card:hover .gg-frame,.gg-card:focus-visible .gg-frame{transform:translateY(-3px);}
   .gg-card:focus-visible{outline:3px solid var(--lime);outline-offset:3px;border-radius:6px;}
   .gg-frame img{max-width:100%;max-height:100%;display:block;}
-  .gg-card figcaption{color:#D9E8CC;font-size:11px;line-height:1.35;margin-top:7px;}
-  .gg-card figcaption b{display:block;color:#F4F9EE;font-size:11.5px;}
+  .gg-card figcaption{color:#D9E8CC;font-size:12px;line-height:1.35;margin-top:7px;}
+  .gg-card figcaption b{display:block;color:#F4F9EE;font-size:12px;}
   .gg-card[aria-expanded="true"] .gg-frame{box-shadow:0 0 0 3px var(--yellow),0 3px 10px rgba(0,0,0,.45);}
   .gg-badge{position:absolute;top:-9px;right:-7px;z-index:2;width:26px;height:26px;border-radius:50%;background:var(--yellow);color:var(--deep);font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.4);}
   /* museum label: rendered inside the grid, full row, under the tapped painting */
   .gg-label{grid-column:1/-1;background:#FFFFFF;border:1px solid #E3E0D2;border-left:6px solid var(--gold);border-radius:12px;padding:16px 16px 14px;}
   .gg-label .t{font-family:Merriweather,Georgia,serif;font-style:italic;font-size:18px;color:var(--deep);}
   .gg-label .a{font-size:12.5px;font-weight:700;color:#5c6b58;margin-top:3px;letter-spacing:.03em;}
-  .gg-label .where{display:inline-block;margin-top:9px;background:var(--lightgreen);color:var(--deep);font-size:11.5px;font-weight:700;border-radius:999px;padding:4px 10px;}
+  .gg-label .where{display:inline-block;margin-top:9px;background:var(--lightgreen);color:var(--deep);font-size:12px;font-weight:700;border-radius:999px;padding:4px 10px;}
   .gg-label .why{font-size:13.5px;line-height:1.6;margin-top:10px;}
   .gg-label .look{font-size:13px;line-height:1.55;margin-top:8px;background:var(--bw-lime-soft,#F2F8E8);border-radius:8px;padding:9px 11px;}
   .gg-label .look b{color:var(--green);}
@@ -57,10 +59,10 @@
   .gg-stops .num{flex:0 0 auto;width:24px;height:24px;border-radius:50%;background:var(--green);color:#fff;font-size:12.5px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px;}
   .gg-stops .st{font-size:13.5px;line-height:1.45;}
   .gg-stops .st b{font-family:Merriweather,Georgia,serif;font-style:italic;font-weight:700;}
-  .gg-stops .st span{display:block;font-size:11.5px;color:#5c6b58;margin-top:2px;}
+  .gg-stops .st span{display:block;font-size:12px;color:#5c6b58;margin-top:2px;}
   .gg-time{margin-top:11px;background:var(--deep);color:var(--cream);border-radius:10px;padding:11px 13px;font-size:13px;line-height:1.55;}
   .gg-time b{color:var(--yellow);}
-  .gg-note{margin-top:9px;font-size:11.5px;line-height:1.5;color:#6b6a60;}
+  .gg-note{margin-top:9px;font-size:13px;line-height:1.5;color:#6b6a60;}
   .gg-reset{margin-top:10px;border:0;background:none;cursor:pointer;font-family:inherit;font-size:12px;font-weight:700;color:var(--green);text-decoration:underline;padding:4px 2px;}
   @media (max-width:420px){
     .gg-grid{grid-template-columns:repeat(2,1fr);gap:12px;}
@@ -72,7 +74,7 @@
 <div class="gg">
   <header class="gg-head">
     <span class="gg-kicker">Free Berlin Tool</span>
-    <h1>Build Your Gemäldegalerie Highlights Walk</h1>
+    <h1 data-bw-repeat data-bw-heading>Build Your Gemäldegalerie Highlights Walk</h1>
     <p>The Gemäldegalerie has 72 rooms of old masters and most visitors have no plan for them. Pick up to five paintings from this wall. I will put them in the order the rooms actually run, so you walk one clean loop instead of criss-crossing the building.</p>
     <span class="gg-counter" id="ggCounter">0 of 5 picked</span>
   </header>

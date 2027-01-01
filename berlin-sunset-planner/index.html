@@ -1,11 +1,13 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bw-ui="planner">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Berlin Sunset Planner | Walk of Berlin</title>
   <meta name="description" content="Pick any date and get Berlin's real sunset time, golden hour and blue hour, plus the best-facing spot to watch the light for that time of year.">
-  <link rel="stylesheet" href="../css/brand.css">
+  <style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
   <style>
     :root{
       --green:#1B5E20; --green2:#2e7d32; --yellow:#FFE600; --lime:#7CB342;
@@ -17,7 +19,7 @@
     .wrap{max-width:780px;margin:0 auto;padding:18px 16px 8px;}
     .card{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);overflow:hidden;}
     .head{background:linear-gradient(135deg,var(--green),var(--green2));color:#fff;padding:18px 20px;}
-    .kicker{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--yellow);font-weight:700;margin:0 0 6px;}
+    .kicker{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--yellow);font-weight:700;margin:0 0 6px;}
     .title{margin:0;font-size:22px;font-weight:800;letter-spacing:-.01em;}
     .sub{margin:6px 0 0;font-size:13px;color:rgba(255,255,255,.9);}
     .body{padding:18px 20px 20px;}
@@ -36,38 +38,38 @@
     input[type=range]::-moz-range-track{height:12px;border-radius:10px;background:linear-gradient(90deg,#9fb7d6,#cfe0b6,var(--yellow),#ffb35c,#9fb7d6);}
     input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:#fff;border:4px solid var(--green);box-shadow:0 4px 10px rgba(0,0,0,.25);margin-top:-8px;cursor:pointer;}
     input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:4px solid var(--green);box-shadow:0 4px 10px rgba(0,0,0,.25);cursor:pointer;}
-    .months{display:flex;justify-content:space-between;font-size:10px;color:#7a7a7a;margin-top:4px;letter-spacing:.02em;}
+    .months{display:flex;justify-content:space-between;font-size:12px;color:#666666;margin-top:4px;letter-spacing:.02em;}
     .times{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0 4px;}
     .tcell{background:var(--cream);border:1px solid var(--line);border-radius:14px;padding:12px 10px;text-align:center;}
-    .tcell .k{font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#6a6a6a;margin:0 0 4px;}
+    .tcell .k{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#6a6a6a;margin:0 0 4px;}
     .tcell .v{font-size:22px;font-weight:800;color:var(--green);margin:0;line-height:1;}
     .tcell.mid{background:var(--green);border-color:var(--green);}
     .tcell.mid .k{color:var(--yellow);}
     .tcell.mid .v{color:#fff;}
-    .tcell .s{display:block;font-size:10px;color:#8a8a8a;margin-top:3px;}
+    .tcell .s{display:block;font-size:12px;color:#666666;margin-top:3px;}
     .tcell.mid .s{color:rgba(255,255,255,.8);}
     .why{font-size:13px;color:#3a3a3a;background:#f3f8ec;border-left:4px solid var(--lime);border-radius:10px;padding:10px 12px;margin:12px 0 4px;}
     .spotlbl{margin-top:18px;}
     .chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px;}
-    .chip{border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:7px 12px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;transition:.15s;}
+    .chip{border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:7px 12px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;transition:.15s;}
     .chip[aria-pressed="true"]{border-color:var(--green);background:var(--green);color:#fff;box-shadow:0 8px 18px rgba(27,94,32,.22);}
     .chip .pin{color:var(--yellow);margin-right:5px;}
     .chip[aria-pressed="true"] .pin{color:var(--yellow);}
     .spot{border:1px solid var(--line);border-radius:16px;overflow:hidden;}
     .spot-top{padding:13px 15px;background:var(--cream);border-bottom:1px solid var(--line);}
     .spot-name{font-size:17px;font-weight:800;margin:0;color:var(--green);}
-    .spot-name .auto{font-size:11px;font-weight:700;color:#7a5;background:#eaf3dc;border-radius:6px;padding:2px 7px;margin-left:8px;vertical-align:middle;}
+    .spot-name .auto{font-size:12px;font-weight:700;color:#4d6e37;background:#eaf3dc;border-radius:6px;padding:2px 7px;margin-left:8px;vertical-align:middle;}
     .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px;}
-    .tag{font-size:11px;font-weight:700;border-radius:6px;padding:3px 8px;background:#eef2e6;color:#4a5a3a;}
+    .tag{font-size:12px;font-weight:700;border-radius:6px;padding:3px 8px;background:#eef2e6;color:#4a5a3a;}
     .tag.free{background:#e7f2da;color:#2e6b1f;}
     .tag.fee{background:#fdf0d8;color:#8a5a12;}
     .spot-body{padding:13px 15px 15px;}
     .spot-why{font-size:14px;margin:0 0 10px;}
     .move{background:#f3f8ec;border-left:4px solid var(--green);border-radius:10px;padding:11px 13px;font-size:13.5px;}
-    .move .mtag{display:block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--green);margin-bottom:3px;}
+    .move .mtag{display:block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--green);margin-bottom:3px;}
     .getthere{font-size:12.5px;color:#555;margin:10px 2px 0;}
     .getthere b{color:#333;}
-    .note{font-size:11.5px;color:#777;margin:14px 2px 2px;}
+    .note{font-size:13px;color:#666666;margin:14px 2px 2px;}
     @media(max-width:430px){.times{grid-template-columns:repeat(3,1fr);gap:7px}.tcell .v{font-size:19px}}
   </style>
 </head>
@@ -76,7 +78,7 @@
     <div class="card">
       <div class="head">
         <p class="kicker">Walk of Berlin • Sunset</p>
-        <h2 class="title">Berlin Sunset Planner</h2>
+        <h2 class="title" data-bw-repeat data-bw-heading>Berlin Sunset Planner</h2>
         <p class="sub">Slide to any date to get Berlin's real sunset, golden hour and blue hour, then the best-facing spot to be standing in for that light.</p>
       </div>
       <div class="body">

@@ -1,10 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="map">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Berlin Gas Lamp Map: Does Your Street Still Burn Gas?</title>
-<link rel="stylesheet" href="../css/brand.css">
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -12,12 +14,12 @@
   body { font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #FFFFFF; color: #1f1c17; padding: 12px; }
   .gl { border-radius: 16px; overflow: hidden; border: 1px solid #2c2a22; background: #15140f; color: #f3efe2; }
   .gl-head { padding: 18px 18px 10px; }
-  .gl-kick { display: inline-block; font-size: 10.5px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #123D18; background: #FFE600; padding: 3px 8px; border-radius: 4px; }
+  .gl-kick { display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #123D18; background: #FFE600; padding: 3px 8px; border-radius: 4px; }
   .gl-head h1 { font-family: 'Merriweather', Georgia, serif; font-size: 21px; line-height: 1.3; margin-top: 9px; color: #fff8d6; }
   .gl-head p { font-size: 13px; line-height: 1.6; color: #cfc8b4; margin-top: 7px; max-width: 780px; }
 
   .gl-search { margin: 4px 12px 0; position: relative; }
-  .gl-search label { display: block; font-size: 10.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #e8dfb8; margin-bottom: 5px; }
+  .gl-search label { display: block; font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #e8dfb8; margin-bottom: 5px; }
   .gl-search input { width: 100%; font-family: inherit; font-size: 16px; font-weight: 600; padding: 11px 12px; border: 2px solid #FFE600; border-radius: 12px; background: #fffdf3; color: #1f1c17; }
   .gl-search input:focus { outline: 3px solid #C5E1A5; outline-offset: 1px; }
   .gl-list { list-style: none; position: absolute; left: 0; right: 0; top: 100%; margin-top: 4px; background: #fffdf3; color: #1f1c17; border: 1px solid #d9d2c3; border-radius: 12px; max-height: 260px; overflow-y: auto; z-index: 1000; box-shadow: 0 10px 24px rgba(0,0,0,.35); }
@@ -26,40 +28,40 @@
   .gl-list li small { color: #6b6353; font-size: 12px; white-space: nowrap; }
   .gl-list li[aria-selected=true], .gl-list li:hover { background: #FFE600; color: #123D18; }
   .gl-list li.none { cursor: default; background: transparent; color: #4a443a; font-size: 13px; line-height: 1.5; }
-  .gl-try { display: flex; flex-wrap: wrap; gap: 6px; margin: 9px 12px 0; align-items: center; font-size: 11.5px; color: #cfc8b4; }
-  .gl-try button { font-family: inherit; font-size: 11.5px; font-weight: 700; padding: 5px 10px; border-radius: 999px; border: 1.5px solid #6d6650; background: transparent; color: #f3efe2; cursor: pointer; }
+  .gl-try { display: flex; flex-wrap: wrap; gap: 6px; margin: 9px 12px 0; align-items: center; font-size: 12px; color: #cfc8b4; }
+  .gl-try button { font-family: inherit; font-size: 13px; font-weight: 700; padding: 5px 10px; border-radius: 999px; border: 1.5px solid #6d6650; background: transparent; color: #f3efe2; cursor: pointer; }
   .gl-try button:hover, .gl-try button:focus-visible { border-color: #FFE600; color: #FFE600; outline: none; }
 
   .gl-main { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 12px; padding: 12px; }
   .gl-mapbox { min-width: 0; }
   #map { height: 460px; border-radius: 12px; border: 1px solid #3a372c; background: #1d1c16; z-index: 0; }
-  .gl-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 8px; font-size: 11px; color: #d9d2bd; }
+  .gl-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 8px; font-size: 12px; color: #d9d2bd; }
   .gl-legend span { display: inline-flex; align-items: center; gap: 6px; }
   .gl-legend i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; }
   .gl-legend i.area { width: 18px; height: 10px; border-radius: 2px; border: 2px dashed #9CCC65; background: rgba(156,204,101,.12); }
   .gl-side { min-width: 0; display: flex; flex-direction: column; gap: 12px; }
   .gl-card { background: #fffdf3; color: #1f1c17; border-radius: 12px; padding: 14px; }
-  .gl-card h2 { font-size: 10.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #6b6353; }
+  .gl-card h2 { font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #6b6353; }
   .gl-card h3 { font-family: 'Merriweather', Georgia, serif; font-size: 18px; line-height: 1.3; margin-top: 5px; }
   .gl-big { font-family: 'Merriweather', Georgia, serif; font-size: 34px; font-weight: 700; color: #1B5E20; line-height: 1; margin-top: 8px; }
   .gl-big small { font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 700; color: #4a443a; }
-  .gl-verdict { margin-top: 10px; font-size: 12.5px; line-height: 1.55; padding: 9px 11px; border-radius: 10px; }
+  .gl-verdict { margin-top: 10px; font-size: 13px; line-height: 1.55; padding: 9px 11px; border-radius: 10px; }
   .gl-verdict.kept { background: #E8F5E9; border-left: 4px solid #1B5E20; }
   .gl-verdict.open { background: #FFF6BF; border-left: 4px solid #C9A400; }
   .gl-verdict.mixed { background: #f1ede1; border-left: 4px solid #6b6353; }
   .gl-verdict b { color: #123D18; }
   .gl-bars { margin-top: 10px; display: grid; gap: 5px; }
-  .gl-bar { display: grid; grid-template-columns: 118px minmax(0, 1fr) 40px; gap: 8px; align-items: center; font-size: 11.5px; }
+  .gl-bar { display: grid; grid-template-columns: 118px minmax(0, 1fr) 40px; gap: 8px; align-items: center; font-size: 12px; }
   .gl-bar .tr { height: 9px; background: #ece6d6; border-radius: 99px; overflow: hidden; }
   .gl-bar .tr span { display: block; height: 100%; background: #1B5E20; border-radius: 99px; }
   .gl-bar b { text-align: right; font-size: 12px; }
-  .gl-note { margin-top: 10px; font-size: 11.5px; line-height: 1.5; color: #4a443a; }
+  .gl-note { margin-top: 10px; font-size: 13px; line-height: 1.5; color: #4a443a; }
   .gl-reset { margin-top: 10px; font-family: inherit; font-size: 12px; font-weight: 800; padding: 7px 12px; border-radius: 999px; border: 2px solid #1B5E20; background: #fff; color: #1B5E20; cursor: pointer; }
   .gl-reset:hover, .gl-reset:focus-visible { background: #FFE600; color: #123D18; outline: none; }
   .gl-reset[hidden] { display: none; }
 
   .gl-districts { margin: 0 12px 12px; background: #1f1e17; border: 1px solid #3a372c; border-radius: 12px; padding: 14px; }
-  .gl-districts h2 { font-size: 10.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #e8dfb8; }
+  .gl-districts h2 { font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #e8dfb8; }
   .gl-districts p { font-size: 12px; color: #cfc8b4; margin-top: 5px; line-height: 1.5; }
   .gl-dlist { margin-top: 10px; display: grid; gap: 6px; }
   .gl-drow { display: grid; grid-template-columns: 170px minmax(0, 1fr) 54px; gap: 10px; align-items: center; font-size: 12px; background: none; border: 0; color: #f3efe2; font-family: inherit; text-align: left; padding: 3px 4px; border-radius: 8px; cursor: pointer; }
@@ -70,7 +72,7 @@
   .gl-drow .tr .o { background: #FFE600; }
   .gl-drow b { text-align: right; }
   .gl-drow.zero { cursor: default; opacity: .85; }
-  .gl-foot { padding: 0 16px 16px; font-size: 11px; line-height: 1.55; color: #a9a28d; }
+  .gl-foot { padding: 0 16px 16px; font-size: 12px; line-height: 1.55; color: #a9a28d; }
   .gl-foot a { color: #FFE600; }
   .gl-tiles { filter: invert(1) hue-rotate(180deg) grayscale(.55) brightness(.78) contrast(.92); }
   .gl-side { align-self: start; }
@@ -79,8 +81,12 @@
   @media (max-width: 760px) {
     .gl-main { grid-template-columns: 1fr; }
     #map { height: 380px; }
-    .gl-drow { grid-template-columns: 112px minmax(0, 1fr) 46px; font-size: 11.5px; }
+    .gl-drow { grid-template-columns: 112px minmax(0, 1fr) 46px; font-size: 12px; }
     .gl-head h1 { font-size: 19px; }
+  }
+  @media (max-width:290px) {
+    .gl-drow {grid-template-columns:minmax(0,1fr) auto;gap:5px;overflow-wrap:anywhere}
+    .gl-drow .tr {grid-column:1/-1;grid-row:2}
   }
 </style>
 </head>
@@ -88,7 +94,7 @@
 <div class="gl" id="app">
   <div class="gl-head">
     <span class="gl-kick">Gas lamp map</span>
-    <h1>Does your street still burn gas?</h1>
+    <h1 data-bw-heading>Does your street still burn gas?</h1>
     <p>Every gas street lamp in Berlin's official lighting register, on one map. Type a street to see how many gas lamps it has, which kind, whether they are burning, and whether the street sits inside one of the areas where the city has decided to keep gas light.</p>
   </div>
 

@@ -1,11 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="planner">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Berlinale Sale Day Planner</title>
 <meta name="description" content="Slide your Berlin arrival and nights along the 2027 Berlinale calendar and see which mornings at 10:00 the tickets for your days are due to go on sale, also in your own time zone.">
-<link rel="stylesheet" href="../css/brand.css">
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { overflow-x: hidden; }
@@ -42,7 +44,7 @@
 <body>
 <div class="bp">
   <div class="top">
-    <h1>Which mornings do you need to be online for Berlinale tickets?</h1>
+    <h1 data-bw-heading>Which mornings do you need to be online for Berlinale tickets?</h1>
     <p>Slide your stay along the festival, 10 to 21 February 2027. Each line runs from the 10:00 sale to the day you would sit in the cinema.</p>
   </div>
   <div class="strip"><canvas id="cv" role="img" aria-label="Calendar lines from each sale morning to its festival day"></canvas>

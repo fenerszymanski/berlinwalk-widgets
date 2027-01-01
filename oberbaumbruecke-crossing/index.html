@@ -1,15 +1,14 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bw-ui="guide">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Cross the Oberbaumbrücke: Walk Berlin's Old East-West Border</title>
 <meta name="description" content="Walk across the Oberbaumbrücke step by step. Move from the Kreuzberg bank to the Friedrichshain bank and see what each spot was during the divided years and what is there now, plus where to stand for the best photo." />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231B5E20'/%3E%3Cpath d='M8 40h48v4H8z' fill='%23C8873F'/%3E%3Cpath d='M18 20c0-4 3-7 3-7s3 3 3 7v20h-6z' fill='%23C8873F'/%3E%3Cpath d='M40 20c0-4 3-7 3-7s3 3 3 7v20h-6z' fill='%23C8873F'/%3E%3Crect x='30' y='30' width='4' height='4' fill='%23FFE600'/%3E%3C/svg%3E" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="../css/brand.css" />
+<style>:root{--bw-green:#1b5e20;--bw-green-dark:#164a1a;--bw-yellow:#ffe600;--bw-lime:#7cb342;--bw-lime-soft:#f2f8e8;--bw-border:#dce8c8;--bw-cream:#fafaf5;--bw-text:#212121;--bw-muted:#4e5a4e;--bw-white:#fff}html,body{margin:0;padding:0;font-family:Montserrat,Arial,sans-serif;color:var(--bw-text)}</style>
+  <link rel="stylesheet" href="../css/tools/brand.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../css/tools/brand.css"></noscript>
 <style>
   :root {
     --green: #1B5E20;
@@ -45,7 +44,7 @@
     overflow: hidden;
   }
   .obc-kicker {
-    display: inline-block; font-size: 10.5px; font-weight: 700; letter-spacing: 0.14em;
+    display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 0.14em;
     color: var(--green-dark); background: var(--yellow); border-radius: 999px;
     padding: 4px 11px; margin-bottom: 11px; text-transform: uppercase;
   }
@@ -61,11 +60,11 @@
   /* Direction toggle */
   .obc-dir { display: flex; gap: 8px; margin-bottom: 16px; }
   .obc-dir button {
-    flex: 1; font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer;
+    flex: 1; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer;
     border: 1.5px solid var(--line); background: #fff; color: #4a5347;
     border-radius: 11px; padding: 10px 8px; line-height: 1.3; transition: all 0.15s; min-height: 44px;
   }
-  .obc-dir button .sub { display: block; font-size: 10px; font-weight: 600; color: #8a9384; margin-top: 2px; }
+  .obc-dir button .sub { display: block; font-size: 12px; font-weight: 600; color: #62685e; margin-top: 2px; }
   .obc-dir button[aria-pressed="true"] {
     border-color: var(--green); background: var(--green); color: #fff;
   }
@@ -73,9 +72,9 @@
 
   /* Bank labels */
   .obc-banks { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 6px; }
-  .obc-bank { font-size: 11px; font-weight: 700; line-height: 1.25; }
+  .obc-bank { font-size: 12px; font-weight: 700; line-height: 1.25; }
   .obc-bank .kiez { font-size: 13.5px; color: var(--green-dark); }
-  .obc-bank .side { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #9aa392; }
+  .obc-bank .side { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #63685d; }
   .obc-bank.right { text-align: right; }
 
   /* Crossing track */
@@ -111,22 +110,22 @@
   /* Panel */
   .obc-panel { margin-top: 16px; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
   .obc-panel-top { background: #F1F5EC; padding: 13px 15px; border-bottom: 1px solid #E1E9D6; }
-  .obc-step-no { font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--green); }
+  .obc-step-no { font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--green); }
   .obc-panel-top h2 { font-size: 17.5px; font-weight: 800; color: var(--green-dark); line-height: 1.25; margin-top: 3px; }
-  .obc-sidepill { display: inline-block; margin-top: 8px; font-size: 10.5px; font-weight: 700; padding: 3px 10px; border-radius: 999px; }
+  .obc-sidepill { display: inline-block; margin-top: 8px; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; }
   .obc-sidepill.west { background: #DCE9F8; color: #1f4e79; }
   .obc-sidepill.east { background: #F6DED2; color: #8A3C21; }
 
   .obc-panel-body { padding: 14px 15px 15px; }
   .obc-row { display: flex; gap: 10px; margin-bottom: 11px; }
   .obc-row:last-child { margin-bottom: 0; }
-  .obc-tag { flex: 0 0 auto; width: 52px; font-size: 9.5px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; padding-top: 2px; }
+  .obc-tag { flex: 0 0 auto; width: 52px; font-size: 12px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; padding-top: 2px; }
   .obc-tag.then { color: #8A3C21; }
   .obc-tag.now { color: var(--green); }
   .obc-row p { font-size: 13.5px; line-height: 1.5; color: #33402f; }
 
   .obc-move { margin-top: 13px; background: var(--yellow); border-radius: 12px; padding: 12px 14px; }
-  .obc-move .lab { font-size: 10px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--green-dark); }
+  .obc-move .lab { font-size: 12px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--green-dark); }
   .obc-move p { font-size: 13.5px; line-height: 1.5; color: #123D18; font-weight: 600; margin-top: 3px; }
 
   /* Prev/next */
@@ -142,13 +141,13 @@
   /* Facts strip */
   .obc-facts { margin-top: 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .obc-fact { background: #F7FAF3; border: 1px solid #E4EDD8; border-radius: 11px; padding: 10px 12px; }
-  .obc-fact .k { font-size: 9.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #8a9384; }
+  .obc-fact .k { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #62685e; }
   .obc-fact .v { font-size: 12.5px; font-weight: 700; color: var(--green-dark); margin-top: 2px; line-height: 1.35; }
 
   @media (max-width: 430px) {
     .obc-head h1 { font-size: 19.5px; }
     .obc-facts { grid-template-columns: 1fr; }
-    .obc-dir button { font-size: 11px; }
+    .obc-dir button { font-size: 12px; }
     .obc-bank .kiez { font-size: 12px; }
     .obc-tag { width: 46px; }
   }
@@ -158,7 +157,7 @@
 <div class="obc">
   <div class="obc-head">
     <span class="obc-kicker">Walk of Berlin · Berlin History</span>
-    <h1>Cross the Oberbaumbrücke</h1>
+    <h1 data-bw-heading>Cross the Oberbaumbrücke</h1>
     <p>Walk the bridge one spot at a time. Each stop shows what it was during the divided years and what is there now, plus where to stand for the photo. The old East-West border ran along the Kreuzberg bank, and the whole river belonged to East Berlin.</p>
   </div>
 
