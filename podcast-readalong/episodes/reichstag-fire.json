@@ -1,0 +1,2719 @@
+{
+ "id": "E13-reichstag-fire-1933",
+ "slug": "reichstag-fire",
+ "title": "The Reichstag Fire",
+ "episodeUri": "spotify:episode:5iZvYs2f2RE9yDNxupqvfx",
+ "audioUrl": "https://anchor.fm/s/1186f4668/podcast/play/130580693/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-11-3%2Fdc4ab854-983b-28f3-38c2-920f3bb914a2.mp3",
+ "audioBytes": 20292699,
+ "cover": "img/cover-360.jpg",
+ "show": {
+  "title": "Where It Happened",
+  "artist": "Walk of Berlin",
+  "spotifyUrl": "https://open.spotify.com/show/4hd8BvMRs7dwdogXr3mzzG",
+  "rssUrl": "https://anchor.fm/s/1186f4668/podcast/rss"
+ },
+ "duration": 1212.45,
+ "chapters": [
+  {
+   "title": "A fire on Platz der Republik",
+   "t": 0
+  },
+  {
+   "title": "The first accusation",
+   "t": 104
+  },
+  {
+   "title": "Who set the fire",
+   "t": 157
+  },
+  {
+   "title": "The decree of 28 February",
+   "t": 199
+  },
+  {
+   "title": "The arrests",
+   "t": 255
+  },
+  {
+   "title": "The election of 5 March",
+   "t": 345
+  },
+  {
+   "title": "A room for the parliament",
+   "t": 389
+  },
+  {
+   "title": "The vote in the Kroll Opera",
+   "t": 457
+  },
+  {
+   "title": "What became of the Kroll Opera",
+   "t": 564
+  },
+  {
+   "title": "Five men in Leipzig",
+   "t": 631
+  },
+  {
+   "title": "The Lex van der Lubbe",
+   "t": 687
+  },
+  {
+   "title": "The acquitted men",
+   "t": 728
+  },
+  {
+   "title": "The verdict",
+   "t": 819
+  },
+  {
+   "title": "The verdict overturned",
+   "t": 881
+  },
+  {
+   "title": "The Bundestag looks back",
+   "t": 928
+  },
+  {
+   "title": "The memorial plates",
+   "t": 966
+  },
+  {
+   "title": "The dome",
+   "t": 1043
+  },
+  {
+   "title": "Beyond the plates",
+   "t": 1086
+  },
+  {
+   "title": "Where the evidence stands",
+   "t": 1125
+  },
+  {
+   "title": "Where to stand today",
+   "t": 1163
+  }
+ ],
+ "phrases": [
+  {
+   "t0": 0.3,
+   "t1": 4.14,
+   "text": "On the night of 27 February 1933,",
+   "kind": "story",
+   "para": 0,
+   "part": "p01"
+  },
+  {
+   "t0": 4.18,
+   "t1": 7.18,
+   "text": "the Reichstag building in Berlin was on fire.",
+   "kind": "story",
+   "para": 0,
+   "part": "p01"
+  },
+  {
+   "t0": 7.74,
+   "t1": 10.7,
+   "text": "The Reichstag is the home of the German parliament.",
+   "kind": "story",
+   "para": 0,
+   "part": "p01"
+  },
+  {
+   "t0": 11.1,
+   "t1": 13.42,
+   "text": "It stands on the Platz der Republik,",
+   "kind": "story",
+   "para": 0,
+   "part": "p01"
+  },
+  {
+   "t0": 13.46,
+   "t1": 16.62,
+   "text": "a wide square beside the Tiergarten park,",
+   "kind": "story",
+   "para": 0,
+   "part": "p01"
+  },
+  {
+   "t0": 16.7,
+   "t1": 19.74,
+   "text": "and it was the building where the deputies met to vote.",
+   "kind": "story",
+   "para": 0,
+   "part": "p01"
+  },
+  {
+   "t0": 20.06,
+   "t1": 22.78,
+   "text": "The fire brigade raised its highest alarm at",
+   "kind": "story",
+   "para": 0,
+   "part": "p01"
+  },
+  {
+   "t0": 22.86,
+   "t1": 24.86,
+   "text": "eighteen minutes to ten in the evening.",
+   "kind": "story",
+   "para": 0,
+   "part": "p01"
+  },
+  {
+   "t0": 25.34,
+   "t1": 28.78,
+   "text": "By about eleven at night the blaze was under control,",
+   "kind": "story",
+   "para": 0,
+   "part": "p01"
+  },
+  {
+   "t0": 28.86,
+   "t1": 33.18,
+   "text": "but the plenary hall, where the deputies sat, had burned out completely.",
+   "kind": "story",
+   "para": 0,
+   "part": "p01"
+  },
+  {
+   "t0": 33.74,
+   "t1": 36.22,
+   "text": "Police arrested a man inside the building.",
+   "kind": "story",
+   "para": 0,
+   "part": "p01"
+  },
+  {
+   "t0": 36.62,
+   "t1": 38.7,
+   "text": "He was Marinus van der Lubbe,",
+   "kind": "story",
+   "para": 0,
+   "part": "p01"
+  },
+  {
+   "t0": 38.74,
+   "t1": 43.02,
+   "text": "a twenty-four-year-old from the Netherlands who called himself an anarchist.",
+   "kind": "story",
+   "para": 0,
+   "part": "p01"
+  },
+  {
+   "t0": 43.34,
+   "t1": 46.54,
+   "text": "According to the Bundestag, he confessed immediately.",
+   "kind": "story",
+   "para": 0,
+   "part": "p01"
+  },
+  {
+   "t0": 47.1,
+   "t1": 49.26,
+   "text": "In the hours and days that followed,",
+   "kind": "story",
+   "para": 0,
+   "part": "p01"
+  },
+  {
+   "t0": 49.3,
+   "t1": 51.9,
+   "text": "the question of who had really set that fire",
+   "kind": "story",
+   "para": 0,
+   "part": "p01"
+  },
+  {
+   "t0": 52.22,
+   "t1": 55.34,
+   "text": "became the central puzzle of this whole story,",
+   "kind": "story",
+   "para": 0,
+   "part": "p01"
+  },
+  {
+   "t0": 55.38,
+   "t1": 57.58,
+   "text": "and it has never been fully settled.",
+   "kind": "story",
+   "para": 0,
+   "part": "p01"
+  },
+  {
+   "t0": 58.1,
+   "t1": 63.86,
+   "text": "The Bundestag describes van der Lubbe as an anarchist and council communist.",
+   "kind": "story",
+   "para": 1,
+   "part": "p02"
+  },
+  {
+   "t0": 64.18,
+   "t1": 68.18,
+   "text": "A council communist believed that workers should run their own affairs",
+   "kind": "story",
+   "para": 1,
+   "part": "p02"
+  },
+  {
+   "t0": 68.26,
+   "t1": 72.22,
+   "text": "through local councils rather than through political parties.",
+   "kind": "story",
+   "para": 1,
+   "part": "p02"
+  },
+  {
+   "t0": 72.5,
+   "t1": 74.74,
+   "text": "It was a real political position with a",
+   "kind": "story",
+   "para": 1,
+   "part": "p02"
+  },
+  {
+   "t0": 74.9,
+   "t1": 77.34,
+   "text": "long history on the European left.",
+   "kind": "story",
+   "para": 1,
+   "part": "p02"
+  },
+  {
+   "t0": 77.7,
+   "t1": 80.74,
+   "text": "Historians have never agreed on what he wanted.",
+   "kind": "story",
+   "para": 1,
+   "part": "p02"
+  },
+  {
+   "t0": 81.22,
+   "t1": 85.14,
+   "text": "Some see a young man acting alone on his own convictions.",
+   "kind": "story",
+   "para": 1,
+   "part": "p02"
+  },
+  {
+   "t0": 85.7,
+   "t1": 88.02,
+   "text": "After the war, the view took hold that the",
+   "kind": "story",
+   "para": 1,
+   "part": "p02"
+  },
+  {
+   "t0": 88.1,
+   "t1": 91.18,
+   "text": "Nazis had used him to cover their own role.",
+   "kind": "story",
+   "para": 1,
+   "part": "p02"
+  },
+  {
+   "t0": 91.46,
+   "t1": 96.5,
+   "text": "The Bundestag adds that the single-perpetrator view gained ground only later,",
+   "kind": "story",
+   "para": 1,
+   "part": "p02"
+  },
+  {
+   "t0": 96.58,
+   "t1": 98.9,
+   "text": "and that the question remains disputed.",
+   "kind": "story",
+   "para": 1,
+   "part": "p02"
+  },
+  {
+   "t0": 99.46,
+   "t1": 102.98,
+   "text": "You will meet both views again before this story ends.",
+   "kind": "story",
+   "para": 1,
+   "part": "p02"
+  },
+  {
+   "t0": 103.5,
+   "t1": 107.02,
+   "text": "Hitler had been appointed chancellor on 30 January 1933,",
+   "kind": "story",
+   "para": 2,
+   "part": "p03"
+  },
+  {
+   "t0": 107.1,
+   "t1": 110.86,
+   "text": "about four weeks before the fire.",
+   "kind": "story",
+   "para": 2,
+   "part": "p03"
+  },
+  {
+   "t0": 111.42,
+   "t1": 113.66,
+   "text": "The Nazi leadership did not wait for an",
+   "kind": "story",
+   "para": 2,
+   "part": "p03"
+  },
+  {
+   "t0": 113.86,
+   "t1": 120.06,
+   "text": "investigation before it named a culprit. Hermann Göring, then Prussian interior minister,",
+   "kind": "story",
+   "para": 2,
+   "part": "p03"
+  },
+  {
+   "t0": 120.14,
+   "t1": 123.98,
+   "text": "and other party officials quickly claimed that the fire was the start",
+   "kind": "story",
+   "para": 2,
+   "part": "p03"
+  },
+  {
+   "t0": 124.02,
+   "t1": 128.14,
+   "text": "of an attempted uprising by the Communist Party, the KPD.",
+   "kind": "story",
+   "para": 2,
+   "part": "p03"
+  },
+  {
+   "t0": 128.78,
+   "t1": 131.9,
+   "text": "Historians now regard that claim as refuted,",
+   "kind": "story",
+   "para": 2,
+   "part": "p03"
+  },
+  {
+   "t0": 132.14,
+   "t1": 135.42,
+   "text": "according to the Federal Agency for Civic Education.",
+   "kind": "story",
+   "para": 2,
+   "part": "p03"
+  },
+  {
+   "t0": 135.54,
+   "t1": 140.38,
+   "text": "Opponents of the regime accused the Nazis of setting the fire themselves.",
+   "kind": "story",
+   "para": 2,
+   "part": "p03"
+  },
+  {
+   "t0": 140.42,
+   "t1": 142.62,
+   "text": "The official version came first,",
+   "kind": "story",
+   "para": 2,
+   "part": "p03"
+  },
+  {
+   "t0": 142.66,
+   "t1": 147.1,
+   "text": "and it came from the government itself. That order mattered.",
+   "kind": "story",
+   "para": 2,
+   "part": "p03"
+  },
+  {
+   "t0": 147.14,
+   "t1": 150.86,
+   "text": "The decree of the next day was issued because of the fire,",
+   "kind": "story",
+   "para": 2,
+   "part": "p03"
+  },
+  {
+   "t0": 150.94,
+   "t1": 153.1,
+   "text": "so the claim of an uprising became",
+   "kind": "story",
+   "para": 2,
+   "part": "p03"
+  },
+  {
+   "t0": 153.18,
+   "t1": 156.06,
+   "text": "the legal reason for everything that followed.",
+   "kind": "story",
+   "para": 2,
+   "part": "p03"
+  },
+  {
+   "t0": 156.58,
+   "t1": 159.86,
+   "text": "Historians have argued about the fire ever since.",
+   "kind": "story",
+   "para": 3,
+   "part": "p04"
+  },
+  {
+   "t0": 160.34,
+   "t1": 163.38,
+   "text": "For a long time, the view that one man had set it",
+   "kind": "story",
+   "para": 3,
+   "part": "p04"
+  },
+  {
+   "t0": 163.46,
+   "t1": 166.34,
+   "text": "was the consensus among historians of the period.",
+   "kind": "story",
+   "para": 3,
+   "part": "p04"
+  },
+  {
+   "t0": 166.98,
+   "t1": 170.26,
+   "text": "Fritz Tobias and Hans Mommsen were among those who",
+   "kind": "story",
+   "para": 3,
+   "part": "p04"
+  },
+  {
+   "t0": 170.38,
+   "t1": 173.06,
+   "text": "set out that view in the early 1960s.",
+   "kind": "story",
+   "para": 3,
+   "part": "p04"
+  },
+  {
+   "t0": 173.7,
+   "t1": 177.22,
+   "text": "It held that the Nazis had benefited from the fire but had",
+   "kind": "story",
+   "para": 3,
+   "part": "p04"
+  },
+  {
+   "t0": 177.34,
+   "t1": 180.18,
+   "text": "had no part in planning or carrying it out.",
+   "kind": "story",
+   "para": 3,
+   "part": "p04"
+  },
+  {
+   "t0": 180.9,
+   "t1": 185.54,
+   "text": "Other historians challenged the view, and the question remains disputed.",
+   "kind": "story",
+   "para": 3,
+   "part": "p04"
+  },
+  {
+   "t0": 185.86,
+   "t1": 189.94,
+   "text": "The Federal Agency for Civic Education says that few events in",
+   "kind": "story",
+   "para": 3,
+   "part": "p04"
+  },
+  {
+   "t0": 190.02,
+   "t1": 193.46,
+   "text": "recent German history are as contested in their course",
+   "kind": "story",
+   "para": 3,
+   "part": "p04"
+  },
+  {
+   "t0": 193.62,
+   "t1": 198.26,
+   "text": "as the night of 27 to 28 February 1933.",
+   "kind": "story",
+   "para": 3,
+   "part": "p04"
+  },
+  {
+   "t0": 198.78,
+   "t1": 203.82,
+   "text": "On 28 February 1933, the day after the fire,",
+   "kind": "story",
+   "para": 4,
+   "part": "p05"
+  },
+  {
+   "t0": 204.06,
+   "t1": 208.78,
+   "text": "President Paul von Hindenburg signed a decree that the government had proposed.",
+   "kind": "story",
+   "para": 4,
+   "part": "p05"
+  },
+  {
+   "t0": 209.1,
+   "t1": 212.06,
+   "text": "Its full title was the Decree of the Reich",
+   "kind": "story",
+   "para": 4,
+   "part": "p05"
+  },
+  {
+   "t0": 212.14,
+   "t1": 215.58,
+   "text": "President for the Protection of People and State,",
+   "kind": "story",
+   "para": 4,
+   "part": "p05"
+  },
+  {
+   "t0": 215.62,
+   "t1": 219.5,
+   "text": "and it rested on Article 48 of the Weimar constitution.",
+   "kind": "story",
+   "para": 4,
+   "part": "p05"
+  },
+  {
+   "t0": 220.06,
+   "t1": 222.86,
+   "text": "Its stated aim was to ward off communist",
+   "kind": "story",
+   "para": 4,
+   "part": "p05"
+  },
+  {
+   "t0": 223.02,
+   "t1": 225.58,
+   "text": "acts of violence that endangered the state.",
+   "kind": "story",
+   "para": 4,
+   "part": "p05"
+  },
+  {
+   "t0": 226.22,
+   "t1": 230.46,
+   "text": "It suspended key basic rights. Personal liberty,",
+   "kind": "story",
+   "para": 4,
+   "part": "p05"
+  },
+  {
+   "t0": 230.54,
+   "t1": 235.26,
+   "text": "freedom of speech and of the press, freedom of association and assembly,",
+   "kind": "story",
+   "para": 4,
+   "part": "p05"
+  },
+  {
+   "t0": 235.46,
+   "t1": 239.62,
+   "text": "postal secrecy and property rights could all be set aside.",
+   "kind": "story",
+   "para": 4,
+   "part": "p05"
+  },
+  {
+   "t0": 239.98,
+   "t1": 242.86,
+   "text": "It made the death penalty possible for treason,",
+   "kind": "story",
+   "para": 4,
+   "part": "p05"
+  },
+  {
+   "t0": 243.02,
+   "t1": 246.22,
+   "text": "and it provided the basis for protective custody,",
+   "kind": "story",
+   "para": 4,
+   "part": "p05"
+  },
+  {
+   "t0": 246.26,
+   "t1": 250.38,
+   "text": "a form of detention. Historians say the decree enabled",
+   "kind": "story",
+   "para": 4,
+   "part": "p05"
+  },
+  {
+   "t0": 250.46,
+   "t1": 254.22,
+   "text": "the Nazi terror against the government's political opponents.",
+   "kind": "story",
+   "para": 4,
+   "part": "p05"
+  },
+  {
+   "t0": 254.74,
+   "t1": 258.66,
+   "text": "The decree gave the state its legal cover for what followed.",
+   "kind": "story",
+   "para": 5,
+   "part": "p06"
+  },
+  {
+   "t0": 258.98,
+   "t1": 262.66,
+   "text": "In the hours after the fire, police and men of the SA,",
+   "kind": "story",
+   "para": 5,
+   "part": "p06"
+  },
+  {
+   "t0": 262.7,
+   "t1": 267.7,
+   "text": "the Nazi party's paramilitary force, arrested several thousand people,",
+   "kind": "story",
+   "para": 5,
+   "part": "p06"
+  },
+  {
+   "t0": 267.82,
+   "t1": 271.86,
+   "text": "most of them communists, including many KPD deputies,",
+   "kind": "story",
+   "para": 5,
+   "part": "p06"
+  },
+  {
+   "t0": 271.94,
+   "t1": 275.46,
+   "text": "as well as social democrats and left-wing intellectuals.",
+   "kind": "story",
+   "para": 5,
+   "part": "p06"
+  },
+  {
+   "t0": 275.78,
+   "t1": 279.22,
+   "text": "Tens of thousands more were to follow in the weeks after.",
+   "kind": "story",
+   "para": 5,
+   "part": "p06"
+  },
+  {
+   "t0": 279.78,
+   "t1": 282.74,
+   "text": "The prisons filled so quickly that the SA set",
+   "kind": "story",
+   "para": 5,
+   "part": "p06"
+  },
+  {
+   "t0": 282.82,
+   "t1": 286.18,
+   "text": "up provisional concentration camps to hold the overflow.",
+   "kind": "story",
+   "para": 5,
+   "part": "p06"
+  },
+  {
+   "t0": 286.74,
+   "t1": 289.62,
+   "text": "Anyone could now be arrested arbitrarily.",
+   "kind": "story",
+   "para": 5,
+   "part": "p06"
+  },
+  {
+   "t0": 289.86,
+   "t1": 292.18,
+   "text": "Critical newspapers were banned as well.",
+   "kind": "story",
+   "para": 5,
+   "part": "p06"
+  },
+  {
+   "t0": 292.82,
+   "t1": 296.5,
+   "text": "The decree also prepared the ground for the Gleichschaltung,",
+   "kind": "story",
+   "para": 5,
+   "part": "p06"
+  },
+  {
+   "t0": 296.58,
+   "t1": 300.42,
+   "text": "the forced alignment of the German states with the central government,",
+   "kind": "story",
+   "para": 5,
+   "part": "p06"
+  },
+  {
+   "t0": 300.5,
+   "t1": 303.14,
+   "text": "which ran until 1934.",
+   "kind": "story",
+   "para": 5,
+   "part": "p06"
+  },
+  {
+   "t0": 303.22,
+   "t1": 308.42,
+   "text": "The state of emergency it created was not lifted until 1945.",
+   "kind": "story",
+   "para": 5,
+   "part": "p06"
+  },
+  {
+   "t0": 308.94,
+   "t1": 312.86,
+   "text": "Among those who ended up in custody was Ernst Torgler,",
+   "kind": "story",
+   "para": 6,
+   "part": "p07"
+  },
+  {
+   "t0": 312.98,
+   "t1": 315.34,
+   "text": "chairman of the Communist group in the Reichstag.",
+   "kind": "story",
+   "para": 6,
+   "part": "p07"
+  },
+  {
+   "t0": 315.98,
+   "t1": 320.46,
+   "text": "He would later stand trial beside van der Lubbe and be acquitted,",
+   "kind": "story",
+   "para": 6,
+   "part": "p07"
+  },
+  {
+   "t0": 320.54,
+   "t1": 322.54,
+   "text": "but he stayed in prison longer than the",
+   "kind": "story",
+   "para": 6,
+   "part": "p07"
+  },
+  {
+   "t0": 322.66,
+   "t1": 324.46,
+   "text": "other men who were acquitted.",
+   "kind": "story",
+   "para": 6,
+   "part": "p07"
+  },
+  {
+   "t0": 324.94,
+   "t1": 329.58,
+   "text": "In 1940 the political scientist Ernst Fraenkel called the decree",
+   "kind": "story",
+   "para": 6,
+   "part": "p07"
+  },
+  {
+   "t0": 329.98,
+   "t1": 333.58,
+   "text": "the real constitutional document of the Nazi regime.",
+   "kind": "story",
+   "para": 6,
+   "part": "p07"
+  },
+  {
+   "t0": 334.14,
+   "t1": 337.58,
+   "text": "The emergency was not a law debated in the Reichstag.",
+   "kind": "story",
+   "para": 6,
+   "part": "p07"
+  },
+  {
+   "t0": 337.98,
+   "t1": 340.94,
+   "text": "It was a decree, signed by the president,",
+   "kind": "story",
+   "para": 6,
+   "part": "p07"
+  },
+  {
+   "t0": 341.02,
+   "t1": 344.7,
+   "text": "and it could be used against anyone the government chose to name.",
+   "kind": "story",
+   "para": 6,
+   "part": "p07"
+  },
+  {
+   "t0": 345.22,
+   "t1": 349.38,
+   "text": "A national election was set for 5 March 1933.",
+   "kind": "story",
+   "para": 7,
+   "part": "p08"
+  },
+  {
+   "t0": 350.02,
+   "t1": 352.74,
+   "text": "It took place under the emergency decree,",
+   "kind": "story",
+   "para": 7,
+   "part": "p08"
+  },
+  {
+   "t0": 352.82,
+   "t1": 357.58,
+   "text": "and many opposition politicians were already in custody or in hiding.",
+   "kind": "story",
+   "para": 7,
+   "part": "p08"
+  },
+  {
+   "t0": 357.94,
+   "t1": 361.06,
+   "text": "The Nazi party won the largest number of votes,",
+   "kind": "story",
+   "para": 7,
+   "part": "p08"
+  },
+  {
+   "t0": 361.14,
+   "t1": 365.22,
+   "text": "but not a majority. According to the Bundestag's account,",
+   "kind": "story",
+   "para": 7,
+   "part": "p08"
+  },
+  {
+   "t0": 365.3,
+   "t1": 369.06,
+   "text": "the Communist Party had won 81 seats in that election.",
+   "kind": "story",
+   "para": 7,
+   "part": "p08"
+  },
+  {
+   "t0": 369.62,
+   "t1": 372.26,
+   "text": "After the fire, many of its deputies had been",
+   "kind": "story",
+   "para": 7,
+   "part": "p08"
+  },
+  {
+   "t0": 372.34,
+   "t1": 375.38,
+   "text": "arrested or had fled, and the government had their",
+   "kind": "story",
+   "para": 7,
+   "part": "p08"
+  },
+  {
+   "t0": 375.46,
+   "t1": 379.3,
+   "text": "mandates annulled under the decree of 28 February.",
+   "kind": "story",
+   "para": 7,
+   "part": "p08"
+  },
+  {
+   "t0": 379.62,
+   "t1": 382.5,
+   "text": "The Nazi party still needed partners,",
+   "kind": "story",
+   "para": 7,
+   "part": "p08"
+  },
+  {
+   "t0": 382.58,
+   "t1": 386.18,
+   "text": "it needed a two-thirds majority for the law it wanted,",
+   "kind": "story",
+   "para": 7,
+   "part": "p08"
+  },
+  {
+   "t0": 386.26,
+   "t1": 388.5,
+   "text": "and it did not yet have either.",
+   "kind": "story",
+   "para": 7,
+   "part": "p08"
+  },
+  {
+   "t0": 389.02,
+   "t1": 392.46,
+   "text": "The Reichstag chamber was unusable after the fire,",
+   "kind": "story",
+   "para": 8,
+   "part": "p09"
+  },
+  {
+   "t0": 392.54,
+   "t1": 395.02,
+   "text": "so the parliament needed another room.",
+   "kind": "story",
+   "para": 8,
+   "part": "p09"
+  },
+  {
+   "t0": 395.34,
+   "t1": 399.5,
+   "text": "The Bundestag's account says the Nazis chose the Kroll Opera,",
+   "kind": "story",
+   "para": 8,
+   "part": "p09"
+  },
+  {
+   "t0": 399.54,
+   "t1": 403.02,
+   "text": "a theatre a few hundred metres from the Reichstag that had been",
+   "kind": "story",
+   "para": 8,
+   "part": "p09"
+  },
+  {
+   "t0": 403.3,
+   "t1": 407.02,
+   "text": "closed since 1931, as a temporary meeting place.",
+   "kind": "story",
+   "para": 8,
+   "part": "p09"
+  },
+  {
+   "t0": 407.66,
+   "t1": 411.42,
+   "text": "Its large theatre hall was converted into a temporary chamber for",
+   "kind": "story",
+   "para": 8,
+   "part": "p09"
+  },
+  {
+   "t0": 411.46,
+   "t1": 415.18,
+   "text": "the parliament. The decree of 28 February had",
+   "kind": "story",
+   "para": 8,
+   "part": "p09"
+  },
+  {
+   "t0": 415.42,
+   "t1": 418.7,
+   "text": "already suspended the rights that make debate free,",
+   "kind": "story",
+   "para": 8,
+   "part": "p09"
+  },
+  {
+   "t0": 418.74,
+   "t1": 421.5,
+   "text": "and the Communist mandates had been annulled under it.",
+   "kind": "story",
+   "para": 8,
+   "part": "p09"
+  },
+  {
+   "t0": 422.14,
+   "t1": 426.46,
+   "text": "Twenty-six Social Democrats were in protective custody or had fled.",
+   "kind": "story",
+   "para": 8,
+   "part": "p09"
+  },
+  {
+   "t0": 427.26,
+   "t1": 429.18,
+   "text": "What would a parliament do there,",
+   "kind": "story",
+   "para": 8,
+   "part": "p09"
+  },
+  {
+   "t0": 429.26,
+   "t1": 432.86,
+   "text": "with armed men in the building and its opponents absent?",
+   "kind": "story",
+   "para": 8,
+   "part": "p09"
+  },
+  {
+   "t0": 432.94,
+   "t1": 436.14,
+   "text": "And what would it decide, once the members had voted?",
+   "kind": "story",
+   "para": 8,
+   "part": "p09"
+  },
+  {
+   "t0": 437.26,
+   "t1": 441.02,
+   "text": "Quick break. I'm Yusuf, and this is Walk of Berlin.",
+   "kind": "spot",
+   "para": 9,
+   "part": "[[SPOT-A]]"
+  },
+  {
+   "t0": 441.42,
+   "t1": 443.34,
+   "text": "If you enjoy stories like this one,",
+   "kind": "spot",
+   "para": 9,
+   "part": "[[SPOT-A]]"
+  },
+  {
+   "t0": 443.42,
+   "t1": 444.78,
+   "text": "come and walk one with me.",
+   "kind": "spot",
+   "para": 9,
+   "part": "[[SPOT-A]]"
+  },
+  {
+   "t0": 445.02,
+   "t1": 447.06,
+   "text": "My walk, Berlin Then and Now,",
+   "kind": "spot",
+   "para": 9,
+   "part": "[[SPOT-A]]"
+  },
+  {
+   "t0": 447.18,
+   "t1": 450.78,
+   "text": "goes from the World Clock on Alexanderplatz to Hackescher Markt,",
+   "kind": "spot",
+   "para": 9,
+   "part": "[[SPOT-A]]"
+  },
+  {
+   "t0": 450.86,
+   "t1": 453.26,
+   "text": "with an archive photo at every stop.",
+   "kind": "spot",
+   "para": 9,
+   "part": "[[SPOT-A]]"
+  },
+  {
+   "t0": 453.3,
+   "t1": 455.9,
+   "text": "You'll find it at walk of berlin dot com.",
+   "kind": "spot",
+   "para": 9,
+   "part": "[[SPOT-A]]",
+   "display": "You'll find it at walkofberlin.com."
+  },
+  {
+   "t0": 457.06,
+   "t1": 461.38,
+   "text": "On 23 March 1933 the Reichstag met in the",
+   "kind": "story",
+   "para": 10,
+   "part": "p10"
+  },
+  {
+   "t0": 461.46,
+   "t1": 464.42,
+   "text": "Kroll Opera to vote on the Enabling Act.",
+   "kind": "story",
+   "para": 10,
+   "part": "p10"
+  },
+  {
+   "t0": 464.74,
+   "t1": 468.26,
+   "text": "The Bundestag's account describes SS men taking over",
+   "kind": "story",
+   "para": 10,
+   "part": "p10"
+  },
+  {
+   "t0": 468.34,
+   "t1": 470.1,
+   "text": "the cordon outside the building.",
+   "kind": "story",
+   "para": 10,
+   "part": "p10"
+  },
+  {
+   "t0": 470.58,
+   "t1": 474.34,
+   "text": "The SS was the Nazi party's own elite formation.",
+   "kind": "story",
+   "para": 10,
+   "part": "p10"
+  },
+  {
+   "t0": 474.66,
+   "t1": 480.54,
+   "text": "Inside the hall, armed SA men, described as providing security, were present.",
+   "kind": "story",
+   "para": 10,
+   "part": "p10"
+  },
+  {
+   "t0": 480.82,
+   "t1": 483.46,
+   "text": "The Bundestag's own summary says their presence",
+   "kind": "story",
+   "para": 10,
+   "part": "p10"
+  },
+  {
+   "t0": 483.54,
+   "t1": 486.98,
+   "text": "was meant to intimidate the opposition deputies,",
+   "kind": "story",
+   "para": 10,
+   "part": "p10"
+  },
+  {
+   "t0": 487.06,
+   "t1": 491.14,
+   "text": "and the SA men insulted them, above all the Social Democrats.",
+   "kind": "story",
+   "para": 10,
+   "part": "p10"
+  },
+  {
+   "t0": 491.62,
+   "t1": 494.66,
+   "text": "The Bundestag says that one deputy was beaten by",
+   "kind": "story",
+   "para": 10,
+   "part": "p10"
+  },
+  {
+   "t0": 494.82,
+   "t1": 497.82,
+   "text": "SS and SA men and taken to hospital.",
+   "kind": "story",
+   "para": 10,
+   "part": "p10"
+  },
+  {
+   "t0": 498.1,
+   "t1": 500.66,
+   "text": "The people who were meant to decide on the law were",
+   "kind": "story",
+   "para": 10,
+   "part": "p10"
+  },
+  {
+   "t0": 500.7,
+   "t1": 503.54,
+   "text": "sitting under the eyes of men with weapons,",
+   "kind": "story",
+   "para": 10,
+   "part": "p10"
+  },
+  {
+   "t0": 503.62,
+   "t1": 506.82,
+   "text": "and the pressure fell hardest on the Social Democrats.",
+   "kind": "story",
+   "para": 10,
+   "part": "p10"
+  },
+  {
+   "t0": 507.34,
+   "t1": 510.38,
+   "text": "The Enabling Act was the law that gave the government the",
+   "kind": "story",
+   "para": 11,
+   "part": "p11"
+  },
+  {
+   "t0": 510.46,
+   "t1": 513.9,
+   "text": "power to make laws without the Reichstag's approval.",
+   "kind": "story",
+   "para": 11,
+   "part": "p11"
+  },
+  {
+   "t0": 514.54,
+   "t1": 517.42,
+   "text": "The Bundestag's account gives the result as 444",
+   "kind": "story",
+   "para": 11,
+   "part": "p11"
+  },
+  {
+   "t0": 517.5,
+   "t1": 521.86,
+   "text": "votes in favour and 94 against.",
+   "kind": "story",
+   "para": 11,
+   "part": "p11"
+  },
+  {
+   "t0": 522.14,
+   "t1": 526.3,
+   "text": "Only the 94 Social Democrats who were present voted against.",
+   "kind": "story",
+   "para": 11,
+   "part": "p11"
+  },
+  {
+   "t0": 526.7,
+   "t1": 530.06,
+   "text": "The 81 Communist deputies could not take part in the vote",
+   "kind": "story",
+   "para": 11,
+   "part": "p11"
+  },
+  {
+   "t0": 530.14,
+   "t1": 533.98,
+   "text": "at all, and twenty-six Social Democrats could not vote,",
+   "kind": "story",
+   "para": 11,
+   "part": "p11"
+  },
+  {
+   "t0": 534.1,
+   "t1": 537.38,
+   "text": "because they were in protective custody or had fled.",
+   "kind": "story",
+   "para": 11,
+   "part": "p11"
+  },
+  {
+   "t0": 537.66,
+   "t1": 541.98,
+   "text": "The Bundestag's account says the session rules were changed at the start,",
+   "kind": "story",
+   "para": 11,
+   "part": "p11"
+  },
+  {
+   "t0": 542.06,
+   "t1": 546.78,
+   "text": "so that unexcused absentees could count as present for the two-thirds quorum.",
+   "kind": "story",
+   "para": 11,
+   "part": "p11"
+  },
+  {
+   "t0": 547.34,
+   "t1": 551.98,
+   "text": "A two-thirds majority is a much higher bar than a simple majority,",
+   "kind": "story",
+   "para": 11,
+   "part": "p11"
+  },
+  {
+   "t0": 552.02,
+   "t1": 555.18,
+   "text": "and the Nazi government did not have it on its own.",
+   "kind": "story",
+   "para": 11,
+   "part": "p11"
+  },
+  {
+   "t0": 555.26,
+   "t1": 557.74,
+   "text": "The law was first passed for four years",
+   "kind": "story",
+   "para": 11,
+   "part": "p11"
+  },
+  {
+   "t0": 557.98,
+   "t1": 563.66,
+   "text": "and was extended in 1937, 1939 and 1943.",
+   "kind": "story",
+   "para": 11,
+   "part": "p11"
+  },
+  {
+   "t0": 564.18,
+   "t1": 568.26,
+   "text": "The Kroll Opera had been put up in 1843 and 1844",
+   "kind": "story",
+   "para": 12,
+   "part": "p12"
+  },
+  {
+   "t0": 568.38,
+   "t1": 574.5,
+   "text": "as Kroll's Etablissement, a pleasure venue outside the gates of Berlin,",
+   "kind": "story",
+   "para": 12,
+   "part": "p12"
+  },
+  {
+   "t0": 574.58,
+   "t1": 577.38,
+   "text": "and later it became an opera house.",
+   "kind": "story",
+   "para": 12,
+   "part": "p12"
+  },
+  {
+   "t0": 577.46,
+   "t1": 581.62,
+   "text": "By 1933 it had been closed for two years.",
+   "kind": "story",
+   "para": 12,
+   "part": "p12"
+  },
+  {
+   "t0": 581.7,
+   "t1": 585.46,
+   "text": "Now its large hall became the setting for a parliament that was",
+   "kind": "story",
+   "para": 12,
+   "part": "p12"
+  },
+  {
+   "t0": 585.62,
+   "t1": 588.98,
+   "text": "still meeting, but in a room the government had chosen,",
+   "kind": "story",
+   "para": 12,
+   "part": "p12"
+  },
+  {
+   "t0": 589.1,
+   "t1": 593.3,
+   "text": "with armed party men inside and many of its opponents absent.",
+   "kind": "story",
+   "para": 12,
+   "part": "p12"
+  },
+  {
+   "t0": 594.02,
+   "t1": 599.14,
+   "text": "Today a memorial stone recalls the building, according to the Bundestag.",
+   "kind": "story",
+   "para": 12,
+   "part": "p12"
+  },
+  {
+   "t0": 599.26,
+   "t1": 603.38,
+   "text": "Its page describes the building as the one 'in which parliamentary",
+   "kind": "story",
+   "para": 12,
+   "part": "p12"
+  },
+  {
+   "t0": 603.46,
+   "t1": 608.1,
+   "text": "democracy in Germany came to an end in 1933'.",
+   "kind": "story",
+   "para": 12,
+   "part": "p12"
+  },
+  {
+   "t0": 608.18,
+   "t1": 611.34,
+   "text": "The Kroll Opera itself was never rebuilt.",
+   "kind": "story",
+   "para": 12,
+   "part": "p12"
+  },
+  {
+   "t0": 611.62,
+   "t1": 615.38,
+   "text": "Large parts of it were blown up in March 1951,",
+   "kind": "story",
+   "para": 12,
+   "part": "p12"
+  },
+  {
+   "t0": 615.42,
+   "t1": 620.34,
+   "text": "and the remaining ruins had been cleared away by autumn 1957.",
+   "kind": "story",
+   "para": 12,
+   "part": "p12"
+  },
+  {
+   "t0": 620.42,
+   "t1": 626.5,
+   "text": "The Bundestag says that on 23 March 1933 the newly elected parliament,",
+   "kind": "story",
+   "para": 12,
+   "part": "p12"
+  },
+  {
+   "t0": 626.62,
+   "t1": 630.1,
+   "text": "under heavy pressure, stripped itself of its power.",
+   "kind": "story",
+   "para": 12,
+   "part": "p12"
+  },
+  {
+   "t0": 630.62,
+   "t1": 635.18,
+   "text": "In the autumn of 1933 the case went to the Reichsgericht,",
+   "kind": "story",
+   "para": 13,
+   "part": "p13"
+  },
+  {
+   "t0": 635.26,
+   "t1": 637.26,
+   "text": "the Reich Court, in Leipzig.",
+   "kind": "story",
+   "para": 13,
+   "part": "p13"
+  },
+  {
+   "t0": 637.82,
+   "t1": 641.26,
+   "text": "The Bundestag's account says that van der Lubbe was indicted",
+   "kind": "story",
+   "para": 13,
+   "part": "p13"
+  },
+  {
+   "t0": 641.42,
+   "t1": 645.02,
+   "text": "together with Ernst Torgler, the Communist group chairman,",
+   "kind": "story",
+   "para": 13,
+   "part": "p13"
+  },
+  {
+   "t0": 645.1,
+   "t1": 651.98,
+   "text": "and with three Bulgarian communists, Georgi Dimitrov, Blagoj Popov and Vasil Tanev.",
+   "kind": "story",
+   "para": 13,
+   "part": "p13"
+  },
+  {
+   "t0": 652.3,
+   "t1": 654.54,
+   "text": "Five men were therefore in the dock.",
+   "kind": "story",
+   "para": 13,
+   "part": "p13"
+  },
+  {
+   "t0": 654.86,
+   "t1": 657.26,
+   "text": "The Bundesarchiv says the case was heard by",
+   "kind": "story",
+   "para": 13,
+   "part": "p13"
+  },
+  {
+   "t0": 657.34,
+   "t1": 659.78,
+   "text": "the Fourth Criminal Senate of the court.",
+   "kind": "story",
+   "para": 13,
+   "part": "p13"
+  },
+  {
+   "t0": 660.06,
+   "t1": 663.66,
+   "text": "The prosecution had to show what each man had done, and the",
+   "kind": "story",
+   "para": 13,
+   "part": "p13"
+  },
+  {
+   "t0": 663.78,
+   "t1": 667.46,
+   "text": "case against four of them would fall apart for lack of evidence.",
+   "kind": "story",
+   "para": 13,
+   "part": "p13"
+  },
+  {
+   "t0": 667.82,
+   "t1": 671.26,
+   "text": "At the same time, a counter-trial was staged in London.",
+   "kind": "story",
+   "para": 13,
+   "part": "p13"
+  },
+  {
+   "t0": 671.74,
+   "t1": 676.94,
+   "text": "Willi Münzenberg, the propaganda chief of the German Communist Party, organised it,",
+   "kind": "story",
+   "para": 13,
+   "part": "p13"
+  },
+  {
+   "t0": 677.02,
+   "t1": 680.06,
+   "text": "and the British barrister D. N. Pritt chaired it.",
+   "kind": "story",
+   "para": 13,
+   "part": "p13"
+  },
+  {
+   "t0": 680.38,
+   "t1": 683.26,
+   "text": "The Brown Book, produced in the same campaign,",
+   "kind": "story",
+   "para": 13,
+   "part": "p13"
+  },
+  {
+   "t0": 683.34,
+   "t1": 686.22,
+   "text": "set out the case against the Nazi regime.",
+   "kind": "story",
+   "para": 13,
+   "part": "p13"
+  },
+  {
+   "t0": 686.74,
+   "t1": 688.82,
+   "text": "Van der Lubbe was the only one of",
+   "kind": "story",
+   "para": 14,
+   "part": "p14"
+  },
+  {
+   "t0": 688.9,
+   "t1": 691.3,
+   "text": "the five men the court found guilty.",
+   "kind": "story",
+   "para": 14,
+   "part": "p14"
+  },
+  {
+   "t0": 691.54,
+   "t1": 693.54,
+   "text": "He was sentenced to death.",
+   "kind": "story",
+   "para": 14,
+   "part": "p14"
+  },
+  {
+   "t0": 693.86,
+   "t1": 698.26,
+   "text": "The sentence rested on a law passed in March 1933,",
+   "kind": "story",
+   "para": 14,
+   "part": "p14"
+  },
+  {
+   "t0": 698.34,
+   "t1": 701.3,
+   "text": "which introduced the death penalty for serious acts of",
+   "kind": "story",
+   "para": 14,
+   "part": "p14"
+  },
+  {
+   "t0": 701.38,
+   "t1": 705.38,
+   "text": "terror such as arson, and which applied backwards,",
+   "kind": "story",
+   "para": 14,
+   "part": "p14"
+  },
+  {
+   "t0": 705.42,
+   "t1": 707.86,
+   "text": "to a fire that had already happened.",
+   "kind": "story",
+   "para": 14,
+   "part": "p14"
+  },
+  {
+   "t0": 708.18,
+   "t1": 710.9,
+   "text": "The law is known as the 'Lex van der Lubbe'.",
+   "kind": "story",
+   "para": 14,
+   "part": "p14"
+  },
+  {
+   "t0": 711.38,
+   "t1": 713.7,
+   "text": "The law was written after the fire,",
+   "kind": "story",
+   "para": 14,
+   "part": "p14"
+  },
+  {
+   "t0": 713.78,
+   "t1": 716.42,
+   "text": "but it was used to punish the fire.",
+   "kind": "story",
+   "para": 14,
+   "part": "p14"
+  },
+  {
+   "t0": 716.82,
+   "t1": 720.42,
+   "text": "The trial began in the autumn of 1933,",
+   "kind": "story",
+   "para": 14,
+   "part": "p14"
+  },
+  {
+   "t0": 720.5,
+   "t1": 722.66,
+   "text": "months after the night in the building,",
+   "kind": "story",
+   "para": 14,
+   "part": "p14"
+  },
+  {
+   "t0": 722.74,
+   "t1": 724.34,
+   "text": "and the man in the dock was the",
+   "kind": "story",
+   "para": 14,
+   "part": "p14"
+  },
+  {
+   "t0": 724.42,
+   "t1": 727.06,
+   "text": "only one who had been found inside it.",
+   "kind": "story",
+   "para": 14,
+   "part": "p14"
+  },
+  {
+   "t0": 727.58,
+   "t1": 731.18,
+   "text": "The court acquitted the other four men for lack of evidence, and",
+   "kind": "story",
+   "para": 15,
+   "part": "p15"
+  },
+  {
+   "t0": 731.26,
+   "t1": 735.42,
+   "text": "the acquittals came in the same judgment as van der Lubbe's sentence.",
+   "kind": "story",
+   "para": 15,
+   "part": "p15"
+  },
+  {
+   "t0": 735.5,
+   "t1": 737.5,
+   "text": "None of the four was convicted,",
+   "kind": "story",
+   "para": 15,
+   "part": "p15"
+  },
+  {
+   "t0": 737.58,
+   "t1": 740.94,
+   "text": "yet they stayed in custody after the verdict.",
+   "kind": "story",
+   "para": 15,
+   "part": "p15"
+  },
+  {
+   "t0": 741.02,
+   "t1": 746.46,
+   "text": "The three Bulgarians were freed only after worldwide protests and Soviet diplomatic",
+   "kind": "story",
+   "para": 15,
+   "part": "p15"
+  },
+  {
+   "t0": 746.54,
+   "t1": 751.42,
+   "text": "intervention, and they left Germany in February 1934.",
+   "kind": "story",
+   "para": 15,
+   "part": "p15"
+  },
+  {
+   "t0": 751.46,
+   "t1": 754.38,
+   "text": "Torgler stayed in prison for longer.",
+   "kind": "story",
+   "para": 15,
+   "part": "p15"
+  },
+  {
+   "t0": 754.42,
+   "t1": 757.18,
+   "text": "Dimitrov, one of the four acquitted men,",
+   "kind": "story",
+   "para": 15,
+   "part": "p15"
+  },
+  {
+   "t0": 757.3,
+   "t1": 760.14,
+   "text": "had faced the court without a lawyer of his choosing,",
+   "kind": "story",
+   "para": 15,
+   "part": "p15"
+  },
+  {
+   "t0": 760.26,
+   "t1": 763.74,
+   "text": "because it rejected all eight lawyers he had named.",
+   "kind": "story",
+   "para": 15,
+   "part": "p15"
+  },
+  {
+   "t0": 763.78,
+   "t1": 767.9,
+   "text": "In a letter of 12 October 1933 he wrote that he",
+   "kind": "story",
+   "para": 15,
+   "part": "p15"
+  },
+  {
+   "t0": 767.98,
+   "t1": 772.3,
+   "text": "therefore had no other alternative but to defend himself.",
+   "kind": "story",
+   "para": 15,
+   "part": "p15"
+  },
+  {
+   "t0": 772.34,
+   "t1": 775.5,
+   "text": "The Bundesarchiv's account makes clear that an acquittal",
+   "kind": "story",
+   "para": 15,
+   "part": "p15"
+  },
+  {
+   "t0": 775.58,
+   "t1": 778.22,
+   "text": "did not end their confinement at once.",
+   "kind": "story",
+   "para": 15,
+   "part": "p15"
+  },
+  {
+   "t0": 778.74,
+   "t1": 785.3,
+   "text": "The trial opened on 21 September 1933 and ran until 23 December.",
+   "kind": "story",
+   "para": 16,
+   "part": "p16"
+  },
+  {
+   "t0": 785.86,
+   "t1": 788.26,
+   "text": "In the middle of it, on 4 November,",
+   "kind": "story",
+   "para": 16,
+   "part": "p16"
+  },
+  {
+   "t0": 788.34,
+   "t1": 790.98,
+   "text": "Hermann Göring was questioned as a witness,",
+   "kind": "story",
+   "para": 16,
+   "part": "p16"
+  },
+  {
+   "t0": 791.02,
+   "t1": 794.3,
+   "text": "and the Bundesarchiv holds a photograph of that hearing.",
+   "kind": "story",
+   "para": 16,
+   "part": "p16"
+  },
+  {
+   "t0": 794.58,
+   "t1": 797.94,
+   "text": "The man who had first named the Communists as the culprits",
+   "kind": "story",
+   "para": 16,
+   "part": "p16"
+  },
+  {
+   "t0": 798.18,
+   "t1": 800.82,
+   "text": "was now giving evidence in the same case.",
+   "kind": "story",
+   "para": 16,
+   "part": "p16"
+  },
+  {
+   "t0": 801.38,
+   "t1": 805.46,
+   "text": "Dimitrov, defending himself, cross-examined him in the courtroom.",
+   "kind": "story",
+   "para": 16,
+   "part": "p16"
+  },
+  {
+   "t0": 806.02,
+   "t1": 808.66,
+   "text": "The four men who would later be acquitted spent",
+   "kind": "story",
+   "para": 16,
+   "part": "p16"
+  },
+  {
+   "t0": 808.78,
+   "t1": 811.78,
+   "text": "those months in custody, waiting for the verdict.",
+   "kind": "story",
+   "para": 16,
+   "part": "p16"
+  },
+  {
+   "t0": 812.02,
+   "t1": 814.5,
+   "text": "The case drew international attention,",
+   "kind": "story",
+   "para": 16,
+   "part": "p16"
+  },
+  {
+   "t0": 814.58,
+   "t1": 818.42,
+   "text": "as the protests that later freed the three Bulgarians show.",
+   "kind": "story",
+   "para": 16,
+   "part": "p16"
+  },
+  {
+   "t0": 818.94,
+   "t1": 824.78,
+   "text": "The Reichsgericht delivered its verdict on 23 December 1933.",
+   "kind": "story",
+   "para": 17,
+   "part": "p17"
+  },
+  {
+   "t0": 824.86,
+   "t1": 828.54,
+   "text": "The Fourth Criminal Senate had heard the case for three months,",
+   "kind": "story",
+   "para": 17,
+   "part": "p17"
+  },
+  {
+   "t0": 828.58,
+   "t1": 831.66,
+   "text": "and it sentenced only one of the five men.",
+   "kind": "story",
+   "para": 17,
+   "part": "p17"
+  },
+  {
+   "t0": 832.22,
+   "t1": 834.94,
+   "text": "The sentence was death for van der Lubbe,",
+   "kind": "story",
+   "para": 17,
+   "part": "p17"
+  },
+  {
+   "t0": 834.98,
+   "t1": 839.5,
+   "text": "and he was executed on 10 January 1934.",
+   "kind": "story",
+   "para": 17,
+   "part": "p17"
+  },
+  {
+   "t0": 839.58,
+   "t1": 842.7,
+   "text": "The trial had run from the autumn into December,",
+   "kind": "story",
+   "para": 17,
+   "part": "p17"
+  },
+  {
+   "t0": 842.78,
+   "t1": 845.58,
+   "text": "and it ended with a single death sentence in a",
+   "kind": "story",
+   "para": 17,
+   "part": "p17"
+  },
+  {
+   "t0": 845.66,
+   "t1": 848.86,
+   "text": "case that had begun with a burning building.",
+   "kind": "story",
+   "para": 17,
+   "part": "p17"
+  },
+  {
+   "t0": 849.34,
+   "t1": 851.74,
+   "text": "A death sentence closes a trial,",
+   "kind": "story",
+   "para": 17,
+   "part": "p17"
+  },
+  {
+   "t0": 851.78,
+   "t1": 854.94,
+   "text": "but it does not close the question of who lit the fire,",
+   "kind": "story",
+   "para": 17,
+   "part": "p17"
+  },
+  {
+   "t0": 855.02,
+   "t1": 856.54,
+   "text": "as later courts would show.",
+   "kind": "story",
+   "para": 17,
+   "part": "p17"
+  },
+  {
+   "t0": 857.18,
+   "t1": 860.94,
+   "text": "Did the verdict answer every question the fire had raised,",
+   "kind": "story",
+   "para": 17,
+   "part": "p17"
+  },
+  {
+   "t0": 861.02,
+   "t1": 862.38,
+   "text": "or only some of them?",
+   "kind": "story",
+   "para": 17,
+   "part": "p17"
+  },
+  {
+   "t0": 863.5,
+   "t1": 867.02,
+   "text": "Yusuf again, one more thing before the story goes on.",
+   "kind": "spot",
+   "para": 18,
+   "part": "[[SPOT-B]]"
+  },
+  {
+   "t0": 867.26,
+   "t1": 869.1,
+   "text": "If you can't join me in person,",
+   "kind": "spot",
+   "para": 18,
+   "part": "[[SPOT-B]]"
+  },
+  {
+   "t0": 869.22,
+   "t1": 871.66,
+   "text": "my audio walks take you along the Berlin Wall at",
+   "kind": "spot",
+   "para": 18,
+   "part": "[[SPOT-B]]"
+  },
+  {
+   "t0": 871.74,
+   "t1": 874.94,
+   "text": "Bernauer Straße and through the medieval old town,",
+   "kind": "spot",
+   "para": 18,
+   "part": "[[SPOT-B]]"
+  },
+  {
+   "t0": 875.02,
+   "t1": 877.18,
+   "text": "at your own pace, on your phone.",
+   "kind": "spot",
+   "para": 18,
+   "part": "[[SPOT-B]]"
+  },
+  {
+   "t0": 877.22,
+   "t1": 879.42,
+   "text": "They're at walk of berlin dot com.",
+   "kind": "spot",
+   "para": 18,
+   "part": "[[SPOT-B]]",
+   "display": "They're at walkofberlin.com."
+  },
+  {
+   "t0": 880.58,
+   "t1": 885.54,
+   "text": "About seventy-five years later, van der Lubbe's conviction was overturned.",
+   "kind": "story",
+   "para": 19,
+   "part": "p18"
+  },
+  {
+   "t0": 886.18,
+   "t1": 890.74,
+   "text": "The Bundestag's account says he was not acquitted of the charge itself.",
+   "kind": "story",
+   "para": 19,
+   "part": "p18"
+  },
+  {
+   "t0": 891.06,
+   "t1": 895.94,
+   "text": "The Federal Agency for Civic Education dates the federal prosecutor's finding to",
+   "kind": "story",
+   "para": 19,
+   "part": "p18"
+  },
+  {
+   "t0": 896.02,
+   "t1": 901.46,
+   "text": "December 2007, while other reports give January 2008.",
+   "kind": "story",
+   "para": 19,
+   "part": "p18"
+  },
+  {
+   "t0": 902.18,
+   "t1": 904.98,
+   "text": "The sentence had been carried out on 10 January 1934,",
+   "kind": "story",
+   "para": 19,
+   "part": "p18"
+  },
+  {
+   "t0": 905.06,
+   "t1": 910.94,
+   "text": "so the decision came long after the man it concerned was dead.",
+   "kind": "story",
+   "para": 19,
+   "part": "p18"
+  },
+  {
+   "t0": 911.38,
+   "t1": 914.58,
+   "text": "The overturning did not settle what had happened on the night of",
+   "kind": "story",
+   "para": 19,
+   "part": "p18"
+  },
+  {
+   "t0": 914.66,
+   "t1": 918.42,
+   "text": "the fire, and it did not name anyone else as responsible.",
+   "kind": "story",
+   "para": 19,
+   "part": "p18"
+  },
+  {
+   "t0": 919.14,
+   "t1": 923.78,
+   "text": "A law from 1998 had made it possible to set aside unjust",
+   "kind": "story",
+   "para": 19,
+   "part": "p18"
+  },
+  {
+   "t0": 923.94,
+   "t1": 927.86,
+   "text": "Nazi-era verdicts, and the decision was taken under it.",
+   "kind": "story",
+   "para": 19,
+   "part": "p18"
+  },
+  {
+   "t0": 928.38,
+   "t1": 932.14,
+   "text": "In 2008 the then president of the Bundestag,",
+   "kind": "story",
+   "para": 20,
+   "part": "p19"
+  },
+  {
+   "t0": 932.22,
+   "t1": 935.82,
+   "text": "Norbert Lammert, described the decree as 'a means",
+   "kind": "story",
+   "para": 20,
+   "part": "p19"
+  },
+  {
+   "t0": 935.9,
+   "t1": 939.82,
+   "text": "of intensified state persecution of political opponents'.",
+   "kind": "story",
+   "para": 20,
+   "part": "p19"
+  },
+  {
+   "t0": 940.38,
+   "t1": 945.62,
+   "text": "The Bundestag's account says he spoke of the opposition being brutally crushed.",
+   "kind": "story",
+   "para": 20,
+   "part": "p19"
+  },
+  {
+   "t0": 946.06,
+   "t1": 949.66,
+   "text": "The words came from the institution whose members had voted in the",
+   "kind": "story",
+   "para": 20,
+   "part": "p19"
+  },
+  {
+   "t0": 949.74,
+   "t1": 954.14,
+   "text": "Kroll Opera, and they came more than seventy years after the event.",
+   "kind": "story",
+   "para": 20,
+   "part": "p19"
+  },
+  {
+   "t0": 954.78,
+   "t1": 958.46,
+   "text": "That gap is part of why the story is still told,",
+   "kind": "story",
+   "para": 20,
+   "part": "p19"
+  },
+  {
+   "t0": 958.5,
+   "t1": 961.5,
+   "text": "and why the decree is still read as a document about",
+   "kind": "story",
+   "para": 20,
+   "part": "p19"
+  },
+  {
+   "t0": 961.54,
+   "t1": 965.02,
+   "text": "the state rather than only about one fire.",
+   "kind": "story",
+   "para": 20,
+   "part": "p19"
+  },
+  {
+   "t0": 965.54,
+   "t1": 968.18,
+   "text": "The memorial in front of the Reichstag today",
+   "kind": "story",
+   "para": 21,
+   "part": "p20"
+  },
+  {
+   "t0": 968.42,
+   "t1": 970.86,
+   "text": "looks at those years from another side.",
+   "kind": "story",
+   "para": 21,
+   "part": "p20"
+  },
+  {
+   "t0": 971.14,
+   "t1": 974.98,
+   "text": "It honours the parliamentarians whom the Nazis persecuted,",
+   "kind": "story",
+   "para": 21,
+   "part": "p20"
+  },
+  {
+   "t0": 975.02,
+   "t1": 978.06,
+   "text": "and it stands on the same square as the building.",
+   "kind": "story",
+   "para": 21,
+   "part": "p20"
+  },
+  {
+   "t0": 978.42,
+   "t1": 983.14,
+   "text": "Find the Platz der Republik, on the Scheidemannstraße side of the Reichstag,",
+   "kind": "story",
+   "para": 21,
+   "part": "p20"
+  },
+  {
+   "t0": 983.22,
+   "t1": 986.58,
+   "text": "and look for a close line of cast-iron plates.",
+   "kind": "story",
+   "para": 21,
+   "part": "p20"
+  },
+  {
+   "t0": 986.9,
+   "t1": 991.38,
+   "text": "The Federal Agency for Civic Education describes them as panels,",
+   "kind": "story",
+   "para": 21,
+   "part": "p20"
+  },
+  {
+   "t0": 991.46,
+   "t1": 992.9,
+   "text": "one for each deputy.",
+   "kind": "story",
+   "para": 21,
+   "part": "p20"
+  },
+  {
+   "t0": 993.46,
+   "t1": 997.06,
+   "text": "New ones can be added when research turns up another name.",
+   "kind": "story",
+   "para": 21,
+   "part": "p20"
+  },
+  {
+   "t0": 997.38,
+   "t1": 1001.14,
+   "text": "The memorial was erected in September 1992,",
+   "kind": "story",
+   "para": 21,
+   "part": "p20"
+  },
+  {
+   "t0": 1001.18,
+   "t1": 1005.22,
+   "text": "and the artist Dieter Appelt is one of four credited with it.",
+   "kind": "story",
+   "para": 21,
+   "part": "p20"
+  },
+  {
+   "t0": 1005.74,
+   "t1": 1010.14,
+   "text": "Each plate gives the deputy's name, the years of birth and death,",
+   "kind": "story",
+   "para": 22,
+   "part": "p21"
+  },
+  {
+   "t0": 1010.22,
+   "t1": 1013.1,
+   "text": "the place where he died, and his party.",
+   "kind": "story",
+   "para": 22,
+   "part": "p21"
+  },
+  {
+   "t0": 1013.42,
+   "t1": 1017.5,
+   "text": "The Bundestag describes the memorial as commemorating 96",
+   "kind": "story",
+   "para": 22,
+   "part": "p21"
+  },
+  {
+   "t0": 1017.58,
+   "t1": 1020.54,
+   "text": "Reichstag deputies murdered by the Nazis.",
+   "kind": "story",
+   "para": 22,
+   "part": "p21"
+  },
+  {
+   "t0": 1021.1,
+   "t1": 1024.3,
+   "text": "Reading the plates one after another shows how many",
+   "kind": "story",
+   "para": 22,
+   "part": "p21"
+  },
+  {
+   "t0": 1024.38,
+   "t1": 1027.82,
+   "text": "people the regime took from this one parliament,",
+   "kind": "story",
+   "para": 22,
+   "part": "p21"
+  },
+  {
+   "t0": 1027.9,
+   "t1": 1030.14,
+   "text": "and the years under each name show how",
+   "kind": "story",
+   "para": 22,
+   "part": "p21"
+  },
+  {
+   "t0": 1030.22,
+   "t1": 1032.14,
+   "text": "old each of them was at death.",
+   "kind": "story",
+   "para": 22,
+   "part": "p21"
+  },
+  {
+   "t0": 1032.7,
+   "t1": 1035.5,
+   "text": "The names are engraved on the edges of the plates.",
+   "kind": "story",
+   "para": 22,
+   "part": "p21"
+  },
+  {
+   "t0": 1036.14,
+   "t1": 1039.18,
+   "text": "A second memorial stands inside the building,",
+   "kind": "story",
+   "para": 22,
+   "part": "p21"
+  },
+  {
+   "t0": 1039.22,
+   "t1": 1042.14,
+   "text": "in the Abgeordnetenlobby on the first floor.",
+   "kind": "story",
+   "para": 22,
+   "part": "p21"
+  },
+  {
+   "t0": 1042.66,
+   "t1": 1044.9,
+   "text": "Now look up at the Reichstag itself.",
+   "kind": "story",
+   "para": 23,
+   "part": "p22"
+  },
+  {
+   "t0": 1045.38,
+   "t1": 1048.42,
+   "text": "The plenary hall of 1933 is gone.",
+   "kind": "story",
+   "para": 23,
+   "part": "p22"
+  },
+  {
+   "t0": 1048.98,
+   "t1": 1052.74,
+   "text": "The Bundestag now meets in a new chamber inside the building,",
+   "kind": "story",
+   "para": 23,
+   "part": "p22"
+  },
+  {
+   "t0": 1052.82,
+   "t1": 1055.7,
+   "text": "under the glass dome designed by Norman Foster.",
+   "kind": "story",
+   "para": 23,
+   "part": "p22"
+  },
+  {
+   "t0": 1056.34,
+   "t1": 1062.74,
+   "text": "The Bundestag has met there since 19 April 1999. Inside the dome,",
+   "kind": "story",
+   "para": 23,
+   "part": "p22"
+  },
+  {
+   "t0": 1062.78,
+   "t1": 1067.3,
+   "text": "a funnel of mirrors directs diffuse daylight down into the chamber.",
+   "kind": "story",
+   "para": 23,
+   "part": "p22"
+  },
+  {
+   "t0": 1067.62,
+   "t1": 1070.74,
+   "text": "Visitors who want to go up the dome should book in advance,",
+   "kind": "story",
+   "para": 23,
+   "part": "p22"
+  },
+  {
+   "t0": 1070.82,
+   "t1": 1075.54,
+   "text": "the Bundestag says, although same-day registration is sometimes possible.",
+   "kind": "story",
+   "para": 23,
+   "part": "p22"
+  },
+  {
+   "t0": 1076.1,
+   "t1": 1079.38,
+   "text": "A memorial room inside the building also commemorates",
+   "kind": "story",
+   "para": 23,
+   "part": "p22"
+  },
+  {
+   "t0": 1079.46,
+   "t1": 1082.74,
+   "text": "the deputies persecuted by the Nazi regime,",
+   "kind": "story",
+   "para": 23,
+   "part": "p22"
+  },
+  {
+   "t0": 1082.82,
+   "t1": 1085.86,
+   "text": "so the remembrance does not end at the square.",
+   "kind": "story",
+   "para": 23,
+   "part": "p22"
+  },
+  {
+   "t0": 1086.38,
+   "t1": 1089.3,
+   "text": "The plates count only the parliamentarians.",
+   "kind": "story",
+   "para": 24,
+   "part": "p23"
+  },
+  {
+   "t0": 1089.58,
+   "t1": 1094.06,
+   "text": "The arrests on and after that night reached far beyond the Reichstag.",
+   "kind": "story",
+   "para": 24,
+   "part": "p23"
+  },
+  {
+   "t0": 1094.62,
+   "t1": 1098.38,
+   "text": "Several thousand people were taken in the hours after the fire,",
+   "kind": "story",
+   "para": 24,
+   "part": "p23"
+  },
+  {
+   "t0": 1098.46,
+   "t1": 1102.14,
+   "text": "and tens of thousands more were to follow in the weeks after.",
+   "kind": "story",
+   "para": 24,
+   "part": "p23"
+  },
+  {
+   "t0": 1102.46,
+   "t1": 1105.34,
+   "text": "Behind each of those numbers is a person who was",
+   "kind": "story",
+   "para": 24,
+   "part": "p23"
+  },
+  {
+   "t0": 1105.54,
+   "t1": 1109.18,
+   "text": "taken without the protection the constitution had promised.",
+   "kind": "story",
+   "para": 24,
+   "part": "p23"
+  },
+  {
+   "t0": 1109.22,
+   "t1": 1113.1,
+   "text": "The decree had suspended that protection on the day after the fire,",
+   "kind": "story",
+   "para": 24,
+   "part": "p23"
+  },
+  {
+   "t0": 1113.18,
+   "t1": 1116.3,
+   "text": "and the arrests were made under that same decree,",
+   "kind": "story",
+   "para": 24,
+   "part": "p23"
+  },
+  {
+   "t0": 1116.38,
+   "t1": 1119.9,
+   "text": "so the law and the arrests cannot be separated.",
+   "kind": "story",
+   "para": 24,
+   "part": "p23"
+  },
+  {
+   "t0": 1119.94,
+   "t1": 1124.46,
+   "text": "The state of emergency it created lasted until 1945.",
+   "kind": "story",
+   "para": 24,
+   "part": "p23"
+  },
+  {
+   "t0": 1124.98,
+   "t1": 1128.74,
+   "text": "Here is where the evidence stands, as the sources put it.",
+   "kind": "story",
+   "para": 25,
+   "part": "p24"
+  },
+  {
+   "t0": 1129.06,
+   "t1": 1132.34,
+   "text": "The Nazi government blamed the Communists quickly,",
+   "kind": "story",
+   "para": 25,
+   "part": "p24"
+  },
+  {
+   "t0": 1132.42,
+   "t1": 1135.54,
+   "text": "the court acquitted four men for lack of evidence,",
+   "kind": "story",
+   "para": 25,
+   "part": "p24"
+  },
+  {
+   "t0": 1135.62,
+   "t1": 1140.9,
+   "text": "and the one man it convicted was executed in January 1934.",
+   "kind": "story",
+   "para": 25,
+   "part": "p24"
+  },
+  {
+   "t0": 1140.98,
+   "t1": 1144.74,
+   "text": "His verdict was overturned about seventy-five years later,",
+   "kind": "story",
+   "para": 25,
+   "part": "p24"
+  },
+  {
+   "t0": 1144.82,
+   "t1": 1147.22,
+   "text": "without acquitting him of the charge.",
+   "kind": "story",
+   "para": 25,
+   "part": "p24"
+  },
+  {
+   "t0": 1147.42,
+   "t1": 1150.98,
+   "text": "Historians still argue about whether he acted alone, and",
+   "kind": "story",
+   "para": 25,
+   "part": "p24"
+  },
+  {
+   "t0": 1151.06,
+   "t1": 1156.54,
+   "text": "the Federal Agency for Civic Education describes the question as still disputed.",
+   "kind": "story",
+   "para": 25,
+   "part": "p24"
+  },
+  {
+   "t0": 1156.82,
+   "t1": 1159.14,
+   "text": "The fire has not been settled,",
+   "kind": "story",
+   "para": 25,
+   "part": "p24"
+  },
+  {
+   "t0": 1159.22,
+   "t1": 1162.5,
+   "text": "and the record of what the state did next is clear.",
+   "kind": "story",
+   "para": 25,
+   "part": "p24"
+  },
+  {
+   "t0": 1163.02,
+   "t1": 1166.86,
+   "text": "Stand in front of the Reichstag, on the Platz der Republik,",
+   "kind": "story",
+   "para": 26,
+   "part": "p25"
+  },
+  {
+   "t0": 1166.94,
+   "t1": 1170.78,
+   "text": "with the memorial plates close to you. Read a few names,",
+   "kind": "story",
+   "para": 26,
+   "part": "p25"
+  },
+  {
+   "t0": 1170.86,
+   "t1": 1174.22,
+   "text": "and read the years of birth and death under each one,",
+   "kind": "story",
+   "para": 26,
+   "part": "p25"
+  },
+  {
+   "t0": 1174.38,
+   "t1": 1176.9,
+   "text": "along with the place where each of them died.",
+   "kind": "story",
+   "para": 26,
+   "part": "p25"
+  },
+  {
+   "t0": 1177.26,
+   "t1": 1179.98,
+   "text": "The plates do not tell you who set the fire.",
+   "kind": "story",
+   "para": 26,
+   "part": "p25"
+  },
+  {
+   "t0": 1180.46,
+   "t1": 1184.78,
+   "text": "They do tell you how many parliamentarians the regime murdered,",
+   "kind": "story",
+   "para": 26,
+   "part": "p25"
+  },
+  {
+   "t0": 1184.86,
+   "t1": 1186.78,
+   "text": "and they name each of them.",
+   "kind": "story",
+   "para": 26,
+   "part": "p25"
+  },
+  {
+   "t0": 1187.5,
+   "t1": 1191.18,
+   "text": "Then look up at the dome, and think of the Kroll Opera,",
+   "kind": "story",
+   "para": 26,
+   "part": "p25"
+  },
+  {
+   "t0": 1191.26,
+   "t1": 1194.86,
+   "text": "a few hundred metres away and long gone, where the parliament",
+   "kind": "story",
+   "para": 26,
+   "part": "p25"
+  },
+  {
+   "t0": 1194.94,
+   "t1": 1198.62,
+   "text": "voted on the Enabling Act with armed men in the hall.",
+   "kind": "story",
+   "para": 26,
+   "part": "p25"
+  },
+  {
+   "t0": 1199.74,
+   "t1": 1201.22,
+   "text": "That's this week's story.",
+   "kind": "spot",
+   "para": 27,
+   "part": "[[SPOT-C]]"
+  },
+  {
+   "t0": 1201.42,
+   "t1": 1204.54,
+   "text": "I'm Yusuf, and if you want to stand where it happened,",
+   "kind": "spot",
+   "para": 27,
+   "part": "[[SPOT-C]]"
+  },
+  {
+   "t0": 1204.62,
+   "t1": 1208.42,
+   "text": "my walks and audio walks are at walk of berlin dot com.",
+   "kind": "spot",
+   "para": 27,
+   "part": "[[SPOT-C]]",
+   "display": "my walks and audio walks are at walkofberlin.com."
+  },
+  {
+   "t0": 1208.7,
+   "t1": 1210.94,
+   "text": "Next week, another Berlin story.",
+   "kind": "spot",
+   "para": 27,
+   "part": "[[SPOT-C]]"
+  }
+ ]
+}
