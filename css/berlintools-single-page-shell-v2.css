@@ -2017,3 +2017,100 @@ html.bw-tools-detail.bw-tools-shell-v2 body #comp-mozc935g3 #comp-mozco5et {
 /* The early tool loader mirrors the Wix entry outside the managed slot. */
 html.bw-tools-detail.bw-tools-shell-v2 [id^="bw-fast-"] > .entry {display:none !important}
 html.bw-tools-detail.bw-tools-shell-v2 :is(#bw-fast-inline-surface,#bw-fast-secondary-surface) {border-radius:0 0 8px 8px}
+
+/* Keep Wix's real anchor and grid area on the sixteen two-column pages.
+   Stretch the small text link over its own row, without covering its neighbour. */
+html.bw-tools-detail.bw-tools-shell-v2 body #comp-mozp1zlv#comp-mozp1zlv .bw-tools-shell-v2-related-all {
+  display:inline-flex!important;
+  min-height:44px!important;
+  align-items:center!important;
+  font-size:12px!important;
+}
+html.bw-tools-detail.bw-tools-shell-v2 body #comp-mozp1zlv#comp-mozp1zlv [data-bw-shell-v2-related-card]:has([data-bw-shell-v2-related-action-wrap]) {
+  position:relative!important;
+  isolation:isolate;
+  grid-template-columns:48px minmax(0,1fr)!important;
+  grid-template-rows:auto!important;
+  align-items:center!important;
+  gap:0 12px!important;
+  min-height:74px!important;
+  height:auto!important;
+  padding:12px 38px 12px 14px!important;
+  background:#fff!important;
+  box-sizing:border-box!important;
+}
+html.bw-tools-detail.bw-tools-shell-v2 body #comp-mozp1zlv#comp-mozp1zlv [data-bw-shell-v2-related-card]>.inner-box {
+  display:none!important;
+}
+html.bw-tools-detail.bw-tools-shell-v2 body #comp-mozp1zlv#comp-mozp1zlv [data-bw-shell-v2-related-card]>.bw-related-tool-icon {
+  grid-area:1 / 1!important;
+  align-self:center!important;
+  margin:0!important;
+  width:48px!important;height:48px!important;
+  max-width:48px!important;max-height:48px!important;
+  pointer-events:none!important;
+  border-radius:12px!important;
+}
+html.bw-tools-detail.bw-tools-shell-v2 body #comp-mozp1zlv#comp-mozp1zlv [data-bw-shell-v2-related-card]>[data-testid="richTextElement"] {
+  grid-area:1 / 2!important;
+  align-self:center!important;
+  width:auto!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:0!important;
+  height:auto!important;
+  pointer-events:none!important;
+}
+html.bw-tools-detail.bw-tools-shell-v2 body #comp-mozp1zlv#comp-mozp1zlv [data-bw-shell-v2-related-card] :is([data-bw-shell-v2-related-title],[data-bw-shell-v2-related-title] *) {
+  font:650 16px/1.28 BWToolsText,'Space Grotesk',Arial,sans-serif!important;
+  letter-spacing:-.012em!important;
+  color:#123D18!important;
+  text-transform:none!important;
+  white-space:normal!important;
+  overflow-wrap:anywhere!important;
+  margin:0!important;
+}
+html.bw-tools-detail.bw-tools-shell-v2 body #comp-mozp1zlv#comp-mozp1zlv [data-bw-shell-v2-related-action-wrap] {
+  display:contents!important;
+}
+html.bw-tools-detail.bw-tools-shell-v2 body #comp-mozp1zlv#comp-mozp1zlv [data-bw-shell-v2-related-action] {
+  position:absolute!important;
+  inset:0!important;
+  z-index:2!important;
+  width:auto!important;
+  max-width:none!important;
+  height:auto!important;
+  min-height:0!important;
+  padding:0!important;
+  margin:0!important;
+  cursor:pointer!important;
+  scroll-margin-block:126px 20px;
+}
+html.bw-tools-detail.bw-tools-shell-v2 body #comp-mozp1zlv#comp-mozp1zlv [data-bw-shell-v2-related-action] span {
+  position:absolute!important;
+  clip-path:inset(50%)!important;
+  height:1px!important;
+  width:1px!important;
+  overflow:hidden!important;
+  pointer-events:none!important;
+}
+html.bw-tools-detail.bw-tools-shell-v2 body #comp-mozp1zlv#comp-mozp1zlv [data-bw-shell-v2-related-action]::after {
+  content:"";
+  position:absolute;
+  right:17px;
+  top:50%;
+  box-sizing:content-box!important;
+  min-width:8px!important;width:8px!important;
+  min-height:8px!important;height:8px!important;
+  border:solid #1B5E20!important;
+  border-width:0 2px 2px 0!important;
+  transform:translateY(-50%) rotate(-45deg);
+  pointer-events:none;
+}
+html.bw-tools-detail.bw-tools-shell-v2 body #comp-mozp1zlv#comp-mozp1zlv [data-bw-shell-v2-related-card]:is(:focus-within,:hover) {
+  background:#F4F9EE!important;
+}
+html.bw-tools-detail.bw-tools-shell-v2 body #comp-mozp1zlv#comp-mozp1zlv :is([data-bw-shell-v2-related-action],.bw-tools-shell-v2-related-all):focus {
+  outline:3px solid #123D18!important;
+  outline-offset:-3px!important;
+}

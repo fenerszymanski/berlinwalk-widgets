@@ -179,7 +179,7 @@
   function applyScopedSeo() {
     var record = SEO_MAP[state.slug];
     if (!record) return;
-    var canonical = 'https://www.berlinwalk.com/tools/' + state.slug;
+    var canonical = 'https://www.walkofberlin.com/tools/' + state.slug;
     document.title = record.title;
     upsertLink('canonical', canonical);
     upsertMeta('name', 'description', record.description);
@@ -216,7 +216,7 @@
   // but do not download its 267KB original or block Wix's load lifecycle.
   function smallWixToolIcon(image) {
     try {
-      var url = new URL(image, 'https://www.berlinwalk.com');
+      var url = new URL(image, 'https://www.walkofberlin.com');
       var match = url.pathname.match(/^\/media\/([^/]+\.(?:png|jpg|jpeg|webp))$/i);
       if (url.protocol !== 'https:' || url.hostname !== 'static.wixstatic.com' || !match || url.search || url.hash) return image;
       return url.origin + url.pathname + '/v1/fit/w_160,h_160,q_85/' + match[1].replace(/\.[^.]+$/, '.webp');
@@ -560,11 +560,25 @@
     if (!href) return '';
     try {
       var url = new URL(href, window.location.href);
+      if (/^\/berlin-trip-planner\/?$/.test(url.pathname)) return 'ultimate-berlin-trip-planner';
       var match = url.pathname.match(/^\/tools\/([^/]+)\/?$/i);
       return match ? decodeURIComponent(match[1]).toLowerCase() : '';
     } catch (e) {
       return '';
     }
+  }
+
+  function nameRelatedLink(link, title) {
+    if (link.getAttribute('aria-label') !== title) link.setAttribute('aria-label', title);
+    var url = new URL(link.getAttribute('href'), window.location.href);
+    if (url.protocol !== 'https:' || url.username || url.password ||
+        !/^(?:www\.)?(?:berlinwalk|walkofberlin)\.com$/i.test(url.host)) return;
+    if (!/^\/(?:tools\/[a-z0-9][a-z0-9-]*|berlin-trip-planner)\/?$/.test(url.pathname)) return;
+    var path = url.pathname.replace(/\/$/, '');
+    if (path === '/tools/ultimate-berlin-trip-planner') path = '/berlin-trip-planner';
+    var href = path + url.search + url.hash;
+    if (link.getAttribute('href') !== href) link.setAttribute('href', href);
+    if (link.getAttribute('target') === '_blank') link.setAttribute('target', '_self');
   }
 
   function managedRelatedCard(card, visible) {
@@ -611,6 +625,7 @@
         node.removeAttribute('data-bw-shell-v2-related-action-wrap');
       });
       if (valid) {
+        nameRelatedLink(link, title);
         card.setAttribute('data-bw-shell-v2-related-card', '1');
         if (link.parentNode === card) {
           card.setAttribute('data-bw-shell-v2-related-direct-link', '1');

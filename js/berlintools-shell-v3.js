@@ -48,21 +48,55 @@
     var title = heading.querySelector('h1').textContent.trim();
     if (frame && title && frame.title !== title) frame.title = title;
   }
-  function icons() {
+  // Match only the first-party destinations used on these two CMS cards.
+  // Leave third-party addresses alone. Preserve a link's query and fragment.
+  var SPECIAL = {
+    '/berlin-trip-planner': 'ultimate-berlin-trip-planner',
+    '/berlin-dates-check': 'berlin-dates-check',
+    '/post/grocery-shopping-in-berlin': 'berlin-sunday-shopping',
+    '/audio-tours': 'free-berlin-audio-tour'
+  };
+  function destination(anchor) {
+    var url;
+    try { url = new URL(anchor.getAttribute('href'), location.href); } catch (_) { return null; }
+    if (url.protocol !== 'https:' || url.username || url.password ||
+        !/^(?:www\.)?(?:berlinwalk|walkofberlin)\.com$/i.test(url.host)) return null;
+    var path = url.pathname.replace(/\/$/, '');
+    var match = path.match(/^\/tools\/([a-z0-9][a-z0-9-]*)$/);
+    if (!match && !Object.prototype.hasOwnProperty.call(SPECIAL, path)) return null;
+    if (path === '/tools/ultimate-berlin-trip-planner') path = '/berlin-trip-planner';
+    return {href: path + url.search + url.hash, icon: match ? match[1] : SPECIAL[path]};
+  }
+  function relatedCards() {
     CARDS.forEach(function (id) {
       var card = byId(id);
-      if (!card || card.querySelector(':scope > .bw-shell-v3-icon')) return;
+      if (!card) return;
       var a = card.querySelector('a[href]');
-      var m = a && (a.getAttribute('href') || '').match(/\/tools\/([^\/?#]+)/);
-      if (!m) return;
+      var title = card.querySelector('h4');
+      var name = title && title.textContent.replace(/\u200b/g, '').replace(/\s+/g, ' ').trim();
+      if (!a || !name) return;
+      // The transparent Wix link has the same generic label on every card.
+      if (a.getAttribute('aria-label') !== name) a.setAttribute('aria-label', name);
+      var dest = destination(a);
+      var old = card.querySelector(':scope > .bw-shell-v3-icon');
+      if (old && (!dest || old.getAttribute('data-bw-icon') !== dest.icon)) {
+        old.remove();
+        old = null;
+      }
+      if (!dest) return;
+      if (a.getAttribute('href') !== dest.href) a.setAttribute('href', dest.href);
+      // The first and second suggestions should navigate the same way.
+      if (a.getAttribute('target') === '_blank') a.setAttribute('target', '_self');
+      if (old) return;
       var wrap = document.createElement('span');
       wrap.className = 'bw-shell-v3-icon';
       wrap.setAttribute('aria-hidden', 'true');
+      wrap.setAttribute('data-bw-icon', dest.icon);
       var img = document.createElement('img');
       img.width = 44; img.height = 44; img.alt = ''; img.loading = 'lazy'; img.decoding = 'async';
-      // A slug without a clean icon keeps the empty cream tile instead of a broken image.
-      img.onerror = function () { img.remove(); };
-      img.src = ICON + decodeURIComponent(m[1]).toLowerCase() + '.webp';
+      // Do not request a failed icon again during Wix hydration.
+      img.onerror = function () { wrap.setAttribute('data-bw-missing', ''); img.remove(); };
+      img.src = ICON + dest.icon + '.webp';
       wrap.appendChild(img);
       card.insertBefore(wrap, card.firstChild);
     });
@@ -126,7 +160,7 @@
   }
   function apply() {
     navigation();
-    icons();
+    relatedCards();
     var v = byId(NOTES);
     if (v) sync(v);
     listen();
