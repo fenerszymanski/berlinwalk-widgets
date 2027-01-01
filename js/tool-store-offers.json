@@ -1,0 +1,2827 @@
+{
+ "v": 1,
+ "on": true,
+ "about": "Store card under every /tools/<slug> page (Yusuf, 1 Jan 2027). tools: slug -> [card for readers in Germany, the EU and the US, card for everybody else]; none = nothing is sold there (victims, crime, illness, emergencies). on:false hides every card.",
+ "cards": {
+  "after-the-rain": {
+   "kicker": "BERLIN ART PRINT",
+   "title": "The Landwehrkanal after the rain.",
+   "text": "I made this Berlin art print for my store, printed to order.",
+   "cta": "See the print",
+   "href": "/product-page/landwehrkanal-after-the-rain-berlin-art-print",
+   "media": "5a08a3_8ffd16cf2dd043b58cfb96a3b760be5b~mv2.jpg",
+   "w": 1500,
+   "h": 2000
+  },
+  "altbau-bookends-tote": {
+   "kicker": "BERLIN TOTE BAG",
+   "title": "Altbau bookends, on a tote bag.",
+   "text": "One of my own Berlin designs on a sturdy bag.",
+   "cta": "See the bag",
+   "href": "/product-page/altbau-bookends-premium-tote-bag",
+   "media": "5a08a3_4753c98048164626969f75ab300534f0~mv2.jpg",
+   "w": 594,
+   "h": 1000
+  },
+  "altbau-window": {
+   "kicker": "BERLIN ART PRINT",
+   "title": "A window in Berlin, for your own wall.",
+   "text": "I made this print for my store. It is printed to order.",
+   "cta": "See the print",
+   "href": "/product-page/a-window-in-berlin-berlin-art-print",
+   "media": "5a08a3_63fcf19542a943eaba5999fc21065e04~mv2.jpg",
+   "w": 1500,
+   "h": 2000
+  },
+  "audio-trio": {
+   "kicker": "BERLIN AUDIO TRIO",
+   "title": "Three Berlin walks for your phone.",
+   "text": "The Wall, Hidden Berlin and Medieval Berlin, 45 chapters in English.",
+   "cta": "See the three walks",
+   "href": "/products/berlin-audio-trio-bundle",
+   "media": "https://fenerszymanski.github.io/berlinwalk-widgets/js/assets/tool-offer/audio-trio.webp",
+   "w": 1400,
+   "h": 1400
+  },
+  "balcony-mug": {
+   "kicker": "BERLIN MUG",
+   "title": "Berlin balcony neighbours, on a mug.",
+   "text": "One of my own Berlin designs on a ceramic mug.",
+   "cta": "See the mug",
+   "href": "/product-page/berlin-balcony-neighbours-ceramic-mug-325-ml-11-oz",
+   "media": "5a08a3_5796acee47434f6e9946995e372857ec~mv2.png",
+   "w": 1000,
+   "h": 1000
+  },
+  "bear": {
+   "kicker": "BERLIN ART PRINT",
+   "title": "The Berlin bear for your wall.",
+   "text": "I made this print for my store. It is printed to order.",
+   "cta": "See the print",
+   "href": "/product-page/berlin-bear-berlin-art-print",
+   "media": "5a08a3_cb599029e19c489daa889a701c90a8e3~mv2.jpg",
+   "w": 4344,
+   "h": 5792
+  },
+  "berlin-1652": {
+   "kicker": "BERLIN ART PRINT",
+   "title": "Berlin in 1652, when it was two small towns.",
+   "text": "I made this print for my store. It is printed to order.",
+   "cta": "See the print",
+   "href": "/product-page/berlin-colln-1652-bauhaus-art-print",
+   "media": "5a08a3_386a0e8f4fff406ab6671d72702a1d6b~mv2.jpg",
+   "w": 1600,
+   "h": 2240
+  },
+  "berlin-bei-nacht-mug": {
+   "kicker": "BERLIN MUG",
+   "title": "Berlin by night, on a ceramic mug.",
+   "text": "One of my own Berlin designs on a ceramic mug.",
+   "cta": "See the mug",
+   "href": "/product-page/berlin-bei-nacht-ceramic-mug-325-ml-11-oz",
+   "media": "5a08a3_80bace6302b443848b8091af2defb5cf~mv2.jpg",
+   "w": 760,
+   "h": 626
+  },
+  "berlin-kocht-mug": {
+   "kicker": "BERLIN MUG",
+   "title": "Berlin kocht, on a ceramic mug.",
+   "text": "One of my own Berlin designs on a ceramic mug.",
+   "cta": "See the mug",
+   "href": "/product-page/berlin-kocht-ceramic-mug-325-ml-11-oz",
+   "media": "5a08a3_ed1180289d8b4d288fde2241fde4ec74~mv2.png",
+   "w": 1000,
+   "h": 1000
+  },
+  "berlin-tree": {
+   "kicker": "BERLIN ART PRINT",
+   "title": "Your Berlin tree, framed for your wall.",
+   "text": "A personalised framed print of a Berlin tree, made to order.",
+   "cta": "See the print",
+   "href": "/product-page/your-berlin-tree",
+   "media": "5a08a3_7fc9ecbb1f9547168eb084899f318fe2~mv2.jpg",
+   "w": 1080,
+   "h": 1440
+  },
+  "berlin-up-close": {
+   "kicker": "BERLIN ART PRINT",
+   "title": "Berlin up close, for your wall.",
+   "text": "I made this Berlin art print for my store, printed to order.",
+   "cta": "See the print",
+   "href": "/product-page/berlin-up-close-berlin-art-print",
+   "media": "5a08a3_a1d6ca2c5be9442fa39fdcc2743151b6~mv2.jpg",
+   "w": 1500,
+   "h": 2000
+  },
+  "berliner-dom": {
+   "kicker": "BERLIN ART PRINT",
+   "title": "The Berliner Dom as a poster.",
+   "text": "I made this print for my store. It is printed to order.",
+   "cta": "See the print",
+   "href": "/product-page/berliner-dom-plakat-art-print",
+   "media": "5a08a3_1b8330a7309248cc937657dc6da3be77~mv2.jpg",
+   "w": 1300,
+   "h": 1950
+  },
+  "berolina": {
+   "kicker": "BERLIN ART PRINT",
+   "title": "Berolina, the lady of Alexanderplatz.",
+   "text": "I made this print for my store. It is printed to order.",
+   "cta": "See the print",
+   "href": "/product-page/berolina-modernist-berlin-art-print",
+   "media": "5a08a3_6d634633f6bf49818f8f13109a1348dd~mv2.jpg",
+   "w": 4344,
+   "h": 5792
+  },
+  "bierpinsel": {
+   "kicker": "BERLIN ART PRINT",
+   "title": "The Bierpinsel for your wall.",
+   "text": "I made this print for my store. It is printed to order.",
+   "cta": "See the print",
+   "href": "/product-page/bierpinsel-berlin-poster-steglitz-architecture-art-print-30-x-40-cm",
+   "media": "5a08a3_8f21f6bf407849198d396c40da77ad82~mv2.jpg",
+   "w": 2000,
+   "h": 2000
+  },
+  "bode-museum": {
+   "kicker": "BERLIN ART PRINT",
+   "title": "The Bode Museum for your wall.",
+   "text": "I made this print for my store. It is printed to order.",
+   "cta": "See the print",
+   "href": "/product-page/bode-museum-berlin-art-print",
+   "media": "5a08a3_86b26de55be9496bae1b3aabf6250aac~mv2.jpg",
+   "w": 1500,
+   "h": 2000
+  },
+  "book-live-here": {
+   "kicker": "MY BOOK, AS A PDF",
+   "title": "Berlin, Now That You Live Here.",
+   "text": "Move-in costs, German phone calls and 16 mapped walks, on 240 pages.",
+   "cta": "Look inside the book",
+   "href": "/products/berlin-now-that-you-live-here",
+   "media": "https://fenerszymanski.github.io/berlinwalk-widgets/js/assets/tool-offer/book-live-here.webp",
+   "w": 1200,
+   "h": 630
+  },
+  "bouncer": {
+   "kicker": "THE BERGHAIN BOUNCER, ONLINE GAME",
+   "title": "Would you get past the door tonight?",
+   "text": "Pick your outfit and answer the bouncer. It takes about two minutes.",
+   "cta": "Face the bouncer",
+   "href": "/games/berghain-bouncer",
+   "media": "https://fenerszymanski.github.io/berlinwalk-widgets/js/assets/tool-offer/bouncer.webp",
+   "w": 720,
+   "h": 720
+  },
+  "boxi-tote": {
+   "kicker": "BERLIN TOTE BAG",
+   "title": "A bag for your flea market finds.",
+   "text": "One of my own Berlin designs on a sturdy bag.",
+   "cta": "See the bag",
+   "href": "/product-page/fundst%C3%BCcke-vom-boxi-premium-tote-bag",
+   "media": "5a08a3_f07e64cd9e244b63a3099d49961fbaf5~mv2.png",
+   "w": 594,
+   "h": 1000
+  },
+  "brandenburg-gate": {
+   "kicker": "BERLIN ART PRINT",
+   "title": "The Brandenburg Gate as a poster.",
+   "text": "I made this print for my store. It is printed to order.",
+   "cta": "See the print",
+   "href": "/product-page/brandenburger-tor-plakat-art-print",
+   "media": "5a08a3_a7f70380cc834dc1a59088932df164ed~mv2.jpg",
+   "w": 1300,
+   "h": 1950
+  },
+  "brutalism": {
+   "kicker": "BERLIN HOODIE",
+   "title": "Concrete Berlin, on a hoodie.",
+   "text": "One of my own Berlin designs, printed to order.",
+   "cta": "See the hoodie",
+   "href": "/product-page/berlin-brutalism-hoodie",
+   "media": "5a08a3_c91a6dd2899846e3a49c1b0e82ee9122~mv2.png",
+   "w": 1000,
+   "h": 1000
+  },
+  "cafe-achteck": {
+   "kicker": "BERLIN ART PRINT",
+   "title": "The green Café Achteck for your wall.",
+   "text": "I made this print for my store. It is printed to order.",
+   "cta": "See the print",
+   "href": "/product-page/caf%C3%A9-achteck-berlin-poster-green-architecture-art-print-30-x-40-cm",
+   "media": "5a08a3_d983bd9cfc1e409493f9175e437a9035~mv2.jpg",
+   "w": 2000,
+   "h": 2000
+  },
+  "calendar-2027": {
+   "kicker": "BERLIN WALL CALENDAR 2027",
+   "title": "Twelve months of Berlin on your wall.",
+   "text": "An A3 wall calendar with my Berlin art prints, one for every month.",
+   "cta": "See the calendar",
+   "href": "/product-page/berlin-2027-wall-calendar-a3",
+   "media": "5a08a3_de1802442ecc44c8afac5a2b5fbaeef9~mv2.jpg",
+   "w": 3000,
+   "h": 2250
+  },
+  "checkpoint-charlie": {
+   "kicker": "BERLIN ART PRINT",
+   "title": "Checkpoint Charlie as a poster.",
+   "text": "I made this print for my store. It is printed to order.",
+   "cta": "See the print",
+   "href": "/product-page/checkpoint-charlie-plakat-art-print",
+   "media": "5a08a3_3c1242bc39a148e38e4de6228f5cefad~mv2.jpg",
+   "w": 1300,
+   "h": 1950
+  },
+  "courtyard": {
+   "kicker": "BERLIN ART PRINT",
+   "title": "Through the courtyard, for your wall.",
+   "text": "I made this print for my store. It is printed to order.",
+   "cta": "See the print",
+   "href": "/product-page/through-the-courtyard-berlin-art-print",
+   "media": "5a08a3_5a1a476dd4fb4a63932d5f46e786d9ed~mv2.jpg",
+   "w": 1500,
+   "h": 2000
+  },
+  "currywurst": {
+   "kicker": "BERLIN ART PRINT",
+   "title": "The Currywurst stand for your kitchen wall.",
+   "text": "I made this print for my store. It is printed to order.",
+   "cta": "See the print",
+   "href": "/product-page/currywurst-berlin-art-print",
+   "media": "5a08a3_0da865251d2946709326f56472b4018f~mv2.jpg",
+   "w": 1500,
+   "h": 2000
+  },
+  "dahlem": {
+   "kicker": "BERLIN ART PRINT",
+   "title": "Dahlem for your wall.",
+   "text": "I made this print for my store. It is printed to order.",
+   "cta": "See the print",
+   "href": "/product-page/dahlem-berlin-art-print",
+   "media": "5a08a3_0f0dfb9bcced43e29f89404cb4c7fc6c~mv2.jpg",
+   "w": 1500,
+   "h": 2000
+  },
+  "districts": {
+   "kicker": "BERLIN ART PRINT",
+   "title": "All twelve Berlin districts on one map.",
+   "text": "I made this print for my store. It is printed to order.",
+   "cta": "See the print",
+   "href": "/product-page/berlin-twelve-districts-map-art-print",
+   "media": "5a08a3_7fdea26cd24d4779958b04371c55a8da~mv2.jpg",
+   "w": 1500,
+   "h": 2000
+  },
+  "doner-bear": {
+   "kicker": "BERLIN T-SHIRT",
+   "title": "The Berlin bear with a döner, on a T-shirt.",
+   "text": "One of my own Berlin designs, printed to order.",
+   "cta": "See the T-shirt",
+   "href": "/product-page/doner-bear-eating-classic-t-shirt",
+   "media": "5a08a3_22be084bead64620b026f532eb9d7775~mv2.jpg",
+   "w": 900,
+   "h": 1200
+  },
+  "fernsehturm": {
+   "kicker": "BERLIN ART PRINT",
+   "title": "The TV Tower as a poster.",
+   "text": "I made this print for my store. It is printed to order.",
+   "cta": "See the print",
+   "href": "/product-page/fernsehturm-plakat-art-print",
+   "media": "5a08a3_592d7ae48887461d9156802585c1b618~mv2.jpg",
+   "w": 1300,
+   "h": 1950
+  },
+  "fhain-kreuzberg": {
+   "kicker": "BERLIN ART PRINT",
+   "title": "Friedrichshain-Kreuzberg for your wall.",
+   "text": "I made this print for my store. It is printed to order.",
+   "cta": "See the print",
+   "href": "/product-page/friedrichshain-kreuzberg-art-print",
+   "media": "5a08a3_23f9eb0a33794b8aaf7474e5a99f0b1c~mv2.jpg",
+   "w": 2000,
+   "h": 2000
+  },
+  "funkturm": {
+   "kicker": "BERLIN ART PRINT",
+   "title": "The Funkturm in Art Deco lines.",
+   "text": "I made this Berlin art print for my store, printed to order.",
+   "cta": "See the print",
+   "href": "/product-page/funkturm-art-deco-berlin-art-print",
+   "media": "5a08a3_0d731f9b958b4f61b23a850e8aedfc0d~mv2.jpg",
+   "w": 1500,
+   "h": 2000
+  },
+  "gaerten-der-welt": {
+   "kicker": "BERLIN MUG",
+   "title": "The Gardens of the World, on a mug.",
+   "text": "One of my own Berlin designs on a ceramic mug.",
+   "cta": "See the mug",
+   "href": "/product-page/g%C3%A4rten-der-welt-berlin-ceramic-mug",
+   "media": "5a08a3_9dc63f91bbd0433aa2d46a08aea61c1d~mv2.jpg",
+   "w": 760,
+   "h": 626
+  },
+  "gendarmenmarkt": {
+   "kicker": "BERLIN ART PRINT",
+   "title": "Gendarmenmarkt in winter, for your wall.",
+   "text": "I made this print for my store. It is printed to order.",
+   "cta": "See the print",
+   "href": "/product-page/gendarmenmarkt-winter-konzerthaus-berlin-art-print",
+   "media": "5a08a3_61c1b4acd74049aaac81f78d90e1c444~mv2.jpg",
+   "w": 1500,
+   "h": 2000
+  },
+  "gesundbrunnen": {
+   "kicker": "BERLIN ART PRINT",
+   "title": "Gesundbrunnen in linocut, for your wall.",
+   "text": "I made this Berlin art print for my store, printed to order.",
+   "cta": "See the print",
+   "href": "/product-page/gesundbrunnen-linocut-berlin-art-print",
+   "media": "5a08a3_b9734e8fc02f4d82a5d26a8fe0e2a636~mv2.jpg",
+   "w": 1500,
+   "h": 2000
+  },
+  "ghost-stations": {
+   "kicker": "BERLIN ART PRINT",
+   "title": "The ghost stations, on one print.",
+   "text": "I made this print for my store. It is printed to order.",
+   "cta": "See the print",
+   "href": "/product-page/ghost-stations-berlin-art-print-berlin-reels-collection",
+   "media": "5a08a3_dce47cd203284827a81e36a3328e0942~mv2.jpg",
+   "w": 2000,
+   "h": 2000
+  },
+  "gleisdreieck": {
+   "kicker": "BERLIN ART PRINT",
+   "title": "Gleisdreieck for your wall.",
+   "text": "I made this print for my store. It is printed to order.",
+   "cta": "See the print",
+   "href": "/product-page/gleisdreieck-berlin-art-print",
+   "media": "5a08a3_cd849f9fe3b348af930ae348eb9bdc50~mv2.jpg",
+   "w": 4344,
+   "h": 5792
+  },
+  "glienicke-bridge": {
+   "kicker": "BERLIN ART PRINT",
+   "title": "Glienicke Bridge from above, as a print.",
+   "text": "I made this Berlin art print for my store, printed to order.",
+   "cta": "See the print",
+   "href": "/product-page/glienicker-bruecke-birds-eye-berlin-art-print",
+   "media": "5a08a3_ec242ff3f3a848ea837b47947faf2557~mv2.jpg",
+   "w": 1500,
+   "h": 2000
+  },
+  "grunewald": {
+   "kicker": "BERLIN ART PRINT",
+   "title": "The Grunewald for your wall.",
+   "text": "I made this print for my store. It is printed to order.",
+   "cta": "See the print",
+   "href": "/product-page/grunewald-berlin-art-print",
+   "media": "5a08a3_ddf5b5bbb6294abeb5f99a7ea027317c~mv2.jpg",
+   "w": 1500,
+   "h": 2000
+  },
+  "hackescher-markt": {
+   "kicker": "BERLIN ART PRINT",
+   "title": "Hackescher Markt for your wall.",
+   "text": "I made this print for my store. It is printed to order.",
+   "cta": "See the print",
+   "href": "/product-page/hackescher-markt-berlin-art-print",
+   "media": "5a08a3_1eb6a754168a494f911e5b3b64beff2c~mv2.jpg",
+   "w": 1500,
+   "h": 2000
+  },
+  "hauptbahnhof": {
+   "kicker": "BERLIN ART PRINT",
+   "title": "Berlin Hauptbahnhof for your wall.",
+   "text": "I made this Berlin art print for my store, printed to order.",
+   "cta": "See the print",
+   "href": "/product-page/hauptbahnhof-winter-light-berlin-art-print",
+   "media": "5a08a3_b327a714e9b144a8a170a792a045f1c0~mv2.jpg",
+   "w": 1500,
+   "h": 2000
+  },
+  "hidden-audio": {
+   "kicker": "HIDDEN BERLIN AUDIO WALKS",
+   "title": "Vanished stations and border stories, on two walks.",
+   "text": "14 chapters in English for your phone. Listen as you walk.",
+   "cta": "Listen to a sample",
+   "href": "/products/hidden-berlin-audio-route",
+   "media": "https://fenerszymanski.github.io/berlinwalk-widgets/js/assets/tool-offer/hidden-audio.webp",
+   "w": 1716,
+   "h": 917
+  },
+  "hinterhofkino-mug": {
+   "kicker": "BERLIN MUG",
+   "title": "Berlin courtyard cinema, on a mug.",
+   "text": "One of my own Berlin designs on a ceramic mug.",
+   "cta": "See the mug",
+   "href": "/product-page/berlin-hinterhofkino-ceramic-mug-325-ml-11-oz",
+   "media": "5a08a3_df8262a8c0af4bdab7facf0608815928~mv2.png",
+   "w": 1000,
+   "h": 1000
+  },
+  "hochbahn": {
+   "kicker": "BERLIN ART PRINT",
+   "title": "The elevated U-Bahn in Bauhaus shapes.",
+   "text": "I made this print for my store. It is printed to order.",
+   "cta": "See the print",
+   "href": "/product-page/hochbahn-bauhaus-berlin-art-print",
+   "media": "5a08a3_66accd4ee1c34a18b55fc1eef2fea6be~mv2.jpg",
+   "w": 1500,
+   "h": 2000
+  },
+  "hufeisensiedlung": {
+   "kicker": "BERLIN ART PRINT",
+   "title": "The Horseshoe Estate for your wall.",
+   "text": "I made this print for my store. It is printed to order.",
+   "cta": "See the print",
+   "href": "/product-page/hufeisensiedlung-berlin-art-print",
+   "media": "5a08a3_cfb1a970561042de9546c0532683d080~mv2.jpg",
+   "w": 1500,
+   "h": 2000
+  },
+  "juten-morjen-mug": {
+   "kicker": "BERLIN MUG",
+   "title": "Juten Morjen from Berlin, on a mug.",
+   "text": "One of my own Berlin designs on a ceramic mug.",
+   "cta": "See the mug",
+   "href": "/product-page/berlin-juten-morjen-bear-ceramic-mug-325-ml-11-oz",
+   "media": "5a08a3_a77f53337c1745d78a42ef5de4a87423~mv2.png",
+   "w": 1000,
+   "h": 1000
+  },
+  "karte-bitte": {
+   "kicker": "BERLIN T-SHIRT",
+   "title": "Mit Karte, bitte: the sentence you will need.",
+   "text": "One of my own Berlin designs, printed to order.",
+   "cta": "See the T-shirt",
+   "href": "/product-page/mit-karte-bitte-classic-t-shirt",
+   "media": "5a08a3_34b5b2462ef741b0a2e5ac88ca90a466~mv2.jpg",
+   "w": 900,
+   "h": 1200
+  },
+  "kites": {
+   "kicker": "BERLIN ART PRINT",
+   "title": "Kites over Tempelhofer Feld.",
+   "text": "I made this print for my store. It is printed to order.",
+   "cta": "See the print",
+   "href": "/product-page/tempelhofer-feld-kites-berlin-art-print",
+   "media": "5a08a3_ba6ccc49c7904c5887f7d406f03d0374~mv2.jpg",
+   "w": 1500,
+   "h": 2000
+  },
+  "kottbusser-tor": {
+   "kicker": "BERLIN ART PRINT",
+   "title": "Kottbusser Tor for your wall.",
+   "text": "I made this print for my store. It is printed to order.",
+   "cta": "See the print",
+   "href": "/product-page/kottbusser-tor-berlin-art-print",
+   "media": "5a08a3_23388617a6ed4ee9a6dd45aa96dfe47d~mv2.jpg",
+   "w": 4344,
+   "h": 5792
+  },
+  "kudamm": {
+   "kicker": "BERLIN ART PRINT",
+   "title": "The Ku’damm for your wall.",
+   "text": "I made this print for my store. It is printed to order.",
+   "cta": "See the print",
+   "href": "/product-page/kudamm-berlin-art-print",
+   "media": "5a08a3_a2749c90e23c4234b2ce3fd176018a0c~mv2.jpg",
+   "w": 1500,
+   "h": 2000
+  },
+  "landmarks-guide": {
+   "kicker": "BERLIN LANDMARKS GUIDE, PDF",
+   "title": "Twelve landmarks, and what you can skip.",
+   "text": "Real visit times, the right entrance and what to book ahead.",
+   "cta": "See the guide",
+   "href": "/products/berlin-landmarks-guide",
+   "media": "https://fenerszymanski.github.io/berlinwalk-widgets/js/assets/tool-offer/landmarks-guide.webp",
+   "w": 1600,
+   "h": 1080
+  },
+  "landwehrkanal": {
+   "kicker": "BERLIN ART PRINT",
+   "title": "An evening on the Landwehrkanal.",
+   "text": "I made this print for my store. It is printed to order.",
+   "cta": "See the print",
+   "href": "/product-page/landwehrkanal-feierabend-berlin-art-print",
+   "media": "5a08a3_78838e54d5b64702b7d3cf723af8cca3~mv2.jpg",
+   "w": 1500,
+   "h": 2000
+  },
+  "leipziger-platz": {
+   "kicker": "BERLIN ART PRINT",
+   "title": "Leipziger Platz for your wall.",
+   "text": "I made this print for my store. It is printed to order.",
+   "cta": "See the print",
+   "href": "/product-page/leipziger-platz-berlin-art-print",
+   "media": "5a08a3_053d4b579dfd400a92443038088c635c~mv2.jpg",
+   "w": 1500,
+   "h": 2000
+  },
+  "market-halls": {
+   "kicker": "BERLIN ART PRINT",
+   "title": "Berlin’s market halls for your kitchen.",
+   "text": "I made this print for my store. It is printed to order.",
+   "cta": "See the print",
+   "href": "/product-page/markthallen-berlin-art-print",
+   "media": "5a08a3_771d5d0ff0bd4a5ba378ca09f383ad2b~mv2.jpg",
+   "w": 1500,
+   "h": 2000
+  },
+  "marzahn": {
+   "kicker": "BERLIN ART PRINT",
+   "title": "Marzahn for your wall.",
+   "text": "I made this print for my store. It is printed to order.",
+   "cta": "See the print",
+   "href": "/product-page/marzahn-berlin-art-print",
+   "media": "5a08a3_e3bf333ef5a74fc490043f6963ddc131~mv2.jpg",
+   "w": 1500,
+   "h": 2000
+  },
+  "mauerpark": {
+   "kicker": "BERLIN ART PRINT",
+   "title": "A Mauerpark Sunday for your wall.",
+   "text": "I made this print for my store. It is printed to order.",
+   "cta": "See the print",
+   "href": "/product-page/mauerpark-berlin-art-print",
+   "media": "5a08a3_552b3710f2864c8a961be2f235b58a91~mv2.jpg",
+   "w": 1500,
+   "h": 2000
+  },
+  "medieval-audio": {
+   "kicker": "MEDIEVAL BERLIN AUDIO WALK",
+   "title": "Find the old town between Alexanderplatz and the Spree.",
+   "text": "17 chapters in English, through the Nikolaiviertel to Museum Island.",
+   "cta": "Listen to a sample",
+   "href": "/products/medieval-berlin-audio-tour",
+   "media": "https://fenerszymanski.github.io/berlinwalk-widgets/js/assets/tool-offer/medieval-audio.webp",
+   "w": 1200,
+   "h": 1800
+  },
+  "mehringplatz": {
+   "kicker": "BERLIN ART PRINT",
+   "title": "Mehringplatz for your wall.",
+   "text": "I made this print for my store. It is printed to order.",
+   "cta": "See the print",
+   "href": "/product-page/mehringplatz-berlin-art-print",
+   "media": "5a08a3_d43c2b983308436b8d2b6b54ef1d692b~mv2.png",
+   "w": 3543,
+   "h": 4724
+  },
+  "memorial-church": {
+   "kicker": "BERLIN ART PRINT",
+   "title": "The Memorial Church as a poster.",
+   "text": "I made this print for my store. It is printed to order.",
+   "cta": "See the print",
+   "href": "/product-page/gedaechtniskirche-plakat-art-print",
+   "media": "5a08a3_f2f854e70b4942b5aab3ba6118d3dc38~mv2.jpg",
+   "w": 1300,
+   "h": 1950
+  },
+  "mueggelturm": {
+   "kicker": "BERLIN ART PRINT",
+   "title": "The Müggelturm for your wall.",
+   "text": "I made this print for my store. It is printed to order.",
+   "cta": "See the print",
+   "href": "/product-page/mueggelturm-berlin-art-print",
+   "media": "5a08a3_201ed2f7108d4bff80d1ead99a3a8a06~mv2.jpg",
+   "w": 1500,
+   "h": 2000
+  },
+  "museum-island": {
+   "kicker": "BERLIN TOTE BAG",
+   "title": "Museum Island, on a tote bag.",
+   "text": "One of my own Berlin designs on a sturdy bag.",
+   "cta": "See the bag",
+   "href": "/product-page/museumsinsel-premium-tote-bag",
+   "media": "5a08a3_10fb0d3635df429f807fb387210c398e~mv2.png",
+   "w": 594,
+   "h": 1000
+  },
+  "neptune-on-ice": {
+   "kicker": "BERLIN ART PRINT",
+   "title": "Skating in front of the Neptune Fountain.",
+   "text": "I made this print for my store. It is printed to order.",
+   "cta": "See the print",
+   "href": "/product-page/neptunbrunnen-on-ice-berlin-art-print",
+   "media": "5a08a3_59dd0bf3608f4571b33883ff5eae9592~mv2.jpg",
+   "w": 1500,
+   "h": 2000
+  },
+  "neues-museum": {
+   "kicker": "BERLIN ART PRINT",
+   "title": "The Neues Museum as a poster.",
+   "text": "I made this print for my store. It is printed to order.",
+   "cta": "See the print",
+   "href": "/product-page/neues-museum-plakat-art-print",
+   "media": "5a08a3_1ba0b295e2fa45668dbdfca5759e7105~mv2.jpg",
+   "w": 1300,
+   "h": 1950
+  },
+  "neukoelln": {
+   "kicker": "BERLIN ART PRINT",
+   "title": "Neukölln for your wall.",
+   "text": "I made this print for my store. It is printed to order.",
+   "cta": "See the print",
+   "href": "/product-page/neukoelln-art-print",
+   "media": "5a08a3_114f47c125bf469483aba1af45d3bfbe~mv2.jpg",
+   "w": 2000,
+   "h": 2000
+  },
+  "no-photos-tonight": {
+   "kicker": "BERLIN T-SHIRT",
+   "title": "No photos tonight, on a T-shirt.",
+   "text": "One of my own Berlin designs, printed to order.",
+   "cta": "See the T-shirt",
+   "href": "/product-page/no-photos-tonight-classic-t-shirt",
+   "media": "5a08a3_17bc069e35ae49638f0d898404e7047c~mv2.jpg",
+   "w": 1000,
+   "h": 1000
+  },
+  "oberbaum": {
+   "kicker": "BERLIN ART PRINT",
+   "title": "The Oberbaum Bridge as a poster.",
+   "text": "I made this print for my store. It is printed to order.",
+   "cta": "See the print",
+   "href": "/product-page/oberbaumbruecke-plakat-art-print",
+   "media": "5a08a3_e5ed6ded3a29405d829f6fc6b8fd78bb~mv2.jpg",
+   "w": 1300,
+   "h": 1950
+  },
+  "olympiastadion": {
+   "kicker": "BERLIN ART PRINT",
+   "title": "The Olympiastadion for your wall.",
+   "text": "I made this print for my store. It is printed to order.",
+   "cta": "See the print",
+   "href": "/product-page/olympiastadion-berlin-art-print",
+   "media": "5a08a3_416cfe38e214458eb940eb06dc54c2bf~mv2.jpg",
+   "w": 1500,
+   "h": 2000
+  },
+  "our-home": {
+   "kicker": "PERSONALISED MAP PRINT",
+   "title": "Your Berlin home, on a map print.",
+   "text": "Pick your address and I print the streets around your home.",
+   "cta": "Find my home",
+   "href": "/product-page/our-home-in-berlin-personalised-map-print",
+   "media": "5a08a3_18b0fd7c3c9e465e9e3e0fd7b19082dd~mv2.jpg",
+   "w": 900,
+   "h": 1200
+  },
+  "palast": {
+   "kicker": "BERLIN ART PRINT",
+   "title": "The Palast der Republik for your wall.",
+   "text": "I made this print for my store. It is printed to order.",
+   "cta": "See the print",
+   "href": "/product-page/palast-der-republik-berlin-art-print",
+   "media": "5a08a3_82488400ddd34f0da3b3f9ecd7dc3306~mv2.jpg",
+   "w": 1500,
+   "h": 2000
+  },
+  "pfand": {
+   "kicker": "BERLIN HOODIE",
+   "title": "Pfand: you deserve better, on a hoodie.",
+   "text": "One of my own Berlin designs, printed to order.",
+   "cta": "See the hoodie",
+   "href": "/product-page/pfand-you-deserve-better-hoodie",
+   "media": "5a08a3_eeb9fd728aa14084b395304bbda97c4b~mv2.jpg",
+   "w": 900,
+   "h": 1200
+  },
+  "philharmonie": {
+   "kicker": "BERLIN ART PRINT",
+   "title": "The Philharmonie for your wall.",
+   "text": "I made this print for my store. It is printed to order.",
+   "cta": "See the print",
+   "href": "/product-page/philharmonie-berlin-art-print",
+   "media": "5a08a3_706967acb87b4aa0be5475f9511f85ca~mv2.jpg",
+   "w": 1500,
+   "h": 2000
+  },
+  "photo-missions": {
+   "kicker": "HIDDEN BERLIN PHOTO MISSIONS, PDF",
+   "title": "Ten hidden places to find with your camera.",
+   "text": "A photo hunt from Anhalter Bahnhof to Alexanderplatz.",
+   "cta": "Try the first mission",
+   "href": "/products/hidden-berlin-photo-missions",
+   "media": "https://fenerszymanski.github.io/berlinwalk-widgets/js/assets/tool-offer/photo-missions.webp",
+   "w": 1200,
+   "h": 630
+  },
+  "pink-pipes": {
+   "kicker": "BERLIN ART PRINT",
+   "title": "The pink pipes, framed.",
+   "text": "I made this print for my store. It is printed to order.",
+   "cta": "See the print",
+   "href": "/product-page/berlin-in-pink-berlin-art-print",
+   "media": "5a08a3_3a7ce6e7720f410da6fcb7ecd2ba1c31~mv2.jpg",
+   "w": 1500,
+   "h": 2000
+  },
+  "pool-locker-tote": {
+   "kicker": "BERLIN TOTE BAG",
+   "title": "A tote bag for Berlin pool days.",
+   "text": "One of my own Berlin designs on a sturdy bag.",
+   "cta": "See the bag",
+   "href": "/product-page/pool-locker-key-ring-premium-tote-bag",
+   "media": "5a08a3_03b4336491974243bbd61022d19e51d0~mv2.jpg",
+   "w": 594,
+   "h": 1000
+  },
+  "reichstag": {
+   "kicker": "BERLIN ART PRINT",
+   "title": "The Reichstag as a poster.",
+   "text": "I made this print for my store. It is printed to order.",
+   "cta": "See the print",
+   "href": "/product-page/reichstag-plakat-art-print",
+   "media": "5a08a3_bb341ac0cdbf4894a9e2339d1f35df68~mv2.jpg",
+   "w": 1300,
+   "h": 1950
+  },
+  "ringbahn-tote": {
+   "kicker": "BERLIN TOTE BAG",
+   "title": "Inside or outside the Ringbahn, on a bag.",
+   "text": "One of my own Berlin designs on a sturdy bag.",
+   "cta": "See the bag",
+   "href": "/product-page/ringbahn-in-or-out-premium-tote-bag",
+   "media": "5a08a3_52d3023a698644f4b804c9bcc054d56d~mv2.png",
+   "w": 594,
+   "h": 1000
+  },
+  "sbahn-mug": {
+   "kicker": "BERLIN MUG",
+   "title": "The S-Bahn runs around this mug.",
+   "text": "One of my own Berlin designs on a ceramic mug.",
+   "cta": "See the mug",
+   "href": "/product-page/berlin-s-bahn-panorama-ceramic-mug-325-ml-11-oz",
+   "media": "5a08a3_6bbdaf1019a249738460e5bd39425f1c~mv2.jpg",
+   "w": 760,
+   "h": 626
+  },
+  "schloss-charlottenburg": {
+   "kicker": "BERLIN ART PRINT",
+   "title": "Charlottenburg Palace as a poster.",
+   "text": "I made this print for my store. It is printed to order.",
+   "cta": "See the print",
+   "href": "/product-page/schloss-charlottenburg-plakat-art-print",
+   "media": "5a08a3_2ed3d9c3f1a34456950c215bf9000d85~mv2.jpg",
+   "w": 1300,
+   "h": 1950
+  },
+  "schoeneberg": {
+   "kicker": "BERLIN ART PRINT",
+   "title": "Schöneberg for your wall.",
+   "text": "I made this print for my store. It is printed to order.",
+   "cta": "See the print",
+   "href": "/product-page/schoeneberg-berlin-art-print",
+   "media": "5a08a3_ec26b951622f4c88ad7b60ca2d6d40d1~mv2.jpg",
+   "w": 1500,
+   "h": 2000
+  },
+  "schoenhauser": {
+   "kicker": "BERLIN ART PRINT",
+   "title": "Schönhauser Allee for your wall.",
+   "text": "I made this print for my store. It is printed to order.",
+   "cta": "See the print",
+   "href": "/product-page/sch%C3%B6nhauser-allee-berlin-art-print",
+   "media": "5a08a3_bc586cd76dcc48b4af977146e9fe8e9c~mv2.jpg",
+   "w": 1500,
+   "h": 2000
+  },
+  "schrippe-mug": {
+   "kicker": "BERLIN MUG",
+   "title": "A Berlin Schrippe and sparrow, on a mug.",
+   "text": "One of my own Berlin designs on a ceramic mug.",
+   "cta": "See the mug",
+   "href": "/product-page/berlin-schrippe-sparrow-ceramic-mug-325-ml-11-oz",
+   "media": "5a08a3_113b965a8ac446168658bc7ed398ec71~mv2.png",
+   "w": 1000,
+   "h": 1000
+  },
+  "set-theory-clock": {
+   "kicker": "BERLIN ART PRINT",
+   "title": "The clock you have to calculate, for your wall.",
+   "text": "I made this print for my store. It is printed to order.",
+   "cta": "See the print",
+   "href": "/product-page/berlin-uhr-art-print-berlin-reels-collection",
+   "media": "5a08a3_dd2e0625673846b682ceeed370abaf62~mv2.jpg",
+   "w": 2000,
+   "h": 2000
+  },
+  "siegessaeule": {
+   "kicker": "BERLIN ART PRINT",
+   "title": "The Victory Column for your wall.",
+   "text": "I made this print for my store. It is printed to order.",
+   "cta": "See the print",
+   "href": "/product-page/siegessaeule-berlin-art-print",
+   "media": "5a08a3_8e14623aec3f42bba8a43ac44a624b48~mv2.jpg",
+   "w": 4344,
+   "h": 5792
+  },
+  "sonntag-alles-zu": {
+   "kicker": "BERLIN T-SHIRT",
+   "title": "Sonntag, alles zu, on a T-shirt.",
+   "text": "One of my own Berlin designs, printed to order.",
+   "cta": "See the T-shirt",
+   "href": "/product-page/sonntag-alles-zu-classic-t-shirt",
+   "media": "5a08a3_1873ea34f54d492e8bc0ebd7851e8831~mv2.jpg",
+   "w": 1000,
+   "h": 1000
+  },
+  "spaeti": {
+   "kicker": "BERLIN ART PRINT",
+   "title": "The Späti for your wall.",
+   "text": "I made this print for my store. It is printed to order.",
+   "cta": "See the print",
+   "href": "/product-page/sp%C3%A4ti-berlin-art-print",
+   "media": "5a08a3_26bad091e743459fb052294dd5b57dfd~mv2.jpg",
+   "w": 1500,
+   "h": 2000
+  },
+  "spandau": {
+   "kicker": "BERLIN ART PRINT",
+   "title": "Spandau for your wall.",
+   "text": "I made this print for my store. It is printed to order.",
+   "cta": "See the print",
+   "href": "/product-page/spandau-art-print",
+   "media": "5a08a3_ebe8d9918f36470eb92b8c8df9816c0a~mv2.jpg",
+   "w": 2000,
+   "h": 2000
+  },
+  "spree": {
+   "kicker": "BERLIN ART PRINT",
+   "title": "The Spree in Art Deco lines.",
+   "text": "I made this print for my store. It is printed to order.",
+   "cta": "See the print",
+   "href": "/product-page/spree-art-deco-berlin-art-print",
+   "media": "5a08a3_ace8ae9168eb42329be45c9737d5d204~mv2.jpg",
+   "w": 1500,
+   "h": 2000
+  },
+  "steinstuecken": {
+   "kicker": "BERLIN ART PRINT",
+   "title": "Steinstücken for your wall.",
+   "text": "I made this print for my store. It is printed to order.",
+   "cta": "See the print",
+   "href": "/product-page/steinstuecken-berlin-art-print",
+   "media": "5a08a3_8b149147e8444194b976b35abc6fc334~mv2.png",
+   "w": 3543,
+   "h": 4724
+  },
+  "strausberger-platz": {
+   "kicker": "BERLIN ART PRINT",
+   "title": "Strausberger Platz for your wall.",
+   "text": "I made this print for my store. It is printed to order.",
+   "cta": "See the print",
+   "href": "/product-page/strausberger-platz-berlin-art-print",
+   "media": "5a08a3_7b743140ec804893918add7370eee90d~mv2.jpg",
+   "w": 4344,
+   "h": 5792
+  },
+  "street-1928": {
+   "kicker": "YOUR STREET IN 1928",
+   "title": "See your Berlin street from above in 1928.",
+   "text": "Type your Berlin address and see the same spot in 1928 and today. You see it before you order.",
+   "cta": "Find my street",
+   "href": "/product-page/your-berlin-street-in-1928-personalised-aerial-print-30-x-40-cm",
+   "media": "https://fenerszymanski.github.io/berlinwalk-widgets/js/assets/tool-offer/street-1928.webp",
+   "w": 988,
+   "h": 520,
+   "labels": [
+    "1928",
+    "Today"
+   ]
+  },
+  "street-lights": {
+   "kicker": "BERLIN ART PRINT",
+   "title": "Berlin street lights for your wall.",
+   "text": "I made this print for my store. It is printed to order.",
+   "cta": "See the print",
+   "href": "/product-page/berlin-street-lights-berlin-art-print",
+   "media": "5a08a3_3306760c6d374fa6b082ff0e45c12d29~mv2.jpg",
+   "w": 4344,
+   "h": 5792
+  },
+  "street-sign": {
+   "kicker": "BERLIN STREET SIGN",
+   "title": "Your name on a Berlin street sign.",
+   "text": "An aluminium sign in the look of a Berlin street sign, with the name you type in.",
+   "cta": "See the sign",
+   "href": "/product-page/berlin-street-sign-with-your-name",
+   "media": "5a08a3_68db87169cd54068b70b256c3083977d~mv2.jpg",
+   "w": 2000,
+   "h": 2000
+  },
+  "tegel-runway": {
+   "kicker": "BERLIN ART PRINT",
+   "title": "The old Tegel runway, for your wall.",
+   "text": "I made this Berlin art print for my store, printed to order.",
+   "cta": "See the print",
+   "href": "/product-page/tegel-runway-berlin-art-print",
+   "media": "5a08a3_59f64896315a43028829b3cb4e14dd01~mv2.jpg",
+   "w": 1500,
+   "h": 2000
+  },
+  "tempelhof": {
+   "kicker": "BERLIN ART PRINT",
+   "title": "Tempelhof for your wall.",
+   "text": "I made this print for my store. It is printed to order.",
+   "cta": "See the print",
+   "href": "/product-page/tempelhof-berlin-art-print",
+   "media": "5a08a3_8551276eae0e4c82af67b088f85c01b1~mv2.jpg",
+   "w": 1500,
+   "h": 2000
+  },
+  "teufelsberg": {
+   "kicker": "BERLIN ART PRINT",
+   "title": "The Teufelsberg domes for your wall.",
+   "text": "I made this print for my store. It is printed to order.",
+   "cta": "See the print",
+   "href": "/product-page/teufelsberg-berlin-art-print",
+   "media": "5a08a3_8f59aaa0c929435b817c2a66bdfe556d~mv2.jpg",
+   "w": 1500,
+   "h": 2000
+  },
+  "then-and-now-mug": {
+   "kicker": "BERLIN MUG",
+   "title": "Berlin then and now, on a ceramic mug.",
+   "text": "One of my own Berlin designs on a ceramic mug.",
+   "cta": "See the mug",
+   "href": "/product-page/berlin-1928-and-today-ceramic-mug-325-ml-11-oz",
+   "media": "5a08a3_5aef09964a214433a78d69bb4399d943~mv2.jpg",
+   "w": 760,
+   "h": 626
+  },
+  "tiergarten": {
+   "kicker": "BERLIN ART PRINT",
+   "title": "The Tiergarten when its trees were young.",
+   "text": "I made this print for my store. It is printed to order.",
+   "cta": "See the print",
+   "href": "/product-page/tiergarten-young-trees-berlin-art-print",
+   "media": "5a08a3_8b2356a59ac94e738129a2f6aac52ec4~mv2.jpg",
+   "w": 1500,
+   "h": 2000
+  },
+  "tierpark": {
+   "kicker": "BERLIN ART PRINT",
+   "title": "Schloss Friedrichsfelde, the palace inside the Tierpark.",
+   "text": "I made this print for my store. It is printed to order.",
+   "cta": "See the print",
+   "href": "/product-page/lichtenberg-art-print",
+   "media": "5a08a3_6bb3cc6656c04babb7fa07675d507572~mv2.jpg",
+   "w": 2000,
+   "h": 2000
+  },
+  "tram-map": {
+   "kicker": "BERLIN ART PRINT",
+   "title": "The tram map that still shows the Wall.",
+   "text": "I made this print for my store. It is printed to order.",
+   "cta": "See the print",
+   "href": "/product-page/berlin-tram-map-and-wall-art-print-berlin-reels-collection",
+   "media": "5a08a3_756079b812704e78b6ae46535fdcde03~mv2.jpg",
+   "w": 2000,
+   "h": 2000
+  },
+  "treehouse": {
+   "kicker": "BERLIN ART PRINT",
+   "title": "The house Osman Kalın built by the Wall.",
+   "text": "I made this print for my store. It is printed to order.",
+   "cta": "See the print",
+   "href": "/product-page/osman-kal%C4%B1n-s-treehouse-berlin-art-print-berlin-reels-collection",
+   "media": "5a08a3_9f37ee04383e4ab2bdd98d8a1957fa61~mv2.jpg",
+   "w": 2000,
+   "h": 2000
+  },
+  "tv-tower": {
+   "kicker": "BERLIN ART PRINT",
+   "title": "The TV Tower for your wall.",
+   "text": "I made this print for my store. It is printed to order.",
+   "cta": "See the print",
+   "href": "/product-page/berlin-tv-tower-poster-mitte-fernsehturm-art-print-30-x-40-cm",
+   "media": "5a08a3_1a30c3f6fb2049148431c41207750686~mv2.jpg",
+   "w": 2000,
+   "h": 2000
+  },
+  "ubahn-mug": {
+   "kicker": "BERLIN MUG",
+   "title": "The U-Bahn runs around this mug.",
+   "text": "One of my own Berlin designs on a ceramic mug.",
+   "cta": "See the mug",
+   "href": "/product-page/berlin-u-bahn-panorama-ceramic-mug-325-ml-11-oz",
+   "media": "5a08a3_6fb76ec01a674df0b0753a7c70779f7c~mv2.jpg",
+   "w": 760,
+   "h": 626
+  },
+  "ubahn-profiles": {
+   "kicker": "BERLIN ART PRINT",
+   "title": "Why Berlin has two sizes of U-Bahn.",
+   "text": "I made this print for my store. It is printed to order.",
+   "cta": "See the print",
+   "href": "/product-page/two-berlin-u-bahn-profiles-berlin-art-print",
+   "media": "5a08a3_76fb30cd2ddc491d9ba1806c004421e2~mv2.png",
+   "w": 3543,
+   "h": 4724
+  },
+  "umlauftank": {
+   "kicker": "BERLIN ART PRINT",
+   "title": "The big pink pipe for your wall.",
+   "text": "I made this print for my store. It is printed to order.",
+   "cta": "See the print",
+   "href": "/product-page/umlauftank-2-berlin-art-print",
+   "media": "5a08a3_48edd6a5e35245e18657da5f61e3067d~mv2.jpg",
+   "w": 1500,
+   "h": 2000
+  },
+  "wall": {
+   "kicker": "BERLIN ART PRINT",
+   "title": "The Wall, as a print.",
+   "text": "I made this print for my store. It is printed to order.",
+   "cta": "See the print",
+   "href": "/product-page/berliner-mauer-berlin-art-print",
+   "media": "5a08a3_b7aef9391e6c4e82919b45e7446f0bad~mv2.jpg",
+   "w": 1200,
+   "h": 1800
+  },
+  "wall-audio": {
+   "kicker": "BERLIN WALL AUDIO WALK",
+   "title": "Follow the Wall on foot, with the story in your ears.",
+   "text": "From Nordbahnhof to Mauerpark: ten outdoor stops. Listen to a sample first.",
+   "cta": "Listen to a sample",
+   "href": "/products/death-strip-audio-route",
+   "media": "https://fenerszymanski.github.io/berlinwalk-widgets/js/assets/tool-offer/wall-audio.webp",
+   "credit": {
+    "text": "Photo: Ansgar Koreng, CC BY 3.0 DE",
+    "href": "https://commons.wikimedia.org/wiki/File:Kapelle_der_Vers%C3%B6hnung.jpg"
+   },
+   "w": 960,
+   "h": 840
+  },
+  "wall-virtual": {
+   "kicker": "BERLIN WALL VIRTUAL WALK",
+   "title": "Walk along the Wall from home.",
+   "text": "Dated photographs, a 1989 map and my voice, in English.",
+   "cta": "See how it works",
+   "href": "/products/berlin-wall-virtual-tour",
+   "media": "https://fenerszymanski.github.io/berlinwalk-widgets/js/assets/tool-offer/wall-virtual.webp",
+   "w": 1600,
+   "h": 1067
+  },
+  "wannsee": {
+   "kicker": "BERLIN ART PRINT",
+   "title": "A summer day at Strandbad Wannsee.",
+   "text": "I made this print for my store. It is printed to order.",
+   "cta": "See the print",
+   "href": "/product-page/strandbad-wannsee-berlin-art-print",
+   "media": "5a08a3_32c7d07577364e63a456100ff5cfb7d7~mv2.jpg",
+   "w": 1500,
+   "h": 2000
+  },
+  "wannsee-sailing": {
+   "kicker": "BERLIN T-SHIRT",
+   "title": "Sailing on the Wannsee, on a T-shirt.",
+   "text": "One of my own Berlin designs, printed to order.",
+   "cta": "See the T-shirt",
+   "href": "/product-page/wannsee-sailing-classic-t-shirt",
+   "media": "5a08a3_17f07acf5fbd482da483bc8954f4a077~mv2.png",
+   "w": 1000,
+   "h": 1000
+  },
+  "wasserturm": {
+   "kicker": "BERLIN ART PRINT",
+   "title": "The Prenzlauer Berg water tower for your wall.",
+   "text": "I made this print for my store. It is printed to order.",
+   "cta": "See the print",
+   "href": "/product-page/wasserturm-berlin-poster-prenzlauer-berg-art-print-30-x-40-cm",
+   "media": "5a08a3_fecb79e7f23249b983229293b05f38c7~mv2.jpg",
+   "w": 2000,
+   "h": 2000
+  },
+  "winter-canal": {
+   "kicker": "BERLIN ART PRINT",
+   "title": "A Berlin canal on a winter night.",
+   "text": "I made this Berlin art print for my store, printed to order.",
+   "cta": "See the print",
+   "href": "/product-page/paul-lincke-ufer-winter-night-berlin-art-print",
+   "media": "5a08a3_b4286c3501fa4013ad203f326d992024~mv2.jpg",
+   "w": 1500,
+   "h": 2000
+  },
+  "world-clock": {
+   "kicker": "BERLIN ART PRINT",
+   "title": "The World Clock for your wall.",
+   "text": "I made this print for my store. It is printed to order.",
+   "cta": "See the print",
+   "href": "/product-page/berlin-world-clock-poster-alexanderplatz-art-print-30-x-40-cm",
+   "media": "5a08a3_a582e68a5ced408db053945ffbdbe968~mv2.jpg",
+   "w": 2000,
+   "h": 2000
+  },
+  "zu-verschenken-mug": {
+   "kicker": "BERLIN MUG",
+   "title": "Zu verschenken, on a ceramic mug.",
+   "text": "One of my own Berlin designs on a ceramic mug.",
+   "cta": "See the mug",
+   "href": "/product-page/berlin-zu-verschenken-cat-ceramic-mug-325-ml-11-oz",
+   "media": "5a08a3_998ee3743c8b4e56955919e45cdcc870~mv2.png",
+   "w": 1000,
+   "h": 1000
+  },
+  "zurueckbleiben": {
+   "kicker": "BERLIN HOODIE",
+   "title": "Zurückbleiben, bitte: on a hoodie.",
+   "text": "One of my own Berlin designs, printed to order.",
+   "cta": "See the hoodie",
+   "href": "/product-page/zurueckbleiben-bitte-hoodie",
+   "media": "5a08a3_635ae14cf2ec46c397cdc6cb7f2ae77a~mv2.jpg",
+   "w": 900,
+   "h": 1200
+  }
+ },
+ "tools": {
+  "alex-mistakes": [
+   "world-clock",
+   "landmarks-guide"
+  ],
+  "alexanderplatz-parking-map": [
+   "world-clock",
+   "landmarks-guide"
+  ],
+  "alexanderplatz-time-layers": [
+   "berolina",
+   "medieval-audio"
+  ],
+  "altbau-age-reader": [
+   "altbau-window",
+   "hidden-audio"
+  ],
+  "are-you-ready-for-berlin-quiz": [
+   "juten-morjen-mug",
+   "landmarks-guide"
+  ],
+  "baltic-beach-day-planner": [
+   "hauptbahnhof",
+   "audio-trio"
+  ],
+  "bebelplatz-memory-lens": [
+   "none",
+   "none"
+  ],
+  "beelitz-heilstatten-day-clock": [
+   "hauptbahnhof",
+   "audio-trio"
+  ],
+  "ber-dawn-departure-map": [
+   "tegel-runway",
+   "audio-trio"
+  ],
+  "ber-flight-compensation-line": [
+   "tegel-runway",
+   "audio-trio"
+  ],
+  "berlin-3-day-itinerary": [
+   "then-and-now-mug",
+   "landmarks-guide"
+  ],
+  "berlin-address-compass": [
+   "street-1928",
+   "book-live-here"
+  ],
+  "berlin-address-time-machine": [
+   "wall",
+   "wall-virtual"
+  ],
+  "berlin-aerial-photo-finder": [
+   "street-1928",
+   "hidden-audio"
+  ],
+  "berlin-after-christmas-market-map": [
+   "winter-canal",
+   "landmarks-guide"
+  ],
+  "berlin-airing-hours": [
+   "balcony-mug",
+   "book-live-here"
+  ],
+  "berlin-airports": [
+   "tempelhof",
+   "hidden-audio"
+  ],
+  "berlin-allergen-menu-matrix": [
+   "berlin-kocht-mug",
+   "audio-trio"
+  ],
+  "berlin-apple-orchard-planner": [
+   "berlin-tree",
+   "book-live-here"
+  ],
+  "berlin-art-week-route-builder": [
+   "berlin-up-close",
+   "photo-missions"
+  ],
+  "berlin-atm-fee-checker": [
+   "karte-bitte",
+   "audio-trio"
+  ],
+  "berlin-attractions-worth-it-matcher": [
+   "juten-morjen-mug",
+   "landmarks-guide"
+  ],
+  "berlin-autumn-film-language-board": [
+   "hinterhofkino-mug",
+   "hidden-audio"
+  ],
+  "berlin-bakery-counter": [
+   "schrippe-mug",
+   "hidden-audio"
+  ],
+  "berlin-balcony-solar-year": [
+   "balcony-mug",
+   "book-live-here"
+  ],
+  "berlin-bathing-site-small-print": [
+   "wannsee",
+   "hidden-audio"
+  ],
+  "berlin-bauhaus-lineage-map": [
+   "hochbahn",
+   "hidden-audio"
+  ],
+  "berlin-bear-finder": [
+   "bear",
+   "photo-missions"
+  ],
+  "berlin-bear-hunt": [
+   "bear",
+   "photo-missions"
+  ],
+  "berlin-beer-gardens-map": [
+   "tiergarten",
+   "hidden-audio"
+  ],
+  "berlin-beer-season-calendar": [
+   "calendar-2027",
+   "hidden-audio"
+  ],
+  "berlin-ber-airport-departure-planner": [
+   "tegel-runway",
+   "audio-trio"
+  ],
+  "berlin-bezirk-finder": [
+   "districts",
+   "book-live-here"
+  ],
+  "berlin-bike-lane-reflex-checker": [
+   "gleisdreieck",
+   "hidden-audio"
+  ],
+  "berlin-bike-rental-finder": [
+   "tiergarten",
+   "photo-missions"
+  ],
+  "berlin-bike-theft-clock": [
+   "none",
+   "none"
+  ],
+  "berlin-blackout-emergency-map": [
+   "none",
+   "none"
+  ],
+  "berlin-blood-donor-map": [
+   "none",
+   "none"
+  ],
+  "berlin-boar-year": [
+   "grunewald",
+   "hidden-audio"
+  ],
+  "berlin-boat-tour-finder": [
+   "spree",
+   "audio-trio"
+  ],
+  "berlin-booking-deadline-planner": [
+   "calendar-2027",
+   "landmarks-guide"
+  ],
+  "berlin-bouldering-cost-curve": [
+   "book-live-here",
+   "book-live-here"
+  ],
+  "berlin-breakfast-clock": [
+   "schrippe-mug",
+   "audio-trio"
+  ],
+  "berlin-broadband-speed-claim": [
+   "book-live-here",
+   "book-live-here"
+  ],
+  "berlin-buergeramt-errand-map": [
+   "book-live-here",
+   "book-live-here"
+  ],
+  "berlin-building-file-guide": [
+   "street-1928",
+   "book-live-here"
+  ],
+  "berlin-bus-arrival-map": [
+   "hauptbahnhof",
+   "audio-trio"
+  ],
+  "berlin-busy-week-calendar": [
+   "funkturm",
+   "landmarks-guide"
+  ],
+  "berlin-camera-kit-check": [
+   "berlin-up-close",
+   "photo-missions"
+  ],
+  "berlin-cargo-bike-map": [
+   "gleisdreieck",
+   "book-live-here"
+  ],
+  "berlin-cemetery-map": [
+   "none",
+   "none"
+  ],
+  "berlin-check-in-gap-planner": [
+   "hauptbahnhof",
+   "landmarks-guide"
+  ],
+  "berlin-christmas-opening-chart": [
+   "gendarmenmarkt",
+   "landmarks-guide"
+  ],
+  "berlin-christmas-window-overlap": [
+   "winter-canal",
+   "landmarks-guide"
+  ],
+  "berlin-church-hours-board": [
+   "berliner-dom",
+   "medieval-audio"
+  ],
+  "berlin-church-tax-map": [
+   "book-live-here",
+   "book-live-here"
+  ],
+  "berlin-cinema-listing-decoder": [
+   "hinterhofkino-mug",
+   "hidden-audio"
+  ],
+  "berlin-citizenship-clock": [
+   "book-live-here",
+   "book-live-here"
+  ],
+  "berlin-city-tax-calculator": [
+   "juten-morjen-mug",
+   "audio-trio"
+  ],
+  "berlin-classical-ticket-ladder": [
+   "philharmonie",
+   "hidden-audio"
+  ],
+  "berlin-clock-reader": [
+   "set-theory-clock",
+   "hidden-audio"
+  ],
+  "berlin-club-door-map": [
+   "no-photos-tonight",
+   "bouncer"
+  ],
+  "berlin-club-night-clock": [
+   "no-photos-tonight",
+   "bouncer"
+  ],
+  "berlin-club-picker": [
+   "no-photos-tonight",
+   "bouncer"
+  ],
+  "berlin-cold-night-help-map": [
+   "none",
+   "none"
+  ],
+  "berlin-concrete-clue-chain": [
+   "brutalism",
+   "hidden-audio"
+  ],
+  "berlin-connectivity-picker": [
+   "juten-morjen-mug",
+   "audio-trio"
+  ],
+  "berlin-coop-share-payback": [
+   "book-live-here",
+   "book-live-here"
+  ],
+  "berlin-courtyard-light-check": [
+   "courtyard",
+   "book-live-here"
+  ],
+  "berlin-courtyard-walk": [
+   "courtyard",
+   "photo-missions"
+  ],
+  "berlin-crane-evening-planner": [
+   "berlin-tree",
+   "photo-missions"
+  ],
+  "berlin-crosswalk-standoff": [
+   "street-lights",
+   "hidden-audio"
+  ],
+  "berlin-cruise-day-window": [
+   "hauptbahnhof",
+   "landmarks-guide"
+  ],
+  "berlin-currywurst-finder": [
+   "currywurst",
+   "hidden-audio"
+  ],
+  "berlin-daily-budget": [
+   "juten-morjen-mug",
+   "audio-trio"
+  ],
+  "berlin-dark-ride-window": [
+   "street-lights",
+   "book-live-here"
+  ],
+  "berlin-day-duet": [
+   "berlin-up-close",
+   "photo-missions"
+  ],
+  "berlin-day-four-tradeoff": [
+   "hauptbahnhof",
+   "audio-trio"
+  ],
+  "berlin-day-trip-ticket-curves": [
+   "hauptbahnhof",
+   "audio-trio"
+  ],
+  "berlin-day-trips-finder": [
+   "hauptbahnhof",
+   "audio-trio"
+  ],
+  "berlin-daylight-hours": [
+   "after-the-rain",
+   "audio-trio"
+  ],
+  "berlin-delay-payback-board": [
+   "hauptbahnhof",
+   "audio-trio"
+  ],
+  "berlin-dental-stamp-ledger": [
+   "none",
+   "none"
+  ],
+  "berlin-deposit-release-ledger": [
+   "book-live-here",
+   "book-live-here"
+  ],
+  "berlin-deutschlandticket-checker": [
+   "ringbahn-tote",
+   "book-live-here"
+  ],
+  "berlin-disposal-cost-ladder": [
+   "zu-verschenken-mug",
+   "book-live-here"
+  ],
+  "berlin-doner-order-builder": [
+   "doner-bear",
+   "hidden-audio"
+  ],
+  "berlin-double-closure-weekend": [
+   "olympiastadion",
+   "hidden-audio"
+  ],
+  "berlin-drinking-water": [
+   "spree",
+   "hidden-audio"
+  ],
+  "berlin-e-scooter-rule-checker": [
+   "ubahn-mug",
+   "hidden-audio"
+  ],
+  "berlin-e-waste-drop-map": [
+   "zu-verschenken-mug",
+   "book-live-here"
+  ],
+  "berlin-early-hours-board": [
+   "schrippe-mug",
+   "photo-missions"
+  ],
+  "berlin-electricity-offer-lines": [
+   "book-live-here",
+   "book-live-here"
+  ],
+  "berlin-elterngeld-split-board": [
+   "book-live-here",
+   "book-live-here"
+  ],
+  "berlin-emergency-numbers": [
+   "none",
+   "none"
+  ],
+  "berlin-english-stage-map": [
+   "berlin-up-close",
+   "hidden-audio"
+  ],
+  "berlin-entry-requirements": [
+   "juten-morjen-mug",
+   "audio-trio"
+  ],
+  "berlin-evening-cascade": [
+   "street-lights",
+   "hidden-audio"
+  ],
+  "berlin-family-day-planner": [
+   "bear",
+   "photo-missions"
+  ],
+  "berlin-first-day-planner": [
+   "then-and-now-mug",
+   "landmarks-guide"
+  ],
+  "berlin-first-walk-lens": [
+   "then-and-now-mug",
+   "audio-trio"
+  ],
+  "berlin-flat-swap-rent-board": [
+   "our-home",
+   "book-live-here"
+  ],
+  "berlin-flea-market-picker": [
+   "mauerpark",
+   "hidden-audio"
+  ],
+  "berlin-flu-wave-timer": [
+   "none",
+   "none"
+  ],
+  "berlin-football-screen-board": [
+   "olympiastadion",
+   "hidden-audio"
+  ],
+  "berlin-free-things-to-do": [
+   "zu-verschenken-mug",
+   "landmarks-guide"
+  ],
+  "berlin-gas-lamp-map": [
+   "street-lights",
+   "hidden-audio"
+  ],
+  "berlin-german-course-ladder": [
+   "book-live-here",
+   "book-live-here"
+  ],
+  "berlin-german-numbers": [
+   "karte-bitte",
+   "audio-trio"
+  ],
+  "berlin-ghost-stations": [
+   "ghost-stations",
+   "wall-virtual"
+  ],
+  "berlin-green-path-stages": [
+   "berlin-tree",
+   "photo-missions"
+  ],
+  "berlin-groundwater-depth-check": [
+   "pink-pipes",
+   "hidden-audio"
+  ],
+  "berlin-hausrat-claim-line": [
+   "book-live-here",
+   "book-live-here"
+  ],
+  "berlin-heating-log": [
+   "book-live-here",
+   "book-live-here"
+  ],
+  "berlin-herbstferien-cover-planner": [
+   "book-live-here",
+   "book-live-here"
+  ],
+  "berlin-hop-on-hop-off-decision": [
+   "ubahn-mug",
+   "landmarks-guide"
+  ],
+  "berlin-hotel-location-checker": [
+   "districts",
+   "landmarks-guide"
+  ],
+  "berlin-house-history-finder": [
+   "street-1928",
+   "book-live-here"
+  ],
+  "berlin-indoor-play-bill": [
+   "after-the-rain",
+   "photo-missions"
+  ],
+  "berlin-kindergeld-backpay-clock": [
+   "book-live-here",
+   "book-live-here"
+  ],
+  "berlin-kita-call-list": [
+   "book-live-here",
+   "book-live-here"
+  ],
+  "berlin-kleingarten-map": [
+   "berlin-tree",
+   "book-live-here"
+  ],
+  "berlin-krankenkasse-cost-spread": [
+   "book-live-here",
+   "book-live-here"
+  ],
+  "berlin-lakes": [
+   "wannsee",
+   "hidden-audio"
+  ],
+  "berlin-landmark-window": [
+   "brandenburg-gate",
+   "landmarks-guide"
+  ],
+  "berlin-landmarks-map": [
+   "brandenburg-gate",
+   "landmarks-guide"
+  ],
+  "berlin-lantern-walk-map": [
+   "berlin-bei-nacht-mug",
+   "photo-missions"
+  ],
+  "berlin-last-day-buffer-planner": [
+   "hauptbahnhof",
+   "audio-trio"
+  ],
+  "berlin-last-entry-times": [
+   "world-clock",
+   "landmarks-guide"
+  ],
+  "berlin-late-night-food": [
+   "spaeti",
+   "bouncer"
+  ],
+  "berlin-laundry-planner": [
+   "juten-morjen-mug",
+   "audio-trio"
+  ],
+  "berlin-layover-planner": [
+   "tegel-runway",
+   "landmarks-guide"
+  ],
+  "berlin-leaf-turn-map": [
+   "grunewald",
+   "photo-missions"
+  ],
+  "berlin-leave-year-planner": [
+   "calendar-2027",
+   "book-live-here"
+  ],
+  "berlin-library-hours-board": [
+   "altbau-bookends-tote",
+   "book-live-here"
+  ],
+  "berlin-live-music-week": [
+   "philharmonie",
+   "hidden-audio"
+  ],
+  "berlin-lost-item-router": [
+   "none",
+   "none"
+  ],
+  "berlin-luggage-storage": [
+   "hauptbahnhof",
+   "audio-trio"
+  ],
+  "berlin-marathon-day": [
+   "brandenburg-gate",
+   "photo-missions"
+  ],
+  "berlin-market-hall-clock": [
+   "market-halls",
+   "hidden-audio"
+  ],
+  "berlin-market-week": [
+   "market-halls",
+   "hidden-audio"
+  ],
+  "berlin-matchday-board": [
+   "olympiastadion",
+   "hidden-audio"
+  ],
+  "berlin-meal-wallet": [
+   "karte-bitte",
+   "audio-trio"
+  ],
+  "berlin-medical-help-router": [
+   "none",
+   "none"
+  ],
+  "berlin-medieval-wall-walk": [
+   "berlin-1652",
+   "medieval-audio"
+  ],
+  "berlin-memorial-reading-order": [
+   "none",
+   "none"
+  ],
+  "berlin-milieuschutz-check": [
+   "book-live-here",
+   "book-live-here"
+  ],
+  "berlin-mobility-app-picker": [
+   "ubahn-mug",
+   "audio-trio"
+  ],
+  "berlin-monday-plan-checker": [
+   "museum-island",
+   "landmarks-guide"
+  ],
+  "berlin-money-exchange-reality-check": [
+   "karte-bitte",
+   "audio-trio"
+  ],
+  "berlin-monthly-ticket-break-even": [
+   "ringbahn-tote",
+   "book-live-here"
+  ],
+  "berlin-moving-permit-planner": [
+   "book-live-here",
+   "book-live-here"
+  ],
+  "berlin-museum-bag-planner": [
+   "museum-island",
+   "landmarks-guide"
+  ],
+  "berlin-museum-closure-timeline": [
+   "neues-museum",
+   "landmarks-guide"
+  ],
+  "berlin-museum-three-slot-builder": [
+   "museum-island",
+   "landmarks-guide"
+  ],
+  "berlin-museum-ticket-desk": [
+   "museum-island",
+   "landmarks-guide"
+  ],
+  "berlin-museums-map": [
+   "museum-island",
+   "landmarks-guide"
+  ],
+  "berlin-mushroom-forest-finder": [
+   "berlin-tree",
+   "book-live-here"
+  ],
+  "berlin-name-pronouncer": [
+   "ubahn-mug",
+   "hidden-audio"
+  ],
+  "berlin-natural-history-museum": [
+   "juten-morjen-mug",
+   "landmarks-guide"
+  ],
+  "berlin-nebenkosten-line-check": [
+   "book-live-here",
+   "book-live-here"
+  ],
+  "berlin-new-year-midnight-planner": [
+   "brandenburg-gate",
+   "bouncer"
+  ],
+  "berlin-new-year-open-planner": [
+   "calendar-2027",
+   "landmarks-guide"
+  ],
+  "berlin-night-train-board": [
+   "hauptbahnhof",
+   "audio-trio"
+  ],
+  "berlin-night-transport-checker": [
+   "ubahn-mug",
+   "bouncer"
+  ],
+  "berlin-notice-deadline": [
+   "book-live-here",
+   "book-live-here"
+  ],
+  "berlin-observatory-sky-board": [
+   "berlin-bei-nacht-mug",
+   "photo-missions"
+  ],
+  "berlin-off-leash-map": [
+   "grunewald",
+   "book-live-here"
+  ],
+  "berlin-oldest-rooms-timeline": [
+   "berlin-1652",
+   "medieval-audio"
+  ],
+  "berlin-on-call-practice-map": [
+   "none",
+   "none"
+  ],
+  "berlin-opera-house-reader": [
+   "philharmonie",
+   "hidden-audio"
+  ],
+  "berlin-pace-passport": [
+   "then-and-now-mug",
+   "landmarks-guide"
+  ],
+  "berlin-palace-day-balance": [
+   "schloss-charlottenburg",
+   "landmarks-guide"
+  ],
+  "berlin-parcel-customs-line": [
+   "street-sign",
+   "book-live-here"
+  ],
+  "berlin-parcel-pickup-clock": [
+   "street-sign",
+   "book-live-here"
+  ],
+  "berlin-park-and-ride-map": [
+   "sbahn-mug",
+   "book-live-here"
+  ],
+  "berlin-parking-calculator": [
+   "sbahn-mug",
+   "audio-trio"
+  ],
+  "berlin-parking-zone-clock": [
+   "districts",
+   "book-live-here"
+  ],
+  "berlin-pass-cost-comparison": [
+   "ubahn-mug",
+   "landmarks-guide"
+  ],
+  "berlin-pavement-duty-map": [
+   "street-1928",
+   "book-live-here"
+  ],
+  "berlin-pfand-calculator": [
+   "pfand",
+   "book-live-here"
+  ],
+  "berlin-phone-ticket-picker": [
+   "ubahn-mug",
+   "audio-trio"
+  ],
+  "berlin-photo-museum-clock": [
+   "berlin-up-close",
+   "photo-missions"
+  ],
+  "berlin-pink-pipe-decoder": [
+   "umlauftank",
+   "hidden-audio"
+  ],
+  "berlin-plant-passport": [
+   "dahlem",
+   "photo-missions"
+  ],
+  "berlin-plug-adapter-checker": [
+   "juten-morjen-mug",
+   "audio-trio"
+  ],
+  "berlin-pools": [
+   "pool-locker-tote",
+   "hidden-audio"
+  ],
+  "berlin-prague-route-board": [
+   "hauptbahnhof",
+   "audio-trio"
+  ],
+  "berlin-pride-parade-map": [
+   "siegessaeule",
+   "photo-missions"
+  ],
+  "berlin-pride-week-timeline": [
+   "schoeneberg",
+   "hidden-audio"
+  ],
+  "berlin-private-route-brief": [
+   "then-and-now-mug",
+   "audio-trio"
+  ],
+  "berlin-public-holiday-checker": [
+   "sonntag-alles-zu",
+   "landmarks-guide"
+  ],
+  "berlin-public-toilets": [
+   "cafe-achteck",
+   "hidden-audio"
+  ],
+  "berlin-public-transport-ferry-picker": [
+   "wannsee-sailing",
+   "hidden-audio"
+  ],
+  "berlin-pumpkin-weekend-map": [
+   "dahlem",
+   "photo-missions"
+  ],
+  "berlin-quiet-clock": [
+   "balcony-mug",
+   "book-live-here"
+  ],
+  "berlin-rail-change-board": [
+   "sbahn-mug",
+   "book-live-here"
+  ],
+  "berlin-rail-decoder": [
+   "ubahn-mug",
+   "audio-trio"
+  ],
+  "berlin-reading-stop-line": [
+   "altbau-bookends-tote",
+   "hidden-audio"
+  ],
+  "berlin-real-or-rebuilt": [
+   "street-1928",
+   "medieval-audio"
+  ],
+  "berlin-referral-route-board": [
+   "none",
+   "none"
+  ],
+  "berlin-rent-increase-limits": [
+   "book-live-here",
+   "book-live-here"
+  ],
+  "berlin-repair-cafe-calendar": [
+   "zu-verschenken-mug",
+   "book-live-here"
+  ],
+  "berlin-reserve-or-walk-in": [
+   "berlin-kocht-mug",
+   "audio-trio"
+  ],
+  "berlin-restaurant-phrase-card": [
+   "karte-bitte",
+   "audio-trio"
+  ],
+  "berlin-ride-reckoner": [
+   "ubahn-mug",
+   "audio-trio"
+  ],
+  "berlin-ringbahn": [
+   "sbahn-mug",
+   "hidden-audio"
+  ],
+  "berlin-rink-season-board": [
+   "neptune-on-ice",
+   "photo-missions"
+  ],
+  "berlin-rooftop-bars": [
+   "tv-tower",
+   "bouncer"
+  ],
+  "berlin-room-heat-check": [
+   "balcony-mug",
+   "book-live-here"
+  ],
+  "berlin-run-loop-map": [
+   "tiergarten",
+   "photo-missions"
+  ],
+  "berlin-rundfunkbeitrag-check": [
+   "book-live-here",
+   "book-live-here"
+  ],
+  "berlin-safety": [
+   "none",
+   "none"
+  ],
+  "berlin-sauna-cost-curve": [
+   "pool-locker-tote",
+   "book-live-here"
+  ],
+  "berlin-school-catchment-map": [
+   "book-live-here",
+   "book-live-here"
+  ],
+  "berlin-school-holiday-year-ledger": [
+   "calendar-2027",
+   "book-live-here"
+  ],
+  "berlin-season-board": [
+   "calendar-2027",
+   "audio-trio"
+  ],
+  "berlin-second-city-board": [
+   "hauptbahnhof",
+   "audio-trio"
+  ],
+  "berlin-second-home-tax-ledger": [
+   "book-live-here",
+   "book-live-here"
+  ],
+  "berlin-secondary-school-demand": [
+   "book-live-here",
+   "book-live-here"
+  ],
+  "berlin-seven-day-board": [
+   "calendar-2027",
+   "audio-trio"
+  ],
+  "berlin-shopping-areas": [
+   "boxi-tote",
+   "hidden-audio"
+  ],
+  "berlin-show-night-finder": [
+   "berlin-bei-nacht-mug",
+   "hidden-audio"
+  ],
+  "berlin-sick-pay-clock": [
+   "none",
+   "none"
+  ],
+  "berlin-sign-decoder": [
+   "street-sign",
+   "hidden-audio"
+  ],
+  "berlin-sledding-snow-odds": [
+   "winter-canal",
+   "photo-missions"
+  ],
+  "berlin-smoking-rules": [
+   "berlin-bei-nacht-mug",
+   "hidden-audio"
+  ],
+  "berlin-solo-day-path": [
+   "then-and-now-mug",
+   "landmarks-guide"
+  ],
+  "berlin-sport-pass-month-map": [
+   "book-live-here",
+   "book-live-here"
+  ],
+  "berlin-spy-museum-mission-match": [
+   "checkpoint-charlie",
+   "wall-virtual"
+  ],
+  "berlin-station-arrival-planner": [
+   "hauptbahnhof",
+   "audio-trio"
+  ],
+  "berlin-station-exit-map": [
+   "ubahn-profiles",
+   "hidden-audio"
+  ],
+  "berlin-stay-cost-grid": [
+   "juten-morjen-mug",
+   "audio-trio"
+  ],
+  "berlin-step-free-planner": [
+   "ubahn-mug",
+   "landmarks-guide"
+  ],
+  "berlin-street-art-worth-the-trip": [
+   "teufelsberg",
+   "photo-missions"
+  ],
+  "berlin-street-name-timeline": [
+   "street-1928",
+   "hidden-audio"
+  ],
+  "berlin-street-sense-drill": [
+   "none",
+   "none"
+  ],
+  "berlin-sunday-planner": [
+   "mauerpark",
+   "hidden-audio"
+  ],
+  "berlin-sunday-shop-clock": [
+   "sonntag-alles-zu",
+   "book-live-here"
+  ],
+  "berlin-sunday-shopping": [
+   "sonntag-alles-zu",
+   "book-live-here"
+  ],
+  "berlin-sunset-planner": [
+   "spree",
+   "photo-missions"
+  ],
+  "berlin-swim-badge-timeline": [
+   "pool-locker-tote",
+   "book-live-here"
+  ],
+  "berlin-tax-free-refund-calculator": [
+   "boxi-tote",
+   "audio-trio"
+  ],
+  "berlin-tax-refund-years": [
+   "book-live-here",
+   "book-live-here"
+  ],
+  "berlin-taxi-uber-cost-checker": [
+   "sbahn-mug",
+   "audio-trio"
+  ],
+  "berlin-tenant-cover-clock": [
+   "book-live-here",
+   "book-live-here"
+  ],
+  "berlin-therme-soak-timeline": [
+   "pool-locker-tote",
+   "book-live-here"
+  ],
+  "berlin-ticket-doors": [
+   "brandenburg-gate",
+   "landmarks-guide"
+  ],
+  "berlin-ticket-fine-step-planner": [
+   "ubahn-mug",
+   "audio-trio"
+  ],
+  "berlin-ticket-machine-simulator": [
+   "ubahn-mug",
+   "audio-trio"
+  ],
+  "berlin-tip-calculator": [
+   "karte-bitte",
+   "audio-trio"
+  ],
+  "berlin-tour-group-size-viewer": [
+   "then-and-now-mug",
+   "audio-trio"
+  ],
+  "berlin-tour-time-window": [
+   "world-clock",
+   "audio-trio"
+  ],
+  "berlin-train-announcements": [
+   "zurueckbleiben",
+   "hidden-audio"
+  ],
+  "berlin-train-gateways-2026": [
+   "hauptbahnhof",
+   "audio-trio"
+  ],
+  "berlin-train-station-first-move": [
+   "hauptbahnhof",
+   "audio-trio"
+  ],
+  "berlin-transport-backup-planner": [
+   "sbahn-mug",
+   "audio-trio"
+  ],
+  "berlin-twin-city-map": [
+   "fernsehturm",
+   "wall-virtual"
+  ],
+  "berlin-two-day-route-map": [
+   "then-and-now-mug",
+   "landmarks-guide"
+  ],
+  "berlin-tyre-swap-window": [
+   "winter-canal",
+   "book-live-here"
+  ],
+  "berlin-ubahn-design-board": [
+   "hochbahn",
+   "photo-missions"
+  ],
+  "berlin-ubahn-etiquette": [
+   "ubahn-mug",
+   "hidden-audio"
+  ],
+  "berlin-umweltzone-sticker-checker": [
+   "ringbahn-tote",
+   "book-live-here"
+  ],
+  "berlin-unity-day-board": [
+   "sonntag-alles-zu",
+   "wall-audio"
+  ],
+  "berlin-valentine-light-map": [
+   "berlin-bei-nacht-mug",
+   "photo-missions"
+  ],
+  "berlin-vet-bill-week": [
+   "none",
+   "none"
+  ],
+  "berlin-vietnamese-food-finder": [
+   "berlin-kocht-mug",
+   "hidden-audio"
+  ],
+  "berlin-viewpoint-finder": [
+   "tv-tower",
+   "photo-missions"
+  ],
+  "berlin-vintage-district-router": [
+   "boxi-tote",
+   "hidden-audio"
+  ],
+  "berlin-walking-kit": [
+   "after-the-rain",
+   "photo-missions"
+  ],
+  "berlin-wall-remnants": [
+   "wall",
+   "wall-virtual"
+  ],
+  "berlin-wall-trail-sections": [
+   "wall",
+   "wall-virtual"
+  ],
+  "berlin-war-scars-map": [
+   "street-1928",
+   "medieval-audio"
+  ],
+  "berlin-water-access-map": [
+   "spree",
+   "hidden-audio"
+  ],
+  "berlin-water-hardness-map": [
+   "balcony-mug",
+   "book-live-here"
+  ],
+  "berlin-wbs-income-ladder": [
+   "none",
+   "none"
+  ],
+  "berlin-weather-by-month": [
+   "after-the-rain",
+   "audio-trio"
+  ],
+  "berlin-weekend-first-night": [
+   "berlin-bei-nacht-mug",
+   "landmarks-guide"
+  ],
+  "berlin-winter-day-planner": [
+   "winter-canal",
+   "landmarks-guide"
+  ],
+  "berlin-winter-feels-like-grid": [
+   "winter-canal",
+   "audio-trio"
+  ],
+  "berlin-winter-swim-lake-board": [
+   "winter-canal",
+   "hidden-audio"
+  ],
+  "berlin-wohngeld-estimator": [
+   "none",
+   "none"
+  ],
+  "berlin-world-heritage-time-check": [
+   "hufeisensiedlung",
+   "landmarks-guide"
+  ],
+  "berlin-zone-ticket-decoder": [
+   "ringbahn-tote",
+   "audio-trio"
+  ],
+  "berlin-zoo-annual-pass-planner": [
+   "tierpark",
+   "photo-missions"
+  ],
+  "berlinale-sale-day-planner": [
+   "hinterhofkino-mug",
+   "hidden-audio"
+  ],
+  "berliner-dom-visit-planner": [
+   "berliner-dom",
+   "landmarks-guide"
+  ],
+  "berliner-unterwelten-tour-board": [
+   "gesundbrunnen",
+   "hidden-audio"
+  ],
+  "best-month-to-visit-berlin": [
+   "after-the-rain",
+   "audio-trio"
+  ],
+  "bierpinsel-tower-timeline-map": [
+   "bierpinsel",
+   "hidden-audio"
+  ],
+  "brandenburg-gate-before-after": [
+   "brandenburg-gate",
+   "landmarks-guide"
+  ],
+  "brandenburg-gate-food-escape": [
+   "brandenburg-gate",
+   "landmarks-guide"
+  ],
+  "cafe-achteck-survivor-map": [
+   "cafe-achteck",
+   "hidden-audio"
+  ],
+  "charlottenburg-palace-visit-planner": [
+   "schloss-charlottenburg",
+   "landmarks-guide"
+  ],
+  "christmas-garden-closed-night-calendar": [
+   "dahlem",
+   "photo-missions"
+  ],
+  "christmas-market-day-trip-planner": [
+   "hauptbahnhof",
+   "audio-trio"
+  ],
+  "christmas-market-suitcase-test": [
+   "gendarmenmarkt",
+   "audio-trio"
+  ],
+  "christmas-markets-map": [
+   "gendarmenmarkt",
+   "landmarks-guide"
+  ],
+  "christmas-post-send-by-line": [
+   "calendar-2027",
+   "book-live-here"
+  ],
+  "christmas-tree-pickup-map": [
+   "berlin-tree",
+   "book-live-here"
+  ],
+  "clubkultur-week-door-free-finder": [
+   "no-photos-tonight",
+   "bouncer"
+  ],
+  "compare-berlin-months": [
+   "after-the-rain",
+   "audio-trio"
+  ],
+  "currywurst-counter-card": [
+   "currywurst",
+   "hidden-audio"
+  ],
+  "ddr-museum-crowd-planner": [
+   "palast",
+   "wall-audio"
+  ],
+  "death-strip-layers": [
+   "wall-audio",
+   "wall-audio"
+  ],
+  "dessau-bauhaus-day-planner": [
+   "hochbahn",
+   "audio-trio"
+  ],
+  "dinner-neighbourhood-picker": [
+   "berlin-kocht-mug",
+   "hidden-audio"
+  ],
+  "do-you-need-a-car-in-berlin": [
+   "sbahn-mug",
+   "audio-trio"
+  ],
+  "dresden-day-clock": [
+   "hauptbahnhof",
+   "audio-trio"
+  ],
+  "east-or-west-1989": [
+   "wall",
+   "wall-virtual"
+  ],
+  "east-side-gallery-murals": [
+   "wall",
+   "wall-audio"
+  ],
+  "east-west-street-tells": [
+   "wall",
+   "wall-audio"
+  ],
+  "family-walk-fit": [
+   "bear",
+   "photo-missions"
+  ],
+  "food-week-can-i-actually-go": [
+   "berlin-kocht-mug",
+   "hidden-audio"
+  ],
+  "free-berlin-audio-tour": [
+   "then-and-now-mug",
+   "audio-trio"
+  ],
+  "friedrichshain-kiez-loop": [
+   "fhain-kreuzberg",
+   "photo-missions"
+  ],
+  "gardens-of-the-world-fit-map": [
+   "gaerten-der-welt",
+   "photo-missions"
+  ],
+  "gemaldegalerie-highlights-walk": [
+   "bode-museum",
+   "landmarks-guide"
+  ],
+  "german-phrases-quiz": [
+   "karte-bitte",
+   "audio-trio"
+  ],
+  "german-time-dial": [
+   "world-clock",
+   "audio-trio"
+  ],
+  "gleisdreieck-rail-relic-walk": [
+   "gleisdreieck",
+   "photo-missions"
+  ],
+  "glienicke-border-corner-planner": [
+   "glienicke-bridge",
+   "wall-audio"
+  ],
+  "gruene-woche-hall-planner": [
+   "funkturm",
+   "hidden-audio"
+  ],
+  "grunewald-trail-gate-finder": [
+   "grunewald",
+   "photo-missions"
+  ],
+  "hackescher-after-tour-planner": [
+   "hackescher-markt",
+   "hidden-audio"
+  ],
+  "halal-food-in-berlin": [
+   "berlin-kocht-mug",
+   "audio-trio"
+  ],
+  "hamburg-day-fit": [
+   "hauptbahnhof",
+   "audio-trio"
+  ],
+  "hohenschonhausen-tour-reach": [
+   "none",
+   "none"
+  ],
+  "hohenzollern-berlin-footprint-map": [
+   "berliner-dom",
+   "medieval-audio"
+  ],
+  "holocaust-memorial-visit-planner": [
+   "none",
+   "none"
+  ],
+  "how-many-days-in-berlin": [
+   "calendar-2027",
+   "landmarks-guide"
+  ],
+  "ifa-after-show-evening": [
+   "funkturm",
+   "hidden-audio"
+  ],
+  "ilb-day-shape": [
+   "altbau-bookends-tote",
+   "hidden-audio"
+  ],
+  "innotrans-three-evening-board": [
+   "funkturm",
+   "hidden-audio"
+  ],
+  "is-berlin-walkable": [
+   "districts",
+   "photo-missions"
+  ],
+  "jazzfest-room-comparator": [
+   "philharmonie",
+   "hidden-audio"
+  ],
+  "jewish-museum-visit-sequence": [
+   "none",
+   "none"
+  ],
+  "karl-marx-allee-spotter": [
+   "strausberger-platz",
+   "photo-missions"
+  ],
+  "kitkat-week-board": [
+   "no-photos-tonight",
+   "bouncer"
+  ],
+  "koepenick-waterside-route": [
+   "mueggelturm",
+   "medieval-audio"
+  ],
+  "kotti-square-reader": [
+   "kottbusser-tor",
+   "hidden-audio"
+  ],
+  "kurfurstendamm-walk": [
+   "kudamm",
+   "photo-missions"
+  ],
+  "leipzig-day-trip-planner": [
+   "hauptbahnhof",
+   "audio-trio"
+  ],
+  "leipziger-platz-look-for-walk": [
+   "leipziger-platz",
+   "photo-missions"
+  ],
+  "lights-route-order": [
+   "berlin-bei-nacht-mug",
+   "photo-missions"
+  ],
+  "markthalle-neun-week-planner": [
+   "market-halls",
+   "hidden-audio"
+  ],
+  "marzahn-estate-walk": [
+   "marzahn",
+   "photo-missions"
+  ],
+  "mauerpark-ground-layers": [
+   "mauerpark",
+   "wall-audio"
+  ],
+  "mauerpark-sunday-timeline": [
+   "mauerpark",
+   "hidden-audio"
+  ],
+  "maybachufer-market-clock": [
+   "landwehrkanal",
+   "hidden-audio"
+  ],
+  "medieval-berlin-mini-walk": [
+   "berlin-1652",
+   "medieval-audio"
+  ],
+  "mehringplatz-ring-dial": [
+   "mehringplatz",
+   "hidden-audio"
+  ],
+  "mehringplatz-time-layer-viewer": [
+   "mehringplatz",
+   "hidden-audio"
+  ],
+  "memorial-church-visit-planner": [
+   "memorial-church",
+   "landmarks-guide"
+  ],
+  "mitte-christmas-market-walk": [
+   "gendarmenmarkt",
+   "photo-missions"
+  ],
+  "museum-island-lunch-map": [
+   "museum-island",
+   "landmarks-guide"
+  ],
+  "museum-island-one-pick": [
+   "bode-museum",
+   "landmarks-guide"
+  ],
+  "museum-night-route-shaper": [
+   "bode-museum",
+   "landmarks-guide"
+  ],
+  "musikfest-evening-shape": [
+   "philharmonie",
+   "hidden-audio"
+  ],
+  "neukolln-kiez-decoder": [
+   "neukoelln",
+   "hidden-audio"
+  ],
+  "november-nine-hour-line": [
+   "wall",
+   "wall-virtual"
+  ],
+  "oberbaumbruecke-crossing": [
+   "oberbaum",
+   "photo-missions"
+  ],
+  "olympiastadion-visit-planner": [
+   "olympiastadion",
+   "landmarks-guide"
+  ],
+  "one-day-berlin-planner": [
+   "then-and-now-mug",
+   "landmarks-guide"
+  ],
+  "open-monument-day-shortlist": [
+   "berlin-up-close",
+   "medieval-audio"
+  ],
+  "pharmacy-in-berlin-helper": [
+   "none",
+   "none"
+  ],
+  "potsdam-day-trip-planner": [
+   "schloss-charlottenburg",
+   "landmarks-guide"
+  ],
+  "potsdam-winter-palace-board": [
+   "schloss-charlottenburg",
+   "landmarks-guide"
+  ],
+  "potsdamer-platz-time-layer-walk": [
+   "wall",
+   "wall-audio"
+  ],
+  "prenzlauer-berg-walk": [
+   "wasserturm",
+   "photo-missions"
+  ],
+  "queer-history-walk-map": [
+   "none",
+   "none"
+  ],
+  "rave-the-planet-day-fit": [
+   "siegessaeule",
+   "bouncer"
+  ],
+  "reichstag-read-the-building": [
+   "reichstag",
+   "landmarks-guide"
+  ],
+  "reichstag-slot-window": [
+   "reichstag",
+   "landmarks-guide"
+  ],
+  "sachsenhausen-visit-planner": [
+   "none",
+   "none"
+  ],
+  "schoneberg-plaque-check": [
+   "schoeneberg",
+   "hidden-audio"
+  ],
+  "schonhauser-viaduct-walk": [
+   "schoenhauser",
+   "photo-missions"
+  ],
+  "science-week-three-day-window": [
+   "berlin-up-close",
+   "hidden-audio"
+  ],
+  "screen-mood-finder": [
+   "hinterhofkino-mug",
+   "hidden-audio"
+  ],
+  "spandau-old-town-loop": [
+   "spandau",
+   "medieval-audio"
+  ],
+  "spati-survival-checker": [
+   "spaeti",
+   "hidden-audio"
+  ],
+  "spreewald-reach-map": [
+   "spree",
+   "audio-trio"
+  ],
+  "stadtbahn-arch-walk": [
+   "hackescher-markt",
+   "hidden-audio"
+  ],
+  "stasi-surveillance-scale": [
+   "none",
+   "none"
+  ],
+  "steinstuecken-access-timeline": [
+   "steinstuecken",
+   "wall-virtual"
+  ],
+  "stolperstein-reader": [
+   "none",
+   "none"
+  ],
+  "szczecin-day-fit-map": [
+   "hauptbahnhof",
+   "audio-trio"
+  ],
+  "technikmuseum-train-builder": [
+   "sbahn-mug",
+   "hidden-audio"
+  ],
+  "tempelhof-field-planner": [
+   "tempelhof",
+   "photo-missions"
+  ],
+  "tempelhof-kite-day-approach": [
+   "kites",
+   "photo-missions"
+  ],
+  "tempelhof-relic-walk": [
+   "tempelhof",
+   "photo-missions"
+  ],
+  "tempelhof-runway-decoder": [
+   "tempelhof",
+   "hidden-audio"
+  ],
+  "tempelhofer-feld-gate-clock": [
+   "tempelhof",
+   "photo-missions"
+  ],
+  "teufelsberg-cross-section": [
+   "teufelsberg",
+   "wall-virtual"
+  ],
+  "third-reich-berlin-what-survives": [
+   "none",
+   "none"
+  ],
+  "tiergarten-loop-planner": [
+   "tiergarten",
+   "photo-missions"
+  ],
+  "topography-of-terror-visit-planner": [
+   "none",
+   "none"
+  ],
+  "tour-two-hours-scrub": [
+   "then-and-now-mug",
+   "audio-trio"
+  ],
+  "tour-value-reality": [
+   "then-and-now-mug",
+   "audio-trio"
+  ],
+  "traenenpalast-visit-planner": [
+   "checkpoint-charlie",
+   "wall-audio"
+  ],
+  "transport-ticket-calculator": [
+   "ubahn-mug",
+   "audio-trio"
+  ],
+  "treehouse-border-pocket": [
+   "treehouse",
+   "wall-virtual"
+  ],
+  "treptower-memorial-walk": [
+   "none",
+   "none"
+  ],
+  "tropical-islands-cost-planner": [
+   "pool-locker-tote",
+   "photo-missions"
+  ],
+  "tv-tower-sightline-map": [
+   "tv-tower",
+   "photo-missions"
+  ],
+  "u-bahn-width-gauge": [
+   "ubahn-profiles",
+   "hidden-audio"
+  ],
+  "uber-arena-night-cost-clock": [
+   "oberbaum",
+   "hidden-audio"
+  ],
+  "unter-den-linden-walk-planner": [
+   "brandenburg-gate",
+   "landmarks-guide"
+  ],
+  "vegan-berlin-locations-map": [
+   "berlin-kocht-mug",
+   "hidden-audio"
+  ],
+  "victory-column-climb-planner": [
+   "siegessaeule",
+   "landmarks-guide"
+  ],
+  "victory-column-layer-reader": [
+   "siegessaeule",
+   "landmarks-guide"
+  ],
+  "wall-site-one-hour": [
+   "wall",
+   "wall-virtual"
+  ],
+  "wannsee-shore-planner": [
+   "wannsee",
+   "photo-missions"
+  ],
+  "wasserturm-hill-section": [
+   "wasserturm",
+   "hidden-audio"
+  ],
+  "welcomecard-calculator": [
+   "ubahn-mug",
+   "landmarks-guide"
+  ],
+  "west-berlin-tram-ghost-lines": [
+   "tram-map",
+   "wall-virtual"
+  ],
+  "what-to-pack-berlin": [
+   "after-the-rain",
+   "audio-trio"
+  ],
+  "whats-open-in-berlin-today": [
+   "sonntag-alles-zu",
+   "landmarks-guide"
+  ],
+  "wittenberg-reformation-mile": [
+   "hauptbahnhof",
+   "medieval-audio"
+  ],
+  "world-clock-face-finder": [
+   "world-clock",
+   "landmarks-guide"
+  ]
+ }
+}
