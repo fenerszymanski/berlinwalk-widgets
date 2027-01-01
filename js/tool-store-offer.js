@@ -46,44 +46,58 @@
     if (/^https:/.test(card.media)) return card.media;
     return 'https://static.wixstatic.com/media/' + card.media + '/v1/fit/w_760,h_760,q_82/' + card.media.replace(/~mv2\.(\w+)$/, '.$1');
   }
-  var CSS = ':host{all:initial;display:block;container-type:inline-size;width:100%}*{box-sizing:border-box}' +
-    '.card{display:grid;grid-template-columns:minmax(104px,36%) minmax(0,1fr);gap:18px;align-items:start;max-width:920px;margin:0 auto;color:#FAFAF5;text-align:left}' +
-    '.pic{display:block;background:#F3F0E6;border-radius:8px;overflow:hidden}.pic img{display:block;width:100%;height:100%;object-fit:cover}.wide{grid-template-columns:minmax(0,1fr);gap:16px}' +
-    '.pic{position:relative}.pic span{position:absolute;left:8px;bottom:8px;padding:3px 7px;border-radius:5px;background:rgba(16,36,20,.86);color:#FAFAF5;font:600 12px/1.3 BWToolsText,"Space Grotesk",Arial,sans-serif}.pic span+span{left:calc(50% + 8px)}' +
-    '.copy{display:flex;flex-direction:column;align-items:flex-start;gap:9px;min-width:0}' +
-    '.kick{margin:0;color:#C5E1A5;font:600 11px/1.35 BWToolsMono,"IBM Plex Mono",ui-monospace,Menlo,monospace;letter-spacing:.08em}' +
-    'h2{margin:0;font:400 22px/1.12 Wobby,Fraunces,Georgia,serif;overflow-wrap:break-word}h2 a{color:inherit;text-decoration:none}' +
-    '.text{margin:0;color:rgba(250,250,245,.86);font:400 14px/1.45 BWToolsText,"Space Grotesk",Arial,sans-serif}' +
-    '.go{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin-top:3px;padding:12px 18px;border:0;border-radius:999px;background:#FFE600;color:#123D18;font:700 14px/1.1 BWToolsText,"Space Grotesk",Arial,sans-serif;text-align:center;text-decoration:none;cursor:pointer}' +
-    '.go:hover{background:#FFF176}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #FFE600;outline-offset:3px;border-radius:8px}.go:focus-visible{border-radius:999px;outline-color:#FAFAF5}' +
-    'form{display:flex;flex-wrap:wrap;gap:10px;width:100%;margin:0}form .go{margin:0;flex:0 0 auto}label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}' +
-    'input{flex:1 1 170px;min-width:0;min-height:46px;padding:10px 14px;border:1px solid #C5E1A5;border-radius:10px;background:#FAFAF5;color:#212121;font:400 16px/1.2 BWToolsText,"Space Grotesk",Arial,sans-serif}' +
-    '.say{flex:1 0 100%;margin:0;color:#FFE600;font:500 13px/1.4 BWToolsText,"Space Grotesk",Arial,sans-serif}.say:empty{display:none}' +
-    '.credit{margin:0;font:400 11px/1.4 BWToolsText,"Space Grotesk",Arial,sans-serif}.credit a{color:#C5E1A5}' +
-    '@container (min-width:620px){.card,.wide{grid-template-columns:220px minmax(0,1fr);gap:30px;align-items:center}.wide{grid-template-columns:380px minmax(0,1fr)}h2{font-size:30px}.text{font-size:16px}}' +
+  var TEXT = 'BWToolsText,"Space Grotesk",Arial,sans-serif';
+  // The section itself: light page ground, no band, no stripes. It closes the page; the dark footer starts after a clear gap (1 Jan 2027, second design).
+  var S4 = '#comp-mozmgdoo#comp-mozmgdoo#comp-mozmgdoo#comp-mozmgdoo';
+  var PAGE_CSS = 'html[data-bw-tool-offer] body ' + S4 + '{background:#FAFAF5!important;background-image:none!important;border:0!important;border-radius:0!important;padding:32px 12px 8px!important;margin:0!important;width:100%!important;max-width:none!important;box-sizing:border-box!important}' +
+    'html[data-bw-tool-offer].bw-tools-shell-v2 body ' + S4 + '{padding-bottom:32px!important}' +
+    '@media (min-width:1000px){html[data-bw-tool-offer].bw-shell-v3 body ' + S4 + '{float:none!important;clear:both!important;padding:48px 0 0!important}html[data-bw-tool-offer].bw-tools-shell-v2 body ' + S4 + '{padding:48px 24px!important}}';
+  var CSS = ':host{all:initial;display:block;container-type:inline-size;width:100%;max-width:1184px;margin:0 auto}*{box-sizing:border-box}' +
+    '.head{margin:0 4px 14px;color:#123D18;font:700 24px/1.15 Wobby,Fraunces,Georgia,serif}' +
+    '.card{display:grid;grid-template-columns:minmax(0,1fr);overflow:hidden;border:1px solid #DCE8C8;border-radius:12px;background:#fff;color:#1F2A1F;text-align:left}' +
+    '.pic{position:relative;display:flex;align-items:center;justify-content:center;height:300px;overflow:hidden;background:#E9EEDD}.pic img{display:block;width:100%;height:100%;object-fit:contain}' +
+    '.flat{padding:14px}.print{padding:22px}.print img{width:auto;height:100%;max-width:100%;box-shadow:0 2px 4px rgba(16,36,20,.18),0 12px 26px rgba(16,36,20,.2)}' +
+    '.scene{height:auto;aspect-ratio:var(--r)}.scene img{object-fit:cover}' +
+    '.pic span{position:absolute;left:10px;bottom:10px;padding:4px 9px;border-radius:6px;background:rgba(16,36,20,.88);color:#FAFAF5;font:600 13px/1.3 ' + TEXT + '}.pic span+span{left:calc(50% + 10px)}' +
+    '.copy{display:flex;flex-direction:column;justify-content:center;gap:10px;min-width:0;padding:20px 20px 22px}' +
+    '.kind{margin:0;color:#2F6B32;font:600 14px/1.3 ' + TEXT + '}' +
+    'h3{margin:0;color:#102414;font:700 26px/1.12 Wobby,Fraunces,Georgia,serif;overflow-wrap:break-word;text-wrap:balance}h3 a{color:inherit;text-decoration:none}' +
+    '.text{margin:0;color:#3A463A;font:400 16px/1.5 ' + TEXT + '}.ship{margin:0;color:#566256;font:400 14px/1.45 ' + TEXT + '}' +
+    '.go{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;margin-top:8px;padding:13px 26px;border:0;border-radius:999px;background:#FFE600;color:#102414;font:700 16px/1.15 ' + TEXT + ';text-align:center;text-decoration:none;cursor:pointer}' +
+    '.go:hover{background:#FFD500}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #2F6B32;outline-offset:3px;border-radius:8px}.go:focus-visible{border-radius:999px}' +
+    'form{display:flex;flex-wrap:wrap;gap:10px;width:100%;margin:8px 0 0}form .go{margin:0}label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}' +
+    'input{flex:1 1 220px;min-width:0;min-height:50px;padding:10px 16px;border:1px solid #8AA383;border-radius:12px;background:#fff;color:#1F2A1F;font:400 16px/1.2 ' + TEXT + '}input::placeholder{color:#5D695D;opacity:1}' +
+    '.say{flex:1 0 100%;margin:0;color:#9B2C1A;font:500 14px/1.4 ' + TEXT + '}.say:empty{display:none}' +
+    '.credit{margin:0;font:400 12px/1.4 ' + TEXT + '}.credit a{color:#566256}' +
+    '@container (min-width:640px){.head{font-size:30px;margin:0 0 18px}.card{grid-template-columns:minmax(0,46%) minmax(0,1fr)}.card.sc{grid-template-columns:minmax(0,min(46%,calc(400px * var(--r)))) minmax(0,1fr)}.pic{height:auto;min-height:360px}.scene{min-height:0;align-self:stretch}.pic img{position:absolute;inset:0;width:100%;height:100%}.flat img{inset:16px;width:calc(100% - 32px);height:calc(100% - 32px)}.print img{position:static;width:auto;height:316px}.copy{padding:36px 40px;gap:12px}h3{font-size:34px}.text{font-size:18px}.go{width:auto;align-self:flex-start;min-width:190px}form .go{flex:0 0 auto}}' +
     '@media (forced-colors:active){.go{border:1px solid ButtonText}}';
 
   function build(id) {
     var card = data.cards[id], host = el('div');
     host.setAttribute(HOST, id);
-    var shadow = host.attachShadow({ mode: 'open' }), style = el('style', '', CSS), box = el('div', 'card'), ratio = card.w / card.h;
-    // A landscape picture stands above the text, a portrait or square one beside it. The box keeps its shape before the picture is there.
-    if (ratio > 1.1) box.className += ' wide';
-    var pic = el('a', 'pic'), img = el('img');
-    pic.style.aspectRatio = String(Math.min(2, Math.max(0.66, ratio)));
+    host.style.cssText = 'display:block!important;width:100%!important;max-width:1184px!important;margin:0 auto!important;align-self:center!important';
+    var shadow = host.attachShadow({ mode: 'open' }), style = el('style', '', CSS), box = el('div', 'card');
+    // flat = product photo on a plain light ground (the ground fills the picture area), print = bare artwork (stands on the page tint), scene = fills the area.
+    var pic = el('a', 'pic ' + (/^(flat|print|scene)$/.test(card.show) ? card.show : 'flat')), img = el('img');
+    if (/^#[0-9A-F]{6}$/i.test(card.ground || '')) pic.style.background = card.ground;
+    if (/scene/.test(pic.className)) box.className = 'card sc';
+    box.style.setProperty('--r', String(Math.min(1.9, Math.max(0.85, card.w / card.h))));
     pic.href = card.href; pic.tabIndex = -1; pic.setAttribute('aria-hidden', 'true');
-    img.alt = ''; img.decoding = 'async'; img.loading = 'lazy'; img.src = image(card);
-    img.onerror = function () { pic.style.visibility = 'hidden'; };
+    img.alt = ''; img.width = card.w; img.height = card.h; img.decoding = 'async'; img.loading = 'lazy'; img.src = image(card);
+    img.onerror = function () { pic.style.display = 'none'; };
     pic.appendChild(img);
     (card.labels || []).forEach(function (t) { pic.appendChild(el('span', '', t)); });
-    var copy = el('div', 'copy'), h = el('h2'), a = el('a', '', card.title);
+    var copy = el('div', 'copy'), h = el('h3'), a = el('a', '', card.title);
     a.href = card.href; h.appendChild(a);
-    copy.appendChild(el('p', 'kick', card.kicker)); copy.appendChild(h); copy.appendChild(el('p', 'text', card.text));
+    copy.appendChild(el('p', 'kind', card.kind)); copy.appendChild(h); copy.appendChild(el('p', 'text', card.text));
+    // Parcels: what the reader has to know before the tap. Digital products say it in their kind line.
+    if (/^\/product-page\//.test(card.href)) copy.appendChild(el('p', 'ship', (/to order/i.test(card.text) ? '' : 'Made to order. ') + (inGermany() ? 'Free shipping in Germany.' : 'I ship to the EU and the US.')));
     box.appendChild(pic); box.appendChild(copy);
     if (id === 'street-1928' && inGermany()) copy.appendChild(addressForm(id, card));
     else { var go = el('a', 'go', card.cta); go.href = card.href; copy.appendChild(go); }
     if (card.credit) { var p = el('p', 'credit'), c = el('a', '', card.credit.text); c.href = card.credit.href; c.target = '_blank'; c.rel = 'noopener'; p.appendChild(c); copy.appendChild(p); }
-    shadow.appendChild(style); shadow.appendChild(box);
+    shadow.appendChild(style); shadow.appendChild(el('h2', 'head', 'From my Berlin store'));
+    shadow.appendChild(box);
     // The credit link leads to the photo source, so it is no click on the product.
     box.addEventListener('click', function (e) { var t = e.target.closest && e.target.closest('a'); if (t && !t.closest('.credit')) count(id, 'click'); });
     return host;
@@ -135,7 +149,10 @@
     }
     window.addEventListener('load', arm, { once: true }); document.addEventListener('visibilitychange', arm); arm();
   }
-  function start() { apply(); watch(); }
+  function start() {
+    if (!document.getElementById('bw-tool-offer-page')) { var st = el('style', '', PAGE_CSS); st.id = 'bw-tool-offer-page'; document.head.appendChild(st); }
+    apply(); watch();
+  }
   window.__bwToolOffer = start;
   function load(again) {
     fetch(DATA_URL, { credentials: 'omit' }).then(function (r) { if (!r.ok) throw new Error(String(r.status)); return r.json(); }).then(function (d) {

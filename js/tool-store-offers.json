@@ -11,7 +11,9 @@
    "href": "/product-page/landwehrkanal-after-the-rain-berlin-art-print",
    "media": "5a08a3_8ffd16cf2dd043b58cfb96a3b760be5b~mv2.jpg",
    "w": 1500,
-   "h": 2000
+   "h": 2000,
+   "kind": "Art print",
+   "show": "print"
   },
   "altbau-bookends-tote": {
    "kicker": "BERLIN TOTE BAG",
@@ -21,7 +23,10 @@
    "href": "/product-page/altbau-bookends-premium-tote-bag",
    "media": "5a08a3_4753c98048164626969f75ab300534f0~mv2.jpg",
    "w": 594,
-   "h": 1000
+   "h": 1000,
+   "kind": "Tote bag",
+   "show": "flat",
+   "ground": "#FFFFFF"
   },
   "altbau-window": {
    "kicker": "BERLIN ART PRINT",
@@ -31,7 +36,9 @@
    "href": "/product-page/a-window-in-berlin-berlin-art-print",
    "media": "5a08a3_63fcf19542a943eaba5999fc21065e04~mv2.jpg",
    "w": 1500,
-   "h": 2000
+   "h": 2000,
+   "kind": "Art print",
+   "show": "print"
   },
   "audio-trio": {
    "kicker": "BERLIN AUDIO TRIO",
@@ -40,6 +47,8 @@
    "cta": "See the three walks",
    "href": "/products/berlin-audio-trio-bundle",
    "media": "https://fenerszymanski.github.io/berlinwalk-widgets/js/assets/tool-offer/audio-trio.webp",
+   "kind": "Audio tours in English",
+   "show": "scene",
    "w": 1400,
    "h": 1400
   },
@@ -51,7 +60,10 @@
    "href": "/product-page/berlin-balcony-neighbours-ceramic-mug-325-ml-11-oz",
    "media": "5a08a3_5796acee47434f6e9946995e372857ec~mv2.png",
    "w": 1000,
-   "h": 1000
+   "h": 1000,
+   "kind": "Ceramic mug",
+   "show": "flat",
+   "ground": "#FAFAFA"
   },
   "bear": {
    "kicker": "BERLIN ART PRINT",
@@ -61,7 +73,9 @@
    "href": "/product-page/berlin-bear-berlin-art-print",
    "media": "5a08a3_cb599029e19c489daa889a701c90a8e3~mv2.jpg",
    "w": 4344,
-   "h": 5792
+   "h": 5792,
+   "kind": "Art print",
+   "show": "print"
   },
   "berlin-1652": {
    "kicker": "BERLIN ART PRINT",
@@ -71,7 +85,9 @@
    "href": "/product-page/berlin-colln-1652-bauhaus-art-print",
    "media": "5a08a3_386a0e8f4fff406ab6671d72702a1d6b~mv2.jpg",
    "w": 1600,
-   "h": 2240
+   "h": 2240,
+   "kind": "Art print",
+   "show": "print"
   },
   "berlin-bei-nacht-mug": {
    "kicker": "BERLIN MUG",
@@ -79,9 +95,12 @@
    "text": "One of my own Berlin designs on a ceramic mug.",
    "cta": "See the mug",
    "href": "/product-page/berlin-bei-nacht-ceramic-mug-325-ml-11-oz",
-   "media": "5a08a3_80bace6302b443848b8091af2defb5cf~mv2.jpg",
-   "w": 760,
-   "h": 626
+   "media": "5a08a3_7ca1228312ad415aad52a462035c3a6a~mv2.jpg",
+   "w": 1600,
+   "h": 1600,
+   "kind": "Ceramic mug",
+   "show": "flat",
+   "ground": "#F0E7DF"
   },
   "berlin-kocht-mug": {
    "kicker": "BERLIN MUG",
@@ -91,7 +110,10 @@
    "href": "/product-page/berlin-kocht-ceramic-mug-325-ml-11-oz",
    "media": "5a08a3_ed1180289d8b4d288fde2241fde4ec74~mv2.png",
    "w": 1000,
-   "h": 1000
+   "h": 1000,
+   "kind": "Ceramic mug",
+   "show": "flat",
+   "ground": "#FAFAFA"
   },
   "berlin-tree": {
    "kicker": "BERLIN ART PRINT",
@@ -101,7 +123,9 @@
    "href": "/product-page/your-berlin-tree",
    "media": "5a08a3_7fc9ecbb1f9547168eb084899f318fe2~mv2.jpg",
    "w": 1080,
-   "h": 1440
+   "h": 1440,
+   "kind": "Art print",
+   "show": "print"
   },
   "berlin-up-close": {
    "kicker": "BERLIN ART PRINT",
@@ -111,7 +135,9 @@
    "href": "/product-page/berlin-up-close-berlin-art-print",
    "media": "5a08a3_a1d6ca2c5be9442fa39fdcc2743151b6~mv2.jpg",
    "w": 1500,
-   "h": 2000
+   "h": 2000,
+   "kind": "Art print",
+   "show": "print"
   },
   "berliner-dom": {
    "kicker": "BERLIN ART PRINT",
@@ -121,7 +147,9 @@
    "href": "/product-page/berliner-dom-plakat-art-print",
    "media": "5a08a3_1b8330a7309248cc937657dc6da3be77~mv2.jpg",
    "w": 1300,
-   "h": 1950
+   "h": 1950,
+   "kind": "Art print",
+   "show": "print"
   },
   "berolina": {
    "kicker": "BERLIN ART PRINT",
@@ -131,7 +159,9 @@
    "href": "/product-page/berolina-modernist-berlin-art-print",
    "media": "5a08a3_6d634633f6bf49818f8f13109a1348dd~mv2.jpg",
    "w": 4344,
-   "h": 5792
+   "h": 5792,
+   "kind": "Art print",
+   "show": "print"
   },
   "bierpinsel": {
    "kicker": "BERLIN ART PRINT",
@@ -141,7 +171,9 @@
    "href": "/product-page/bierpinsel-berlin-poster-steglitz-architecture-art-print-30-x-40-cm",
    "media": "5a08a3_8f21f6bf407849198d396c40da77ad82~mv2.jpg",
    "w": 2000,
-   "h": 2000
+   "h": 2000,
+   "kind": "Art print",
+   "show": "print"
   },
   "bode-museum": {
    "kicker": "BERLIN ART PRINT",
@@ -151,7 +183,9 @@
    "href": "/product-page/bode-museum-berlin-art-print",
    "media": "5a08a3_86b26de55be9496bae1b3aabf6250aac~mv2.jpg",
    "w": 1500,
-   "h": 2000
+   "h": 2000,
+   "kind": "Art print",
+   "show": "print"
   },
   "book-live-here": {
    "kicker": "MY BOOK, AS A PDF",
@@ -160,6 +194,8 @@
    "cta": "Look inside the book",
    "href": "/products/berlin-now-that-you-live-here",
    "media": "https://fenerszymanski.github.io/berlinwalk-widgets/js/assets/tool-offer/book-live-here.webp",
+   "kind": "My Berlin book, as a PDF",
+   "show": "scene",
    "w": 1200,
    "h": 630
   },
@@ -170,6 +206,8 @@
    "cta": "Face the bouncer",
    "href": "/games/berghain-bouncer",
    "media": "https://fenerszymanski.github.io/berlinwalk-widgets/js/assets/tool-offer/bouncer.webp",
+   "kind": "Online game",
+   "show": "scene",
    "w": 720,
    "h": 720
   },
@@ -181,7 +219,10 @@
    "href": "/product-page/fundst%C3%BCcke-vom-boxi-premium-tote-bag",
    "media": "5a08a3_f07e64cd9e244b63a3099d49961fbaf5~mv2.png",
    "w": 594,
-   "h": 1000
+   "h": 1000,
+   "kind": "Tote bag",
+   "show": "flat",
+   "ground": "#FFFFFF"
   },
   "brandenburg-gate": {
    "kicker": "BERLIN ART PRINT",
@@ -191,7 +232,9 @@
    "href": "/product-page/brandenburger-tor-plakat-art-print",
    "media": "5a08a3_a7f70380cc834dc1a59088932df164ed~mv2.jpg",
    "w": 1300,
-   "h": 1950
+   "h": 1950,
+   "kind": "Art print",
+   "show": "print"
   },
   "brutalism": {
    "kicker": "BERLIN HOODIE",
@@ -201,7 +244,10 @@
    "href": "/product-page/berlin-brutalism-hoodie",
    "media": "5a08a3_c91a6dd2899846e3a49c1b0e82ee9122~mv2.png",
    "w": 1000,
-   "h": 1000
+   "h": 1000,
+   "kind": "Hoodie",
+   "show": "flat",
+   "ground": "#FFFFFF"
   },
   "cafe-achteck": {
    "kicker": "BERLIN ART PRINT",
@@ -211,7 +257,9 @@
    "href": "/product-page/caf%C3%A9-achteck-berlin-poster-green-architecture-art-print-30-x-40-cm",
    "media": "5a08a3_d983bd9cfc1e409493f9175e437a9035~mv2.jpg",
    "w": 2000,
-   "h": 2000
+   "h": 2000,
+   "kind": "Art print",
+   "show": "print"
   },
   "calendar-2027": {
    "kicker": "BERLIN WALL CALENDAR 2027",
@@ -221,7 +269,10 @@
    "href": "/product-page/berlin-2027-wall-calendar-a3",
    "media": "5a08a3_de1802442ecc44c8afac5a2b5fbaeef9~mv2.jpg",
    "w": 3000,
-   "h": 2250
+   "h": 2250,
+   "kind": "Wall calendar 2027",
+   "show": "flat",
+   "ground": "#E8E4D8"
   },
   "checkpoint-charlie": {
    "kicker": "BERLIN ART PRINT",
@@ -231,7 +282,9 @@
    "href": "/product-page/checkpoint-charlie-plakat-art-print",
    "media": "5a08a3_3c1242bc39a148e38e4de6228f5cefad~mv2.jpg",
    "w": 1300,
-   "h": 1950
+   "h": 1950,
+   "kind": "Art print",
+   "show": "print"
   },
   "courtyard": {
    "kicker": "BERLIN ART PRINT",
@@ -241,17 +294,21 @@
    "href": "/product-page/through-the-courtyard-berlin-art-print",
    "media": "5a08a3_5a1a476dd4fb4a63932d5f46e786d9ed~mv2.jpg",
    "w": 1500,
-   "h": 2000
+   "h": 2000,
+   "kind": "Art print",
+   "show": "print"
   },
   "currywurst": {
    "kicker": "BERLIN ART PRINT",
-   "title": "The Currywurst stand for your kitchen wall.",
+   "title": "A Berlin Currywurst for your kitchen wall.",
    "text": "I made this print for my store. It is printed to order.",
    "cta": "See the print",
    "href": "/product-page/currywurst-berlin-art-print",
    "media": "5a08a3_0da865251d2946709326f56472b4018f~mv2.jpg",
    "w": 1500,
-   "h": 2000
+   "h": 2000,
+   "kind": "Art print",
+   "show": "print"
   },
   "dahlem": {
    "kicker": "BERLIN ART PRINT",
@@ -261,7 +318,9 @@
    "href": "/product-page/dahlem-berlin-art-print",
    "media": "5a08a3_0f0dfb9bcced43e29f89404cb4c7fc6c~mv2.jpg",
    "w": 1500,
-   "h": 2000
+   "h": 2000,
+   "kind": "Art print",
+   "show": "print"
   },
   "districts": {
    "kicker": "BERLIN ART PRINT",
@@ -271,7 +330,9 @@
    "href": "/product-page/berlin-twelve-districts-map-art-print",
    "media": "5a08a3_7fdea26cd24d4779958b04371c55a8da~mv2.jpg",
    "w": 1500,
-   "h": 2000
+   "h": 2000,
+   "kind": "Art print",
+   "show": "print"
   },
   "doner-bear": {
    "kicker": "BERLIN T-SHIRT",
@@ -281,7 +342,9 @@
    "href": "/product-page/doner-bear-eating-classic-t-shirt",
    "media": "5a08a3_22be084bead64620b026f532eb9d7775~mv2.jpg",
    "w": 900,
-   "h": 1200
+   "h": 1200,
+   "kind": "T-shirt",
+   "show": "scene"
   },
   "fernsehturm": {
    "kicker": "BERLIN ART PRINT",
@@ -291,7 +354,9 @@
    "href": "/product-page/fernsehturm-plakat-art-print",
    "media": "5a08a3_592d7ae48887461d9156802585c1b618~mv2.jpg",
    "w": 1300,
-   "h": 1950
+   "h": 1950,
+   "kind": "Art print",
+   "show": "print"
   },
   "fhain-kreuzberg": {
    "kicker": "BERLIN ART PRINT",
@@ -301,7 +366,9 @@
    "href": "/product-page/friedrichshain-kreuzberg-art-print",
    "media": "5a08a3_23f9eb0a33794b8aaf7474e5a99f0b1c~mv2.jpg",
    "w": 2000,
-   "h": 2000
+   "h": 2000,
+   "kind": "Art print",
+   "show": "print"
   },
   "funkturm": {
    "kicker": "BERLIN ART PRINT",
@@ -311,7 +378,9 @@
    "href": "/product-page/funkturm-art-deco-berlin-art-print",
    "media": "5a08a3_0d731f9b958b4f61b23a850e8aedfc0d~mv2.jpg",
    "w": 1500,
-   "h": 2000
+   "h": 2000,
+   "kind": "Art print",
+   "show": "print"
   },
   "gaerten-der-welt": {
    "kicker": "BERLIN MUG",
@@ -319,9 +388,12 @@
    "text": "One of my own Berlin designs on a ceramic mug.",
    "cta": "See the mug",
    "href": "/product-page/g%C3%A4rten-der-welt-berlin-ceramic-mug",
-   "media": "5a08a3_9dc63f91bbd0433aa2d46a08aea61c1d~mv2.jpg",
-   "w": 760,
-   "h": 626
+   "media": "5a08a3_d094da015e774ba8adc7ee385007c3fe~mv2.jpg",
+   "w": 1600,
+   "h": 1600,
+   "kind": "Ceramic mug",
+   "show": "flat",
+   "ground": "#F2EAE3"
   },
   "gendarmenmarkt": {
    "kicker": "BERLIN ART PRINT",
@@ -331,7 +403,9 @@
    "href": "/product-page/gendarmenmarkt-winter-konzerthaus-berlin-art-print",
    "media": "5a08a3_61c1b4acd74049aaac81f78d90e1c444~mv2.jpg",
    "w": 1500,
-   "h": 2000
+   "h": 2000,
+   "kind": "Art print",
+   "show": "print"
   },
   "gesundbrunnen": {
    "kicker": "BERLIN ART PRINT",
@@ -341,7 +415,9 @@
    "href": "/product-page/gesundbrunnen-linocut-berlin-art-print",
    "media": "5a08a3_b9734e8fc02f4d82a5d26a8fe0e2a636~mv2.jpg",
    "w": 1500,
-   "h": 2000
+   "h": 2000,
+   "kind": "Art print",
+   "show": "print"
   },
   "ghost-stations": {
    "kicker": "BERLIN ART PRINT",
@@ -351,7 +427,9 @@
    "href": "/product-page/ghost-stations-berlin-art-print-berlin-reels-collection",
    "media": "5a08a3_dce47cd203284827a81e36a3328e0942~mv2.jpg",
    "w": 2000,
-   "h": 2000
+   "h": 2000,
+   "kind": "Art print",
+   "show": "print"
   },
   "gleisdreieck": {
    "kicker": "BERLIN ART PRINT",
@@ -361,7 +439,9 @@
    "href": "/product-page/gleisdreieck-berlin-art-print",
    "media": "5a08a3_cd849f9fe3b348af930ae348eb9bdc50~mv2.jpg",
    "w": 4344,
-   "h": 5792
+   "h": 5792,
+   "kind": "Art print",
+   "show": "print"
   },
   "glienicke-bridge": {
    "kicker": "BERLIN ART PRINT",
@@ -371,7 +451,9 @@
    "href": "/product-page/glienicker-bruecke-birds-eye-berlin-art-print",
    "media": "5a08a3_ec242ff3f3a848ea837b47947faf2557~mv2.jpg",
    "w": 1500,
-   "h": 2000
+   "h": 2000,
+   "kind": "Art print",
+   "show": "print"
   },
   "grunewald": {
    "kicker": "BERLIN ART PRINT",
@@ -381,7 +463,9 @@
    "href": "/product-page/grunewald-berlin-art-print",
    "media": "5a08a3_ddf5b5bbb6294abeb5f99a7ea027317c~mv2.jpg",
    "w": 1500,
-   "h": 2000
+   "h": 2000,
+   "kind": "Art print",
+   "show": "print"
   },
   "hackescher-markt": {
    "kicker": "BERLIN ART PRINT",
@@ -391,7 +475,9 @@
    "href": "/product-page/hackescher-markt-berlin-art-print",
    "media": "5a08a3_1eb6a754168a494f911e5b3b64beff2c~mv2.jpg",
    "w": 1500,
-   "h": 2000
+   "h": 2000,
+   "kind": "Art print",
+   "show": "print"
   },
   "hauptbahnhof": {
    "kicker": "BERLIN ART PRINT",
@@ -401,7 +487,9 @@
    "href": "/product-page/hauptbahnhof-winter-light-berlin-art-print",
    "media": "5a08a3_b327a714e9b144a8a170a792a045f1c0~mv2.jpg",
    "w": 1500,
-   "h": 2000
+   "h": 2000,
+   "kind": "Art print",
+   "show": "print"
   },
   "hidden-audio": {
    "kicker": "HIDDEN BERLIN AUDIO WALKS",
@@ -410,6 +498,8 @@
    "cta": "Listen to a sample",
    "href": "/products/hidden-berlin-audio-route",
    "media": "https://fenerszymanski.github.io/berlinwalk-widgets/js/assets/tool-offer/hidden-audio.webp",
+   "kind": "Audio walks for your phone",
+   "show": "scene",
    "w": 1716,
    "h": 917
   },
@@ -421,7 +511,10 @@
    "href": "/product-page/berlin-hinterhofkino-ceramic-mug-325-ml-11-oz",
    "media": "5a08a3_df8262a8c0af4bdab7facf0608815928~mv2.png",
    "w": 1000,
-   "h": 1000
+   "h": 1000,
+   "kind": "Ceramic mug",
+   "show": "flat",
+   "ground": "#FAFAFA"
   },
   "hochbahn": {
    "kicker": "BERLIN ART PRINT",
@@ -431,7 +524,9 @@
    "href": "/product-page/hochbahn-bauhaus-berlin-art-print",
    "media": "5a08a3_66accd4ee1c34a18b55fc1eef2fea6be~mv2.jpg",
    "w": 1500,
-   "h": 2000
+   "h": 2000,
+   "kind": "Art print",
+   "show": "print"
   },
   "hufeisensiedlung": {
    "kicker": "BERLIN ART PRINT",
@@ -441,7 +536,9 @@
    "href": "/product-page/hufeisensiedlung-berlin-art-print",
    "media": "5a08a3_cfb1a970561042de9546c0532683d080~mv2.jpg",
    "w": 1500,
-   "h": 2000
+   "h": 2000,
+   "kind": "Art print",
+   "show": "print"
   },
   "juten-morjen-mug": {
    "kicker": "BERLIN MUG",
@@ -451,7 +548,10 @@
    "href": "/product-page/berlin-juten-morjen-bear-ceramic-mug-325-ml-11-oz",
    "media": "5a08a3_a77f53337c1745d78a42ef5de4a87423~mv2.png",
    "w": 1000,
-   "h": 1000
+   "h": 1000,
+   "kind": "Ceramic mug",
+   "show": "flat",
+   "ground": "#FAFAFA"
   },
   "karte-bitte": {
    "kicker": "BERLIN T-SHIRT",
@@ -461,7 +561,9 @@
    "href": "/product-page/mit-karte-bitte-classic-t-shirt",
    "media": "5a08a3_34b5b2462ef741b0a2e5ac88ca90a466~mv2.jpg",
    "w": 900,
-   "h": 1200
+   "h": 1200,
+   "kind": "T-shirt",
+   "show": "scene"
   },
   "kites": {
    "kicker": "BERLIN ART PRINT",
@@ -471,7 +573,9 @@
    "href": "/product-page/tempelhofer-feld-kites-berlin-art-print",
    "media": "5a08a3_ba6ccc49c7904c5887f7d406f03d0374~mv2.jpg",
    "w": 1500,
-   "h": 2000
+   "h": 2000,
+   "kind": "Art print",
+   "show": "print"
   },
   "kottbusser-tor": {
    "kicker": "BERLIN ART PRINT",
@@ -481,7 +585,9 @@
    "href": "/product-page/kottbusser-tor-berlin-art-print",
    "media": "5a08a3_23388617a6ed4ee9a6dd45aa96dfe47d~mv2.jpg",
    "w": 4344,
-   "h": 5792
+   "h": 5792,
+   "kind": "Art print",
+   "show": "print"
   },
   "kudamm": {
    "kicker": "BERLIN ART PRINT",
@@ -491,7 +597,9 @@
    "href": "/product-page/kudamm-berlin-art-print",
    "media": "5a08a3_a2749c90e23c4234b2ce3fd176018a0c~mv2.jpg",
    "w": 1500,
-   "h": 2000
+   "h": 2000,
+   "kind": "Art print",
+   "show": "print"
   },
   "landmarks-guide": {
    "kicker": "BERLIN LANDMARKS GUIDE, PDF",
@@ -500,6 +608,8 @@
    "cta": "See the guide",
    "href": "/products/berlin-landmarks-guide",
    "media": "https://fenerszymanski.github.io/berlinwalk-widgets/js/assets/tool-offer/landmarks-guide.webp",
+   "kind": "PDF guide",
+   "show": "scene",
    "w": 1600,
    "h": 1080
   },
@@ -511,7 +621,9 @@
    "href": "/product-page/landwehrkanal-feierabend-berlin-art-print",
    "media": "5a08a3_78838e54d5b64702b7d3cf723af8cca3~mv2.jpg",
    "w": 1500,
-   "h": 2000
+   "h": 2000,
+   "kind": "Art print",
+   "show": "print"
   },
   "leipziger-platz": {
    "kicker": "BERLIN ART PRINT",
@@ -521,7 +633,9 @@
    "href": "/product-page/leipziger-platz-berlin-art-print",
    "media": "5a08a3_053d4b579dfd400a92443038088c635c~mv2.jpg",
    "w": 1500,
-   "h": 2000
+   "h": 2000,
+   "kind": "Art print",
+   "show": "print"
   },
   "market-halls": {
    "kicker": "BERLIN ART PRINT",
@@ -531,7 +645,9 @@
    "href": "/product-page/markthallen-berlin-art-print",
    "media": "5a08a3_771d5d0ff0bd4a5ba378ca09f383ad2b~mv2.jpg",
    "w": 1500,
-   "h": 2000
+   "h": 2000,
+   "kind": "Art print",
+   "show": "print"
   },
   "marzahn": {
    "kicker": "BERLIN ART PRINT",
@@ -541,7 +657,9 @@
    "href": "/product-page/marzahn-berlin-art-print",
    "media": "5a08a3_e3bf333ef5a74fc490043f6963ddc131~mv2.jpg",
    "w": 1500,
-   "h": 2000
+   "h": 2000,
+   "kind": "Art print",
+   "show": "print"
   },
   "mauerpark": {
    "kicker": "BERLIN ART PRINT",
@@ -551,7 +669,9 @@
    "href": "/product-page/mauerpark-berlin-art-print",
    "media": "5a08a3_552b3710f2864c8a961be2f235b58a91~mv2.jpg",
    "w": 1500,
-   "h": 2000
+   "h": 2000,
+   "kind": "Art print",
+   "show": "print"
   },
   "medieval-audio": {
    "kicker": "MEDIEVAL BERLIN AUDIO WALK",
@@ -560,6 +680,8 @@
    "cta": "Listen to a sample",
    "href": "/products/medieval-berlin-audio-tour",
    "media": "https://fenerszymanski.github.io/berlinwalk-widgets/js/assets/tool-offer/medieval-audio.webp",
+   "kind": "Audio walk for your phone",
+   "show": "print",
    "w": 1200,
    "h": 1800
   },
@@ -571,7 +693,9 @@
    "href": "/product-page/mehringplatz-berlin-art-print",
    "media": "5a08a3_d43c2b983308436b8d2b6b54ef1d692b~mv2.png",
    "w": 3543,
-   "h": 4724
+   "h": 4724,
+   "kind": "Art print",
+   "show": "print"
   },
   "memorial-church": {
    "kicker": "BERLIN ART PRINT",
@@ -581,7 +705,9 @@
    "href": "/product-page/gedaechtniskirche-plakat-art-print",
    "media": "5a08a3_f2f854e70b4942b5aab3ba6118d3dc38~mv2.jpg",
    "w": 1300,
-   "h": 1950
+   "h": 1950,
+   "kind": "Art print",
+   "show": "print"
   },
   "mueggelturm": {
    "kicker": "BERLIN ART PRINT",
@@ -591,7 +717,9 @@
    "href": "/product-page/mueggelturm-berlin-art-print",
    "media": "5a08a3_201ed2f7108d4bff80d1ead99a3a8a06~mv2.jpg",
    "w": 1500,
-   "h": 2000
+   "h": 2000,
+   "kind": "Art print",
+   "show": "print"
   },
   "museum-island": {
    "kicker": "BERLIN TOTE BAG",
@@ -601,7 +729,10 @@
    "href": "/product-page/museumsinsel-premium-tote-bag",
    "media": "5a08a3_10fb0d3635df429f807fb387210c398e~mv2.png",
    "w": 594,
-   "h": 1000
+   "h": 1000,
+   "kind": "Tote bag",
+   "show": "flat",
+   "ground": "#FFFFFF"
   },
   "neptune-on-ice": {
    "kicker": "BERLIN ART PRINT",
@@ -611,7 +742,9 @@
    "href": "/product-page/neptunbrunnen-on-ice-berlin-art-print",
    "media": "5a08a3_59dd0bf3608f4571b33883ff5eae9592~mv2.jpg",
    "w": 1500,
-   "h": 2000
+   "h": 2000,
+   "kind": "Art print",
+   "show": "print"
   },
   "neues-museum": {
    "kicker": "BERLIN ART PRINT",
@@ -621,7 +754,9 @@
    "href": "/product-page/neues-museum-plakat-art-print",
    "media": "5a08a3_1ba0b295e2fa45668dbdfca5759e7105~mv2.jpg",
    "w": 1300,
-   "h": 1950
+   "h": 1950,
+   "kind": "Art print",
+   "show": "print"
   },
   "neukoelln": {
    "kicker": "BERLIN ART PRINT",
@@ -631,7 +766,9 @@
    "href": "/product-page/neukoelln-art-print",
    "media": "5a08a3_114f47c125bf469483aba1af45d3bfbe~mv2.jpg",
    "w": 2000,
-   "h": 2000
+   "h": 2000,
+   "kind": "Art print",
+   "show": "print"
   },
   "no-photos-tonight": {
    "kicker": "BERLIN T-SHIRT",
@@ -641,7 +778,10 @@
    "href": "/product-page/no-photos-tonight-classic-t-shirt",
    "media": "5a08a3_17bc069e35ae49638f0d898404e7047c~mv2.jpg",
    "w": 1000,
-   "h": 1000
+   "h": 1000,
+   "kind": "T-shirt",
+   "show": "flat",
+   "ground": "#FFFFFF"
   },
   "oberbaum": {
    "kicker": "BERLIN ART PRINT",
@@ -651,7 +791,9 @@
    "href": "/product-page/oberbaumbruecke-plakat-art-print",
    "media": "5a08a3_e5ed6ded3a29405d829f6fc6b8fd78bb~mv2.jpg",
    "w": 1300,
-   "h": 1950
+   "h": 1950,
+   "kind": "Art print",
+   "show": "print"
   },
   "olympiastadion": {
    "kicker": "BERLIN ART PRINT",
@@ -661,7 +803,9 @@
    "href": "/product-page/olympiastadion-berlin-art-print",
    "media": "5a08a3_416cfe38e214458eb940eb06dc54c2bf~mv2.jpg",
    "w": 1500,
-   "h": 2000
+   "h": 2000,
+   "kind": "Art print",
+   "show": "print"
   },
   "our-home": {
    "kicker": "PERSONALISED MAP PRINT",
@@ -671,7 +815,9 @@
    "href": "/product-page/our-home-in-berlin-personalised-map-print",
    "media": "5a08a3_18b0fd7c3c9e465e9e3e0fd7b19082dd~mv2.jpg",
    "w": 900,
-   "h": 1200
+   "h": 1200,
+   "kind": "Personalised map print",
+   "show": "print"
   },
   "palast": {
    "kicker": "BERLIN ART PRINT",
@@ -681,7 +827,9 @@
    "href": "/product-page/palast-der-republik-berlin-art-print",
    "media": "5a08a3_82488400ddd34f0da3b3f9ecd7dc3306~mv2.jpg",
    "w": 1500,
-   "h": 2000
+   "h": 2000,
+   "kind": "Art print",
+   "show": "print"
   },
   "pfand": {
    "kicker": "BERLIN HOODIE",
@@ -691,7 +839,9 @@
    "href": "/product-page/pfand-you-deserve-better-hoodie",
    "media": "5a08a3_eeb9fd728aa14084b395304bbda97c4b~mv2.jpg",
    "w": 900,
-   "h": 1200
+   "h": 1200,
+   "kind": "Hoodie",
+   "show": "scene"
   },
   "philharmonie": {
    "kicker": "BERLIN ART PRINT",
@@ -701,7 +851,9 @@
    "href": "/product-page/philharmonie-berlin-art-print",
    "media": "5a08a3_706967acb87b4aa0be5475f9511f85ca~mv2.jpg",
    "w": 1500,
-   "h": 2000
+   "h": 2000,
+   "kind": "Art print",
+   "show": "print"
   },
   "photo-missions": {
    "kicker": "HIDDEN BERLIN PHOTO MISSIONS, PDF",
@@ -710,18 +862,22 @@
    "cta": "Try the first mission",
    "href": "/products/hidden-berlin-photo-missions",
    "media": "https://fenerszymanski.github.io/berlinwalk-widgets/js/assets/tool-offer/photo-missions.webp",
+   "kind": "Photo hunt, as a PDF",
+   "show": "scene",
    "w": 1200,
    "h": 630
   },
   "pink-pipes": {
    "kicker": "BERLIN ART PRINT",
-   "title": "The pink pipes, framed.",
+   "title": "Berlin's pink pipes, for your wall.",
    "text": "I made this print for my store. It is printed to order.",
    "cta": "See the print",
    "href": "/product-page/berlin-in-pink-berlin-art-print",
    "media": "5a08a3_3a7ce6e7720f410da6fcb7ecd2ba1c31~mv2.jpg",
    "w": 1500,
-   "h": 2000
+   "h": 2000,
+   "kind": "Art print",
+   "show": "print"
   },
   "pool-locker-tote": {
    "kicker": "BERLIN TOTE BAG",
@@ -731,7 +887,10 @@
    "href": "/product-page/pool-locker-key-ring-premium-tote-bag",
    "media": "5a08a3_03b4336491974243bbd61022d19e51d0~mv2.jpg",
    "w": 594,
-   "h": 1000
+   "h": 1000,
+   "kind": "Tote bag",
+   "show": "flat",
+   "ground": "#FFFFFF"
   },
   "reichstag": {
    "kicker": "BERLIN ART PRINT",
@@ -741,7 +900,9 @@
    "href": "/product-page/reichstag-plakat-art-print",
    "media": "5a08a3_bb341ac0cdbf4894a9e2339d1f35df68~mv2.jpg",
    "w": 1300,
-   "h": 1950
+   "h": 1950,
+   "kind": "Art print",
+   "show": "print"
   },
   "ringbahn-tote": {
    "kicker": "BERLIN TOTE BAG",
@@ -751,17 +912,23 @@
    "href": "/product-page/ringbahn-in-or-out-premium-tote-bag",
    "media": "5a08a3_52d3023a698644f4b804c9bcc054d56d~mv2.png",
    "w": 594,
-   "h": 1000
+   "h": 1000,
+   "kind": "Tote bag",
+   "show": "flat",
+   "ground": "#FFFFFF"
   },
   "sbahn-mug": {
    "kicker": "BERLIN MUG",
-   "title": "The S-Bahn runs around this mug.",
-   "text": "One of my own Berlin designs on a ceramic mug.",
+   "title": "An S-Bahn ride around one mug.",
+   "text": "The S-Bahn, the Reichstag and the town hall tower, drawn all the way round.",
    "cta": "See the mug",
    "href": "/product-page/berlin-s-bahn-panorama-ceramic-mug-325-ml-11-oz",
-   "media": "5a08a3_6bbdaf1019a249738460e5bd39425f1c~mv2.jpg",
+   "media": "5a08a3_b781ef23e7d84a79b6d99ca9da27f205~mv2.jpg",
    "w": 760,
-   "h": 626
+   "h": 626,
+   "kind": "Ceramic mug",
+   "show": "flat",
+   "ground": "#FAFAF8"
   },
   "schloss-charlottenburg": {
    "kicker": "BERLIN ART PRINT",
@@ -771,7 +938,9 @@
    "href": "/product-page/schloss-charlottenburg-plakat-art-print",
    "media": "5a08a3_2ed3d9c3f1a34456950c215bf9000d85~mv2.jpg",
    "w": 1300,
-   "h": 1950
+   "h": 1950,
+   "kind": "Art print",
+   "show": "print"
   },
   "schoeneberg": {
    "kicker": "BERLIN ART PRINT",
@@ -781,7 +950,9 @@
    "href": "/product-page/schoeneberg-berlin-art-print",
    "media": "5a08a3_ec26b951622f4c88ad7b60ca2d6d40d1~mv2.jpg",
    "w": 1500,
-   "h": 2000
+   "h": 2000,
+   "kind": "Art print",
+   "show": "print"
   },
   "schoenhauser": {
    "kicker": "BERLIN ART PRINT",
@@ -791,7 +962,9 @@
    "href": "/product-page/sch%C3%B6nhauser-allee-berlin-art-print",
    "media": "5a08a3_bc586cd76dcc48b4af977146e9fe8e9c~mv2.jpg",
    "w": 1500,
-   "h": 2000
+   "h": 2000,
+   "kind": "Art print",
+   "show": "print"
   },
   "schrippe-mug": {
    "kicker": "BERLIN MUG",
@@ -799,9 +972,12 @@
    "text": "One of my own Berlin designs on a ceramic mug.",
    "cta": "See the mug",
    "href": "/product-page/berlin-schrippe-sparrow-ceramic-mug-325-ml-11-oz",
-   "media": "5a08a3_113b965a8ac446168658bc7ed398ec71~mv2.png",
-   "w": 1000,
-   "h": 1000
+   "media": "5a08a3_709e621a2868476a8439f0fdd2e40f22~mv2.png",
+   "w": 1100,
+   "h": 1100,
+   "kind": "Ceramic mug",
+   "show": "flat",
+   "ground": "#F3F2ED"
   },
   "set-theory-clock": {
    "kicker": "BERLIN ART PRINT",
@@ -811,7 +987,9 @@
    "href": "/product-page/berlin-uhr-art-print-berlin-reels-collection",
    "media": "5a08a3_dd2e0625673846b682ceeed370abaf62~mv2.jpg",
    "w": 2000,
-   "h": 2000
+   "h": 2000,
+   "kind": "Art print",
+   "show": "print"
   },
   "siegessaeule": {
    "kicker": "BERLIN ART PRINT",
@@ -821,7 +999,9 @@
    "href": "/product-page/siegessaeule-berlin-art-print",
    "media": "5a08a3_8e14623aec3f42bba8a43ac44a624b48~mv2.jpg",
    "w": 4344,
-   "h": 5792
+   "h": 5792,
+   "kind": "Art print",
+   "show": "print"
   },
   "sonntag-alles-zu": {
    "kicker": "BERLIN T-SHIRT",
@@ -831,7 +1011,10 @@
    "href": "/product-page/sonntag-alles-zu-classic-t-shirt",
    "media": "5a08a3_1873ea34f54d492e8bc0ebd7851e8831~mv2.jpg",
    "w": 1000,
-   "h": 1000
+   "h": 1000,
+   "kind": "T-shirt",
+   "show": "flat",
+   "ground": "#FFFFFF"
   },
   "spaeti": {
    "kicker": "BERLIN ART PRINT",
@@ -841,7 +1024,9 @@
    "href": "/product-page/sp%C3%A4ti-berlin-art-print",
    "media": "5a08a3_26bad091e743459fb052294dd5b57dfd~mv2.jpg",
    "w": 1500,
-   "h": 2000
+   "h": 2000,
+   "kind": "Art print",
+   "show": "print"
   },
   "spandau": {
    "kicker": "BERLIN ART PRINT",
@@ -851,7 +1036,9 @@
    "href": "/product-page/spandau-art-print",
    "media": "5a08a3_ebe8d9918f36470eb92b8c8df9816c0a~mv2.jpg",
    "w": 2000,
-   "h": 2000
+   "h": 2000,
+   "kind": "Art print",
+   "show": "print"
   },
   "spree": {
    "kicker": "BERLIN ART PRINT",
@@ -861,7 +1048,9 @@
    "href": "/product-page/spree-art-deco-berlin-art-print",
    "media": "5a08a3_ace8ae9168eb42329be45c9737d5d204~mv2.jpg",
    "w": 1500,
-   "h": 2000
+   "h": 2000,
+   "kind": "Art print",
+   "show": "print"
   },
   "steinstuecken": {
    "kicker": "BERLIN ART PRINT",
@@ -871,7 +1060,9 @@
    "href": "/product-page/steinstuecken-berlin-art-print",
    "media": "5a08a3_8b149147e8444194b976b35abc6fc334~mv2.png",
    "w": 3543,
-   "h": 4724
+   "h": 4724,
+   "kind": "Art print",
+   "show": "print"
   },
   "strausberger-platz": {
    "kicker": "BERLIN ART PRINT",
@@ -881,7 +1072,9 @@
    "href": "/product-page/strausberger-platz-berlin-art-print",
    "media": "5a08a3_7b743140ec804893918add7370eee90d~mv2.jpg",
    "w": 4344,
-   "h": 5792
+   "h": 5792,
+   "kind": "Art print",
+   "show": "print"
   },
   "street-1928": {
    "kicker": "YOUR STREET IN 1928",
@@ -895,7 +1088,9 @@
    "labels": [
     "1928",
     "Today"
-   ]
+   ],
+   "kind": "Personalised aerial print",
+   "show": "scene"
   },
   "street-lights": {
    "kicker": "BERLIN ART PRINT",
@@ -905,7 +1100,9 @@
    "href": "/product-page/berlin-street-lights-berlin-art-print",
    "media": "5a08a3_3306760c6d374fa6b082ff0e45c12d29~mv2.jpg",
    "w": 4344,
-   "h": 5792
+   "h": 5792,
+   "kind": "Art print",
+   "show": "print"
   },
   "street-sign": {
    "kicker": "BERLIN STREET SIGN",
@@ -915,7 +1112,9 @@
    "href": "/product-page/berlin-street-sign-with-your-name",
    "media": "5a08a3_68db87169cd54068b70b256c3083977d~mv2.jpg",
    "w": 2000,
-   "h": 2000
+   "h": 2000,
+   "kind": "Street sign",
+   "show": "scene"
   },
   "tegel-runway": {
    "kicker": "BERLIN ART PRINT",
@@ -925,7 +1124,9 @@
    "href": "/product-page/tegel-runway-berlin-art-print",
    "media": "5a08a3_59f64896315a43028829b3cb4e14dd01~mv2.jpg",
    "w": 1500,
-   "h": 2000
+   "h": 2000,
+   "kind": "Art print",
+   "show": "print"
   },
   "tempelhof": {
    "kicker": "BERLIN ART PRINT",
@@ -935,7 +1136,9 @@
    "href": "/product-page/tempelhof-berlin-art-print",
    "media": "5a08a3_8551276eae0e4c82af67b088f85c01b1~mv2.jpg",
    "w": 1500,
-   "h": 2000
+   "h": 2000,
+   "kind": "Art print",
+   "show": "print"
   },
   "teufelsberg": {
    "kicker": "BERLIN ART PRINT",
@@ -945,7 +1148,9 @@
    "href": "/product-page/teufelsberg-berlin-art-print",
    "media": "5a08a3_8f59aaa0c929435b817c2a66bdfe556d~mv2.jpg",
    "w": 1500,
-   "h": 2000
+   "h": 2000,
+   "kind": "Art print",
+   "show": "print"
   },
   "then-and-now-mug": {
    "kicker": "BERLIN MUG",
@@ -953,9 +1158,12 @@
    "text": "One of my own Berlin designs on a ceramic mug.",
    "cta": "See the mug",
    "href": "/product-page/berlin-1928-and-today-ceramic-mug-325-ml-11-oz",
-   "media": "5a08a3_5aef09964a214433a78d69bb4399d943~mv2.jpg",
-   "w": 760,
-   "h": 626
+   "media": "5a08a3_53c61bdb66db4c16a4e7068b2d86d22b~mv2.jpg",
+   "w": 1600,
+   "h": 1319,
+   "kind": "Ceramic mug",
+   "show": "flat",
+   "ground": "#F0E9E3"
   },
   "tiergarten": {
    "kicker": "BERLIN ART PRINT",
@@ -965,7 +1173,9 @@
    "href": "/product-page/tiergarten-young-trees-berlin-art-print",
    "media": "5a08a3_8b2356a59ac94e738129a2f6aac52ec4~mv2.jpg",
    "w": 1500,
-   "h": 2000
+   "h": 2000,
+   "kind": "Art print",
+   "show": "print"
   },
   "tierpark": {
    "kicker": "BERLIN ART PRINT",
@@ -975,7 +1185,9 @@
    "href": "/product-page/lichtenberg-art-print",
    "media": "5a08a3_6bb3cc6656c04babb7fa07675d507572~mv2.jpg",
    "w": 2000,
-   "h": 2000
+   "h": 2000,
+   "kind": "Art print",
+   "show": "print"
   },
   "tram-map": {
    "kicker": "BERLIN ART PRINT",
@@ -985,7 +1197,9 @@
    "href": "/product-page/berlin-tram-map-and-wall-art-print-berlin-reels-collection",
    "media": "5a08a3_756079b812704e78b6ae46535fdcde03~mv2.jpg",
    "w": 2000,
-   "h": 2000
+   "h": 2000,
+   "kind": "Art print",
+   "show": "print"
   },
   "treehouse": {
    "kicker": "BERLIN ART PRINT",
@@ -995,7 +1209,9 @@
    "href": "/product-page/osman-kal%C4%B1n-s-treehouse-berlin-art-print-berlin-reels-collection",
    "media": "5a08a3_9f37ee04383e4ab2bdd98d8a1957fa61~mv2.jpg",
    "w": 2000,
-   "h": 2000
+   "h": 2000,
+   "kind": "Art print",
+   "show": "print"
   },
   "tv-tower": {
    "kicker": "BERLIN ART PRINT",
@@ -1005,17 +1221,22 @@
    "href": "/product-page/berlin-tv-tower-poster-mitte-fernsehturm-art-print-30-x-40-cm",
    "media": "5a08a3_1a30c3f6fb2049148431c41207750686~mv2.jpg",
    "w": 2000,
-   "h": 2000
+   "h": 2000,
+   "kind": "Art print",
+   "show": "print"
   },
   "ubahn-mug": {
    "kicker": "BERLIN MUG",
-   "title": "The U-Bahn runs around this mug.",
-   "text": "One of my own Berlin designs on a ceramic mug.",
+   "title": "Berlin's skyline runs around this mug.",
+   "text": "The TV Tower and a yellow U-Bahn train, drawn all the way round.",
    "cta": "See the mug",
    "href": "/product-page/berlin-u-bahn-panorama-ceramic-mug-325-ml-11-oz",
-   "media": "5a08a3_6fb76ec01a674df0b0753a7c70779f7c~mv2.jpg",
-   "w": 760,
-   "h": 626
+   "media": "5a08a3_b345e52f2c0349f9945afd15521f2417~mv2.jpg",
+   "w": 1600,
+   "h": 1600,
+   "kind": "Ceramic mug",
+   "show": "flat",
+   "ground": "#F2E9E2"
   },
   "ubahn-profiles": {
    "kicker": "BERLIN ART PRINT",
@@ -1025,7 +1246,9 @@
    "href": "/product-page/two-berlin-u-bahn-profiles-berlin-art-print",
    "media": "5a08a3_76fb30cd2ddc491d9ba1806c004421e2~mv2.png",
    "w": 3543,
-   "h": 4724
+   "h": 4724,
+   "kind": "Art print",
+   "show": "print"
   },
   "umlauftank": {
    "kicker": "BERLIN ART PRINT",
@@ -1035,7 +1258,9 @@
    "href": "/product-page/umlauftank-2-berlin-art-print",
    "media": "5a08a3_48edd6a5e35245e18657da5f61e3067d~mv2.jpg",
    "w": 1500,
-   "h": 2000
+   "h": 2000,
+   "kind": "Art print",
+   "show": "print"
   },
   "wall": {
    "kicker": "BERLIN ART PRINT",
@@ -1045,7 +1270,9 @@
    "href": "/product-page/berliner-mauer-berlin-art-print",
    "media": "5a08a3_b7aef9391e6c4e82919b45e7446f0bad~mv2.jpg",
    "w": 1200,
-   "h": 1800
+   "h": 1800,
+   "kind": "Art print",
+   "show": "print"
   },
   "wall-audio": {
    "kicker": "BERLIN WALL AUDIO WALK",
@@ -1058,6 +1285,8 @@
     "text": "Photo: Ansgar Koreng, CC BY 3.0 DE",
     "href": "https://commons.wikimedia.org/wiki/File:Kapelle_der_Vers%C3%B6hnung.jpg"
    },
+   "kind": "Audio walk for your phone",
+   "show": "scene",
    "w": 960,
    "h": 840
   },
@@ -1068,6 +1297,8 @@
    "cta": "See how it works",
    "href": "/products/berlin-wall-virtual-tour",
    "media": "https://fenerszymanski.github.io/berlinwalk-widgets/js/assets/tool-offer/wall-virtual.webp",
+   "kind": "Virtual walk, for your screen at home",
+   "show": "scene",
    "w": 1600,
    "h": 1067
   },
@@ -1079,7 +1310,9 @@
    "href": "/product-page/strandbad-wannsee-berlin-art-print",
    "media": "5a08a3_32c7d07577364e63a456100ff5cfb7d7~mv2.jpg",
    "w": 1500,
-   "h": 2000
+   "h": 2000,
+   "kind": "Art print",
+   "show": "print"
   },
   "wannsee-sailing": {
    "kicker": "BERLIN T-SHIRT",
@@ -1089,7 +1322,10 @@
    "href": "/product-page/wannsee-sailing-classic-t-shirt",
    "media": "5a08a3_17f07acf5fbd482da483bc8954f4a077~mv2.png",
    "w": 1000,
-   "h": 1000
+   "h": 1000,
+   "kind": "T-shirt",
+   "show": "flat",
+   "ground": "#FFFFFF"
   },
   "wasserturm": {
    "kicker": "BERLIN ART PRINT",
@@ -1099,7 +1335,9 @@
    "href": "/product-page/wasserturm-berlin-poster-prenzlauer-berg-art-print-30-x-40-cm",
    "media": "5a08a3_fecb79e7f23249b983229293b05f38c7~mv2.jpg",
    "w": 2000,
-   "h": 2000
+   "h": 2000,
+   "kind": "Art print",
+   "show": "print"
   },
   "winter-canal": {
    "kicker": "BERLIN ART PRINT",
@@ -1109,7 +1347,9 @@
    "href": "/product-page/paul-lincke-ufer-winter-night-berlin-art-print",
    "media": "5a08a3_b4286c3501fa4013ad203f326d992024~mv2.jpg",
    "w": 1500,
-   "h": 2000
+   "h": 2000,
+   "kind": "Art print",
+   "show": "print"
   },
   "world-clock": {
    "kicker": "BERLIN ART PRINT",
@@ -1119,7 +1359,9 @@
    "href": "/product-page/berlin-world-clock-poster-alexanderplatz-art-print-30-x-40-cm",
    "media": "5a08a3_a582e68a5ced408db053945ffbdbe968~mv2.jpg",
    "w": 2000,
-   "h": 2000
+   "h": 2000,
+   "kind": "Art print",
+   "show": "print"
   },
   "zu-verschenken-mug": {
    "kicker": "BERLIN MUG",
@@ -1129,7 +1371,10 @@
    "href": "/product-page/berlin-zu-verschenken-cat-ceramic-mug-325-ml-11-oz",
    "media": "5a08a3_998ee3743c8b4e56955919e45cdcc870~mv2.png",
    "w": 1000,
-   "h": 1000
+   "h": 1000,
+   "kind": "Ceramic mug",
+   "show": "flat",
+   "ground": "#FAFAFA"
   },
   "zurueckbleiben": {
    "kicker": "BERLIN HOODIE",
@@ -1137,9 +1382,12 @@
    "text": "One of my own Berlin designs, printed to order.",
    "cta": "See the hoodie",
    "href": "/product-page/zurueckbleiben-bitte-hoodie",
-   "media": "5a08a3_635ae14cf2ec46c397cdc6cb7f2ae77a~mv2.jpg",
-   "w": 900,
-   "h": 1200
+   "media": "5a08a3_57a44424e63f4b3c95898e075f971060~mv2.jpg",
+   "w": 1000,
+   "h": 1000,
+   "kind": "Hoodie",
+   "show": "flat",
+   "ground": "#FFFFFF"
   }
  },
  "tools": {
