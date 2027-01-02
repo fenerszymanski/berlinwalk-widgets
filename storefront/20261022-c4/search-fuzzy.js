@@ -135,3 +135,92 @@ export function isAddressSearch(query) {
   const unit = /^(?:x|cm|mm|m|km|min|uhr|eur|euro|euros|jahre|years|stuck|prozent|percent|\d+x\d+)$/;
   return words.some((w, i) => i > 0 && /^[1-9]\d{0,2}[a-z]?$/.test(w) && /^[a-z]{4,}$/.test(words[i - 1]) && !NOT_A_STREET.has(words[i - 1]) && !unit.test(words[i + 1] || ''));
 }
+
+// A district or a neighbourhood typed into the store search (2 Jan 2027). Of nine different words the visitors of the shop ads typed, eight were one ("Pankow T-Shirt",
+// "T-Shirt Heiligensee"), and most of them found nothing although the list's own district filter had the shirts. The twelve districts with their 97 official
+// neighbourhoods (Ortsteile, Amt für Statistik Berlin-Brandenburg); after the bar a few names people use that are not official but lie in one district only.
+const DISTRICTS = {
+  mitte: ['Mitte', 'Mitte, Moabit, Hansaviertel, Tiergarten, Wedding, Gesundbrunnen', 'Scheunenviertel, Nikolaiviertel, Sprengelkiez, Soldiner Kiez'],
+  'friedrichshain-kreuzberg': ['Friedrichshain-Kreuzberg', 'Friedrichshain, Kreuzberg', 'Bergmannkiez, Graefekiez, Wrangelkiez, Samariterkiez'],
+  pankow: ['Pankow', 'Prenzlauer Berg, Weißensee, Blankenburg, Heinersdorf, Karow, Stadtrandsiedlung Malchow, Pankow, Blankenfelde, Buch, Französisch Buchholz, Niederschönhausen, Rosenthal, Wilhelmsruh',
+    'Prenzlberg=Prenzlauer Berg, Kollwitzkiez, Helmholtzkiez, Bötzowkiez, Bötzowviertel, Winskiez, Winsviertel'],
+  'charlottenburg-wilmersdorf': ['Charlottenburg-Wilmersdorf', 'Charlottenburg, Wilmersdorf, Schmargendorf, Grunewald, Westend, Charlottenburg-Nord, Halensee', ''],
+  spandau: ['Spandau', 'Spandau, Haselhorst, Siemensstadt, Staaken, Gatow, Kladow, Hakenfelde, Falkenhagener Feld, Wilhelmstadt', ''],
+  'steglitz-zehlendorf': ['Steglitz-Zehlendorf', 'Steglitz, Lichterfelde, Lankwitz, Zehlendorf, Dahlem, Nikolassee, Wannsee, Schlachtensee', ''],
+  'tempelhof-schoeneberg': ['Tempelhof-Schöneberg', 'Schöneberg, Friedenau, Tempelhof, Mariendorf, Marienfelde, Lichtenrade', 'Bayerisches Viertel, Akazienkiez'],
+  neukoelln: ['Neukölln', 'Neukölln, Britz, Buckow, Rudow, Gropiusstadt', 'Rixdorf, Reuterkiez, Schillerkiez'],
+  'treptow-koepenick': ['Treptow-Köpenick', 'Alt-Treptow, Plänterwald, Baumschulenweg, Johannisthal, Niederschöneweide, Altglienicke, Adlershof, Bohnsdorf, Oberschöneweide, Köpenick, Friedrichshagen, Rahnsdorf, Grünau, Müggelheim, Schmöckwitz',
+    'Treptow, Schöneweide'],
+  'marzahn-hellersdorf': ['Marzahn-Hellersdorf', 'Marzahn, Biesdorf, Kaulsdorf, Mahlsdorf, Hellersdorf', ''],
+  lichtenberg: ['Lichtenberg', 'Friedrichsfelde, Karlshorst, Lichtenberg, Falkenberg, Malchow, Wartenberg, Neu-Hohenschönhausen, Alt-Hohenschönhausen, Fennpfuhl, Rummelsburg', 'Hohenschönhausen'],
+  reinickendorf: ['Reinickendorf', 'Reinickendorf, Tegel, Konradshöhe, Heiligensee, Frohnau, Hermsdorf, Waidmannslust, Lübars, Wittenau, Märkisches Viertel, Borsigwalde', '']
+};
+const plainName = name => normaliseSearch(name), writtenOut = name => normaliseSearch(name.replace(/[äöü]/gi, c => ({ä: 'ae', ö: 'oe', ü: 'ue'})[c.toLowerCase()]));
+const PLACES = new Map(), PLACE_NAMES = [];
+for (const [slug, [title, official, known]] of Object.entries(DISTRICTS)) {
+  for (const entry of [title, ...official.split(', '), ...(known ? known.split(', ') : [])]) {
+    const [typed, name = typed] = entry.split('='), place = {slug, district: title, name, whole: name === title};
+    if (typed.length > 6) PLACE_NAMES.push(typed);   // words for the typing correction: short ones are too near to others (Blitz is not Britz, Karo is not Karow)
+    for (const key of [plainName(typed), writtenOut(typed)]) for (const form of [key, key.replace(/ /g, '')]) if (!PLACES.has(form)) PLACES.set(form, place);
+  }
+}
+const WEAR_WORDS = new Set('shirt shirts tshirt tshirts tee tees hoodie hoodies hoody hoodys pullover pulli sweatshirt sweatshirts sweater kapuzenpullover kapuzenpulli'.split(' '));
+// Words around the place that say nothing about the product.
+const AROUND = new Set('in im aus dem der die das von vom fur fuer mit mein meine meinen dein deine from for the a an my your berlin berliner bezirk ortsteil stadtteil kiez district neighbourhood neighborhood alt'.split(' '));
+// Wedding is a district of Berlin and a party, Buch a neighbourhood and a book: only next to a garment are they surely the place.
+const TWO_MEANINGS = new Set(['wedding', 'buch']);
+
+// {slug, district, name, whole, rest} for the first place in the words, `rest` being what else was typed; null without a place.
+export function placeInSearch(query) {
+  const words = normaliseSearch(query).split(' ').filter(Boolean);
+  if (!words.length || words.length > 8) return null;
+  const wear = words.some(w => WEAR_WORDS.has(w)), goods = w => GOODS.has(w) || WEAR_WORDS.has(w) || w === 't' || AROUND.has(w);
+  for (let size = Math.min(3, words.length); size; size--) for (let at = 0; at + size <= words.length; at++) {
+    const typed = words.slice(at, at + size).join(' '), left = [...words.slice(0, at), ...words.slice(at + size)];
+    let place = PLACES.get(typed);
+    // "Pankower T-Shirt", but not "Spandauer Vorstadt" or "Rosenthaler Platz", which lie in other districts.
+    if (!place && size === 1 && /er$/.test(typed) && left.every(goods) && typed !== 'bucher') place = PLACES.get(typed.slice(0, -2));
+    if (!place || (TWO_MEANINGS.has(typed) && !wear)) continue;
+    const rest = left.filter(w => !AROUND.has(w)).join(' ').replace(/\b(?:pullover|pulli|sweatshirts?|sweater)\b/, 'hoodie');
+    // An address keeps its own answer (d2addressOffer).
+    if (rest && isAddressSearch(query)) return null;
+    return {...place, rest};
+  }
+  return null;
+}
+// The store's search with the places added. `matches(p, query)` is the plain search, `districtsOf(p)` gives the slugs of a product's label, `areasOf(p)` the neighbourhoods
+// its design shows. matches() of the answer is for the correction of typing mistakes, so it has no last resort; find() never leaves a known place empty.
+export function placeSearch({matches, districtsOf, areasOf = () => []}) {
+  let last = {};
+  const read = query => last.query === query ? last.place : (last = {query, place: placeInSearch(query)}).place;
+  const fits = (p, place) => !place.rest || matches(p, place.rest);
+  const exact = (p, query, place) => matches(p, query) || (!!place && (place.whole ? districtsOf(p).includes(place.slug) : areasOf(p).includes(place.name)) && fits(p, place));
+  return {
+    names: PLACE_NAMES,
+    matches(p, query) {const place = read(query); return exact(p, query, place) || (!!place && districtsOf(p).includes(place.slug) && fits(p, place));},
+    // {named: products named after the place, exact: all products that carry the words themselves, more: others of the district, place, missing: nothing carried the words}
+    find(products, query) {
+      const place = read(query), hit = products.filter(p => exact(p, query, place));
+      if (!place) return {named: [], exact: hit, more: [], place: null, missing: false};
+      const seen = new Set(hit), near = products.filter(p => !seen.has(p) && districtsOf(p).includes(place.slug));
+      let more = near.filter(p => fits(p, place));
+      if (!hit.length && !more.length) more = near;
+      const word = ` ${plainName(place.name)} `, named = hit.filter(p => ` ${plainName(String(p.name || ''))} `.includes(word));
+      return {named, exact: hit, more, place, missing: !hit.length && more.length > 0};
+    }
+  };
+}
+
+// The neighbourhood a clothing design or a mug shows where neither its name nor its place line says it, so that "Moabit T-Shirt" finds the Westhafen crane. Only real
+// places a design draws or names; the district of each must stand in the product's label (tests/search-district.test.mjs).
+const DESIGN_AREAS = {
+  Moabit: 'berlin-auf-links-westhafen', Tiergarten: 'reichstag siegessaeule wohnung-mit-durchzug rainy-day-crayfish-2017',
+  Kreuzberg: 'berlin-auf-links-kotti berlin-auf-links-gleisdreieck kotti oberbaumbruecke oberbaum-walk-home berlin-0317-oberbaumbruecke',
+  Friedrichshain: 'berlin-auf-links-boxhagener-platz fundstuecke-vom-boxi oberbaumbruecke oberbaum-walk-home berlin-0317-oberbaumbruecke',
+  'Prenzlauer Berg': 'mauerpark mauerpark-seite-b schoenhauser-allee berlin-0317-currywurst-for-two',
+  Charlottenburg: 'berlin-uhr gedaechtniskirche searchlights-and-spires-1922', Westend: 'radio-tower-on-air-1926', Grunewald: 'teufelsberg berlin-auf-links-teufelsberg laptop-boar-2020',
+  Haselhorst: 'juliusturm', Steglitz: 'bierpinsel berlin-bierpinsel', Zehlendorf: 'shoe-fox-2020', Nikolassee: 'strandbad-wannsee', Tegel: 'borsigtor'
+};
+const AREAS_OF = new Map();
+for (const [area, designs] of Object.entries(DESIGN_AREAS)) for (const design of designs.split(' ')) AREAS_OF.set(design, [...(AREAS_OF.get(design) || []), area]);
+export const designAreas = id => AREAS_OF.get(String(id || '').replace(/^(?:shirt|hoodie|tote|baby-tee|mug)-/, '').replace(/-(?:classic|premium|sf500)$/, '')) || [];
