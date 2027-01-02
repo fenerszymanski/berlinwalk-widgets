@@ -123,7 +123,8 @@ export function appliedHtml(list,selected,{de,esc,close}){
  const chips=[...(format?[chip('format',format[0],de?format[2]:format[1])]:[]),...list.facets.flatMap(({key,options})=>options.filter(o=>selected[key]?.includes(o.key)).map(o=>chip(key,o.key,de?o.de:o.en,swatchDot(o))))];
  return chips.length?chips.join('')+`<button type="button" class="d2-filter-reset" data-d2-filter-clear>${de?'Alle löschen':'Clear all'}</button>`:'';
 }
-export function filterBarHtml(list,selected,view,{de,esc,close,sortBar}){
+// On a phone filters and sorting share one row that scrolls sideways (oneRow, 2 Jan 2027): the sorting is its last button, the number of products waits beside it for screen readers and shows once a filter is on.
+export function filterBarHtml(list,selected,view,{de,esc,close,sortBar,oneRow=false,sortSelect=''}){
  const facets=[...(list.format?['format']:[]),...list.facets.map(f=>f.key)];
  if(!facets.length)return sortBar;
  const badge=n=>`<b class="d2-filter-badge"${n?'':' hidden'}>${n}</b>`;
@@ -135,8 +136,9 @@ export function filterBarHtml(list,selected,view,{de,esc,close,sortBar}){
   const on=!!selected[key]?.includes(o.key),n=view.counts[key][o.key],add=n?view.adds[key][o.key]:undefined;
   return `<label class="d2-filter-option"><input type="checkbox" name="${key}" value="${esc(o.key)}" data-name="${esc(de?o.de:o.en)}" aria-label="${esc(optionName(de?o.de:o.en,n,de,add))}" data-d2-filter${on?' checked':''}${!n&&!on?' disabled':''}><span>${swatchDot(o)}${esc(de?o.de:o.en)} <small>${optionCount(n,add)}</small></span></label>`;
  }).join(''))).join('');
- return `<div class="d2-tools bw-raw" data-d2-tools>
-  <div class="d2-facets" role="group" aria-label="${de?'Produkte filtern':'Filter products'}">${open}</div>
+ const sorter=oneRow?sortSelect.replace('</label>',()=>CHEVRON+'</label>'):'';
+ return `<div class="d2-tools bw-raw${oneRow?' d2-one-row':''}" data-d2-tools>
+  <div class="d2-facets" role="group" aria-label="${sorter?(de?'Produkte filtern und sortieren':'Filter and sort products'):de?'Produkte filtern':'Filter products'}">${open}${sorter}</div>
   ${sortBar}
   <div class="d2-applied" data-d2-applied role="group" aria-label="${de?'Aktive Filter':'Active filters'}"${view.active?'':' hidden'}>${appliedHtml(list,selected,{de,esc,close})}</div>
   <dialog class="d2-filter" id="d2-filter" aria-label="${de?'Produkte filtern':'Filter products'}">

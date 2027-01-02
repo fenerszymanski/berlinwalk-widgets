@@ -3,7 +3,7 @@ import {qualityOf,designKey,displayName,designName,designCards,designMembers,des
 import {extrasEnabled,loadExtras,installExtras} from './store-extras.js?v=hoodies7-261228';
 import {readStoreJson,shareSuccessful} from './store-data.js';
 import {COLOR_SWATCHES,apparelCardColors,apparelCardSelection,apparelCardProduct,colorName} from './apparel-card-colors.js?v=list-filters-20261221-v1';
-import {CARRIED_KEYS,FILTER_KEYS,appliedHtml,buildFilterList,cardValues,colorFamily,countFor,countText,filterBarHtml,filterTailHtml,filterView,formatCount,optionCount,optionName,readSelection,showText,writeSelection} from './listing-filters.js?v=foxmush-270101-v1';
+import {CARRIED_KEYS,FILTER_KEYS,appliedHtml,buildFilterList,cardValues,colorFamily,countFor,countText,filterBarHtml,filterTailHtml,filterView,formatCount,optionCount,optionName,readSelection,showText,writeSelection} from './listing-filters.js?v=first-270102';
 import {DESIGN2_TEXT,translateDesign2} from './ys-de.js?v=shops-20261226-v1';
 import {searchCorrection,isAddressSearch} from './search-fuzzy.js?v=addr-270101';
 import {HOME_THEMES,HOME_TYPES,homeThemeView,matchesSearch,searchHelp,familyFor,isGiftVoucher,isPersonalGiftPage,recommendationRows,withHomePrint,nativeRecommendationEligible,isWear} from './design2-catalog.js?v=foxmush-270101-v1';
@@ -987,9 +987,9 @@ P.makerNote=function(){
  return '<div class="wrap bw-raw" lang="'+(de?'de':'en')+'"><p data-maker-note style="max-width:65ch;margin:24px auto 36px;line-height:1.55">'+esc(note[de?1:0])+'</p></div>';
 };
 P.landingView=function(){if(this.landing?.shop)return this.d2shopPage(this.model||this.skeletonModel,false);if(this.landing?.reels)return this.d2reels(this.model||this.skeletonModel,false);if(this.xgGuide()){const t=document.createElement('template');t.innerHTML=this.d2giftGuide(this.landing,this.model||this.skeletonModel,false);for(const price of t.content.querySelectorAll('[data-gift-card] .gift-card-prices>div'))price.classList.add('price');if(this.campaignGerman())for(const a of t.content.querySelectorAll('a[href]:not([href^="#"])'))a.setAttribute('href',this.d2href(a.getAttribute('href')));return t.innerHTML;}
- const html=insertLandingTrust(old.landingView.call(this),this.bwShopTrustBar(this.landing?.lang==='de'||this.campaignGerman())),t=document.createElement('template');t.innerHTML=html;if(this.landing?.voucher)t.content.querySelector('.category-grid')?.classList.add('d2-gifts-grid');const sortGrid=this.landing?.category&&!this.landing.productIds&&!this.landing.voucher?t.content.querySelector('.category-grid'):null;if(sortGrid)this.d2sortLanding(sortGrid,this.model||this.skeletonModel);for(const price of t.content.querySelectorAll('[data-gift-card] .gift-card-prices>div'))price.classList.add('price');if(this.campaignGerman())for(const a of t.content.querySelectorAll('a[href]'))a.setAttribute('href',this.d2href(a.getAttribute('href')));return t.innerHTML;};
+ const html=insertLandingTrust(old.landingView.call(this),this.bwShopTrustBar(this.landing?.lang==='de'||this.campaignGerman())),t=document.createElement('template');t.innerHTML=html;if(this.landing?.voucher)t.content.querySelector('.category-grid')?.classList.add('d2-gifts-grid');const sortGrid=this.landing?.category&&!this.landing.productIds&&!this.landing.voucher?t.content.querySelector('.category-grid'):null;if(sortGrid)this.d2sortLanding(sortGrid,this.model||this.skeletonModel);this.d2landingFirst(t.content);for(const price of t.content.querySelectorAll('[data-gift-card] .gift-card-prices>div'))price.classList.add('price');if(this.campaignGerman())for(const a of t.content.querySelectorAll('a[href]'))a.setAttribute('href',this.d2href(a.getAttribute('href')));return t.innerHTML;};
  // 30 Nov 2026 (audit LP-1 / CR-2): the poster landing is sorted and carries the sort bar on the finished page, so the loading box draws the same list. One block for both.
- P.d2sortLanding=function(grid,model){const cards=[...grid.children].filter(c=>c.dataset.product),byId=new Map(cards.map(c=>[c.dataset.product,c])),ps=cards.map(c=>model.products.find(p=>p.id===c.dataset.product)).filter(Boolean);if(ps.length===cards.length&&ps.length>1){const sorted=this.d2sortCards(ps,model),tools=this.d2tools(sorted,model,{use:FILTERS_FOR[this.landing.category]||[]});for(const p of sorted){const card=byId.get(p.id);card.hidden=tools.card(p.id,'<article ')!=='<article ';grid.append(card);}grid.dataset.d2Filtered='';grid.insertAdjacentHTML('beforebegin',tools.bar);grid.insertAdjacentHTML('afterend',tools.tail);}};
+ P.d2sortLanding=function(grid,model){const cards=[...grid.children].filter(c=>c.dataset.product),byId=new Map(cards.map(c=>[c.dataset.product,c])),ps=cards.map(c=>model.products.find(p=>p.id===c.dataset.product)).filter(Boolean);if(ps.length===cards.length&&ps.length>1){const sorted=this.d2sortCards(ps,model),tools=this.d2tools(sorted,model,{use:FILTERS_FOR[this.landing.category]||[],first:this.d2productsFirst?.()});for(const p of sorted){const card=byId.get(p.id);card.hidden=tools.card(p.id,'<article ')!=='<article ';grid.append(card);}grid.dataset.d2Filtered='';grid.insertAdjacentHTML('beforebegin',tools.bar);grid.insertAdjacentHTML('afterend',tools.tail);}};
  P.d2sortLandingHtml=function(html,model){if(!(this.landing?.category&&!this.landing.productIds&&!this.landing.voucher))return html;const t=document.createElement('template');t.innerHTML=html;const grid=t.content.querySelector('.category-grid');if(grid)this.d2sortLanding(grid,model);return t.innerHTML;};
  // The gift voucher card in the loading box: the offers come from the catalogue copy (the live read does not exist yet). The buy buttons stay locked.
  P.d2giftOffers=function(){if(this.catalogue)return this.giftOffersAll();const rows=this.snapshotRows()||(this.saleListing?this.catalogSnapshot?.products:null);if(!rows||!this.gift||!this.presentation)return [];return this.gift.giftOffers({products:rows},this.presentation,money).map(o=>({...o,campaignHtml:this.campaignPrice({source:'wix',wixProductId:o.id,currency:o.row.currency,priceCents:Math.round(o.price*100)},o.price)}));};
@@ -1686,13 +1686,46 @@ P.landingView=function(){if(this.landing?.shop)return this.d2shopPage(this.model
   const members=card=>{const ids=new Set([card.wixProductId]);const twin=model.getTwin?.(card);if(twin)ids.add(twin.wixProductId);if(qualityOf(card)){const name=designName(card);for(const p of all)if(qualityOf(p)&&designName(p)===name)ids.add(p.wixProductId);}ids.delete(undefined);return [...ids];};
   const key=card=>{const ids=members(card);if(sort==='price'){const twin=format==='all'?model.getTwin?.(card):null,prices=[card.priceCents,twin?.priceCents].filter(Number.isFinite);return prices.length?Math.min(...prices):Infinity;}if(!listingOrder)return 0;if(sort==='newest'){const d=ids.map(id=>listingOrder.created[id]||'').sort().pop()||'';return d?-Date.parse(d+'T00:00:00Z'):-Infinity;}const r=ids.map(id=>listingOrder.popular.indexOf(id)).filter(i=>i>=0);return r.length?Math.min(...r):Infinity;};
   return cards.map((card,i)=>({card,i,k:key(card)})).sort((a,b)=>(a.k===b.k?0:a.k<b.k?-1:1)||a.i-b.i).map(x=>x.card);};
- P.d2sortBar=function(count,{shown=count,sort=true}={}){const de=this.campaignGerman(),now=this.d2sortValue();return `<div class="d2-sortbar bw-raw"><span class="d2-count" role="status">${countText(shown,count,de)}</span>${sort?`<label class="d2-sort"><span>${de?'Sortieren':'Sort by'}</span><select data-d2-sort aria-label="${de?'Produkte sortieren':'Sort products'}">${D2_SORTS.map(([id,en,dt])=>`<option value="${id}" ${id===now?'selected':''}>${esc(de?dt:en)}</option>`).join('')}</select></label>`:''}</div>`;};
- P.change=function(event){const f=event.target;if(f?.matches?.('[data-home-type]'))return this.d2filterTheme(f);if(f?.matches?.('[data-d2-filter]'))return this.d2pickFilter(f);if(f?.matches?.('[data-d2-format]'))return this.d2pickFormat(f);if(f?.matches?.('[data-d2-sort]')){const u=new URL(location.href);if(f.value==='popular')u.searchParams.delete('sort');else u.searchParams.set('sort',f.value);if(u.href!==location.href)history.replaceState({...history.state},'',u);this.measure?.('design2Step','sort-'+f.value);this.render();this.shadowRoot.querySelector('[data-d2-sort]')?.focus({preventScroll:true});return;}return old.change.call(this,event);};
+ P.d2sortSelect=function(){const de=this.campaignGerman(),now=this.d2sortValue();return `<label class="d2-sort"><span>${de?'Sortieren':'Sort by'}</span><select data-d2-sort aria-label="${de?'Produkte sortieren':'Sort products'}">${D2_SORTS.map(([id,en,dt])=>`<option value="${id}" ${id===now?'selected':''}>${esc(de?dt:en)}</option>`).join('')}</select></label>`;};
+ P.d2sortBar=function(count,{shown=count,sort=true}={}){return `<div class="d2-sortbar bw-raw"><span class="d2-count" role="status">${countText(shown,count,this.campaignGerman())}</span>${sort?this.d2sortSelect():''}</div>`;};
+ P.change=function(event){const f=event.target;if(f?.matches?.('[data-home-type]'))return this.d2filterTheme(f);if(f?.matches?.('[data-d2-filter]'))return this.d2pickFilter(f);if(f?.matches?.('[data-d2-format]'))return this.d2pickFormat(f);if(f?.matches?.('[data-d2-sort]')){const u=new URL(location.href);if(f.value==='popular')u.searchParams.delete('sort');else u.searchParams.set('sort',f.value);if(u.href!==location.href)history.replaceState({...history.state},'',u);this.measure?.('design2Step','sort-'+f.value);const at=f.closest('.d2-facets')?.scrollLeft||0;this.render();const next=this.shadowRoot.querySelector('[data-d2-sort]'),row=next?.closest('.d2-facets');next?.focus({preventScroll:true});if(row)row.scrollLeft=at;return;}return old.change.call(this,event);};
  // Filters on the product lists (21 Dec 2026, Yusuf: "ürünler listelenirken olan filtrelemeleri geliştirelim"). listing-filters.js counts
  // and draws. Here: what a card stands for, the taps, and the drawn cards. A card is hidden, never taken out, so a choice answers at once
  // and every product link stays in the page. The address holds the choice; Wix's own history entry is only replaced, as the sort does.
  const FILTERS_FOR={clothing:['theme','color','district'],apparel:['theme','color','district'],hoodies:['theme','color','district'],'berlin-baby-t-shirts':['theme','district'],'tote-bags':['theme','color','district'],'berlin-mugs':['theme','color','district'],print:['theme','size','district']};
  const filterWidth=()=>window.matchMedia?.('(max-width:740px)'),filterSheet=()=>!!filterWidth()?.matches;
+ // 2 Jan 2027 (measured at 390 x 664: first T-shirt at 894 px, hoodie at 745, mug at 673, all below the first screen): on a phone a list starts with its products.
+ // Order: heading, first-order line (its place is kept free, it arrives seconds later), what leads on (garments, collections, search field), one row of filters with the sorting, products.
+ // The box about delivery and payment and the way to the district finder follow after the second row of products, the intro text after the last one. Nothing is taken out.
+ // Wide screens keep their order, except on the pages where a small laptop (1366 x 650) showed no product either. Visitors of the five-shop ads (window.__wobS5List, until 5 January) keep the markup their own box is made for.
+ const OFFER_LISTS=/^\/(?:de\/)?category\/(?:berlin-t-shirts|berlin-baby-t-shirts|berlin-clothing)\/?$/,LONG_LANDINGS=/^\/(?:de\/)?category\/(?:berliner-sprueche|berlin-u-bahn-poster)\/?$/;
+ const lowScreen=()=>typeof matchMedia==='function'&&matchMedia('(max-height:500px)').matches;   // a phone on its side
+ P.d2productsFirst=function(){return !window.__wobS5List&&(filterSheet()||lowScreen()||OFFER_LISTS.test(location.pathname)||LONG_LANDINGS.test(location.pathname));};
+ // Where the first-order line (Wix embed, window.wobTees15) will stand: '', or the language of its text, which decides its height on narrow phones.
+ P.d2offerRoom=function(district=false){return window.wobTees15&&!window.__wobS5List&&(district||OFFER_LISTS.test(location.pathname))?location.pathname.startsWith('/de/')?'de':'en':'';};
+ // Two rows of cards, then the note: two cards a row on phones, four on wide screens. Hidden cards do not count, so a filter moves the note (d2placeNote).
+ const noteAfter=()=>filterSheet()?4:8;
+ const noteHtml=(html,hidden=false)=>`<div class="d2-note" data-d2-note${hidden?' hidden':''}>${html}</div>`;
+ const withNote=(cards,ids,shown,html)=>{if(!html)return cards.join('');const seen=ids.flatMap((id,i)=>shown.has(id)?[i]:[]),at=seen.length?seen[Math.min(noteAfter(),seen.length)-1]+1:cards.length;return [...cards.slice(0,at),noteHtml(html,!seen.length),...cards.slice(at)].join('');};
+ P.d2placeNote=function(grid){
+  const note=grid?.querySelector(':scope>[data-d2-note]');
+  if(!note)return;
+  const shown=[...grid.children].filter(card=>card.dataset.product&&!card.hidden),last=shown[Math.min(noteAfter(),shown.length)-1];
+  note.hidden=!last;
+  if(last&&last.nextElementSibling!==note)last.after(note);
+ };
+ // The landings with a text of their own (sayings, U-Bahn posters, calendar): storefront-element.js draws heading and text in one section and the cards in the next. One function for the finished page and the loading box.
+ P.d2landingFirst=function(root){
+  if(!this.d2productsFirst())return;
+  const head=root.querySelector('.wrap.intro'),shelf=root.querySelector('.wrap.shelf'),grid=shelf?.querySelector('.category-grid'),trust=root.querySelector('[data-bw-shop-trust]');
+  if(!head||!grid?.querySelector(':scope>[data-product]'))return;
+  const text=head.cloneNode(false);
+  text.append(...[...head.children].filter(node=>node.tagName!=='H1'));
+  head.classList.add('d2-head');shelf.classList.add('d2-first');text.classList.add('d2-after');
+  if(text.childElementCount)shelf.after(text);
+  if(trust){grid.insertAdjacentHTML('beforeend',noteHtml(''));grid.lastElementChild.append(trust);this.d2placeNote(grid);}
+ };
+ P.d2landingFirstHtml=function(html){if(!this.d2productsFirst())return html;const t=document.createElement('template');t.innerHTML=html;this.d2landingFirst(t.content);return t.innerHTML;};
  const filterCards=new WeakMap();
  // While the page loads, Wix puts a fresh element in place of this one. A filter that is open then opens again in the new one.
  let loadingFilter=null;
@@ -1722,12 +1755,13 @@ P.landingView=function(){if(this.landing?.shop)return this.d2shopPage(this.model
   });
  };
  // Everything a list needs around its cards. `extra` are cards without a store product (the 1928 and 1979 files).
- P.d2tools=function(cards,model,{use=[],format='all',sort=true,formats=null,extra=[],tabs=null}={}){
+ P.d2tools=function(cards,model,{use=[],format='all',sort=true,formats=null,extra=[],tabs=null,first=false}={}){
   const list=this.d2list=buildFilterList([...extra,...this.d2filterCards(cards,model,format)],{use,districts:boroughs,format:formats,search:location.search});
   list.cardFormat=format;list.tabs=tabs;
   const selected=readSelection(location.search,list),view=filterView(list,selected),shown=new Set(view.shown.map(c=>c.id)),de=this.campaignGerman();
   list.colors=(selected.color||[]).join();
-  return {bar:view.total>1?filterBarHtml(list,selected,view,{de,esc,close:BW_CLOSE_SVG,sortBar:this.d2sortBar(view.total,{shown:view.shown.length,sort})}):'',
+  const oneRow=!!first&&filterSheet()&&!!(list.facets.length||list.format);
+  return {shown,bar:view.total>1?filterBarHtml(list,selected,view,{de,esc,close:BW_CLOSE_SVG,sortBar:this.d2sortBar(view.total,{shown:view.shown.length,sort:sort&&!oneRow}),oneRow,sortSelect:oneRow&&sort?this.d2sortSelect():''}):'',
    tail:filterTailHtml(list,view,{de}),
    card:(id,html)=>shown.has(id)?html:html.replace('<article ','<article hidden ')};
  };
@@ -1758,6 +1792,7 @@ P.landingView=function(){if(this.landing?.shop)return this.d2shopPage(this.model
    const model=root.classList.contains('skeleton')?this.skeletonModel:this.model,grid=root.querySelector('[data-d2-filtered]'),all=s=>root.querySelectorAll(s),one=s=>root.querySelector(s);
    for(let card of [...grid?.children||[]]){
     const id=card.dataset.product;
+    if(!id)continue;   // the note between the rows
     if(recolor&&model&&card.querySelector('[data-d2-color]')){
      const product=model.products.find(p=>p.id===id),temp=document.createElement('template');
      if(product){
@@ -1768,6 +1803,7 @@ P.landingView=function(){if(this.landing?.shop)return this.d2shopPage(this.model
     }
     card.hidden=!shown.has(id);
    }
+   this.d2placeNote(grid);
    text(one('.d2-count'),countText(view.shown.length,view.total,de));
    for(const input of all('[data-d2-filter]')){
     const n=view.counts[input.name]?.[input.value]??0,add=n?view.adds[input.name]?.[input.value]:undefined;
@@ -2012,9 +2048,11 @@ P.landingView=function(){if(this.landing?.shop)return this.d2shopPage(this.model
    const i=items.findIndex(p=>p.group==='apparel'&&p.id.startsWith('shirt-')&&p.id===wanted);
    if(i>0)items.unshift(...items.splice(i,1));
   }
-  const tools=area?this.d2tools(items,model,{use:['type','theme'],sort:false}):null;
-  const grid=area?`${tools.bar}<div class="grid category-grid d2-grid" data-d2-filtered data-bezirk="${area.slug}">${items.map(p=>tools.card(p.id,this.d2Loading?this.skeletonCard(p,false,'all'):this.card(p,false,'all',model))).join('')}</div>${tools.tail}`:'';
-  return `<section class="wrap d2-listing"><style>
+  const first=!!this.d2productsFirst?.(),room=this.d2offerRoom?.(true)||'',tools=area?this.d2tools(items,model,{use:['type','theme'],sort:false,first}):null;
+  const cards=items.map(p=>tools.card(p.id,this.d2Loading?this.skeletonCard(p,false,'all'):this.card(p,false,'all',model)));
+  const nav=`<nav aria-label="${de?'Berliner Bezirke':'Berlin districts'}">${links}</nav>`,change=area?`<details><summary>${de?'Bezirk wechseln':'Change district'}</summary>${nav}</details>`:nav,later=first&&items.length>0;   // on a phone the other districts follow after the second row; the link to all twelve stays on top
+  const grid=area?`${tools.bar}<div class="grid category-grid d2-grid" data-d2-filtered data-bezirk="${area.slug}">${later?withNote(cards,items.map(p=>p.id),tools.shown,`<div class="wob-bz bw-raw">${change}</div>`):cards.join('')}</div>${tools.tail}`:'';
+  return `<section class="wrap d2-listing${first?' d2-first':''}"${room?` data-d2-room="${room}"`:''}><style>
   .wob-bz{background:#f4f6ed;border:1px solid #d5e0cc;padding:clamp(16px,3vw,36px);border-radius:18px;margin:12px 0 24px;color:#103e27}
   .wob-bz h1{margin:8px 0;overflow-wrap:anywhere;line-height:1.04;font-size:clamp(31px,5vw,60px)}
   .wob-bz p{font-size:17px;margin:6px 0 18px;line-height:1.45}
@@ -2027,7 +2065,7 @@ P.landingView=function(){if(this.landing?.shop)return this.d2shopPage(this.model
   </style><header class="wob-bz bw-raw" lang="${de?'de':'en'}">
   ${area?`<a href="${url()}">← ${de?'Alle zwölf Bezirke':'All twelve districts'}</a>`:'<small>WALK OF BERLIN</small>'}
   <h1 class="d2-list-title">${esc(title)}</h1><p>${esc(intro)}</p>
-  ${area?'<details><summary>'+(de?'Bezirk wechseln':'Change district')+'</summary>':''}<nav aria-label="${de?'Berliner Bezirke':'Berlin districts'}">${links}</nav>${area?'</details>':''}
+  ${later?'':change}
   ${area?'':`<a href="${de?'/de':''}/category/all-products">${de?'Zum ganzen Shop':'Explore the whole shop'} →</a>`}
   </header>${grid}</section>`;
  };
@@ -2093,7 +2131,8 @@ P.landingView=function(){if(this.landing?.shop)return this.d2shopPage(this.model
  const formats=printList?.length?{value:cardFormat,cards:{all:this.d2filterCards(printList,model),printed:this.d2filterCards(printList.filter(p=>!isDigital(p)),model,'printed'),digital:this.d2filterCards(printList.map(p=>isDigital(p)?p:model.getTwin(p)).filter(p=>p&&isDigital(p)),model,'digital')}}:null;
  const tabs=this.category==='clothing'&&!search?Object.fromEntries(['all','t-shirts','hoodies','baby-tee'].map(id=>[id,this.d2filterCards(clothingCards(model.getCategoryView('clothing',id)?.products||[],model.products),model)])):null;
  const files=digitalPage&&!this.d2Loading?this.d2fileCards():[];
- const tools=this.d2tools(products,model,{use,format:cardFormat,formats,tabs,extra:files.map(f=>({id:f.id,ids:[f.id],values:{theme:['geschichte']}}))});
+ const first=products.length+files.length>0&&!!this.d2productsFirst?.(),room=this.d2offerRoom?.()||'';   // a search without a hit keeps its own page
+ const tools=this.d2tools(products,model,{use,format:cardFormat,formats,tabs,first,extra:files.map(f=>({id:f.id,ids:[f.id],values:{theme:['geschichte']}}))});
  // This shelf is made up of external digital products. Physical delivery and cart terms do not apply.
  const bookShelf=!search&&this.category==='guides'&&!view&&!digitalPage;
  const guideInfo=bookShelf?`<p class="d2-language-intro bw-raw">${esc(de2?'Mein Buch, die Guides und die virtuellen Touren sind auf Englisch. Alle Angebote hier sind digital.':'My book, guides and virtual tours are in English. Everything here is digital.')}</p>`:'';
@@ -2103,9 +2142,13 @@ P.landingView=function(){if(this.landing?.shop)return this.d2shopPage(this.model
  const hasOffer=!search&&blackWeekActive()&&products.some(p=>blackWeekEligibleRow(this.d2cardNative(p)));
  const offer=hasOffer?offerLineHtml({de:this.campaignGerman(),esc}):'';
  if(offer&&this.isConnected)armBlackWeekEnd(this);
- return `<section class="wrap d2-listing"><h1 class="d2-list-title bw-raw">${esc(digitalPage?(de2?'Digitale Dateien':'Digital files'):this.d2text(this.category==='clothing'&&!search?'Berlin Clothing':title))}</h1>${intro}${guideInfo||this.bwShopTrustBar(de2)}${!search&&['apparel','clothing'].includes(this.category)?`<p class="bw-raw"><a class="outline" href="${esc(boroughURL(de2))}">${de2?'Finde deinen Kiez':'Find your Kiez'} →</a></p>`:''}${digitalPage?`<p class="d2-language-intro bw-raw">${esc(de2?'Berliner Poster, Sets, der Kalender 2027 und deine eigene Straße um 1928 oder 1979 als Datei. Herunterladen und zu Hause oder im Copyshop drucken.':'Berlin posters, sets, the 2027 calendar and your own street in 1928 or 1979 as a file. Download it and print at home or at a print shop.')}</p>`:''}${offer}${this.category==='clothing'&&!search?this.d2clothingFilters(tabs):''}${!bookShelf&&this.campaignGerman()&&!search&&(['audio','guides'].includes(this.category)||['virtual','explore'].includes(q.get('view')))?`<p class="d2-language-intro bw-raw">${esc(this.d2text('My audio walks, guides and virtual tours are available in English.'))}</p>`:''}${search?`<div class="d2-page-search" data-d2-inline>${this.d2search('d2-query-page')}</div>`+(corrected?`<p class="bw-raw d2-corrected">${de2?`Keine genauen Treffer für „${esc(search)}“. Das sind die Ergebnisse für <strong>${esc(corrected)}</strong>.`:`No exact match for “${esc(search)}”. Showing results for <strong>${esc(corrected)}</strong>.`}</p>`:`<p class="bw-raw d2-query">${esc(search)}</p>`):''}${this.category==='print'&&!search&&!digitalPage?this.d2collections():''}${tools.bar}${products.length>=350?'<style>'+largeListingCss+'</style>':''}<div class="grid category-grid d2-grid" data-d2-filtered>${files.map(f=>tools.card(f.id,f.html)).join('')}${products.map(p=>tools.card(p.id,this.d2Loading?this.skeletonCard(p,false,cardFormat):this.card(p,false,cardFormat,model))).join('')}</div>${tools.tail}${help?`<div class="d2-empty bw-raw" data-search-help><h2>${esc(help.title)}</h2><a class="outline" href="${esc(help.href)}">${esc(help.label)}</a></div>`:!products.length&&!(search&&this.d2Loading)?`<div class="d2-empty bw-raw">${this.d2addressOffer(search,de2)||`<h2>${esc(this.d2text('No results found.'))}</h2>`}<p>${esc(this.d2text('Try one of these categories.'))}</p><nav>${this.d2groups().map(g=>`<a class="outline" href="${esc(g.href)}">${esc(g.label)}</a>`).join('')}</nav></div>`:''}</section>`;};
+ const trust=guideInfo?'':this.bwShopTrustBar(de2);
+ const kiez=!search&&['apparel','clothing'].includes(this.category)?`<p class="bw-raw"><a class="outline" href="${esc(boroughURL(de2))}">${de2?'Finde deinen Kiez':'Find your Kiez'} →</a></p>`:'';
+ const digitalText=digitalPage?`<p class="d2-language-intro bw-raw">${esc(de2?'Berliner Poster, Sets, der Kalender 2027 und deine eigene Straße um 1928 oder 1979 als Datei. Herunterladen und zu Hause oder im Copyshop drucken.':'Berlin posters, sets, the 2027 calendar and your own street in 1928 or 1979 as a file. Download it and print at home or at a print shop.')}</p>`:'';
+ const cards=[...files.map(f=>tools.card(f.id,f.html)),...products.map(p=>tools.card(p.id,this.d2Loading?this.skeletonCard(p,false,cardFormat):this.card(p,false,cardFormat,model)))];
+ return `<section class="wrap d2-listing${first?' d2-first':''}"${room?` data-d2-room="${room}"`:''}><h1 class="d2-list-title bw-raw">${esc(digitalPage?(de2?'Digitale Dateien':'Digital files'):this.d2text(this.category==='clothing'&&!search?'Berlin Clothing':title))}</h1>${first?guideInfo:intro+(guideInfo||trust)+kiez+digitalText}${offer}${this.category==='clothing'&&!search?this.d2clothingFilters(tabs):''}${!bookShelf&&this.campaignGerman()&&!search&&(['audio','guides'].includes(this.category)||['virtual','explore'].includes(q.get('view')))?`<p class="d2-language-intro bw-raw">${esc(this.d2text('My audio walks, guides and virtual tours are available in English.'))}</p>`:''}${search?`<div class="d2-page-search" data-d2-inline>${this.d2search('d2-query-page')}</div>`+(corrected?`<p class="bw-raw d2-corrected">${de2?`Keine genauen Treffer für „${esc(search)}“. Das sind die Ergebnisse für <strong>${esc(corrected)}</strong>.`:`No exact match for “${esc(search)}”. Showing results for <strong>${esc(corrected)}</strong>.`}</p>`:`<p class="bw-raw d2-query">${esc(search)}</p>`):''}${this.category==='print'&&!search&&!digitalPage?this.d2collections():''}${tools.bar}${products.length>=350?'<style>'+largeListingCss+'</style>':''}<div class="grid category-grid d2-grid" data-d2-filtered>${first?withNote(cards,[...files,...products].map(item=>item.id),tools.shown,digitalText+trust+kiez):cards.join('')}</div>${tools.tail}${help?`<div class="d2-empty bw-raw" data-search-help><h2>${esc(help.title)}</h2><a class="outline" href="${esc(help.href)}">${esc(help.label)}</a></div>`:!products.length&&!(search&&this.d2Loading)?`<div class="d2-empty bw-raw">${this.d2addressOffer(search,de2)||`<h2>${esc(this.d2text('No results found.'))}</h2>`}<p>${esc(this.d2text('Try one of these categories.'))}</p><nav>${this.d2groups().map(g=>`<a class="outline" href="${esc(g.href)}">${esc(g.label)}</a>`).join('')}</nav></div>`:''}${first?intro:''}</section>`;};
  P.shop=function(){this.d2list=null;if(this.routeError)return old.shop.call(this);const model=this.model||this.skeletonModel;if(this.landing)return this.landingView();const q=new URLSearchParams(location.search);return this.category==='all'&&!q.get('q')&&!q.get('view')?this.d2home(model):this.d2listing(model);};
- P.skeletonShop=function(route,model){const routeState=this.navigation.resolveStoreRoute({categorySlug:route.categorySlug||'all-products',search:location.search});const saved={category:this.category,filter:this.filter,landing:this.landing,d2Loading:this.d2Loading};this.category=routeState.category||'all';this.filter=routeState.filter||'all';this.landing=this.navigation.storeLanding?this.navigation.storeLanding(this.navigation,route.categorySlug,location.search):this.navigation.STORE_LANDINGS?.[route.categorySlug]||null;this.d2Loading=!this.catalogue&&!this.snapshotUsable()&&!this.saleListing;try{if(this.landing?.shop)return this.skeletonBar(model,this.category)+this.d2shopPage(model,true);if(this.landing?.reels)return this.skeletonBar(model,this.category)+this.d2reels(model,true);const body=this.xgGuide()?this.d2giftGuide(this.landing,model,true):this.landing?this.d2sortLandingHtml(old.skeletonShop.call(this,route,model).replace(/^.*?<\/aside>/s,''),model):this.shop();return this.skeletonBar(model,this.category)+(this.landing&&!this.xgGuide()?insertLandingTrust(body,this.bwShopTrustBar(this.landing?.lang==='de'||this.campaignGerman())):body);}finally{Object.assign(this,saved);}};
+ P.skeletonShop=function(route,model){const routeState=this.navigation.resolveStoreRoute({categorySlug:route.categorySlug||'all-products',search:location.search});const saved={category:this.category,filter:this.filter,landing:this.landing,d2Loading:this.d2Loading};this.category=routeState.category||'all';this.filter=routeState.filter||'all';this.landing=this.navigation.storeLanding?this.navigation.storeLanding(this.navigation,route.categorySlug,location.search):this.navigation.STORE_LANDINGS?.[route.categorySlug]||null;this.d2Loading=!this.catalogue&&!this.snapshotUsable()&&!this.saleListing;try{if(this.landing?.shop)return this.skeletonBar(model,this.category)+this.d2shopPage(model,true);if(this.landing?.reels)return this.skeletonBar(model,this.category)+this.d2reels(model,true);const body=this.xgGuide()?this.d2giftGuide(this.landing,model,true):this.landing?this.d2sortLandingHtml(old.skeletonShop.call(this,route,model).replace(/^.*?<\/aside>/s,''),model):this.shop();return this.skeletonBar(model,this.category)+(this.landing&&!this.xgGuide()?this.d2landingFirstHtml(insertLandingTrust(body,this.bwShopTrustBar(this.landing?.lang==='de'||this.campaignGerman()))):body);}finally{Object.assign(this,saved);}};
  P.skeletonProduct=function(route,model){const tree=this.treeBody(true);if(tree)return this.shopbar()+tree;const html=old.skeletonProduct.call(this,route,model),special=route.productId==='8aaf5412-7f21-42c7-acfb-85dd8417d68c'||route.productId==='923c7a4c-93fe-460a-8e53-1ef546906021'||route.productId==='d35601ed-3b43-4269-afb9-32e7c3b1e128';const t=document.createElement('template');t.innerHTML=html;{const own=model?.products?.find(p=>p.wixProductId===route.productId);this.d2shipTitle(t.content,own);this.d2shopCrumb(t.content,own);}return special?t.innerHTML:t.innerHTML.replace('<div class="wrap">','<div class="wrap d2-standard">');};
  P.d2rowTarget=function(cards,kind,product){
  if(kind==='similar'&&isPersonalGiftPage(product))return {

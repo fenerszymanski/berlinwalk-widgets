@@ -841,9 +841,9 @@ select[data-ys="paper"]{width:100%;min-height:44px;padding:0 40px 0 12px;border:
  :host([design2]) .d2-browse{display:none}
  :host([design2]) .d2-bar-search,:host([design2]) .d2-bar-search.d2-compact-search{display:none;grid-row:3}
  :host([design2]) .d2-page-search{display:block}
- :host([design2]) .d2-listing:has(>.d2-empty){display:flex;flex-direction:column}
- :host([design2]) .d2-listing:has(>.d2-empty)>.bw-shop-trust{order:1}
- :host([design2]) .d2-listing:has(>.d2-empty)>.d2-list-title{margin-bottom:16px}
+ :host([design2]) .d2-listing:has(>.d2-empty:not(.d2-filter-none)){display:flex;flex-direction:column}
+ :host([design2]) .d2-listing:has(>.d2-empty:not(.d2-filter-none))>.bw-shop-trust{order:1}
+ :host([design2]) .d2-listing:has(>.d2-empty:not(.d2-filter-none))>.d2-list-title{margin-bottom:16px}
  :host([design2]) .d2-empty{padding:4px 0 32px}
  :host([design2]) .d2-address{grid-template-columns:84px minmax(0,1fr);gap:0 14px;margin-bottom:24px;padding:14px}
  :host([design2]) .d2-address figure{grid-row:1}
@@ -3258,3 +3258,50 @@ details.intro-more p{margin:0 0 14px;max-width:680px;line-height:1.55;color:var(
 .ys-second-view button:is([data-second-action=decline],[data-second-action=cancel]){background:none;color:var(--ink);text-decoration:underline;text-underline-offset:3px;padding-inline:6px}
 .ys-second-view button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 .ys-second-view button:disabled{opacity:.6;cursor:progress}
+/* 2 Jan 2027: a list starts with its products (design2.js d2productsFirst). Measured 1 Jan 2027 at 390 x 664: first T-shirt at 894 px, hoodie 745, mug 673, all below the first screen.
+   The box about delivery and payment and the way to the district finder take the third row of the grid, whatever the number of columns; the intro text stands after the list.
+   The first-order line (Wix embed, #wob-first) arrives seconds after the page. Its place under the heading is kept free: its own 8 + 54 + 14 px, one text line (16 px) more where the words wrap.
+   Widths measured on the live page on 2 Jan 2027: the English words wrap below a 300 px wide line, the German ones below 330 px; the line is 32 px narrower than the screen, in the district box 66 px. */
+:host([design2]) .d2-note{grid-column:1/-1;grid-row:3;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px}
+:host([design2]) .d2-note[hidden]{display:none}
+:host([design2]) .d2-note>.bw-shop-trust{flex:1 1 300px;max-width:none;margin:0;padding-inline:0}
+:host([design2]) .d2-note>p{margin:0}
+:host([design2]) .d2-note details{border:0}
+:host([design2]) .d2-note>:is(.d2-language-intro,.wob-bz){flex:1 0 100%}
+:host([design2]) .d2-first>.d2-intro,:host([design2]) .d2-after>*{max-width:65ch;margin-inline:auto;color:inherit;line-height:1.55}   /* the same measure and colour as the note of the house ([data-maker-note]) that follows: two paragraphs of one text */
+:host([design2]) .d2-first>.d2-intro{margin-block:28px -10px}
+:host([design2]) .d2-first:has(>.d2-intro){padding-bottom:0}
+:host([design2]) .d2-first>.d2-intro>p:last-child{margin-bottom:0}
+:host([design2]) .d2-head>h1.lead{margin-bottom:0}
+:host([design2]) .d2-after>:first-child{margin-top:0}
+:host([design2]) .d2-one-row .d2-sort svg{display:none}   /* a phone that was turned on its side keeps its page: the select shows its own arrow there */
+:host([design2]) [data-d2-room]{--d2-offer:76px}
+@media(max-width:395px){:host([design2]) [data-d2-room=de]:has(>.wob-bz){--d2-offer:92px}}
+@media(max-width:365px){:host([design2]) [data-d2-room]:has(>.wob-bz){--d2-offer:92px}}
+@media(max-width:361px){:host([design2]) [data-d2-room=de]{--d2-offer:92px}}
+@media(max-width:331px){:host([design2]) [data-d2-room]{--d2-offer:92px}}
+@media(min-width:501px){:host([design2]) [data-d2-room]{--d2-offer:81px}}
+:host([design2]) [data-d2-room] :is(h1.d2-list-title,.wob-bz>p):has(+ #wob-first){margin-bottom:0}
+:host([design2]) [data-d2-room]>h1.d2-list-title:not(:has(+ #wob-first)),:host([design2]) [data-d2-room]>.wob-bz>p:not(:has(+ #wob-first)){margin-bottom:calc(var(--d2-offer) + var(--d2-offer-end,0px))}
+:host([design2]) [data-d2-room] #wob-first{display:flow-root;min-height:var(--d2-offer);margin-bottom:var(--d2-offer-end,0px)}
+@media(max-width:740px){
+ :host([design2]) [data-d2-room]{--d2-offer-end:-6px}
+ :host([design2]) .d2-listing.d2-first{padding-top:10px}
+ :host([design2]) .d2-first>.d2-list-title{margin-bottom:8px}
+ :host([design2]) .d2-first>.d2-language-intro{margin:0 0 10px}
+ :host([design2]) .d2-first>:is(.d2-page-search,.d2-formats){margin-bottom:6px}
+ :host([design2]) .d2-first>.d2-corrected{margin-bottom:12px}
+ :host([design2]) .d2-first>.d2-collections{padding-bottom:6px;margin-bottom:8px}
+ :host([design2]) .d2-first>:is(.d2-tools,.d2-sortbar){margin-bottom:8px}
+ :host([design2]) .intro.d2-head,:host([design2]) .shelf.d2-first{padding-top:10px}
+ :host([design2]) .d2-first>.wob-bz{margin:0 0 10px;padding:6px 16px}
+ :host([design2]) .d2-first>.wob-bz h1{margin:0 0 4px}
+ :host([design2]) .d2-first>.wob-bz>p{margin-top:0}
+ :host([design2]) .d2-note>.wob-bz{margin:0;padding:4px 16px}
+ /* One row that scrolls sideways: the filters, then the sorting in the same dress. The number of products stays for screen readers and shows once a filter is on or somebody searched. */
+ :host([design2]) .d2-one-row .d2-sort{position:relative;flex:none;gap:6px;padding-left:14px;border:1px solid #aeb7a8;border-radius:24px;background:#fafaf5;color:var(--green);font:500 15px/1.2 'Space Grotesk','Space Grotesk Fallback',sans-serif;white-space:nowrap}
+ :host([design2]) .d2-one-row .d2-sort>span{position:static;width:auto;height:auto;overflow:visible;clip-path:none}
+ :host([design2]) .d2-one-row .d2-sort select{-webkit-appearance:none;appearance:none;min-height:42px;padding:8px 34px 8px 0;border:0;border-radius:22px;background:none}   /* its 16 px come from the focus-zoom block above (an iPhone zooms into smaller fields) */
+ :host([design2]) .d2-one-row .d2-sort svg{display:block;position:absolute;right:13px;top:50%;margin-top:-6px;pointer-events:none}
+ :host([design2]) .d2-one-row:not(.d2-page-search~*):not(:has(>.d2-applied:not([hidden])))>.d2-sortbar{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+}
