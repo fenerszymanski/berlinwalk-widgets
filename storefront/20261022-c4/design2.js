@@ -46,7 +46,7 @@ export function sizeOptionLabel(size,priceText,known,showPrice=SIZE_PRICE_IN_BOX
 // Without the file these pages stay as they were. A visitor who comes by a tap inside the store gets it with one more drawing, unless they already scrolled.
 const GUIDE_AT=/^\/(?:de\/)?category\/(?:berlin-posters|berlin-poster|berlin-landmark-posters|berlin-u-bahn-poster|berlin-everyday-posters|berlin-districts-prints|berlin-souvenirs|berlin-mugs|berlin-tote-bags|berlin-clothing|berlin-t-shirts|berlin-hoodies|berliner-sprueche|berlin-gifts|berlin-geschenke|personalised-berlin-prints|berlin-baby-t-shirts)\/?$/,guidePage=()=>typeof location!=='undefined'&&GUIDE_AT.test(String(location.pathname||''));
 let categoryGuides=null,guidesLoad=null,guideAsked=false;
-const loadGuides=()=>guidesLoad||(guidesLoad=import(new URL('category-guides.js?v=facts-261231',import.meta.url).href).then(m=>{categoryGuides=m;},()=>{guidesLoad=null;}));
+const loadGuides=()=>guidesLoad||(guidesLoad=import(new URL('category-guides.js?v=kiez-270102',import.meta.url).href).then(m=>{categoryGuides=m;},()=>{guidesLoad=null;}));
 const guideHtml=(store,slug)=>{
  if(!guidePage())return '';
  if(!categoryGuides&&!guideAsked){guideAsked=true;loadGuides().then(()=>{guideAsked=false;if(categoryGuides&&store.isConnected&&guidePage()&&scrollY<200)store.render();});}
