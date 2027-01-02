@@ -1,7 +1,17 @@
 {
  "schema": 1,
- "updated": "2027-01-02T06:15:04.000Z",
+ "updated": "2027-01-02T17:15:08.000Z",
  "reels": [
+  {
+   "id": "building-decoder-10-double-window",
+   "title": "You can't wipe this fog off from the room.",
+   "date": "2027-01-02T17:15:08.000Z",
+   "credits": "building-decoder-10-double-window",
+   "products": [
+    "hoodie-berlin-gaslaterne-sf500"
+   ],
+   "cover": "reels/building-decoder-10-double-window.webp"
+  },
   {
    "id": "open-the-map-32-half-ring",
    "title": "Berlin built half a ring road. I mean the inner one, the A 100.",
@@ -123,18 +133,6 @@
     "hoodie-berlin-colln-1652-sf500"
    ],
    "cover": "reels/open-the-map-30-ice-age-valley.webp"
-  },
-  {
-   "id": "family-address-1928",
-   "title": "This square at the foot of the TV Tower had front doors.",
-   "date": "2026-12-26T11:45:05.000Z",
-   "credits": "berlin-family-address-1928",
-   "products": [
-    "ys",
-    "ys1979",
-    "yshouse"
-   ],
-   "cover": "reels/family-address-1928.webp"
   }
  ]
 }
