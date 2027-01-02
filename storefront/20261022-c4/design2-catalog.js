@@ -221,7 +221,7 @@ export const HOME_THEMES=[
     u-bahn berlin-city-ubahn berlin-city-sbahn ringbahn-in-or-out-red ringbahn-einmal-rum ringbahn-sleeping-club
     potsdamer-strasse-deco nachtbus-0247 nachtfahrt-berlin berlin-tram-map alexanderplatz-tram ghost-stations gleisdreieck gleisdreieck-linocut
     u-bahn-two-sizes u8-blue-above-orange u8-weinmeisterstrasse anhalter-bahnhof-etching lehrter-stadtbahnhof-deco hauptbahnhof-winter-light
-    ostbahnhof-seven-arches ostkreuz-ligne-claire hochbahn-bauhaus old-u-bahn-bauhaus landwehrkanal-rain-night fox-on-the-ringbahn railway-mushroom-plate heidelberger-platz jannowitzbruecke kottbusser-tor kottbusser-tor-k-or-c
+    ostbahnhof-seven-arches ostkreuz-ligne-claire hochbahn-bauhaus old-u-bahn-bauhaus landwehrkanal-rain-night fox-on-the-ringbahn railway-mushroom-plate bellevue-platform-watercolour heidelberger-platz jannowitzbruecke kottbusser-tor kottbusser-tor-k-or-c
     hackescher-markt-curve spichernstrasse-crossing wittenbergplatz-grenander-hall yorckbruecken-bridge-row
     schlesisches-tor schoenhauser schoenhauser-allee dahlem spree-art-deco
     elevated-railway-1925 evening-tram-1924
@@ -243,7 +243,7 @@ export const HOME_THEMES=[
     'pr-berlin-twelve-districts yszuhause shirt-mein-kiez-vorderhaus-hinterhof-premium tote-fundstuecke-vom-boxi mug-kotti shirt-lichtenberg-balcony-classic berlin-street-sign',
     `berlin-twelve-districts all-12-berlin-districts-set friedrichshain-kreuzberg pankow charlottenburg-wilmersdorf spandau
     steglitz-zehlendorf tempelhof-schoeneberg neukoelln treptow-koepenick marzahn-hellersdorf lichtenberg reinickendorf
-    berlin-street-sign yszuhause mein-kiez-vorderhaus-hinterhof fundstuecke-vom-boxi berliner-tueren berlin-plattenbau kottbusser-tor
+    berlin-street-sign yszuhause mein-kiez-vorderhaus-hinterhof fundstuecke-vom-boxi berliner-tueren berlin-plattenbau dog-waits-pastel kottbusser-tor
     kotti prenzlauer-berg arkonaplatz-morning charlottenburg schoeneberg kreuzberg kudamm lankwitz dahlem frohnau nikolassee
     westend schoenhauser schoenhauser-allee marzahn moabit-water-ring wedding-fields staaken-church steinstuecken
     suedstern-midcentury wittenau-watercolour nikolaiviertel-bauhaus nikolaiviertel-linocut gesundbrunnen-linocut karlshorst-linocut rosenthaler-platz-watercolour viktoriapark-watercolour

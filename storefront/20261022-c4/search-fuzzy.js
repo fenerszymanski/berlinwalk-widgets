@@ -2,7 +2,7 @@
 // hit, the nearest words that really stand in the catalogue are tried, in English and German. A word with hits of its own is never changed,
 // words under four letters and numbers are never changed, real words for things the shop does not sell are never changed, and if nothing is near
 // the page stays empty.
-import {normaliseSearch, SEARCH_SYNONYMS} from './design2-catalog.js?v=foxmush-270101-v1';
+import {normaliseSearch, SEARCH_SYNONYMS} from './design2-catalog.js?v=bvdog-270102-v1';
 
 // Words the search adds to products by their kind (matchesSearch), so a typo in them is found too; written as they are shown.
 const KIND_WORDS = 'poster posters print prints mug mugs cup cups Tasse Tassen Kaffeetasse Kaffeetassen Becher hoodie hoodies shirt shirts tshirt tshirts tote Beutel Stoffbeutel Jutebeutel Tragetasche Kapuzenpullover Kapuzenpulli Kalender calendar Zeitung newspaper Geschenk Geschenke Hochzeitsgeschenk Geburtstagsgeschenk Weihnachtsgeschenk Einzugsgeschenk gift gifts Karte map Baum tree Straße street Luftbild aerial Adresse address personalisiert personalised download Hochzeit wedding Einzug Geburtstag birthday Weihnachten christmas Rahmen framed'.split(' ');

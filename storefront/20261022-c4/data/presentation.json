@@ -49083,5 +49083,51 @@
       }
     ],
     "wixProductId": "28e4ef9a-aefb-41be-8da5-4397cd72aa23"
+  },
+  {
+    "id": "dl-bellevue-platform-watercolour",
+    "name": "Bellevue Station Watercolour Printable",
+    "place": "Bellevue · Winter morning",
+    "image": "bellevue-platform-watercolour-fullart.jpg",
+    "alt": "Watercolour style picture of an S-Bahn platform at Bellevue on a winter morning: an empty track on the left, arched windows and an iron roof, one person waiting on the platform, one red and ochre train far off and the BELLEVUE, BERLIN footer at the lower left.",
+    "typeLine": "DIGITAL DOWNLOAD · 30 × 40 CM",
+    "kind": "digital",
+    "deliveryNote": "Digital download · 1 JPEG print file and a printing guide. No physical item.",
+    "deliveryDetails": "Your download includes one 3:4 sRGB JPEG, 3543 × 4724 px at 300 dpi for 30 × 40 cm, and a printing guide. The complete picture, footer included, is in the file. The same file prints without cropping at 45 × 60 cm and 60 × 80 cm, with softer detail at larger sizes. No physical poster, frame or decor is included.",
+    "group": "stories",
+    "visualCreditsHtml": "<p>No photograph or third-party picture is reproduced in this artwork. It is my own interpretation in a watercolour style, not an exact view of the station.</p><p>Place facts: <a href=\"https://www.dbenergie.de/dbenergie-de/aktuelles-presse/pressearchiv/berliner-s-bahn-wird-100-jahre-alt-13005118\">DB Energie, how the Berlin S-Bahn gets its power</a>; <a href=\"https://www.dbinfrago.com/resource/blob/13175446/c14b7bcfe0636bd561a517df232ad19c/TNB-INB-2026-data.pdf\">DB InfraGO, network conditions 2026</a>.</p>",
+    "sizeImages": {
+      "30x40 cm": "bellevue-platform-watercolour-30x40.jpg"
+    },
+    "gallery": [
+      {
+        "image": "bellevue-platform-watercolour-30x40.jpg",
+        "alt": "Complete artwork at 30 x 40 cm. Digital file only."
+      }
+    ],
+    "wixProductId": "2fa3e622-1fe8-4631-8f35-680b954c3762"
+  },
+  {
+    "id": "dl-dog-waits-pastel",
+    "name": "Dog at the Shop Pastel Printable",
+    "place": "Prenzlauer Berg · Evening",
+    "image": "dog-waits-pastel-fullart.jpg",
+    "alt": "Pastel style picture of a small dog sitting on the pavement and waiting at a shop door in Prenzlauer Berg in the evening: warm light in the shop window, an old corner house, a bicycle against the wall and the PRENZLAUER BERG, BERLIN footer at the lower left.",
+    "typeLine": "DIGITAL DOWNLOAD · 30 × 40 CM",
+    "kind": "digital",
+    "deliveryNote": "Digital download · 1 JPEG print file and a printing guide. No physical item.",
+    "deliveryDetails": "Your download includes one 3:4 sRGB JPEG, 3543 × 4724 px at 300 dpi for 30 × 40 cm, and a printing guide. The complete picture, footer included, is in the file. The same file prints without cropping at 45 × 60 cm and 60 × 80 cm, with softer detail at larger sizes. No physical poster, frame or decor is included.",
+    "group": "stories",
+    "visualCreditsHtml": "<p>No photograph or third-party picture is reproduced in this artwork. It is my own interpretation in a pastel style, not a particular shop or street.</p>",
+    "sizeImages": {
+      "30x40 cm": "dog-waits-pastel-30x40.jpg"
+    },
+    "gallery": [
+      {
+        "image": "dog-waits-pastel-30x40.jpg",
+        "alt": "Complete artwork at 30 x 40 cm. Digital file only."
+      }
+    ],
+    "wixProductId": "f790920a-bf62-4c90-8f6f-b2daf1b1f75d"
   }
 ]
