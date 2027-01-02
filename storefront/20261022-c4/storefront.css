@@ -748,6 +748,15 @@ select[data-ys="paper"]{width:100%;min-height:44px;padding:0 40px 0 12px;border:
 :host([design2]) .d2-empty{padding:50px 0 80px}
 :host([design2]) .d2-empty h2{margin-bottom:14px}
 :host([design2]) .d2-empty nav{display:flex;gap:12px;flex-wrap:wrap}
+/* Nothing found, but an address was typed (1 Jan 2027): my 1928 print for that place, above the categories. */
+:host([design2]) .d2-address{display:grid;grid-template-columns:132px minmax(0,1fr);gap:4px 24px;align-content:start;max-width:680px;margin:0 0 34px;padding:22px;border:1px solid #d5d8c8;border-radius:6px;background:#fff}
+:host([design2]) .d2-address figure{grid-row:1/4;align-self:start;margin:0}
+:host([design2]) .d2-address img{display:block;width:100%;height:auto;box-shadow:0 2px 8px rgba(7,47,30,.18)}
+:host([design2]) .d2-address figcaption{margin-top:5px;font-size:13px;line-height:1.2;text-align:center}
+:host([design2]) .d2-empty .d2-address h2{margin:0 0 6px;font-size:26px;line-height:1.2}
+:host([design2]) .d2-address p{margin:0;font-size:16px;line-height:1.45}
+:host([design2]) .d2-address-go{justify-self:start;display:flex;align-items:center;justify-content:center;min-height:48px;margin-top:10px;padding:8px 22px;border-radius:6px;background:var(--yellow);color:var(--green);font-weight:700;text-align:center;text-decoration:none}
+:host([design2]) .d2-address .d2-address-note{margin-top:8px;font-size:14px}
 :host([design2]) .d2-standard .product-layout{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);column-gap:48px;grid-template-areas:'gallery title' 'gallery buy' 'info info'}
 :host([design2]) .d2-standard .product-title{grid-area:title;margin-bottom:0}
 :host([design2]) .d2-standard .product-title h1{font:600 clamp(30px,3.3vw,47px)/1.12 var(--serif);margin-bottom:12px}
@@ -832,6 +841,16 @@ select[data-ys="paper"]{width:100%;min-height:44px;padding:0 40px 0 12px;border:
  :host([design2]) .d2-browse{display:none}
  :host([design2]) .d2-bar-search,:host([design2]) .d2-bar-search.d2-compact-search{display:none;grid-row:3}
  :host([design2]) .d2-page-search{display:block}
+ :host([design2]) .d2-listing:has(>.d2-empty){display:flex;flex-direction:column}
+ :host([design2]) .d2-listing:has(>.d2-empty)>.bw-shop-trust{order:1}
+ :host([design2]) .d2-listing:has(>.d2-empty)>.d2-list-title{margin-bottom:16px}
+ :host([design2]) .d2-empty{padding:4px 0 32px}
+ :host([design2]) .d2-address{grid-template-columns:84px minmax(0,1fr);gap:0 14px;margin-bottom:24px;padding:14px}
+ :host([design2]) .d2-address figure{grid-row:1}
+ :host([design2]) .d2-empty .d2-address h2{margin-bottom:4px;font-size:20px}
+ :host([design2]) .d2-address p{font-size:15px;line-height:1.4}
+ :host([design2]) .d2-address-go{grid-column:1/-1;justify-self:stretch;margin-top:12px}
+ :host([design2]) .d2-address .d2-address-note{grid-column:1/-1}
  :host([design2]) .d2-page-search input{font-size:16px}
  :host([design2]) .d2-page-search+.d2-query{display:none}
  :host([design2]) .d2-bar-search.d2-open{display:block}
@@ -842,6 +861,10 @@ select[data-ys="paper"]{width:100%;min-height:44px;padding:0 40px 0 12px;border:
  :host([design2]) .d2-groups-de,:host([design2]) .d2-groups-de.d2-open{gap:0 10px}
  :host([design2]) .d2-groups-de .d2-group>button{font-size:15px}
  :host([design2]) .d2-menu{position:static;grid-column:1/-1;grid-row:2;min-width:0;max-width:none;max-height:50vh;overflow-y:auto;background:var(--cream);border:0;border-top:1px solid var(--line);box-shadow:none;padding:4px 0 8px}
+}
+@media(max-width:374px){
+ :host([design2]) .d2-address{grid-template-columns:64px minmax(0,1fr);gap:0 12px;padding:12px}
+ :host([design2]) .d2-address-go{margin-top:10px}
 }
 @media(max-width:354px){:host([design2]) .d2-search-toggle{margin:0 -3px}}   /* at 320 px the 44 px icon ran 4 px into the logo and the EN link */
 @media(max-width:380px){

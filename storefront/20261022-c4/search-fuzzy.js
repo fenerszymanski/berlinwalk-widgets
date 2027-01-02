@@ -119,3 +119,19 @@ function attempt(tokens, words, found, keep) {
   for (const list of options) tries = tries.flatMap(t => list.map((word, rank) => ({words: [...t.words, word], rank: t.rank + rank}))).sort((a, b) => a.rank - b.rank).slice(0, 12);
   return tries.map(t => t.words.join(' ')).find(found) || '';
 }
+
+// A street or an address typed into the store search (1 Jan 2027). Of 54 different searches in December about 30 were one, and the page said "No results
+// found" although the store prints such places. Only used when the catalogue has no hit. It reads the shape of the words, not a street register:
+// a street word (Straße, Str., Weg, Platz, Allee, Damm, Ufer ...), a house number behind a name, or a Berlin postcode beside a name.
+const GOODS = new Set('poster posters print prints druck drucke hoodie hoodies shirt shirts tshirt tshirts tasse tassen mug mugs cup cups becher beutel tote tasche bag bags kalender calendar postkarte postkarten postcard postcards guide guides audio sticker aufkleber magnet magnete rahmen frame framed gerahmt leinwand canvas gutschein voucher iphone'.split(' '));
+const NOT_A_STREET = new Set('berlin kreuzberg linie line bus tram gleis platform groesse grosse size set teil part edition serie series nummer number nr tag day jahr year'.split(' '));
+export function isAddressSearch(query) {
+  const words = normaliseSearch(query).split(' ').filter(Boolean), q = words.join(' ');
+  if (!/[a-z]{3}/.test(q) || words.some(w => GOODS.has(w)) || /\bt shirts?\b/.test(q)) return false;
+  // "Nymphenburger Straße", "corinthstr", "Hernnhuter Weg", also with a slip in the ending ("rüdigerstrassr"); the street word alone is no address.
+  if (/[a-z0-9] ?(?:str|stras{1,2}[a-z]?|weg|platz|allee|damm|ufer|chaussee|promenade)(?: |$)/.test(q)) return true;
+  if (/^(?:\d+ )?(?:strasse|platz|allee|ufer) (?:der|des|am|vor) [a-z0-9]/.test(q)) return true;
+  if (words.length > 1 && words.some(w => /^1[0-4]\d{3}$/.test(w))) return true;
+  const unit = /^(?:x|cm|mm|m|km|min|uhr|eur|euro|euros|jahre|years|stuck|prozent|percent|\d+x\d+)$/;
+  return words.some((w, i) => i > 0 && /^[1-9]\d{0,2}[a-z]?$/.test(w) && /^[a-z]{4,}$/.test(words[i - 1]) && !NOT_A_STREET.has(words[i - 1]) && !unit.test(words[i + 1] || ''));
+}
