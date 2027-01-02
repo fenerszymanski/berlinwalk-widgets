@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2027-01-01T07:17:27.600Z",
+  "updatedAt": "2027-01-02T04:34:10.451Z",
   "source": "Wix Blog API",
   "popularSource": "Wix Blog metrics.views lifetime sort",
   "totalPosts": 518,
-  "toolsTotal": 0,
+  "toolsTotal": 423,
   "bookingUrl": "https://www.walkofberlin.com/book-berlin-walking-tour/berlin-then-and-now",
   "navTopics": [
     {
@@ -49,39 +49,39 @@
   ],
   "hero": {
     "lead": {
-      "title": "3 Days in Berlin in Winter: An Itinerary That Follows the Light",
-      "slug": "3-days-in-berlin-in-winter",
-      "path": "/post/3-days-in-berlin-in-winter",
-      "url": "https://www.berlinwalk.com/post/3-days-in-berlin-in-winter",
-      "excerpt": "3 days in Berlin in winter, planned by daylight: museums first, walks from 11:30 to 15:00, one view at sunset, and what to move when a Monday gets in the way.",
+      "title": "Potsdam in Winter: Which Palaces Are Open and Which Close",
+      "slug": "potsdam-in-winter",
+      "path": "/post/potsdam-in-winter",
+      "url": "https://www.berlinwalk.com/post/potsdam-in-winter",
+      "excerpt": "From 1 November most Potsdam palaces shorten their hours and many close until spring. Which ones stay open on which days, why a Monday from January leaves every palace door shut, and a board that shows the palaces open on your date.",
       "category": "Tourist Tips",
       "categorySlug": "tourist-tips",
       "topic": "when-to-visit",
       "topicLabel": "Month-by-Month Berlin",
-      "readTime": "6 min read",
-      "publishedDate": "2026-12-29T09:29:59.610Z",
-      "image": "https://static.wixstatic.com/media/5a08a3_6a109feb8ccb409889772d137f826ac6~mv2.jpg/v1/fill/w_980,h_650,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-cathedral-tv-tower-winter.jpg",
-      "thumb": "https://static.wixstatic.com/media/5a08a3_6a109feb8ccb409889772d137f826ac6~mv2.jpg/v1/fill/w_520,h_360,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-cathedral-tv-tower-winter.jpg",
-      "alt": "Berlin Cathedral and the TV Tower behind bare trees, with snow on the ground.",
-      "relatedToolSlug": "berlin-winter-day-planner"
+      "readTime": "7 min read",
+      "publishedDate": "2026-10-09T08:44:33.203Z",
+      "image": "https://static.wixstatic.com/media/5a08a3_ae24478d416140839e21cc6f32dfdc85~mv2.jpg/v1/fill/w_980,h_650,fp_0.50_0.50,q_88,enc_avif,quality_auto/sanssouci-snow-terraces.jpg",
+      "thumb": "https://static.wixstatic.com/media/5a08a3_ae24478d416140839e21cc6f32dfdc85~mv2.jpg/v1/fill/w_520,h_360,fp_0.50_0.50,q_88,enc_avif,quality_auto/sanssouci-snow-terraces.jpg",
+      "alt": "The vineyard terraces of Sanssouci Palace covered in snow, with the yellow palace and its green dome at the top and small conical yews in the white lawn below",
+      "relatedToolSlug": "potsdam-winter-palace-board"
     },
     "secondary": [
       {
-        "title": "New Year's Day in Berlin: What Is Open on 31 December and 1 January",
-        "slug": "new-years-day-in-berlin",
-        "path": "/post/new-years-day-in-berlin",
-        "url": "https://www.berlinwalk.com/post/new-years-day-in-berlin",
-        "excerpt": "Six state museums open on New Year's Eve, and many open at noon on New Year's Day. Check which markets are still running, how to get into the Brandenburg Gate party, and what to put in your two-day plan.",
+        "title": "3 Days in Berlin in Winter: An Itinerary That Follows the Light",
+        "slug": "3-days-in-berlin-in-winter",
+        "path": "/post/3-days-in-berlin-in-winter",
+        "url": "https://www.berlinwalk.com/post/3-days-in-berlin-in-winter",
+        "excerpt": "3 days in Berlin in winter, planned by daylight: museums first, walks from 11:30 to 15:00, one view at sunset, and what to move when a Monday gets in the way.",
         "category": "Tourist Tips",
         "categorySlug": "tourist-tips",
         "topic": "when-to-visit",
         "topicLabel": "Month-by-Month Berlin",
         "readTime": "6 min read",
-        "publishedDate": "2026-12-16T09:49:11.679Z",
-        "image": "https://static.wixstatic.com/media/5a08a3_a046555aac8d4058ae60caa5158545b0~mv2.jpg/v1/fill/w_980,h_650,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-berlin-skyline-fireworks.jpg",
-        "thumb": "https://static.wixstatic.com/media/5a08a3_a046555aac8d4058ae60caa5158545b0~mv2.jpg/v1/fill/w_520,h_360,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-berlin-skyline-fireworks.jpg",
-        "alt": "A large firework burst lights the night sky above dark Berlin rooftops, with the illuminated TV Tower on the right.",
-        "relatedToolSlug": "berlin-new-year-open-planner"
+        "publishedDate": "2026-12-29T09:29:59.610Z",
+        "image": "https://static.wixstatic.com/media/5a08a3_6a109feb8ccb409889772d137f826ac6~mv2.jpg/v1/fill/w_980,h_650,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-cathedral-tv-tower-winter.jpg",
+        "thumb": "https://static.wixstatic.com/media/5a08a3_6a109feb8ccb409889772d137f826ac6~mv2.jpg/v1/fill/w_520,h_360,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-cathedral-tv-tower-winter.jpg",
+        "alt": "Berlin Cathedral and the TV Tower behind bare trees, with snow on the ground.",
+        "relatedToolSlug": "berlin-winter-day-planner"
       },
       {
         "title": "Berlin in January 2027: Weather, the Cheapest, Quietest Month, and What to Do",
@@ -118,23 +118,6 @@
         "relatedToolSlug": "gruene-woche-hall-planner"
       },
       {
-        "title": "Potsdam in Winter: Which Palaces Are Open and Which Close",
-        "slug": "potsdam-in-winter",
-        "path": "/post/potsdam-in-winter",
-        "url": "https://www.berlinwalk.com/post/potsdam-in-winter",
-        "excerpt": "From 1 November most Potsdam palaces shorten their hours and many close until spring. Which ones stay open on which days, why a Monday from January leaves every palace door shut, and a board that shows the palaces open on your date.",
-        "category": "Tourist Tips",
-        "categorySlug": "tourist-tips",
-        "topic": "when-to-visit",
-        "topicLabel": "Month-by-Month Berlin",
-        "readTime": "7 min read",
-        "publishedDate": "2026-10-09T08:44:33.203Z",
-        "image": "https://static.wixstatic.com/media/5a08a3_ae24478d416140839e21cc6f32dfdc85~mv2.jpg/v1/fill/w_980,h_650,fp_0.50_0.50,q_88,enc_avif,quality_auto/sanssouci-snow-terraces.jpg",
-        "thumb": "https://static.wixstatic.com/media/5a08a3_ae24478d416140839e21cc6f32dfdc85~mv2.jpg/v1/fill/w_520,h_360,fp_0.50_0.50,q_88,enc_avif,quality_auto/sanssouci-snow-terraces.jpg",
-        "alt": "The vineyard terraces of Sanssouci Palace covered in snow, with the yellow palace and its green dome at the top and small conical yews in the white lawn below",
-        "relatedToolSlug": "potsdam-winter-palace-board"
-      },
-      {
         "title": "Berlin Public Transport for Tourists: Tickets, Zones, Prices and Validation",
         "slug": "berlin-public-transport-explained-for-tourists-u-bahn-s-bahn-tram-bus",
         "path": "/post/berlin-public-transport-explained-for-tourists-u-bahn-s-bahn-tram-bus",
@@ -150,6 +133,23 @@
         "thumb": "https://static.wixstatic.com/media/5a08a3_09bdf461857549d291c3769973fe3a9b~mv2.png/v1/fill/w_520,h_360,fp_0.50_0.50,q_88,enc_avif,quality_auto/nsplsh_8c97b9e50ab54e0b9a53b8d3982f4ce4~mv2.jpg",
         "alt": "Yellow train speeding through Konstanzer Strasse station. The wall has bold stripes and text. Ceiling lights illuminate the platform.",
         "relatedToolSlug": "transport-ticket-calculator"
+      },
+      {
+        "title": "The Reichstag Fire: Where It Happened, Episode 13",
+        "slug": "where-it-happened-reichstag-fire",
+        "path": "/post/where-it-happened-reichstag-fire",
+        "url": "https://www.berlinwalk.com/post/where-it-happened-reichstag-fire",
+        "excerpt": "Episode 13 of Where It Happened: the night of 27 February 1933, when the Reichstag burned and a young Dutchman, Marinus van der Lubbe, was arrested inside. The decree of the next day that suspended basic rights, the arrests, the Enabling Act voted in the Kroll Opera, the Leipzig trial, the verdict overturned decades later, and the question of who set the fire that historians still argue about.",
+        "category": "Where It Happened",
+        "categorySlug": "where-it-happened",
+        "topic": "free-budget",
+        "topicLabel": "Free & Budget",
+        "readTime": "13 min read",
+        "publishedDate": "2027-01-01T07:14:28.920Z",
+        "image": "https://static.wixstatic.com/media/5a08a3_4e25c8bd2c2d46e7aa222e9faa05fa6c~mv2.jpg/v1/fill/w_980,h_650,fp_0.50_0.50,q_88,enc_avif,quality_auto/cover-reichstag-fire-1933.jpg",
+        "thumb": "https://static.wixstatic.com/media/5a08a3_4e25c8bd2c2d46e7aa222e9faa05fa6c~mv2.jpg/v1/fill/w_520,h_360,fp_0.50_0.50,q_88,enc_avif,quality_auto/cover-reichstag-fire-1933.jpg",
+        "alt": "Black and white photograph of the Reichstag building on fire on the night of 27 February 1933, with smoke and flames above the facade",
+        "relatedToolSlug": "berlin-free-things-to-do"
       }
     ]
   },
@@ -298,23 +298,6 @@
       "relatedToolSlug": "berlin-landmarks-map"
     },
     {
-      "title": "Best Christmas Markets in Berlin 2026: Which Ones Are Actually Worth It",
-      "slug": "best-christmas-markets-berlin-2026",
-      "path": "/post/best-christmas-markets-berlin-2026",
-      "url": "https://www.berlinwalk.com/post/best-christmas-markets-berlin-2026",
-      "excerpt": "Choose a Berlin Christmas market for 2026: compare dates, locations, entry fees and local picks, with a map for planning your visit.",
-      "category": "Tourist Tips",
-      "categorySlug": "tourist-tips",
-      "topic": "practical",
-      "topicLabel": "Practical Berlin",
-      "readTime": "12 min read",
-      "publishedDate": "2026-06-07T10:50:14.548Z",
-      "image": "https://static.wixstatic.com/media/5a08a3_f8ac892c6dfd4b5eb74c6252ca2ee8a2~mv2.jpg/v1/fill/w_980,h_650,fp_0.50_0.50,q_88,enc_avif,quality_auto/gendarmenmarkt.jpg",
-      "thumb": "https://static.wixstatic.com/media/5a08a3_f8ac892c6dfd4b5eb74c6252ca2ee8a2~mv2.jpg/v1/fill/w_520,h_360,fp_0.50_0.50,q_88,enc_avif,quality_auto/gendarmenmarkt.jpg",
-      "alt": "WeihnachtsZauber Gendarmenmarkt under the winter lights",
-      "relatedToolSlug": "christmas-markets-map"
-    },
-    {
       "title": "KitKatClub Berlin: Dress Code, Door Policy and What First-Timers Should Know",
       "slug": "kitkatclub-berlin-dress-code",
       "path": "/post/kitkatclub-berlin-dress-code",
@@ -330,6 +313,23 @@
       "thumb": "https://static.wixstatic.com/media/5a08a3_0066554dcc69430c98f3930d442c0fe1~mv2.jpg/v1/fill/w_520,h_360,fp_0.50_0.50,q_88,enc_avif,quality_auto/01-koepenicker-76-wall.jpg",
       "alt": "The black painted, heavily graffitied corner building at Brückenstraße 1 and Köpenicker Straße 76 in Berlin-Mitte",
       "relatedToolSlug": "berlin-first-day-planner"
+    },
+    {
+      "title": "Best Christmas Markets in Berlin 2026: Which Ones Are Actually Worth It",
+      "slug": "best-christmas-markets-berlin-2026",
+      "path": "/post/best-christmas-markets-berlin-2026",
+      "url": "https://www.berlinwalk.com/post/best-christmas-markets-berlin-2026",
+      "excerpt": "Choose a Berlin Christmas market for 2026: compare dates, locations, entry fees and local picks, with a map for planning your visit.",
+      "category": "Tourist Tips",
+      "categorySlug": "tourist-tips",
+      "topic": "practical",
+      "topicLabel": "Practical Berlin",
+      "readTime": "12 min read",
+      "publishedDate": "2026-06-07T10:50:14.548Z",
+      "image": "https://static.wixstatic.com/media/5a08a3_f8ac892c6dfd4b5eb74c6252ca2ee8a2~mv2.jpg/v1/fill/w_980,h_650,fp_0.50_0.50,q_88,enc_avif,quality_auto/gendarmenmarkt.jpg",
+      "thumb": "https://static.wixstatic.com/media/5a08a3_f8ac892c6dfd4b5eb74c6252ca2ee8a2~mv2.jpg/v1/fill/w_520,h_360,fp_0.50_0.50,q_88,enc_avif,quality_auto/gendarmenmarkt.jpg",
+      "alt": "WeihnachtsZauber Gendarmenmarkt under the winter lights",
+      "relatedToolSlug": "christmas-markets-map"
     }
   ],
   "shelves": [
