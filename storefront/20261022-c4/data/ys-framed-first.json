@@ -1,0 +1,5 @@
+{
+  "schema": 1,
+  "name": "Framed first on the 1928 phone page. Only a boolean true turns it on. ?framed=1 shows it to one visitor, ?framed=0 forces it off.",
+  "on": true
+}

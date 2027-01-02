@@ -88,6 +88,8 @@
   // 19 Dec 2026 (Yusuf: "soru işaretleri ... nerede varsa", then "ürün sayfalarını da kontrol et"): marks the store fonts lack are drawn as SVG, not typed; a browser without a fallback font showed a boxed "?" (✓ ✕ ★ ✎ ＋ are in neither Space Grotesk nor Arial).
   const BW_CHECK_SVG = '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.125em"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>', BW_CLOSE_SVG = '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.125em"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
   const asset = value => {
+    // 2 Jan 2027: the framed print stands first on the 1928 phone page. The first match wins.
+    if(['street-configurator.js','storefront.css'].includes(value))return new URL(value+'?v=framed-270102',base).href;
     // 2 Jan 2027: lists start with their products on a phone. The first match wins.
     if(['design2.js','listing-filters.js','storefront.css'].includes(value))return new URL(value+'?v=first-270102',base).href;
     // 1 Jan 2027: a street or an address typed into the search gets the 1928 print as an answer. The first match wins.
@@ -3087,6 +3089,7 @@ const pending79=this.ysIs1979?.()&&!this.ysMod1979;
       this.ysApi.priceHtml=(amount,state)=>{if(Number(state.homesCount)>1)return money('EUR',amount);const id=this.ysMod.ysProductId(state,this.ysWallIds()),isDigital=this.ysMod.ysDigital(state);return this.campaignPrice({source:'wix',currency:'EUR',wixProductId:id,priceCents:Math.round(amount*100)},amount,isDigital?null:this.ysMod.ysChoices(state));};
       this.ysApi.remount=()=>this.render();
       this.ysApi.multiPaused=this.bfActive();
+      this.ysApi.framedFirst=!p1979&&this.ysFramedFirst();
       this.ysApi.flowOn=this.ysFlowOn();this.ysApi.flowKind=this.bwFlowKind?.()||'';this.ysApi.flowSync=()=>this.bwFlowSync?.();this.ysApi.flowTeardown=()=>this.bwFlowTeardown?.();this.ysApi.flowChanged=()=>requestAnimationFrame(()=>{try{this.deAssistantViewport?.();this.onCartViewport?.();}catch(e){}});   // the phone flow of the plain 1928 page (design2.js)
       this.ysApi.finderPreview=finderPreview;
       this.ysApi.copyOk=()=>!this.bfActive()&&this.cart?.coupon?.kind!=='other'&&this.ysMultiCount()===0;   // "one more copy" row (19 Dec 2026): the saving is paused in a sale window and not given next to another code; with another 1928/1979/house/tree item in the cart two more would be the 15 % tier, so the row's 10 % amount (and the button, 20 Dec) would not match the cart (1979 too since 20 Dec)
@@ -3137,6 +3140,11 @@ const pending79=this.ysIs1979?.()&&!this.ysMod1979;
     ysFlowEarly() {
       if(ysFlowAsked||!/^(?:\/de)?\/product-page\/(?:your-berlin-street-in-1928-|your-west-berlin-street-in-1979-personalised-aerial-print|what-these-walls-have-seen-personalised-house-print)/.test(location.pathname))return;
       ysFlowAsked=true;
+      // Framed first on the 1928 page (data/ys-framed-first.json), asked at the same early moment. A page drawn before this answer is drawn once more, but only while nothing is typed or picked, so nothing changes under the visitor's hands.
+      if(/\/your-berlin-street-in-1928-/.test(location.pathname))dataTools.then(({readStoreJson})=>readStoreJson(asset('data/ys-framed-first.json'),{cache:'no-cache'})).then(file=>{YS_SW.framedFirst=file?.on===true;
+        if(YS_SW.framedFirst)try{for(const store of new Set([this,document.querySelector('bw-storefront')])){const box=store?.shadowRoot?.querySelector('.surface .ys-layout:not([data-framed-first])'),field=box?.querySelector('[data-ys="q"]');
+          if(box&&store.ysFramedFirst?.()&&store.bwFlowActive?.()&&!store.ys?.lat&&field&&!field.value&&store.shadowRoot.activeElement!==field)store.render();}}catch(e){}
+      },()=>{});
       dataTools.then(({readStoreJson})=>readStoreJson(asset('data/ys-flow.json'),{cache:'no-cache'})).then(file=>{if(file?.on===true)YS_SW.flow=true;if(file?.y1979===true)YS_SW.flow1979=true;if(file?.house===true)YS_SW.flowHouse=true;
         // The house page has no switch read of its own at mount (ysSwitches runs on the 1928 and 1979 pages): a page that was drawn the old way before this answer arrived is drawn once more.
         try{if(file?.house===true&&this.bwFlowKind?.()==='house'&&this.bwFlowActive?.()&&this.shadowRoot?.querySelector('.surface .ys-layout:not([data-ys-flow])'))this.render();}catch(e){}
@@ -3146,6 +3154,11 @@ const pending79=this.ysIs1979?.()&&!this.ysMod1979;
       if(!kind)return false;
       try{const f=new URLSearchParams(location.search).get('flow');if(f==='0')return false;if(f==='2')return true;}catch(e){}
       return (kind==='1979'?YS_SW.flow1979:kind==='house'?YS_SW.flowHouse:YS_SW.flow)===true;
+    }
+    // "Framed first" on the 1928 phone page (2 Jan 2027, Yusuf, K312): data/ys-framed-first.json {"on": true} for everybody, ?framed=1 for one visitor, ?framed=0 forces it off. Off when the file is missing or says anything else.
+    ysFramedFirst() {
+      try{const f=new URLSearchParams(location.search).get('framed');if(f==='0')return false;if(f==='1')return true;}catch(e){}
+      return YS_SW.framedFirst===true;
     }
     ysSwitches() {
       if(ysSwAsked)return;

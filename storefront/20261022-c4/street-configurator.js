@@ -1161,9 +1161,9 @@ export const FLOW_ADDR_HTML = '<div class="ys-addr" data-ys="addrrow" hidden><bu
 // ---- The behaviour of the phone flow, shared by the 1928, 1979 and house configurators ----
 // 10 Dec 2026: the block that ran inline in the 1928 mountConfigurator (9 Dec 2026), moved here word for word so the other two pages run the same code. `$` finds a [data-ys] element of the page, `input` is the search field,
 // `tabs` the tab list and `first` the tab that shows first. Called only when the flow is on for this page (phone, gate). Returns {setTab, revealMail, paint}; `paint` is what showPoint calls once a spot is on the poster.
-export function phonePricePair(de, {digitalNote = '', aboveBuy = false} = {}) {
+export function phonePricePair(de, {digitalNote = '', aboveBuy = false, framedFirst = false} = {}) {
   const box = (format, text, note = '') => `<button type="button" data-ys-pick-format="${format}" aria-pressed="false">${note ? `<span class="ys-pair-head"><span>${text}</span> <strong></strong></span> <small class="ys-pair-note">${note}</small>` : `<span>${text}</span> <strong></strong>`}</button>`;
-  return `<div class="ys-price-pair bw-raw" data-ys="pricepair"${aboveBuy ? ' data-ys-pair-buy' : ''} role="group" aria-label="${de?'Druck oder Datei':'Print or file'}" hidden>${box('poster','Poster')}${box('digital',de?'Druckdatei':'Digital file',digitalNote)}</div>`;
+  return `<div class="ys-price-pair bw-raw" data-ys="pricepair"${aboveBuy ? ' data-ys-pair-buy' : ''} role="group" aria-label="${de?'Druck oder Datei':'Print or file'}" hidden>${framedFirst ? `<button type="button" class="ys-pair-framed" data-ys-pick-format="framed" aria-pressed="false"><span class="ys-pair-what"><b>${de?'Gerahmt':'Framed'}</b> <small>${de?'Holzrahmen mit Acrylglas':'Wooden frame, acrylic glass'}</small></span> <strong></strong></button>` : ''}${box('poster',framedFirst?(de?'Nur Poster':'Poster only'):'Poster')}${box('digital',de?'Druckdatei':'Digital file',digitalNote)}</div>`;
 }
 const SAMPLE_ZOOM_ICON = '<svg viewBox="0 0 24 24" width="10" height="10" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" d="M10.5 4a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13zm4.8 11.3L20.5 20.5M10.5 8v5M8 10.5h5"/></svg>';
 export const YS_SAMPLE_PROOF_DE = Object.freeze({
@@ -1588,6 +1588,9 @@ export function mountConfigurator(host, state, api) {
   // existing time-limited inbox trial with a different screen. The trial owns its cutoff.
   const reviewPhone = flow && hasQuickFormats && !api.multiPaused;
   const oneStep = reviewPhone && !api.keepPosterTrial;
+  // Framed first (2 Jan 2027, Yusuf, K312): the visitor's own street is shown in its frame as soon as it is found, and the framed print stands first among the three choices. Never for ad layouts, a return from the preview mail or an example.
+  const framedFirst = oneStep && !ad && api.framedFirst === true && api.framed === true;
+  host.toggleAttribute('data-framed-first', framedFirst);
   const trial = () => oneStep && !ad && !state.example && !api.mailReturning && mailPilotOpen();
   const armForPage = () => trial() ? (mailPilotArm ||= Math.random() < 0.5 ? 'a' : 'b') : '';
   api.mailArm = trial() && api.cartStage?.() ? api.mailArm : '';
@@ -1602,7 +1605,7 @@ export function mountConfigurator(host, state, api) {
   const tabsHtml = flow ? flowTabsHtml(FLOW_TABS.map(([k,t]) => [k, k === 'size' ? 'Format' : t]), state.tab || 'colour') : '';
   // Only the single-address phone layout. Price changes never replace the real format
   // controls, and both routes use chooseFormat, the same variant and the same cart line.
-  const pricePair = flow && hasQuickFormats && !api.multiPaused ? phonePricePair(mailLocale()==='de', adDePhone ? {digitalNote: ysAdText(true).digitalNote, aboveBuy: true} : {}) : '';
+  const pricePair = flow && hasQuickFormats && !api.multiPaused ? phonePricePair(mailLocale()==='de', adDePhone ? {digitalNote: ysAdText(true).digitalNote, aboveBuy: true} : {framedFirst}) : '';
   const sampleProofMarkup = adDePhone && pricePair ? ysSampleProofHtml(new URL('./assets/gallery-e0778d865a4bd846c6367f4f.jpg', import.meta.url).href, new URL('./assets/gallery-3b4d1c15733d5667df3235f3.jpg', import.meta.url).href) : null;
   const addrHtml = flow ? FLOW_ADDR_HTML : '';
   visual.innerHTML = `<div class="ys-visual">
@@ -1762,15 +1765,16 @@ export function mountConfigurator(host, state, api) {
       if (formatLine) formatLine.textContent = ysAdFormatLine(adDe, host.dataset.ysFmt, ysSize(state));
     }
     if (pricePair) {
-      const pair = $('pricepair'), print = currentPrice({...state,format:'poster'}), file = api.digitalPrice;
+      const pair = $('pricepair'), print = currentPrice({...state,format:'poster'}), file = api.digitalPrice, wall = framedFirst ? currentPrice({...state,format:'framed'}) : NaN;
       if (pair) {
         pair.hidden = !api.digital || ![print,file].every(n=>Number.isFinite(n) && n>0);
         if (!pair.hidden) {
           const money = new Intl.NumberFormat(mailLocale()==='de'?'de-DE':'en-IE',{style:'currency',currency:'EUR'});
           pair.querySelectorAll('button[data-ys-pick-format]').forEach(button=>{
-            const digital = button.dataset.ysPickFormat==='digital';
-            button.setAttribute('aria-pressed',String(digital ? ysDigital(state) : !mounted && !ysDigital(state)));
-            const price = button.querySelector('strong'), text = money.format(digital?file:print);
+            const digital = button.dataset.ysPickFormat==='digital', inFrame = button.dataset.ysPickFormat==='framed';
+            if (inFrame) button.hidden = !(Number.isFinite(wall) && wall>0);
+            button.setAttribute('aria-pressed',String(inFrame ? framed : digital ? ysDigital(state) : !mounted && !ysDigital(state)));
+            const price = button.querySelector('strong'), text = inFrame && button.hidden ? '' : money.format(inFrame?wall:digital?file:print);
             if (price.textContent!==text) price.textContent=text;
           });
         }
@@ -1791,7 +1795,7 @@ export function mountConfigurator(host, state, api) {
     const multiLine=host.querySelector('[data-ys-multi-line]');if(multiLine)multiLine.hidden=mounted;   // the line under the add button follows the box (1 Dec 2026)
     if(adDePhone){if(multi)multi.hidden=true;if(multiLine)multiLine.hidden=true;}
     paintSampleProof();
-    $('mail').hidden=mounted||!state.lat||state.noPhoto===true;
+    $('mail').hidden=(mounted&&!(framedFirst&&framed))||!state.lat||state.noPhoto===true;   // framed first: the free preview by mail stays on offer
     const gift=host.querySelector('[data-ys-gift]');if(gift)gift.hidden=mounted;
     const root=host.getRootNode();
     root.querySelectorAll('[data-ys-mounted-spec]').forEach(el=>{el.hidden=!mounted;el.textContent=framed?FRAMED_SPEC:alu?ALUMINIUM_SPEC:acr?ACRYLIC_SPEC:CANVAS_SPEC;});
@@ -1867,7 +1871,7 @@ export function mountConfigurator(host, state, api) {
     if (format === previous || api.busy()) return;
     if (!ysDigital(state)) state.lastPrintFormat = previous;
     resetPosterOffer();
-    state.format = format;
+    state.format = format; state.formatChosen = true;
     if (!state.manualBlank) state.confirming = null;
     if (['digital','framed','canvas','aluminium','acrylic'].includes(format)) api.track?.(format);
     paintVariant();
@@ -2010,7 +2014,7 @@ export function mountConfigurator(host, state, api) {
       stage.after(section);
       const heading = section.querySelector('.ys-decision-head');
       const lookRow = $('look');
-      if (lookRow) heading.append(lookRow);
+      if (lookRow) (framedFirst ? stage : heading).append(lookRow);   // framed first: the large photos open from the picture, and the name row (it stands on the print) makes room for the third choice
       heading.after(pair);
       section.querySelector('[data-review-state]').after(panel);
       const question = panel.querySelector('p');
@@ -2078,11 +2082,11 @@ export function mountConfigurator(host, state, api) {
     set(section.querySelector('[data-review-area]'),state.area || '');
     const spec = section.querySelector('[data-review-spec]');
     const mounted = ysMounted(state), unit = toCents(currentPrice(state));
-    section.toggleAttribute('data-mounted',mounted);
+    section.toggleAttribute('data-mounted',mounted && !(framedFirst && state.format === 'framed'));   // with the framed choice in the row above, the three choices stay on screen
     const specText = ysAdFormatLine(adDe,state.format,ysSize(state));
     const file = addFileWanted(state,api) ? toCents(api.digitalPrice) : 0;
     const supplement = file ? words(' Dazu JPG und PDF ',' Plus JPG and PDF ') + money(file,adDe) : '';
-    set(spec,mounted && unit ? specText + ' ' + money(unit,adDe) + supplement : specText);
+    set(spec,mounted && unit && !(framedFirst && state.format === 'framed' && !file) ? specText + ' ' + money(unit,adDe) + supplement : specText);
     spec.hidden = !mounted && !!$('pairline') && !pair.hidden;
     if (mounted && unit) {
       const button = panel.querySelector('[data-ys-yes]');
@@ -2237,7 +2241,8 @@ export function mountConfigurator(host, state, api) {
     if ($('look')) $('look').hidden = false;
     $('sheet').hidden = false; $('example').hidden = true; $('fields').hidden = false;
     if (fresh || state.noPhoto) state.noPhoto = false;   // measured again below for every spot
-    $('mail').hidden = ysMounted(state);
+    if (framedFirst && fresh && !state.formatChosen && !state.example && !api.mailReturning && (state.format || 'poster') === 'poster' && Number(currentPrice({...state, format: 'framed'})) > 0) state.format = 'framed';   // only until the visitor has chosen a format
+    $('mail').hidden = ysMounted(state) && !(framedFirst && state.format === 'framed');
     if (fresh) state.blank = false;   // a new spot starts without the "It is blank" verdict
     if (fresh) $('undo').hidden = true;   // a new spot starts without the "It is blank" verdict
     paintShare();   // the share block is there whenever a spot is, also on framed and canvas; gone after "It is blank" (the 1928 survey did not reach that spot)
