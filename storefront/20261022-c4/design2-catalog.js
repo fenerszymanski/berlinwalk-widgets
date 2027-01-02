@@ -3,7 +3,7 @@ export const normaliseSearch = value => String(value||'').normalize('NFKD').repl
 export const SEARCH_SYNONYMS = Object.freeze([
  ['hoodie','hoodies','kapuzenpullover','kapuzenpulli'],['tote','tote bag','tote bags','bag','bags','beutel','stoffbeutel','jutebeutel','tasche','tragetasche'],['fernsehturm','tv tower','television tower'],['mauer','wall','divided berlin'],['weltzeituhr','world clock'],
  ['geisterbahnhofe','ghost stations'],['siegessaule','victory column'],['bezirk','district'],['bezirke','districts'],
- ['spati','spaeti','late shop'],['schonhauser','schoenhauser'],['neukolln','neukoelln'],['kopenick','koepenick'],
+ ['spati','spaeti','late shop'],['schonhauser','schoenhauser'],['neukolln','neukoelln'],['kopenick','koepenick'],['oberschoneweide','oberschoeneweide'],['schoneberg','schoeneberg'],
  ['markthallen','market halls'],['strassenbahn','tram'],['ubahn','u bahn','underground'],['flughafen','airport','tempelhof'],
  ['kalender','calendar'],['zeitung','newspaper'],['geschenk','geschenke','gift','gifts'],['luftbild','aerial','luftbilder'],
  ['geburtstag','birthday'],['foto','photo'],['bahnhof','station'],['grunewald','forest','wald'],
@@ -230,7 +230,8 @@ export const HOME_THEMES=[
     berlin-nur-eine-station
     two-level-u-bahn tram-overhead-crossing tram-s-curve tram-turning-loop berlin-viaduct-teapot
     wohnung-mit-durchzug
-    berlin-auf-links-kotti`),
+    berlin-auf-links-kotti
+    hellersdorf kladow`),
   topic('imbiss','Spätis & snacks','Späti & Imbiss',
     'shirt-doner-bear-eating-classic ed-print-04-spaeti tote-ein-bund-berlin mug-berliner-wochenmarkt baby-tee-kreuzberg-currywurst hoodie-currywurst-sf500',
     `currywurst kreuzberg-currywurst doner-bear-queue doner-bear-eating spaeti berlin-after-dark-spaeti spaeti-nur-kurz
@@ -238,7 +239,8 @@ export const HOME_THEMES=[
     mit-allem-bitte-vintage mit-allem-bitte-watercolour fuer-hier-oder-zum-mitnehmen-vintage fuer-hier-oder-zum-mitnehmen-watercolour
     berlin-0317-wedding-bakery berlin-0317-spaeti-cat berlin-0317-currywurst-for-two
     berlin-spaeti-fox berlin-schrippe-sparrow
-    bienenstich-cake-box berlin-pfannkuchen-box plum-crumble-cake-box`),
+    bienenstich-cake-box berlin-pfannkuchen-box plum-crumble-cake-box
+    schoeneberg`),
   topic('kiez','Neighbourhoods','Kieze & Bezirke',
     'pr-berlin-twelve-districts yszuhause shirt-mein-kiez-vorderhaus-hinterhof-premium tote-fundstuecke-vom-boxi mug-kotti shirt-lichtenberg-balcony-classic berlin-street-sign',
     `berlin-twelve-districts all-12-berlin-districts-set friedrichshain-kreuzberg pankow charlottenburg-wilmersdorf spandau
@@ -254,7 +256,8 @@ export const HOME_THEMES=[
     berlin-0317-wedding-bakery berlin-0317-currywurst-for-two berlin-0317-above-the-rooftops
     berlin-zu-verschenken-cat berlin-spaeti-fox berlin-balcony-neighbours berlin-fotoautomat-raccoon
     berlin-hinterhofkino berlin-ab-hier-zu-zweit berlin-kocht berlin-4-og-ohne-aufzug
-    open-door-brandwand yellow-lamp-brandwand tiled-stove-brandwand top-step-brandwand red-curtain-brandwand basement-launderette underground-water-vault cellar-rehearsal-room cornflower-street-bin poppy-water-pump cherry-blossom-postbox white-lilac-gas-lantern primrose-utility-box berlin-pink-balloon berlin-staircase-type berlin-long-shadow no-photos-tonight kreuzberg-36-safety-pin berlin-night-out-fotoautomat oberbaum-walk-home altbau-key-ring record-crate-fire-escape record-crate-frankfurter-tor oberbaumbruecke-at-night altbau-bookends factory-studio-bookends winged-griffins-bridge courtyard-noir-cinema corner-cafe-teacup`),
+    open-door-brandwand yellow-lamp-brandwand tiled-stove-brandwand top-step-brandwand red-curtain-brandwand basement-launderette underground-water-vault cellar-rehearsal-room cornflower-street-bin poppy-water-pump cherry-blossom-postbox white-lilac-gas-lantern primrose-utility-box berlin-pink-balloon berlin-staircase-type berlin-long-shadow no-photos-tonight kreuzberg-36-safety-pin berlin-night-out-fotoautomat oberbaum-walk-home altbau-key-ring record-crate-fire-escape record-crate-frankfurter-tor oberbaumbruecke-at-night altbau-bookends factory-studio-bookends winged-griffins-bridge courtyard-noir-cinema corner-cafe-teacup
+    heiligensee karlshorst hellersdorf alt-marzahn weissensee oberschoeneweide kladow moabit friedrichshain wilmersdorf mahlsdorf`),
   topic('natur','Parks & waterways','Parks & Wasser',
     'ed-print-14-strandbad-wannsee tote-tempelhofer-feld shirt-mueggelsee-kayak-classic mug-landwehrkanal berlin-tree-poster baby-tee-mauerpark',
     `tempelhof tempelhof-wind-club tempelhofer-feld tempelhofer-feld-gegenwind tempelhofer-feld-kites tiergarten
@@ -270,7 +273,8 @@ export const HOME_THEMES=[
     berlin-water-map berlin-lime-leaf-map
     berlin-ab-hier-zu-zweit
     one-slide-after-swimming pine-lake-sunglasses daisy-swim-cap melting-ice-lolly-towel through-the-swim-ring cornflower-street-bin poppy-water-pump cherry-blossom-postbox white-lilac-gas-lantern primrose-utility-box berlin-spree-wave record-crate-teufelsberg pool-locker-key-ring tram-turning-loop green-bridge-in-moonlight garden-shed-bookends open-air-park-cinema lakeside-wave-cinema
-    berlin-auf-links-landwehrkanal berlin-auf-links-tempelhofer-feld berlin-auf-links-tiergarten berlin-auf-links-britzer-garten`),
+    berlin-auf-links-landwehrkanal berlin-auf-links-tempelhofer-feld berlin-auf-links-tiergarten berlin-auf-links-britzer-garten
+    heiligensee pankow weissensee dahlem kladow moabit friedrichshain`),
   topic('alltag','Everyday Berlin','Alltag & Sprüche',
     'shirt-mit-karte-bitte-classic ed-print-03-courtyard hoodie-berlin-dresscode-sf500 tote-zwischen-den-steinen shirt-ach-so-watercolour-classic mug-berliner-tueren',
     `mit-karte-bitte zu-verschenken pfand-you-deserve-better 14-grad-in-berlin sonntag-alles-zu berlin-dresscode
@@ -293,7 +297,8 @@ export const HOME_THEMES=[
     berlin-nur-eine-station berlin-hinterhofkino berlin-ab-hier-zu-zweit berlin-kocht berlin-4-og-ohne-aufzug
     open-door-brandwand yellow-lamp-brandwand tiled-stove-brandwand top-step-brandwand red-curtain-brandwand one-slide-after-swimming pine-lake-sunglasses daisy-swim-cap melting-ice-lolly-towel through-the-swim-ring two-level-u-bahn basement-launderette cellar-rehearsal-room berlin-pink-balloon berlin-staircase-type berlin-spree-wave berlin-long-shadow no-photos-tonight kreuzberg-36-safety-pin berlin-night-out-fotoautomat oberbaum-walk-home altbau-key-ring record-crate-fire-escape pool-locker-key-ring tram-overhead-crossing bienenstich-cake-box tram-s-curve berlin-pfannkuchen-box plum-crumble-cake-box altbau-bookends factory-studio-bookends garden-shed-bookends courtyard-noir-cinema open-air-park-cinema berlin-viaduct-teapot berlin-porcelain-plate corner-cafe-teacup lakeside-wave-cinema
     wohnung-mit-durchzug
-    berlin-auf-links-friedrichshain berlin-auf-links-gleisdreieck berlin-auf-links-rixdorf berlin-auf-links-boxhagener-platz berlin-auf-links-westhafen berlin-auf-links-gropiusstadt`),
+    berlin-auf-links-friedrichshain berlin-auf-links-gleisdreieck berlin-auf-links-rixdorf berlin-auf-links-boxhagener-platz berlin-auf-links-westhafen berlin-auf-links-gropiusstadt
+    schoeneberg karlshorst pankow hellersdorf moabit wilmersdorf`),
   topic('geschichte','Sights & history','Orte & Geschichte',
     'ys pr-berliner-mauer-cyclist tote-museumsinsel hoodie-berlin-brutalism-sf500 pr-oberbaumbruecke-plakat mug-brandenburg-gate',
     `ys ys1979 yshouse gift-ys-digital gift-ys-poster dein-berlin-2027 berlin-1928-heute berlin-2027-wall-calendar
@@ -315,7 +320,8 @@ export const HOME_THEMES=[
     berlin-0317-oberbaumbruecke berlin-0317-above-the-rooftops
     berlin-kocht
     underground-water-vault record-crate-frankfurter-tor record-crate-teufelsberg oberbaumbruecke-at-night green-bridge-in-moonlight winged-griffins-bridge berlin-porcelain-plate
-    berlin-auf-links-teufelsberg`),
+    berlin-auf-links-teufelsberg
+    heiligensee karlshorst alt-marzahn oberschoeneweide neukoelln friedrichshain mahlsdorf`),
 ];
 
 export const HOME_TYPES=[

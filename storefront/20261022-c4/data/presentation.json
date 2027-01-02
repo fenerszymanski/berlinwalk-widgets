@@ -49129,5 +49129,1415 @@
       }
     ],
     "wixProductId": "f790920a-bf62-4c90-8f6f-b2daf1b1f75d"
+  },
+  {
+    "place": "Reinickendorf",
+    "id": "shirt-heiligensee-classic",
+    "name": "Heiligensee Classic T-shirt",
+    "wixProductId": "d26bfcd4-ec29-45ed-a078-7d7b7714afd0",
+    "group": "apparel",
+    "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
+    "image": "bezirk15-b01-classic-natural-garmentPreview.jpg",
+    "alt": "Heiligensee Classic T-shirt in Natural",
+    "enabled": true,
+    "cardSummary": "Two black bulls rise from the water under a setting sun, drawn from the old Reinickendorf legend of Heiligensee.",
+    "deliveryNote": "Free shipping to Germany, the EU and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "image": "bezirk15-b01-classic-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "Heiligensee front print detail on natural cotton showing two black bulls rising from the lake"
+      }
+    ],
+    "descriptionOverride": true,
+    "description": "<p>Two black bulls rise from the water under a setting sun, drawn from the old Reinickendorf legend of Heiligensee.</p><p>The front print is about 25 cm wide and 28 cm high. Inspired by Heiligensee in Reinickendorf, Berlin. The back is plain.</p><p>Gildan 64000 in natural. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Zwei schwarze Stiere tauchen unter einer tiefen Sonne aus dem Wasser auf, nach der alten Reinickendorfer Sage vom Heiligensee.</p><p>Der Frontdruck ist etwa 25 cm breit und 28 cm hoch. Motiv aus Heiligensee in Reinickendorf, Berlin. Die Rückseite ist unbedruckt.</p><p>Gildan 64000 in Natur. 100 % ringgesponnene Baumwolle, Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Natural",
+      "sharedGallery": [
+        {
+          "image": "bezirk15-b01-classic-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "Heiligensee front print detail on natural cotton showing two black bulls rising from the lake"
+        }
+      ],
+      "colors": {
+        "Natural": {
+          "lead": {
+            "image": "bezirk15-b01-classic-natural-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Heiligensee Classic T-shirt in Natural",
+            "color": "Natural"
+          },
+          "gallery": []
+        }
+      }
+    }
+  },
+  {
+    "place": "Reinickendorf",
+    "id": "shirt-heiligensee-premium",
+    "name": "Heiligensee Premium T-shirt",
+    "wixProductId": "c27529db-50b5-4c21-9c01-59b2172442c5",
+    "group": "apparel",
+    "typeLine": "PREMIUM UNISEX T-SHIRT · FRONT PRINT",
+    "image": "bezirk15-b01-premium-natural-garmentPreview.jpg",
+    "alt": "Heiligensee Premium T-shirt in Natural",
+    "enabled": true,
+    "cardSummary": "Two black bulls rise from the water under a setting sun, drawn from the old Reinickendorf legend of Heiligensee.",
+    "deliveryNote": "Free shipping to Germany, the EU and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "image": "bezirk15-b01-premium-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "Heiligensee front print detail on natural cotton showing two black bulls rising from the lake"
+      }
+    ],
+    "descriptionOverride": true,
+    "description": "<p>Two black bulls rise from the water under a setting sun, drawn from the old Reinickendorf legend of Heiligensee.</p><p>The front print is about 25 cm wide and 28 cm high. Inspired by Heiligensee in Reinickendorf, Berlin. The back is plain.</p><p>Bella+Canvas 3001 in natural. 100% Airlume combed and ring-spun cotton. Side-seamed unisex fit, sizes S to 2XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Zwei schwarze Stiere tauchen unter einer tiefen Sonne aus dem Wasser auf, nach der alten Reinickendorfer Sage vom Heiligensee.</p><p>Der Frontdruck ist etwa 25 cm breit und 28 cm hoch. Motiv aus Heiligensee in Reinickendorf, Berlin. Die Rückseite ist unbedruckt.</p><p>Bella+Canvas 3001 in Natur. 100 % gekämmte, ringgesponnene Airlume-Baumwolle. Unisex-Schnitt mit Seitennähten, Größen S bis 2XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Natural",
+      "sharedGallery": [
+        {
+          "image": "bezirk15-b01-premium-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "Heiligensee front print detail on natural cotton showing two black bulls rising from the lake"
+        }
+      ],
+      "colors": {
+        "Natural": {
+          "lead": {
+            "image": "bezirk15-b01-premium-natural-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Heiligensee Premium T-shirt in Natural",
+            "color": "Natural"
+          },
+          "gallery": []
+        }
+      }
+    }
+  },
+  {
+    "place": "Tempelhof-Schöneberg",
+    "id": "shirt-schoeneberg-classic",
+    "name": "Schöneberg Classic T-shirt",
+    "wixProductId": "b925ba69-9fcb-4bf9-b474-587c6e1524d7",
+    "group": "apparel",
+    "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
+    "image": "bezirk15-b02-classic-natural-garmentPreview.jpg",
+    "alt": "Schöneberg Classic T-shirt in Natural",
+    "enabled": true,
+    "cardSummary": "Fresh red radishes fill a blue string bag from the weekly market on Winterfeldtplatz in Schöneberg.",
+    "deliveryNote": "Free shipping to Germany, the EU and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "image": "bezirk15-b02-classic-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "Schöneberg front print detail on natural cotton showing a blue market net with red radishes"
+      }
+    ],
+    "descriptionOverride": true,
+    "description": "<p>Fresh red radishes fill a blue string bag from the weekly market on Winterfeldtplatz in Schöneberg.</p><p>The front print is about 25 cm wide and 35 cm high. Inspired by Schöneberg in Tempelhof-Schöneberg, Berlin. The back is plain.</p><p>Gildan 64000 in natural. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Frische rote Radieschen füllen ein blaues Einkaufsnetz vom Wochenmarkt am Winterfeldtplatz in Schöneberg.</p><p>Der Frontdruck ist etwa 25 cm breit und 35 cm hoch. Motiv aus Schöneberg in Tempelhof-Schöneberg, Berlin. Die Rückseite ist unbedruckt.</p><p>Gildan 64000 in Natur. 100 % ringgesponnene Baumwolle, Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Natural",
+      "sharedGallery": [
+        {
+          "image": "bezirk15-b02-classic-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "Schöneberg front print detail on natural cotton showing a blue market net with red radishes"
+        }
+      ],
+      "colors": {
+        "Natural": {
+          "lead": {
+            "image": "bezirk15-b02-classic-natural-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Schöneberg Classic T-shirt in Natural",
+            "color": "Natural"
+          },
+          "gallery": []
+        }
+      }
+    }
+  },
+  {
+    "place": "Tempelhof-Schöneberg",
+    "id": "shirt-schoeneberg-premium",
+    "name": "Schöneberg Premium T-shirt",
+    "wixProductId": "9c9a031f-48c5-442d-947f-a39e444e99b1",
+    "group": "apparel",
+    "typeLine": "PREMIUM UNISEX T-SHIRT · FRONT PRINT",
+    "image": "bezirk15-b02-premium-natural-garmentPreview.jpg",
+    "alt": "Schöneberg Premium T-shirt in Natural",
+    "enabled": true,
+    "cardSummary": "Fresh red radishes fill a blue string bag from the weekly market on Winterfeldtplatz in Schöneberg.",
+    "deliveryNote": "Free shipping to Germany, the EU and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "image": "bezirk15-b02-premium-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "Schöneberg front print detail on natural cotton showing a blue market net with red radishes"
+      }
+    ],
+    "descriptionOverride": true,
+    "description": "<p>Fresh red radishes fill a blue string bag from the weekly market on Winterfeldtplatz in Schöneberg.</p><p>The front print is about 25 cm wide and 35 cm high. Inspired by Schöneberg in Tempelhof-Schöneberg, Berlin. The back is plain.</p><p>Bella+Canvas 3001 in natural. 100% Airlume combed and ring-spun cotton. Side-seamed unisex fit, sizes S to 2XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Frische rote Radieschen füllen ein blaues Einkaufsnetz vom Wochenmarkt am Winterfeldtplatz in Schöneberg.</p><p>Der Frontdruck ist etwa 25 cm breit und 35 cm hoch. Motiv aus Schöneberg in Tempelhof-Schöneberg, Berlin. Die Rückseite ist unbedruckt.</p><p>Bella+Canvas 3001 in Natur. 100 % gekämmte, ringgesponnene Airlume-Baumwolle. Unisex-Schnitt mit Seitennähten, Größen S bis 2XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Natural",
+      "sharedGallery": [
+        {
+          "image": "bezirk15-b02-premium-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "Schöneberg front print detail on natural cotton showing a blue market net with red radishes"
+        }
+      ],
+      "colors": {
+        "Natural": {
+          "lead": {
+            "image": "bezirk15-b02-premium-natural-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Schöneberg Premium T-shirt in Natural",
+            "color": "Natural"
+          },
+          "gallery": []
+        }
+      }
+    }
+  },
+  {
+    "place": "Lichtenberg",
+    "id": "shirt-karlshorst-classic",
+    "name": "Karlshorst Classic T-shirt",
+    "wixProductId": "5b88990e-4ead-4fd3-a998-1a8cbe7ec9d1",
+    "group": "apparel",
+    "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
+    "image": "bezirk15-b03-classic-natural-garmentPreview.jpg",
+    "alt": "Karlshorst Classic T-shirt in Natural",
+    "enabled": true,
+    "cardSummary": "A trotting horse pulls a two-wheeled sulky down the home stretch of Trabrennbahn Karlshorst in Lichtenberg.",
+    "deliveryNote": "Free shipping to Germany, the EU and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "image": "bezirk15-b03-classic-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "Karlshorst front print detail on natural cotton showing a harness racing horse and sulky"
+      }
+    ],
+    "descriptionOverride": true,
+    "description": "<p>A trotting horse pulls a two-wheeled sulky down the home stretch of Trabrennbahn Karlshorst in Lichtenberg.</p><p>The front print is about 25 cm wide and 24 cm high. Inspired by Karlshorst in Lichtenberg, Berlin. The back is plain.</p><p>Gildan 64000 in natural. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Ein Traber zieht den zweirädrigen Sulky über die Zielgerade der Trabrennbahn Karlshorst in Lichtenberg.</p><p>Der Frontdruck ist etwa 25 cm breit und 24 cm hoch. Motiv aus Karlshorst in Lichtenberg, Berlin. Die Rückseite ist unbedruckt.</p><p>Gildan 64000 in Natur. 100 % ringgesponnene Baumwolle, Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Natural",
+      "sharedGallery": [
+        {
+          "image": "bezirk15-b03-classic-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "Karlshorst front print detail on natural cotton showing a harness racing horse and sulky"
+        }
+      ],
+      "colors": {
+        "Natural": {
+          "lead": {
+            "image": "bezirk15-b03-classic-natural-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Karlshorst Classic T-shirt in Natural",
+            "color": "Natural"
+          },
+          "gallery": []
+        }
+      }
+    }
+  },
+  {
+    "place": "Lichtenberg",
+    "id": "shirt-karlshorst-premium",
+    "name": "Karlshorst Premium T-shirt",
+    "wixProductId": "5ecd980d-de7f-4dff-ab06-1c9ce6699718",
+    "group": "apparel",
+    "typeLine": "PREMIUM UNISEX T-SHIRT · FRONT PRINT",
+    "image": "bezirk15-b03-premium-natural-garmentPreview.jpg",
+    "alt": "Karlshorst Premium T-shirt in Natural",
+    "enabled": true,
+    "cardSummary": "A trotting horse pulls a two-wheeled sulky down the home stretch of Trabrennbahn Karlshorst in Lichtenberg.",
+    "deliveryNote": "Free shipping to Germany, the EU and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "image": "bezirk15-b03-premium-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "Karlshorst front print detail on natural cotton showing a harness racing horse and sulky"
+      }
+    ],
+    "descriptionOverride": true,
+    "description": "<p>A trotting horse pulls a two-wheeled sulky down the home stretch of Trabrennbahn Karlshorst in Lichtenberg.</p><p>The front print is about 25 cm wide and 24 cm high. Inspired by Karlshorst in Lichtenberg, Berlin. The back is plain.</p><p>Bella+Canvas 3001 in natural. 100% Airlume combed and ring-spun cotton. Side-seamed unisex fit, sizes S to 2XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Ein Traber zieht den zweirädrigen Sulky über die Zielgerade der Trabrennbahn Karlshorst in Lichtenberg.</p><p>Der Frontdruck ist etwa 25 cm breit und 24 cm hoch. Motiv aus Karlshorst in Lichtenberg, Berlin. Die Rückseite ist unbedruckt.</p><p>Bella+Canvas 3001 in Natur. 100 % gekämmte, ringgesponnene Airlume-Baumwolle. Unisex-Schnitt mit Seitennähten, Größen S bis 2XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Natural",
+      "sharedGallery": [
+        {
+          "image": "bezirk15-b03-premium-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "Karlshorst front print detail on natural cotton showing a harness racing horse and sulky"
+        }
+      ],
+      "colors": {
+        "Natural": {
+          "lead": {
+            "image": "bezirk15-b03-premium-natural-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Karlshorst Premium T-shirt in Natural",
+            "color": "Natural"
+          },
+          "gallery": []
+        }
+      }
+    }
+  },
+  {
+    "place": "Pankow",
+    "id": "shirt-pankow-classic",
+    "name": "Pankow Classic T-shirt",
+    "wixProductId": "499c6783-9d3d-4166-adec-08311e9f5ecd",
+    "group": "apparel",
+    "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
+    "image": "bezirk15-b04-classic-natural-garmentPreview.jpg",
+    "alt": "Pankow Classic T-shirt in Natural",
+    "enabled": true,
+    "cardSummary": "One of the goats from Bürgerpark Pankow holds a red rose from the park's rose garden, paired with the Berlin pun Bock auf Pankow.",
+    "deliveryNote": "Free shipping to Germany, the EU and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "image": "bezirk15-b04-classic-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "Pankow front print detail on natural cotton showing a goat holding a red rose beneath Bock auf Pankow lettering"
+      }
+    ],
+    "descriptionOverride": true,
+    "description": "<p>One of the goats from Bürgerpark Pankow holds a red rose from the park's rose garden, paired with the Berlin pun Bock auf Pankow.</p><p>The front print is about 25 cm wide and 34 cm high. Inspired by Pankow, Berlin. The back is plain.</p><p>Gildan 64000 in natural. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Eine der Ziegen aus dem Bürgerpark Pankow trägt eine rote Rose aus dem Rosengarten, zusammen mit dem Spruch Bock auf Pankow.</p><p>Der Frontdruck ist etwa 25 cm breit und 34 cm hoch. Motiv aus Pankow, Berlin. Die Rückseite ist unbedruckt.</p><p>Gildan 64000 in Natur. 100 % ringgesponnene Baumwolle, Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Natural",
+      "sharedGallery": [
+        {
+          "image": "bezirk15-b04-classic-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "Pankow front print detail on natural cotton showing a goat holding a red rose beneath Bock auf Pankow lettering"
+        }
+      ],
+      "colors": {
+        "Natural": {
+          "lead": {
+            "image": "bezirk15-b04-classic-natural-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Pankow Classic T-shirt in Natural",
+            "color": "Natural"
+          },
+          "gallery": []
+        }
+      }
+    }
+  },
+  {
+    "place": "Pankow",
+    "id": "shirt-pankow-premium",
+    "name": "Pankow Premium T-shirt",
+    "wixProductId": "7af899f8-a6ae-4c6b-a324-2526be9b22b2",
+    "group": "apparel",
+    "typeLine": "PREMIUM UNISEX T-SHIRT · FRONT PRINT",
+    "image": "bezirk15-b04-premium-natural-garmentPreview.jpg",
+    "alt": "Pankow Premium T-shirt in Natural",
+    "enabled": true,
+    "cardSummary": "One of the goats from Bürgerpark Pankow holds a red rose from the park's rose garden, paired with the Berlin pun Bock auf Pankow.",
+    "deliveryNote": "Free shipping to Germany, the EU and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "image": "bezirk15-b04-premium-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "Pankow front print detail on natural cotton showing a goat holding a red rose beneath Bock auf Pankow lettering"
+      }
+    ],
+    "descriptionOverride": true,
+    "description": "<p>One of the goats from Bürgerpark Pankow holds a red rose from the park's rose garden, paired with the Berlin pun Bock auf Pankow.</p><p>The front print is about 25 cm wide and 34 cm high. Inspired by Pankow, Berlin. The back is plain.</p><p>Bella+Canvas 3001 in natural. 100% Airlume combed and ring-spun cotton. Side-seamed unisex fit, sizes S to 2XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Eine der Ziegen aus dem Bürgerpark Pankow trägt eine rote Rose aus dem Rosengarten, zusammen mit dem Spruch Bock auf Pankow.</p><p>Der Frontdruck ist etwa 25 cm breit und 34 cm hoch. Motiv aus Pankow, Berlin. Die Rückseite ist unbedruckt.</p><p>Bella+Canvas 3001 in Natur. 100 % gekämmte, ringgesponnene Airlume-Baumwolle. Unisex-Schnitt mit Seitennähten, Größen S bis 2XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Natural",
+      "sharedGallery": [
+        {
+          "image": "bezirk15-b04-premium-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "Pankow front print detail on natural cotton showing a goat holding a red rose beneath Bock auf Pankow lettering"
+        }
+      ],
+      "colors": {
+        "Natural": {
+          "lead": {
+            "image": "bezirk15-b04-premium-natural-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Pankow Premium T-shirt in Natural",
+            "color": "Natural"
+          },
+          "gallery": []
+        }
+      }
+    }
+  },
+  {
+    "place": "Marzahn-Hellersdorf",
+    "id": "shirt-hellersdorf-classic",
+    "name": "Hellersdorf Classic T-shirt",
+    "wixProductId": "c38e15dd-6c62-4749-9682-d9e2d749c71e",
+    "group": "apparel",
+    "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
+    "image": "bezirk15-b05-classic-natural-garmentPreview.jpg",
+    "alt": "Hellersdorf Classic T-shirt in Natural",
+    "enabled": true,
+    "cardSummary": "A cabin of the Kienberg cable car glides above the apartment blocks of Hellersdorf on its line to the Gardens of the World.",
+    "deliveryNote": "Free shipping to Germany, the EU and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "image": "bezirk15-b05-classic-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "Hellersdorf front print detail on natural cotton showing a Kienberg cable car above apartment blocks"
+      }
+    ],
+    "descriptionOverride": true,
+    "description": "<p>A cabin of the Kienberg cable car glides above the apartment blocks of Hellersdorf on its line to the Gardens of the World.</p><p>The front print is about 25 cm wide and 32 cm high. Inspired by Hellersdorf in Marzahn-Hellersdorf, Berlin. The back is plain.</p><p>Gildan 64000 in natural. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Eine Gondel der Seilbahn am Kienberg schwebt auf dem Weg zu den Gärten der Welt über die Wohnhäuser von Hellersdorf.</p><p>Der Frontdruck ist etwa 25 cm breit und 32 cm hoch. Motiv aus Hellersdorf in Marzahn-Hellersdorf, Berlin. Die Rückseite ist unbedruckt.</p><p>Gildan 64000 in Natur. 100 % ringgesponnene Baumwolle, Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Natural",
+      "sharedGallery": [
+        {
+          "image": "bezirk15-b05-classic-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "Hellersdorf front print detail on natural cotton showing a Kienberg cable car above apartment blocks"
+        }
+      ],
+      "colors": {
+        "Natural": {
+          "lead": {
+            "image": "bezirk15-b05-classic-natural-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Hellersdorf Classic T-shirt in Natural",
+            "color": "Natural"
+          },
+          "gallery": []
+        }
+      }
+    }
+  },
+  {
+    "place": "Marzahn-Hellersdorf",
+    "id": "shirt-hellersdorf-premium",
+    "name": "Hellersdorf Premium T-shirt",
+    "wixProductId": "84d92e31-27d7-4641-aaa4-f7a0b6f3227e",
+    "group": "apparel",
+    "typeLine": "PREMIUM UNISEX T-SHIRT · FRONT PRINT",
+    "image": "bezirk15-b05-premium-natural-garmentPreview.jpg",
+    "alt": "Hellersdorf Premium T-shirt in Natural",
+    "enabled": true,
+    "cardSummary": "A cabin of the Kienberg cable car glides above the apartment blocks of Hellersdorf on its line to the Gardens of the World.",
+    "deliveryNote": "Free shipping to Germany, the EU and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "image": "bezirk15-b05-premium-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "Hellersdorf front print detail on natural cotton showing a Kienberg cable car above apartment blocks"
+      }
+    ],
+    "descriptionOverride": true,
+    "description": "<p>A cabin of the Kienberg cable car glides above the apartment blocks of Hellersdorf on its line to the Gardens of the World.</p><p>The front print is about 25 cm wide and 32 cm high. Inspired by Hellersdorf in Marzahn-Hellersdorf, Berlin. The back is plain.</p><p>Bella+Canvas 3001 in natural. 100% Airlume combed and ring-spun cotton. Side-seamed unisex fit, sizes S to 2XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Eine Gondel der Seilbahn am Kienberg schwebt auf dem Weg zu den Gärten der Welt über die Wohnhäuser von Hellersdorf.</p><p>Der Frontdruck ist etwa 25 cm breit und 32 cm hoch. Motiv aus Hellersdorf in Marzahn-Hellersdorf, Berlin. Die Rückseite ist unbedruckt.</p><p>Bella+Canvas 3001 in Natur. 100 % gekämmte, ringgesponnene Airlume-Baumwolle. Unisex-Schnitt mit Seitennähten, Größen S bis 2XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Natural",
+      "sharedGallery": [
+        {
+          "image": "bezirk15-b05-premium-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "Hellersdorf front print detail on natural cotton showing a Kienberg cable car above apartment blocks"
+        }
+      ],
+      "colors": {
+        "Natural": {
+          "lead": {
+            "image": "bezirk15-b05-premium-natural-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Hellersdorf Premium T-shirt in Natural",
+            "color": "Natural"
+          },
+          "gallery": []
+        }
+      }
+    }
+  },
+  {
+    "place": "Marzahn-Hellersdorf",
+    "id": "shirt-alt-marzahn-classic",
+    "name": "Alt-Marzahn Classic T-shirt",
+    "wixProductId": "2de2b91e-fd7d-4d48-bb36-2a3e0d7d3ccc",
+    "group": "apparel",
+    "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
+    "image": "bezirk15-b06-classic-natural-garmentPreview.jpg",
+    "alt": "Alt-Marzahn Classic T-shirt in Natural",
+    "enabled": true,
+    "cardSummary": "The wooden post windmill on the village green of Alt-Marzahn stands in front of Marzahn's red-and-white apartment blocks.",
+    "deliveryNote": "Free shipping to Germany, the EU and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "image": "bezirk15-b06-classic-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "Alt-Marzahn front print detail on natural cotton showing the wooden windmill in front of apartment blocks"
+      }
+    ],
+    "descriptionOverride": true,
+    "description": "<p>The wooden post windmill on the village green of Alt-Marzahn stands in front of Marzahn's red-and-white apartment blocks.</p><p>The front print is about 25 cm wide and 30 cm high. Inspired by Alt-Marzahn in Marzahn-Hellersdorf, Berlin. The back is plain.</p><p>Gildan 64000 in natural. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Die hölzerne Bockwindmühle auf dem Dorfanger von Alt-Marzahn steht direkt vor den rot-weißen Hochhäusern von Marzahn.</p><p>Der Frontdruck ist etwa 25 cm breit und 30 cm hoch. Motiv aus Alt-Marzahn in Marzahn-Hellersdorf, Berlin. Die Rückseite ist unbedruckt.</p><p>Gildan 64000 in Natur. 100 % ringgesponnene Baumwolle, Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Natural",
+      "sharedGallery": [
+        {
+          "image": "bezirk15-b06-classic-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "Alt-Marzahn front print detail on natural cotton showing the wooden windmill in front of apartment blocks"
+        }
+      ],
+      "colors": {
+        "Natural": {
+          "lead": {
+            "image": "bezirk15-b06-classic-natural-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Alt-Marzahn Classic T-shirt in Natural",
+            "color": "Natural"
+          },
+          "gallery": []
+        }
+      }
+    }
+  },
+  {
+    "place": "Marzahn-Hellersdorf",
+    "id": "shirt-alt-marzahn-premium",
+    "name": "Alt-Marzahn Premium T-shirt",
+    "wixProductId": "152a9978-4a40-4326-977c-debdd526b2d8",
+    "group": "apparel",
+    "typeLine": "PREMIUM UNISEX T-SHIRT · FRONT PRINT",
+    "image": "bezirk15-b06-premium-natural-garmentPreview.jpg",
+    "alt": "Alt-Marzahn Premium T-shirt in Natural",
+    "enabled": true,
+    "cardSummary": "The wooden post windmill on the village green of Alt-Marzahn stands in front of Marzahn's red-and-white apartment blocks.",
+    "deliveryNote": "Free shipping to Germany, the EU and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "image": "bezirk15-b06-premium-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "Alt-Marzahn front print detail on natural cotton showing the wooden windmill in front of apartment blocks"
+      }
+    ],
+    "descriptionOverride": true,
+    "description": "<p>The wooden post windmill on the village green of Alt-Marzahn stands in front of Marzahn's red-and-white apartment blocks.</p><p>The front print is about 25 cm wide and 30 cm high. Inspired by Alt-Marzahn in Marzahn-Hellersdorf, Berlin. The back is plain.</p><p>Bella+Canvas 3001 in natural. 100% Airlume combed and ring-spun cotton. Side-seamed unisex fit, sizes S to 2XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Die hölzerne Bockwindmühle auf dem Dorfanger von Alt-Marzahn steht direkt vor den rot-weißen Hochhäusern von Marzahn.</p><p>Der Frontdruck ist etwa 25 cm breit und 30 cm hoch. Motiv aus Alt-Marzahn in Marzahn-Hellersdorf, Berlin. Die Rückseite ist unbedruckt.</p><p>Bella+Canvas 3001 in Natur. 100 % gekämmte, ringgesponnene Airlume-Baumwolle. Unisex-Schnitt mit Seitennähten, Größen S bis 2XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Natural",
+      "sharedGallery": [
+        {
+          "image": "bezirk15-b06-premium-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "Alt-Marzahn front print detail on natural cotton showing the wooden windmill in front of apartment blocks"
+        }
+      ],
+      "colors": {
+        "Natural": {
+          "lead": {
+            "image": "bezirk15-b06-premium-natural-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Alt-Marzahn Premium T-shirt in Natural",
+            "color": "Natural"
+          },
+          "gallery": []
+        }
+      }
+    }
+  },
+  {
+    "place": "Pankow",
+    "id": "shirt-weissensee-classic",
+    "name": "Weißensee Classic T-shirt",
+    "wixProductId": "43a12361-e053-479e-9d7a-a6d99edde259",
+    "group": "apparel",
+    "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
+    "image": "bezirk15-b07-classic-natural-garmentPreview.jpg",
+    "alt": "Weißensee Classic T-shirt in Natural",
+    "enabled": true,
+    "cardSummary": "A white swan glides across Weißer See just as the lake fountain rises behind its wings against an orange sky.",
+    "deliveryNote": "Free shipping to Germany, the EU and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "image": "bezirk15-b07-classic-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "Weißensee front print detail on natural cotton showing a white swan in front of the lake fountain"
+      }
+    ],
+    "descriptionOverride": true,
+    "description": "<p>A white swan glides across Weißer See just as the lake fountain rises behind its wings against an orange sky.</p><p>The front print is about 25 cm wide and 34 cm high. Inspired by Weißensee in Pankow, Berlin. The back is plain.</p><p>Gildan 64000 in natural. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Ein weißer Schwan zieht über den Weißen See, während genau hinter seinen Flügeln die Fontäne vor dem orangenen Himmel aufsteigt.</p><p>Der Frontdruck ist etwa 25 cm breit und 34 cm hoch. Motiv aus Weißensee in Pankow, Berlin. Die Rückseite ist unbedruckt.</p><p>Gildan 64000 in Natur. 100 % ringgesponnene Baumwolle, Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Natural",
+      "sharedGallery": [
+        {
+          "image": "bezirk15-b07-classic-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "Weißensee front print detail on natural cotton showing a white swan in front of the lake fountain"
+        }
+      ],
+      "colors": {
+        "Natural": {
+          "lead": {
+            "image": "bezirk15-b07-classic-natural-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Weißensee Classic T-shirt in Natural",
+            "color": "Natural"
+          },
+          "gallery": []
+        }
+      }
+    }
+  },
+  {
+    "place": "Pankow",
+    "id": "shirt-weissensee-premium",
+    "name": "Weißensee Premium T-shirt",
+    "wixProductId": "ac0c8786-0645-4a45-aabc-6ef7ec8a3704",
+    "group": "apparel",
+    "typeLine": "PREMIUM UNISEX T-SHIRT · FRONT PRINT",
+    "image": "bezirk15-b07-premium-natural-garmentPreview.jpg",
+    "alt": "Weißensee Premium T-shirt in Natural",
+    "enabled": true,
+    "cardSummary": "A white swan glides across Weißer See just as the lake fountain rises behind its wings against an orange sky.",
+    "deliveryNote": "Free shipping to Germany, the EU and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "image": "bezirk15-b07-premium-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "Weißensee front print detail on natural cotton showing a white swan in front of the lake fountain"
+      }
+    ],
+    "descriptionOverride": true,
+    "description": "<p>A white swan glides across Weißer See just as the lake fountain rises behind its wings against an orange sky.</p><p>The front print is about 25 cm wide and 34 cm high. Inspired by Weißensee in Pankow, Berlin. The back is plain.</p><p>Bella+Canvas 3001 in natural. 100% Airlume combed and ring-spun cotton. Side-seamed unisex fit, sizes S to 2XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Ein weißer Schwan zieht über den Weißen See, während genau hinter seinen Flügeln die Fontäne vor dem orangenen Himmel aufsteigt.</p><p>Der Frontdruck ist etwa 25 cm breit und 34 cm hoch. Motiv aus Weißensee in Pankow, Berlin. Die Rückseite ist unbedruckt.</p><p>Bella+Canvas 3001 in Natur. 100 % gekämmte, ringgesponnene Airlume-Baumwolle. Unisex-Schnitt mit Seitennähten, Größen S bis 2XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Natural",
+      "sharedGallery": [
+        {
+          "image": "bezirk15-b07-premium-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "Weißensee front print detail on natural cotton showing a white swan in front of the lake fountain"
+        }
+      ],
+      "colors": {
+        "Natural": {
+          "lead": {
+            "image": "bezirk15-b07-premium-natural-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Weißensee Premium T-shirt in Natural",
+            "color": "Natural"
+          },
+          "gallery": []
+        }
+      }
+    }
+  },
+  {
+    "place": "Treptow-Köpenick",
+    "id": "shirt-oberschoeneweide-classic",
+    "name": "Oberschöneweide Classic T-shirt",
+    "wixProductId": "09023850-7284-496b-a4fe-0703fb273992",
+    "group": "apparel",
+    "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
+    "image": "bezirk15-b08-classic-natural-garmentPreview.jpg",
+    "alt": "Oberschöneweide Classic T-shirt in Natural",
+    "enabled": true,
+    "cardSummary": "A heavy wooden cable drum unspools in front of the brick halls and chimney of the historic Kabelwerk Oberspree in Oberschöneweide.",
+    "deliveryNote": "Free shipping to Germany, the EU and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "image": "bezirk15-b08-classic-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "Oberschöneweide front print detail on natural cotton showing a cable drum in front of the brick factory"
+      }
+    ],
+    "descriptionOverride": true,
+    "description": "<p>A heavy wooden cable drum unspools in front of the brick halls and chimney of the historic Kabelwerk Oberspree in Oberschöneweide.</p><p>The front print is about 25 cm wide and 29 cm high. Inspired by Oberschöneweide in Treptow-Köpenick, Berlin. The back is plain.</p><p>Gildan 64000 in natural. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Eine schwere hölzerne Kabeltrommel rollt vor den Backsteinhallen und dem Schornstein des alten Kabelwerks Oberspree in Oberschöneweide ab.</p><p>Der Frontdruck ist etwa 25 cm breit und 29 cm hoch. Motiv aus Oberschöneweide in Treptow-Köpenick, Berlin. Die Rückseite ist unbedruckt.</p><p>Gildan 64000 in Natur. 100 % ringgesponnene Baumwolle, Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Natural",
+      "sharedGallery": [
+        {
+          "image": "bezirk15-b08-classic-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "Oberschöneweide front print detail on natural cotton showing a cable drum in front of the brick factory"
+        }
+      ],
+      "colors": {
+        "Natural": {
+          "lead": {
+            "image": "bezirk15-b08-classic-natural-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Oberschöneweide Classic T-shirt in Natural",
+            "color": "Natural"
+          },
+          "gallery": []
+        }
+      }
+    }
+  },
+  {
+    "place": "Treptow-Köpenick",
+    "id": "shirt-oberschoeneweide-premium",
+    "name": "Oberschöneweide Premium T-shirt",
+    "wixProductId": "364e4b6e-a0ed-43d9-a57a-7e7246f32b8d",
+    "group": "apparel",
+    "typeLine": "PREMIUM UNISEX T-SHIRT · FRONT PRINT",
+    "image": "bezirk15-b08-premium-natural-garmentPreview.jpg",
+    "alt": "Oberschöneweide Premium T-shirt in Natural",
+    "enabled": true,
+    "cardSummary": "A heavy wooden cable drum unspools in front of the brick halls and chimney of the historic Kabelwerk Oberspree in Oberschöneweide.",
+    "deliveryNote": "Free shipping to Germany, the EU and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "image": "bezirk15-b08-premium-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "Oberschöneweide front print detail on natural cotton showing a cable drum in front of the brick factory"
+      }
+    ],
+    "descriptionOverride": true,
+    "description": "<p>A heavy wooden cable drum unspools in front of the brick halls and chimney of the historic Kabelwerk Oberspree in Oberschöneweide.</p><p>The front print is about 25 cm wide and 29 cm high. Inspired by Oberschöneweide in Treptow-Köpenick, Berlin. The back is plain.</p><p>Bella+Canvas 3001 in natural. 100% Airlume combed and ring-spun cotton. Side-seamed unisex fit, sizes S to 2XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Eine schwere hölzerne Kabeltrommel rollt vor den Backsteinhallen und dem Schornstein des alten Kabelwerks Oberspree in Oberschöneweide ab.</p><p>Der Frontdruck ist etwa 25 cm breit und 29 cm hoch. Motiv aus Oberschöneweide in Treptow-Köpenick, Berlin. Die Rückseite ist unbedruckt.</p><p>Bella+Canvas 3001 in Natur. 100 % gekämmte, ringgesponnene Airlume-Baumwolle. Unisex-Schnitt mit Seitennähten, Größen S bis 2XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Natural",
+      "sharedGallery": [
+        {
+          "image": "bezirk15-b08-premium-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "Oberschöneweide front print detail on natural cotton showing a cable drum in front of the brick factory"
+        }
+      ],
+      "colors": {
+        "Natural": {
+          "lead": {
+            "image": "bezirk15-b08-premium-natural-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Oberschöneweide Premium T-shirt in Natural",
+            "color": "Natural"
+          },
+          "gallery": []
+        }
+      }
+    }
+  },
+  {
+    "place": "Steglitz-Zehlendorf",
+    "id": "shirt-dahlem-classic",
+    "name": "Dahlem Classic T-shirt",
+    "wixProductId": "495efd39-c4e3-4470-b989-d7a6604a3680",
+    "group": "apparel",
+    "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
+    "image": "bezirk15-b09-classic-natural-garmentPreview.jpg",
+    "alt": "Dahlem Classic T-shirt in Natural",
+    "enabled": true,
+    "cardSummary": "The giant titan arum blooms in front of the steel arches of the Great Tropical Greenhouse at Berlin's Botanical Garden in Dahlem.",
+    "deliveryNote": "Free shipping to Germany, the EU and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "image": "bezirk15-b09-classic-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "Dahlem front print detail on natural cotton showing the titan arum flower in front of the tropical greenhouse"
+      }
+    ],
+    "descriptionOverride": true,
+    "description": "<p>The giant titan arum blooms in front of the steel arches of the Great Tropical Greenhouse at Berlin's Botanical Garden in Dahlem.</p><p>The front print is about 25 cm wide and 36 cm high. Inspired by Dahlem in Steglitz-Zehlendorf, Berlin. The back is plain.</p><p>Gildan 64000 in natural. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Die große Titanwurz blüht vor den Stahlbögen des Großen Tropenhauses im Botanischen Garten in Dahlem.</p><p>Der Frontdruck ist etwa 25 cm breit und 36 cm hoch. Motiv aus Dahlem in Steglitz-Zehlendorf, Berlin. Die Rückseite ist unbedruckt.</p><p>Gildan 64000 in Natur. 100 % ringgesponnene Baumwolle, Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Natural",
+      "sharedGallery": [
+        {
+          "image": "bezirk15-b09-classic-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "Dahlem front print detail on natural cotton showing the titan arum flower in front of the tropical greenhouse"
+        }
+      ],
+      "colors": {
+        "Natural": {
+          "lead": {
+            "image": "bezirk15-b09-classic-natural-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Dahlem Classic T-shirt in Natural",
+            "color": "Natural"
+          },
+          "gallery": []
+        }
+      }
+    }
+  },
+  {
+    "place": "Steglitz-Zehlendorf",
+    "id": "shirt-dahlem-premium",
+    "name": "Dahlem Premium T-shirt",
+    "wixProductId": "1a052ec8-dd4b-48e6-b843-1f47f06f965b",
+    "group": "apparel",
+    "typeLine": "PREMIUM UNISEX T-SHIRT · FRONT PRINT",
+    "image": "bezirk15-b09-premium-natural-garmentPreview.jpg",
+    "alt": "Dahlem Premium T-shirt in Natural",
+    "enabled": true,
+    "cardSummary": "The giant titan arum blooms in front of the steel arches of the Great Tropical Greenhouse at Berlin's Botanical Garden in Dahlem.",
+    "deliveryNote": "Free shipping to Germany, the EU and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "image": "bezirk15-b09-premium-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "Dahlem front print detail on natural cotton showing the titan arum flower in front of the tropical greenhouse"
+      }
+    ],
+    "descriptionOverride": true,
+    "description": "<p>The giant titan arum blooms in front of the steel arches of the Great Tropical Greenhouse at Berlin's Botanical Garden in Dahlem.</p><p>The front print is about 25 cm wide and 36 cm high. Inspired by Dahlem in Steglitz-Zehlendorf, Berlin. The back is plain.</p><p>Bella+Canvas 3001 in natural. 100% Airlume combed and ring-spun cotton. Side-seamed unisex fit, sizes S to 2XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Die große Titanwurz blüht vor den Stahlbögen des Großen Tropenhauses im Botanischen Garten in Dahlem.</p><p>Der Frontdruck ist etwa 25 cm breit und 36 cm hoch. Motiv aus Dahlem in Steglitz-Zehlendorf, Berlin. Die Rückseite ist unbedruckt.</p><p>Bella+Canvas 3001 in Natur. 100 % gekämmte, ringgesponnene Airlume-Baumwolle. Unisex-Schnitt mit Seitennähten, Größen S bis 2XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Natural",
+      "sharedGallery": [
+        {
+          "image": "bezirk15-b09-premium-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "Dahlem front print detail on natural cotton showing the titan arum flower in front of the tropical greenhouse"
+        }
+      ],
+      "colors": {
+        "Natural": {
+          "lead": {
+            "image": "bezirk15-b09-premium-natural-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Dahlem Premium T-shirt in Natural",
+            "color": "Natural"
+          },
+          "gallery": []
+        }
+      }
+    }
+  },
+  {
+    "place": "Spandau",
+    "id": "shirt-kladow-classic",
+    "name": "Kladow Classic T-shirt",
+    "wixProductId": "20bbd8e4-fe2f-4ff9-ac37-1b0360e691ce",
+    "group": "apparel",
+    "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
+    "image": "bezirk15-b10-classic-natural-garmentPreview.jpg",
+    "alt": "Kladow Classic T-shirt in Natural",
+    "enabled": true,
+    "cardSummary": "A seagull keeps watch from a harbour bollard as the F10 ferry crosses the Havel between Wannsee and Alt-Kladow.",
+    "deliveryNote": "Free shipping to Germany, the EU and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "image": "bezirk15-b10-classic-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "Kladow front print detail on natural cotton showing a seagull on a bollard and the F10 ferry"
+      }
+    ],
+    "descriptionOverride": true,
+    "description": "<p>A seagull keeps watch from a harbour bollard as the F10 ferry crosses the Havel between Wannsee and Alt-Kladow.</p><p>The front print is about 25 cm wide and 31 cm high. Inspired by Kladow in Spandau, Berlin. The back is plain.</p><p>Gildan 64000 in natural. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Eine Möwe hält auf einem Poller am Anleger Wache, während die Fähre F10 zwischen Wannsee und Alt-Kladow über die Havel fährt.</p><p>Der Frontdruck ist etwa 25 cm breit und 31 cm hoch. Motiv aus Kladow in Spandau, Berlin. Die Rückseite ist unbedruckt.</p><p>Gildan 64000 in Natur. 100 % ringgesponnene Baumwolle, Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Natural",
+      "sharedGallery": [
+        {
+          "image": "bezirk15-b10-classic-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "Kladow front print detail on natural cotton showing a seagull on a bollard and the F10 ferry"
+        }
+      ],
+      "colors": {
+        "Natural": {
+          "lead": {
+            "image": "bezirk15-b10-classic-natural-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Kladow Classic T-shirt in Natural",
+            "color": "Natural"
+          },
+          "gallery": []
+        }
+      }
+    }
+  },
+  {
+    "place": "Spandau",
+    "id": "shirt-kladow-premium",
+    "name": "Kladow Premium T-shirt",
+    "wixProductId": "ac3a5669-fc4a-4b68-9184-6d76c86ceed6",
+    "group": "apparel",
+    "typeLine": "PREMIUM UNISEX T-SHIRT · FRONT PRINT",
+    "image": "bezirk15-b10-premium-natural-garmentPreview.jpg",
+    "alt": "Kladow Premium T-shirt in Natural",
+    "enabled": true,
+    "cardSummary": "A seagull keeps watch from a harbour bollard as the F10 ferry crosses the Havel between Wannsee and Alt-Kladow.",
+    "deliveryNote": "Free shipping to Germany, the EU and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "image": "bezirk15-b10-premium-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "Kladow front print detail on natural cotton showing a seagull on a bollard and the F10 ferry"
+      }
+    ],
+    "descriptionOverride": true,
+    "description": "<p>A seagull keeps watch from a harbour bollard as the F10 ferry crosses the Havel between Wannsee and Alt-Kladow.</p><p>The front print is about 25 cm wide and 31 cm high. Inspired by Kladow in Spandau, Berlin. The back is plain.</p><p>Bella+Canvas 3001 in natural. 100% Airlume combed and ring-spun cotton. Side-seamed unisex fit, sizes S to 2XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Eine Möwe hält auf einem Poller am Anleger Wache, während die Fähre F10 zwischen Wannsee und Alt-Kladow über die Havel fährt.</p><p>Der Frontdruck ist etwa 25 cm breit und 31 cm hoch. Motiv aus Kladow in Spandau, Berlin. Die Rückseite ist unbedruckt.</p><p>Bella+Canvas 3001 in Natur. 100 % gekämmte, ringgesponnene Airlume-Baumwolle. Unisex-Schnitt mit Seitennähten, Größen S bis 2XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Natural",
+      "sharedGallery": [
+        {
+          "image": "bezirk15-b10-premium-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "Kladow front print detail on natural cotton showing a seagull on a bollard and the F10 ferry"
+        }
+      ],
+      "colors": {
+        "Natural": {
+          "lead": {
+            "image": "bezirk15-b10-premium-natural-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Kladow Premium T-shirt in Natural",
+            "color": "Natural"
+          },
+          "gallery": []
+        }
+      }
+    }
+  },
+  {
+    "place": "Neukölln",
+    "id": "shirt-neukoelln-classic",
+    "name": "Neukölln Classic T-shirt",
+    "wixProductId": "784e8b63-69eb-41f9-be2c-b6c998d858c4",
+    "group": "apparel",
+    "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
+    "image": "bezirk15-b11-classic-natural-garmentPreview.jpg",
+    "alt": "Neukölln Classic T-shirt in Natural",
+    "enabled": true,
+    "cardSummary": "An aerial view of the Hufeisensiedlung in Britz, where Bruno Taut's three-storey modernist horseshoe curves around a single pond.",
+    "deliveryNote": "Free shipping to Germany, the EU and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "image": "bezirk15-b11-classic-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "Neukölln front print detail on natural cotton showing an aerial view of the Hufeisensiedlung horseshoe estate"
+      }
+    ],
+    "descriptionOverride": true,
+    "description": "<p>An aerial view of the Hufeisensiedlung in Britz, where Bruno Taut's three-storey modernist horseshoe curves around a single pond.</p><p>The front print is about 25 cm wide and 33 cm high. Inspired by Neukölln, Berlin. The back is plain.</p><p>Gildan 64000 in natural. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Ein Blick von oben auf die Hufeisensiedlung in Britz, wo sich Bruno Tauts dreigeschossiges Hufeisen um den Teich legt.</p><p>Der Frontdruck ist etwa 25 cm breit und 33 cm hoch. Motiv aus Neukölln, Berlin. Die Rückseite ist unbedruckt.</p><p>Gildan 64000 in Natur. 100 % ringgesponnene Baumwolle, Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Natural",
+      "sharedGallery": [
+        {
+          "image": "bezirk15-b11-classic-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "Neukölln front print detail on natural cotton showing an aerial view of the Hufeisensiedlung horseshoe estate"
+        }
+      ],
+      "colors": {
+        "Natural": {
+          "lead": {
+            "image": "bezirk15-b11-classic-natural-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Neukölln Classic T-shirt in Natural",
+            "color": "Natural"
+          },
+          "gallery": []
+        }
+      }
+    }
+  },
+  {
+    "place": "Neukölln",
+    "id": "shirt-neukoelln-premium",
+    "name": "Neukölln Premium T-shirt",
+    "wixProductId": "30829a89-9e8a-4d43-bb31-b43ecaa3452f",
+    "group": "apparel",
+    "typeLine": "PREMIUM UNISEX T-SHIRT · FRONT PRINT",
+    "image": "bezirk15-b11-premium-natural-garmentPreview.jpg",
+    "alt": "Neukölln Premium T-shirt in Natural",
+    "enabled": true,
+    "cardSummary": "An aerial view of the Hufeisensiedlung in Britz, where Bruno Taut's three-storey modernist horseshoe curves around a single pond.",
+    "deliveryNote": "Free shipping to Germany, the EU and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "image": "bezirk15-b11-premium-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "Neukölln front print detail on natural cotton showing an aerial view of the Hufeisensiedlung horseshoe estate"
+      }
+    ],
+    "descriptionOverride": true,
+    "description": "<p>An aerial view of the Hufeisensiedlung in Britz, where Bruno Taut's three-storey modernist horseshoe curves around a single pond.</p><p>The front print is about 25 cm wide and 33 cm high. Inspired by Neukölln, Berlin. The back is plain.</p><p>Bella+Canvas 3001 in natural. 100% Airlume combed and ring-spun cotton. Side-seamed unisex fit, sizes S to 2XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Ein Blick von oben auf die Hufeisensiedlung in Britz, wo sich Bruno Tauts dreigeschossiges Hufeisen um den Teich legt.</p><p>Der Frontdruck ist etwa 25 cm breit und 33 cm hoch. Motiv aus Neukölln, Berlin. Die Rückseite ist unbedruckt.</p><p>Bella+Canvas 3001 in Natur. 100 % gekämmte, ringgesponnene Airlume-Baumwolle. Unisex-Schnitt mit Seitennähten, Größen S bis 2XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Natural",
+      "sharedGallery": [
+        {
+          "image": "bezirk15-b11-premium-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "Neukölln front print detail on natural cotton showing an aerial view of the Hufeisensiedlung horseshoe estate"
+        }
+      ],
+      "colors": {
+        "Natural": {
+          "lead": {
+            "image": "bezirk15-b11-premium-natural-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Neukölln Premium T-shirt in Natural",
+            "color": "Natural"
+          },
+          "gallery": []
+        }
+      }
+    }
+  },
+  {
+    "place": "Mitte",
+    "id": "shirt-moabit-classic",
+    "name": "Moabit Classic T-shirt",
+    "wixProductId": "fb563793-4412-439b-b97c-fd9d8c0bc00b",
+    "group": "apparel",
+    "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
+    "image": "bezirk15-b12-classic-natural-garmentPreview.jpg",
+    "alt": "Moabit Classic T-shirt in Natural",
+    "enabled": true,
+    "cardSummary": "Waterways surround Moabit on all four sides, turning the neighbourhood in Mitte into an urban island with bridges, cranes and a paper boat.",
+    "deliveryNote": "Free shipping to Germany, the EU and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "image": "bezirk15-b12-classic-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "Moabit front print detail on natural cotton showing Insel Moabit surrounded by water and bridges"
+      }
+    ],
+    "descriptionOverride": true,
+    "description": "<p>Waterways surround Moabit on all four sides, turning the neighbourhood in Mitte into an urban island with bridges, cranes and a paper boat.</p><p>The front print is about 25 cm wide and 34 cm high. Inspired by Moabit in Mitte, Berlin. The back is plain.</p><p>Gildan 64000 in natural. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Wasserstraßen umschließen Moabit von allen vier Seiten und machen das Viertel in Mitte zur Insel mit Brücken, Kran und Papierboot.</p><p>Der Frontdruck ist etwa 25 cm breit und 34 cm hoch. Motiv aus Moabit in Mitte, Berlin. Die Rückseite ist unbedruckt.</p><p>Gildan 64000 in Natur. 100 % ringgesponnene Baumwolle, Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Natural",
+      "sharedGallery": [
+        {
+          "image": "bezirk15-b12-classic-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "Moabit front print detail on natural cotton showing Insel Moabit surrounded by water and bridges"
+        }
+      ],
+      "colors": {
+        "Natural": {
+          "lead": {
+            "image": "bezirk15-b12-classic-natural-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Moabit Classic T-shirt in Natural",
+            "color": "Natural"
+          },
+          "gallery": []
+        }
+      }
+    }
+  },
+  {
+    "place": "Mitte",
+    "id": "shirt-moabit-premium",
+    "name": "Moabit Premium T-shirt",
+    "wixProductId": "430a586b-9d32-41b6-902d-dc242c99140b",
+    "group": "apparel",
+    "typeLine": "PREMIUM UNISEX T-SHIRT · FRONT PRINT",
+    "image": "bezirk15-b12-premium-natural-garmentPreview.jpg",
+    "alt": "Moabit Premium T-shirt in Natural",
+    "enabled": true,
+    "cardSummary": "Waterways surround Moabit on all four sides, turning the neighbourhood in Mitte into an urban island with bridges, cranes and a paper boat.",
+    "deliveryNote": "Free shipping to Germany, the EU and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "image": "bezirk15-b12-premium-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "Moabit front print detail on natural cotton showing Insel Moabit surrounded by water and bridges"
+      }
+    ],
+    "descriptionOverride": true,
+    "description": "<p>Waterways surround Moabit on all four sides, turning the neighbourhood in Mitte into an urban island with bridges, cranes and a paper boat.</p><p>The front print is about 25 cm wide and 34 cm high. Inspired by Moabit in Mitte, Berlin. The back is plain.</p><p>Bella+Canvas 3001 in natural. 100% Airlume combed and ring-spun cotton. Side-seamed unisex fit, sizes S to 2XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Wasserstraßen umschließen Moabit von allen vier Seiten und machen das Viertel in Mitte zur Insel mit Brücken, Kran und Papierboot.</p><p>Der Frontdruck ist etwa 25 cm breit und 34 cm hoch. Motiv aus Moabit in Mitte, Berlin. Die Rückseite ist unbedruckt.</p><p>Bella+Canvas 3001 in Natur. 100 % gekämmte, ringgesponnene Airlume-Baumwolle. Unisex-Schnitt mit Seitennähten, Größen S bis 2XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Natural",
+      "sharedGallery": [
+        {
+          "image": "bezirk15-b12-premium-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "Moabit front print detail on natural cotton showing Insel Moabit surrounded by water and bridges"
+        }
+      ],
+      "colors": {
+        "Natural": {
+          "lead": {
+            "image": "bezirk15-b12-premium-natural-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Moabit Premium T-shirt in Natural",
+            "color": "Natural"
+          },
+          "gallery": []
+        }
+      }
+    }
+  },
+  {
+    "place": "Friedrichshain-Kreuzberg",
+    "id": "shirt-friedrichshain-classic",
+    "name": "Friedrichshain Classic T-shirt",
+    "wixProductId": "dccdfc89-9e9d-4482-9bf1-31f36af29b79",
+    "group": "apparel",
+    "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
+    "image": "bezirk15-b13-classic-natural-garmentPreview.jpg",
+    "alt": "Friedrichshain Classic T-shirt in Natural",
+    "enabled": true,
+    "cardSummary": "One of the water-spouting frogs from the Märchenbrunnen in Volkspark Friedrichshain wears a golden crown.",
+    "deliveryNote": "Free shipping to Germany, the EU and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "image": "bezirk15-b13-classic-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "Friedrichshain front print detail on natural cotton showing a crowned water-spouting frog from Märchenbrunnen"
+      }
+    ],
+    "descriptionOverride": true,
+    "description": "<p>One of the water-spouting frogs from the Märchenbrunnen in Volkspark Friedrichshain wears a golden crown.</p><p>The front print is about 25 cm wide and 27 cm high. Inspired by Friedrichshain in Friedrichshain-Kreuzberg, Berlin. The back is plain.</p><p>Gildan 64000 in natural. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Einer der wasserspeienden Frösche vom Märchenbrunnen im Volkspark Friedrichshain trägt eine goldene Krone.</p><p>Der Frontdruck ist etwa 25 cm breit und 27 cm hoch. Motiv aus Friedrichshain in Friedrichshain-Kreuzberg, Berlin. Die Rückseite ist unbedruckt.</p><p>Gildan 64000 in Natur. 100 % ringgesponnene Baumwolle, Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Natural",
+      "sharedGallery": [
+        {
+          "image": "bezirk15-b13-classic-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "Friedrichshain front print detail on natural cotton showing a crowned water-spouting frog from Märchenbrunnen"
+        }
+      ],
+      "colors": {
+        "Natural": {
+          "lead": {
+            "image": "bezirk15-b13-classic-natural-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Friedrichshain Classic T-shirt in Natural",
+            "color": "Natural"
+          },
+          "gallery": []
+        }
+      }
+    }
+  },
+  {
+    "place": "Friedrichshain-Kreuzberg",
+    "id": "shirt-friedrichshain-premium",
+    "name": "Friedrichshain Premium T-shirt",
+    "wixProductId": "b312745f-c8d1-4688-be6f-3e635398ae3c",
+    "group": "apparel",
+    "typeLine": "PREMIUM UNISEX T-SHIRT · FRONT PRINT",
+    "image": "bezirk15-b13-premium-natural-garmentPreview.jpg",
+    "alt": "Friedrichshain Premium T-shirt in Natural",
+    "enabled": true,
+    "cardSummary": "One of the water-spouting frogs from the Märchenbrunnen in Volkspark Friedrichshain wears a golden crown.",
+    "deliveryNote": "Free shipping to Germany, the EU and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "image": "bezirk15-b13-premium-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "Friedrichshain front print detail on natural cotton showing a crowned water-spouting frog from Märchenbrunnen"
+      }
+    ],
+    "descriptionOverride": true,
+    "description": "<p>One of the water-spouting frogs from the Märchenbrunnen in Volkspark Friedrichshain wears a golden crown.</p><p>The front print is about 25 cm wide and 27 cm high. Inspired by Friedrichshain in Friedrichshain-Kreuzberg, Berlin. The back is plain.</p><p>Bella+Canvas 3001 in natural. 100% Airlume combed and ring-spun cotton. Side-seamed unisex fit, sizes S to 2XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Einer der wasserspeienden Frösche vom Märchenbrunnen im Volkspark Friedrichshain trägt eine goldene Krone.</p><p>Der Frontdruck ist etwa 25 cm breit und 27 cm hoch. Motiv aus Friedrichshain in Friedrichshain-Kreuzberg, Berlin. Die Rückseite ist unbedruckt.</p><p>Bella+Canvas 3001 in Natur. 100 % gekämmte, ringgesponnene Airlume-Baumwolle. Unisex-Schnitt mit Seitennähten, Größen S bis 2XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Natural",
+      "sharedGallery": [
+        {
+          "image": "bezirk15-b13-premium-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "Friedrichshain front print detail on natural cotton showing a crowned water-spouting frog from Märchenbrunnen"
+        }
+      ],
+      "colors": {
+        "Natural": {
+          "lead": {
+            "image": "bezirk15-b13-premium-natural-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Friedrichshain Premium T-shirt in Natural",
+            "color": "Natural"
+          },
+          "gallery": []
+        }
+      }
+    }
+  },
+  {
+    "place": "Charlottenburg-Wilmersdorf",
+    "id": "shirt-wilmersdorf-classic",
+    "name": "Wilmersdorf Classic T-shirt",
+    "wixProductId": "197f6cfc-caf9-4a8c-b800-848af2e19dd3",
+    "group": "apparel",
+    "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
+    "image": "bezirk15-b14-classic-natural-garmentPreview.jpg",
+    "alt": "Wilmersdorf Classic T-shirt in Natural",
+    "enabled": true,
+    "cardSummary": "Two ice skates tied by red laces hang over the blue oval of the open-air ice rink in Wilmersdorf.",
+    "deliveryNote": "Free shipping to Germany, the EU and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "image": "bezirk15-b14-classic-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "Wilmersdorf front print detail on natural cotton showing two ice skates over a blue skating oval"
+      }
+    ],
+    "descriptionOverride": true,
+    "description": "<p>Two ice skates tied by red laces hang over the blue oval of the open-air ice rink in Wilmersdorf.</p><p>The front print is about 25 cm wide and 31 cm high. Inspired by Wilmersdorf in Charlottenburg-Wilmersdorf, Berlin. The back is plain.</p><p>Gildan 64000 in natural. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Zwei Schlittschuhe an roten Schnürsenkeln hängen über dem blauen Oval der Eisbahn in Wilmersdorf.</p><p>Der Frontdruck ist etwa 25 cm breit und 31 cm hoch. Motiv aus Wilmersdorf in Charlottenburg-Wilmersdorf, Berlin. Die Rückseite ist unbedruckt.</p><p>Gildan 64000 in Natur. 100 % ringgesponnene Baumwolle, Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Natural",
+      "sharedGallery": [
+        {
+          "image": "bezirk15-b14-classic-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "Wilmersdorf front print detail on natural cotton showing two ice skates over a blue skating oval"
+        }
+      ],
+      "colors": {
+        "Natural": {
+          "lead": {
+            "image": "bezirk15-b14-classic-natural-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Wilmersdorf Classic T-shirt in Natural",
+            "color": "Natural"
+          },
+          "gallery": []
+        }
+      }
+    }
+  },
+  {
+    "place": "Charlottenburg-Wilmersdorf",
+    "id": "shirt-wilmersdorf-premium",
+    "name": "Wilmersdorf Premium T-shirt",
+    "wixProductId": "fa5a081f-ac82-4391-8b74-926309db1b6c",
+    "group": "apparel",
+    "typeLine": "PREMIUM UNISEX T-SHIRT · FRONT PRINT",
+    "image": "bezirk15-b14-premium-natural-garmentPreview.jpg",
+    "alt": "Wilmersdorf Premium T-shirt in Natural",
+    "enabled": true,
+    "cardSummary": "Two ice skates tied by red laces hang over the blue oval of the open-air ice rink in Wilmersdorf.",
+    "deliveryNote": "Free shipping to Germany, the EU and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "image": "bezirk15-b14-premium-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "Wilmersdorf front print detail on natural cotton showing two ice skates over a blue skating oval"
+      }
+    ],
+    "descriptionOverride": true,
+    "description": "<p>Two ice skates tied by red laces hang over the blue oval of the open-air ice rink in Wilmersdorf.</p><p>The front print is about 25 cm wide and 31 cm high. Inspired by Wilmersdorf in Charlottenburg-Wilmersdorf, Berlin. The back is plain.</p><p>Bella+Canvas 3001 in natural. 100% Airlume combed and ring-spun cotton. Side-seamed unisex fit, sizes S to 2XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Zwei Schlittschuhe an roten Schnürsenkeln hängen über dem blauen Oval der Eisbahn in Wilmersdorf.</p><p>Der Frontdruck ist etwa 25 cm breit und 31 cm hoch. Motiv aus Wilmersdorf in Charlottenburg-Wilmersdorf, Berlin. Die Rückseite ist unbedruckt.</p><p>Bella+Canvas 3001 in Natur. 100 % gekämmte, ringgesponnene Airlume-Baumwolle. Unisex-Schnitt mit Seitennähten, Größen S bis 2XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Natural",
+      "sharedGallery": [
+        {
+          "image": "bezirk15-b14-premium-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "Wilmersdorf front print detail on natural cotton showing two ice skates over a blue skating oval"
+        }
+      ],
+      "colors": {
+        "Natural": {
+          "lead": {
+            "image": "bezirk15-b14-premium-natural-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Wilmersdorf Premium T-shirt in Natural",
+            "color": "Natural"
+          },
+          "gallery": []
+        }
+      }
+    }
+  },
+  {
+    "place": "Marzahn-Hellersdorf",
+    "id": "shirt-mahlsdorf-classic",
+    "name": "Mahlsdorf Classic T-shirt",
+    "wixProductId": "c82c0e5c-e01a-4ed6-9b54-43cc65545113",
+    "group": "apparel",
+    "typeLine": "CLASSIC UNISEX T-SHIRT · FRONT PRINT",
+    "image": "bezirk15-b15-classic-natural-garmentPreview.jpg",
+    "alt": "Mahlsdorf Classic T-shirt in Natural",
+    "enabled": true,
+    "cardSummary": "A robin perches on a gramophone horn blooming into a daffodil, inspired by Charlotte von Mahlsdorf's collection at Gutshaus Mahlsdorf.",
+    "deliveryNote": "Free shipping to Germany, the EU and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "image": "bezirk15-b15-classic-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "Mahlsdorf front print detail on natural cotton showing a robin on a daffodil-shaped gramophone horn"
+      }
+    ],
+    "descriptionOverride": true,
+    "description": "<p>A robin perches on a gramophone horn blooming into a daffodil, inspired by Charlotte von Mahlsdorf's collection at Gutshaus Mahlsdorf.</p><p>The front print is about 25 cm wide and 34 cm high. Inspired by Mahlsdorf in Marzahn-Hellersdorf, Berlin. The back is plain.</p><p>Gildan 64000 in natural. 100% ring-spun cotton, tubular unisex fit. Sizes S to 3XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Ein Rotkehlchen sitzt auf einem Grammophontrichter, der zur Narzisse wird, angelehnt an die Sammlung von Charlotte von Mahlsdorf im Gutshaus Mahlsdorf.</p><p>Der Frontdruck ist etwa 25 cm breit und 34 cm hoch. Motiv aus Mahlsdorf in Marzahn-Hellersdorf, Berlin. Die Rückseite ist unbedruckt.</p><p>Gildan 64000 in Natur. 100 % ringgesponnene Baumwolle, Unisex-Schnitt ohne Seitennähte. Größen S bis 3XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Natural",
+      "sharedGallery": [
+        {
+          "image": "bezirk15-b15-classic-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "Mahlsdorf front print detail on natural cotton showing a robin on a daffodil-shaped gramophone horn"
+        }
+      ],
+      "colors": {
+        "Natural": {
+          "lead": {
+            "image": "bezirk15-b15-classic-natural-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Mahlsdorf Classic T-shirt in Natural",
+            "color": "Natural"
+          },
+          "gallery": []
+        }
+      }
+    }
+  },
+  {
+    "place": "Marzahn-Hellersdorf",
+    "id": "shirt-mahlsdorf-premium",
+    "name": "Mahlsdorf Premium T-shirt",
+    "wixProductId": "db6de2c3-3ab3-49b7-b16a-92cc92c1d67a",
+    "group": "apparel",
+    "typeLine": "PREMIUM UNISEX T-SHIRT · FRONT PRINT",
+    "image": "bezirk15-b15-premium-natural-garmentPreview.jpg",
+    "alt": "Mahlsdorf Premium T-shirt in Natural",
+    "enabled": true,
+    "cardSummary": "A robin perches on a gramophone horn blooming into a daffodil, inspired by Charlotte von Mahlsdorf's collection at Gutshaus Mahlsdorf.",
+    "deliveryNote": "Free shipping to Germany, the EU and the US. Made to order.",
+    "deliveryDetails": "Made to order by Gelato. Free shipping to Germany, the EU and the US. Colour and fit are shown with the actual garment preview. Check the size measurements before ordering.",
+    "gallery": [
+      {
+        "image": "bezirk15-b15-premium-shared-designDetail.jpg",
+        "kind": "designDetail",
+        "alt": "Mahlsdorf front print detail on natural cotton showing a robin on a daffodil-shaped gramophone horn"
+      }
+    ],
+    "descriptionOverride": true,
+    "description": "<p>A robin perches on a gramophone horn blooming into a daffodil, inspired by Charlotte von Mahlsdorf's collection at Gutshaus Mahlsdorf.</p><p>The front print is about 25 cm wide and 34 cm high. Inspired by Mahlsdorf in Marzahn-Hellersdorf, Berlin. The back is plain.</p><p>Bella+Canvas 3001 in natural. 100% Airlume combed and ring-spun cotton. Side-seamed unisex fit, sizes S to 2XL. Wash inside out in cold water. Do not iron the print.</p>",
+    "descriptionDe": "<p>Ein Rotkehlchen sitzt auf einem Grammophontrichter, der zur Narzisse wird, angelehnt an die Sammlung von Charlotte von Mahlsdorf im Gutshaus Mahlsdorf.</p><p>Der Frontdruck ist etwa 25 cm breit und 34 cm hoch. Motiv aus Mahlsdorf in Marzahn-Hellersdorf, Berlin. Die Rückseite ist unbedruckt.</p><p>Bella+Canvas 3001 in Natur. 100 % gekämmte, ringgesponnene Airlume-Baumwolle. Unisex-Schnitt mit Seitennähten, Größen S bis 2XL. Kalt auf links waschen. Den Druck nicht bügeln.</p>",
+    "apparelMedia": {
+      "version": 1,
+      "providerFirst": true,
+      "defaultColor": "Natural",
+      "sharedGallery": [
+        {
+          "image": "bezirk15-b15-premium-shared-designDetail.jpg",
+          "kind": "designDetail",
+          "alt": "Mahlsdorf front print detail on natural cotton showing a robin on a daffodil-shaped gramophone horn"
+        }
+      ],
+      "colors": {
+        "Natural": {
+          "lead": {
+            "image": "bezirk15-b15-premium-natural-garmentPreview.jpg",
+            "kind": "garmentPreview",
+            "alt": "Mahlsdorf Premium T-shirt in Natural",
+            "color": "Natural"
+          },
+          "gallery": []
+        }
+      }
+    }
   }
 ]

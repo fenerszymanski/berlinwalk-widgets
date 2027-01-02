@@ -1917,6 +1917,156 @@
       "group": "tee15",
       "action": "size",
       "productId": "49ba38fb-347c-4687-9493-ccb41a0bd268"
+    },
+    "/product-page/heiligensee-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "d26bfcd4-ec29-45ed-a078-7d7b7714afd0"
+    },
+    "/product-page/heiligensee-premium-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "c27529db-50b5-4c21-9c01-59b2172442c5"
+    },
+    "/product-page/schoeneberg-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "b925ba69-9fcb-4bf9-b474-587c6e1524d7"
+    },
+    "/product-page/schoeneberg-premium-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "9c9a031f-48c5-442d-947f-a39e444e99b1"
+    },
+    "/product-page/karlshorst-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "5b88990e-4ead-4fd3-a998-1a8cbe7ec9d1"
+    },
+    "/product-page/karlshorst-premium-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "5ecd980d-de7f-4dff-ab06-1c9ce6699718"
+    },
+    "/product-page/pankow-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "499c6783-9d3d-4166-adec-08311e9f5ecd"
+    },
+    "/product-page/pankow-premium-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "7af899f8-a6ae-4c6b-a324-2526be9b22b2"
+    },
+    "/product-page/hellersdorf-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "c38e15dd-6c62-4749-9682-d9e2d749c71e"
+    },
+    "/product-page/hellersdorf-premium-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "84d92e31-27d7-4641-aaa4-f7a0b6f3227e"
+    },
+    "/product-page/alt-marzahn-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "2de2b91e-fd7d-4d48-bb36-2a3e0d7d3ccc"
+    },
+    "/product-page/alt-marzahn-premium-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "152a9978-4a40-4326-977c-debdd526b2d8"
+    },
+    "/product-page/weissensee-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "43a12361-e053-479e-9d7a-a6d99edde259"
+    },
+    "/product-page/weissensee-premium-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "ac0c8786-0645-4a45-aabc-6ef7ec8a3704"
+    },
+    "/product-page/oberschoeneweide-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "09023850-7284-496b-a4fe-0703fb273992"
+    },
+    "/product-page/oberschoeneweide-premium-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "364e4b6e-a0ed-43d9-a57a-7e7246f32b8d"
+    },
+    "/product-page/dahlem-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "495efd39-c4e3-4470-b989-d7a6604a3680"
+    },
+    "/product-page/dahlem-premium-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "1a052ec8-dd4b-48e6-b843-1f47f06f965b"
+    },
+    "/product-page/kladow-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "20bbd8e4-fe2f-4ff9-ac37-1b0360e691ce"
+    },
+    "/product-page/kladow-premium-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "ac3a5669-fc4a-4b68-9184-6d76c86ceed6"
+    },
+    "/product-page/neukoelln-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "784e8b63-69eb-41f9-be2c-b6c998d858c4"
+    },
+    "/product-page/neukoelln-premium-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "30829a89-9e8a-4d43-bb31-b43ecaa3452f"
+    },
+    "/product-page/moabit-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "fb563793-4412-439b-b97c-fd9d8c0bc00b"
+    },
+    "/product-page/moabit-premium-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "430a586b-9d32-41b6-902d-dc242c99140b"
+    },
+    "/product-page/friedrichshain-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "dccdfc89-9e9d-4482-9bf1-31f36af29b79"
+    },
+    "/product-page/friedrichshain-premium-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "b312745f-c8d1-4688-be6f-3e635398ae3c"
+    },
+    "/product-page/wilmersdorf-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "197f6cfc-caf9-4a8c-b800-848af2e19dd3"
+    },
+    "/product-page/wilmersdorf-premium-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "fa5a081f-ac82-4391-8b74-926309db1b6c"
+    },
+    "/product-page/mahlsdorf-classic-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "c82c0e5c-e01a-4ed6-9b54-43cc65545113"
+    },
+    "/product-page/mahlsdorf-premium-t-shirt": {
+      "group": "tee15",
+      "action": "size",
+      "productId": "db6de2c3-3ab3-49b7-b16a-92cc92c1d67a"
     }
   },
   "copy": {
