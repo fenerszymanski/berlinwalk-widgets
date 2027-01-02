@@ -46,11 +46,14 @@ export function sizeOptionLabel(size,priceText,known,showPrice=SIZE_PRICE_IN_BOX
 // Without the file these pages stay as they were. A visitor who comes by a tap inside the store gets it with one more drawing, unless they already scrolled.
 const GUIDE_AT=/^\/(?:de\/)?category\/(?:berlin-posters|berlin-poster|berlin-landmark-posters|berlin-u-bahn-poster|berlin-everyday-posters|berlin-districts-prints|berlin-souvenirs|berlin-mugs|berlin-tote-bags|berlin-clothing|berlin-t-shirts|berlin-hoodies|berliner-sprueche|berlin-gifts|berlin-geschenke|personalised-berlin-prints|berlin-baby-t-shirts)\/?$/,guidePage=()=>typeof location!=='undefined'&&GUIDE_AT.test(String(location.pathname||''));
 let categoryGuides=null,guidesLoad=null,guideAsked=false;
-const loadGuides=()=>guidesLoad||(guidesLoad=import(new URL('category-guides.js?v=kiez-270102',import.meta.url).href).then(m=>{categoryGuides=m;},()=>{guidesLoad=null;}));
-const guideHtml=(store,slug)=>{
- if(!guidePage())return '';
+const loadGuides=()=>guidesLoad||(guidesLoad=import(new URL('category-guides.js?v=who-270102',import.meta.url).href).then(m=>{categoryGuides=m;},()=>{guidesLoad=null;}));
+const guideFile=store=>{
+ if(!guidePage())return null;
  if(!categoryGuides&&!guideAsked){guideAsked=true;loadGuides().then(()=>{guideAsked=false;if(categoryGuides&&store.isConnected&&guidePage()&&scrollY<200)store.render();});}
- const g=categoryGuides?.CATEGORY_GUIDES[slug];return g?`<style>${categoryGuides.GUIDE_CSS}</style><div class="cat-guide bw-raw" lang="${g.lang}">${g.html}</div>`:'';
+ return categoryGuides;
+};
+const guideHtml=(store,slug)=>{
+ const g=guideFile(store)?.CATEGORY_GUIDES[slug];return g?`<style>${categoryGuides.GUIDE_CSS}</style><div class="cat-guide bw-raw" lang="${g.lang}">${g.html}</div>`:'';
 };
 // Sort data for store listings (Yusuf, 17 Nov 2026). Built by scripts/store-listing-order.mjs; a missing file keeps the curated order.
 // Selections survive Wix replacing the loading element within the same document.
@@ -903,7 +906,9 @@ P.d2giftGuide=function(page,model,skeleton){
  // Everyday hero (16 Dec 2026). Yusuf found the drawn gift box weak, then passed on a fan of prints and on one hero photograph ("tek header görsel yerine başka bir yaklaşım"): the hero's right side is the jump navigation itself, one picture tile per shelf (the 1928 print large, then mugs, clothing, wall, email), each showing a product of that shelf with the same picture file as its card further down (the large tile: the 1928 print as a wrapped gift, a picture from its product page). On a phone the tiles are one row to swipe; the pictures are not lazy, because a lazy picture in the swipe row stays blank until its tile is swiped into view. The Christmas dress keeps the chips and the gift box.
  const tiles=festive?'':shelves.map(s=>{const tile=XG_TILES[s.id]||{},p=(tile.id&&find(tile.id))||s.ids.map(find).find(Boolean);if(!p)return '';const o=item(p,s.id),src=tile.photo?this.productMedia(tile.photo):this.image(o);return `<a href="#xg-${s.id}" data-xg-jump="${s.id}">${src?`<img class="xg-tile-${tile.photo?'photo':s.id}" src="${esc(src)}" alt="" width="300" height="400" decoding="async">`:''}<span>${esc(tile[de?'de':'en']||s.chip?.[de?'de':'en']||s[de?'de':'en'].title)}</span></a>`;}).join('');
  const gift=festive?`<div class="xg-gift" aria-hidden="true"><div class="xg-box"><span class="xg-ribbon-v"></span><span class="xg-ribbon-h"></span>${XG_BOW}</div></div>`:`<nav class="xg-jump xg-tiles bw-raw" aria-label="${esc(t.jump)}">${tiles}</nav>`;
- const guide=guideHtml(this,de?'berlin-geschenke':'berlin-gifts'),longText=guide?`<section class="wrap xg-long">${guide}</section>`:page.more?.length?`<section class="wrap xg-long"><div class="d2-intro bw-raw" lang="${lang}"><details class="intro-more"><summary>${de?'Mehr lesen':'Read more'}</summary>${page.more.map(x=>`<p>${esc(x)}</p>`).join('')}</details></div></section>`:'';
+ // Which gift for whom: one occasion at a time, each with four products (category-guides.js, 2 Jan 2027). The small cards show one price and a short mug name.
+ const plain=model&&Object.create(model,{getTwin:{value:()=>null},themeResults:{value:true}}),small=p=>{const before=this.d2Loading;if(skeleton)this.d2Loading=!this.catalogue&&!this.snapshotUsable()&&!this.saleListing;try{return this.card(p,false,'all',plain).replace(/ sizes="[^"]*"/,' sizes="(max-width:740px) calc(50vw - 35px), 220px"').replace(/(class="product-name"[^>]*>)([^<]*)/,(m,tag,name)=>tag+name.replaceAll(' · ','\u00a0· '));}finally{this.d2Loading=before;}};
+ const who=guideFile(this)?.giftWhoHtml(lang,{esc,babies:model.products.filter(p=>p.apparelKind==='baby-tee').length,cards:(ids,tab)=>ids.map(find).filter(Boolean).map(p=>small({...item(p,'who-'+tab),...categoryGuides.GIFT_CARDS[p.id]})).join('')}),longText=who?who:page.more?.length?`<section class="wrap xg-long"><div class="d2-intro bw-raw" lang="${lang}"><details class="intro-more"><summary>${de?'Mehr lesen':'Read more'}</summary>${page.more.map(x=>`<p>${esc(x)}</p>`).join('')}</details></div></section>`:'';
  return `<div class="xg${festive?' xg-festive':''}" data-gift-dates="${festive?dates.length:-1}" lang="${de?'de':'en'}"><section class="xg-hero"><div class="xg-snow" aria-hidden="true"></div><div class="wrap xg-hero-inner"><div class="xg-hero-copy"><span class="xg-kicker bw-raw">${XG_STAR}${esc(t.kicker)}</span><h1 class="lead bw-raw">${esc(t.title)}</h1><p class="bw-raw">${esc(t.text)}</p>${festive?`<nav class="xg-jump bw-raw" aria-label="${esc(t.jump)}">${jump}</nav>`:''}</div>${gift}</div></section>${strip}${this.bwShopTrustBar(de)}${longText}${sections}${this.credits?this.credits():''}</div>`;
 };
 const insertLandingTrust=(html,bar)=>html.includes('<section class="wrap shelf">')?html.replace('<section class="wrap shelf">',bar+'<section class="wrap shelf">'):html;

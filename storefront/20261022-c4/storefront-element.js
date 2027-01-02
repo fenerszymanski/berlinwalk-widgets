@@ -88,6 +88,8 @@
   // 19 Dec 2026 (Yusuf: "soru işaretleri ... nerede varsa", then "ürün sayfalarını da kontrol et"): marks the store fonts lack are drawn as SVG, not typed; a browser without a fallback font showed a boxed "?" (✓ ✕ ★ ✎ ＋ are in neither Space Grotesk nor Arial).
   const BW_CHECK_SVG = '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.125em"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>', BW_CLOSE_SVG = '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.125em"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
   const asset = value => {
+    // 2 Jan 2027: gift pages, one occasion at a time next to its products instead of the open text (category-guides.js). The first match wins.
+    if(value==='design2.js')return new URL(value+'?v=who-270102',base).href;
     // 2 Jan 2027: product photos in the lists grow under the mouse and between two fingers. The first match wins.
     if(value==='design2.js')return new URL(value+'?v=cardz-270102',base).href;
     // 2 Jan 2027: a district or a neighbourhood in the search brings the products labelled with it. The first match wins.
@@ -614,7 +616,7 @@
   const YS_HOUSE_SW = {on: false};
   let ysHouseSwAsked = false;
   // Chrome and Safari ignore @font-face inside shadow DOM, so the three faces are registered once on the document with absolute URLs from the element's own base.
-  // Gift landing trials showed no LCP gain. Preserve their prior resource and font order.
+  // Gift landing trials showed no LCP gain. Preserve their prior resource and font order. (Since 2 Jan 2027 they do use the light card pictures: products stand near their top now.)
   const legacyGiftPresentation = () => /^(?:\/de)?\/(?:category\/(?:berlin-gifts|berlin-christmas-gifts|berlin-geschenke)|gifts|geschenke)\/?$/.test(location.pathname);
   {
   // The gift landing used to keep the TTF fonts here (692 KB in every browser, and its loading box waited 2.3 s for them on a 4 Mbit/s phone). Since 24 Nov 2026 it uses the same font files as every other store page; its pictures keep their own branch below.
@@ -1559,7 +1561,7 @@
     for (const path of ['data/categories.json', 'data/presentation.json', 'data/native-bindings.json', 'data/external-products.json']) startEarly(startupHref(path), path === 'data/presentation.json' ? {cache: 'no-cache'} : undefined, 30000);
     if(!novemberOver)for (const path of ['data/gift-week-202611.json', 'data/black-friday-202611.json']) startEarly(asset(path), {cache: 'no-store'}, 25000);
     for (const path of ['data/price-snapshot-202611.json', 'data/catalog-snapshot.json']) if(!novemberOver||path==='data/catalog-snapshot.json')startEarly(asset(path), undefined, 25000);
-    if (!legacyGiftPresentation()) startEarly(SIZED_MEDIA_HREF, undefined, 25000);
+    startEarly(SIZED_MEDIA_HREF, undefined, 25000);   // since 2 Jan 2027 the gift pages too: they show products near the top, and one shelf card loaded a 6.3 MB original
   } catch {}
   // 25 Dec 2026: two losses cannot be made good on the same page, so the page is loaded again. 'files': a file that one of the store's modules imports was lost (the browser keeps
   // that failure until the page is left). 'bridge': Wix asks for its own page code once; when that file was lost, no answer will ever come.
@@ -1661,7 +1663,7 @@
     optionalJson('catalog',asset('data/catalog-snapshot.json')),
     (/(?:dein-berlin-2027|cart-page)/.test(location.pathname)?importStoreModule(asset('calendar-configurator.js'),6).catch(()=>null):Promise.resolve(null)),
     design2Enabled?importStoreModule(asset('design2.js'),6).catch(()=>null):Promise.resolve(null),   // only after six lost tries (about 30 s) does the store open in the previous design
-    legacyGiftPresentation()?Promise.resolve(null):optionalJson('sized',SIZED_MEDIA_HREF,undefined,applySizedMedia),
+    optionalJson('sized',SIZED_MEDIA_HREF,undefined,applySizedMedia),
     (SIGN_PAGE.test(location.pathname)?importStoreModule(new URL('sign-configurator.js?v=guides-261229',base).href,6).catch(()=>null):Promise.resolve(null))
   ])));
   // Start reads in parallel with Wix hydration. A replacement mount may recover from a rejected batch.
@@ -2463,7 +2465,7 @@
     }
     productMedia(value) {if(/^ys-zuhause-[a-z0-9-]+-en\.jpg$/.test(value||'')&&this.campaignGerman?.())value=value.replace(/-en\.jpg$/,'-de.jpg');const source=/^https:\/\//.test(value||'')?url(value):asset('assets/'+value),info=legacyGiftPresentation()?null:mediaInfo(source);return info?asset('assets/'+(info.versions.find(r=>r[0]>=750)||info.versions.at(-1))[1]):source;}
     thumbnailMedia(value) {if(legacyGiftPresentation())return this.productMedia(value);return THUMB_MEDIA[value]?asset('assets/'+THUMB_MEDIA[value]):this.productMedia(value);}
-    cardSrcset(source) {const info=legacyGiftPresentation()?null:mediaInfo(source)||cardMediaInfo(source);return info?` srcset="${info.versions.map(([w,f])=>esc(asset('assets/'+f))+' '+w+'w').join(', ')}" sizes="(max-width:740px) calc(40vw - 20px), (max-width:1100px) 28vw, 320px"`:'';}   // srcset for card pictures that design2 draws itself (Explore pictures, file cards)
+    cardSrcset(source) {const info=mediaInfo(source)||cardMediaInfo(source);return info?` srcset="${info.versions.map(([w,f])=>esc(asset('assets/'+f))+' '+w+'w').join(', ')}" sizes="(max-width:740px) calc(40vw - 20px), (max-width:1100px) 28vw, 320px"`:'';}   // srcset for card pictures that design2 draws itself (Explore pictures, file cards)
     productDisplayName(product,name=product?.name||'') {
       if(product?.group!=='apparel'||product.apparelKind==='baby-tee'||/\bunisex\b/i.test(name))return name;
       return name.replace(/\b(?:Hoodie|T[-‑][Ss]hirt)\b/i, garment=>`Unisex${this.campaignGerman()?'-':' '}${garment}`);
@@ -2475,7 +2477,7 @@
       const preview=product.group==='apparel'&&!legacyGiftPresentation()?product.apparelMedia?.colors?.[product.apparelMedia.defaultColor]?.cardPreview:null;   // 30 Nov 2026 (round 2): a T-shirt colour may carry a 3:4 card picture (presentation.json cardPreview); only card tiles read it, product pages and the cart never do
       const source=product.cardPhoto ? this.productMedia(product.cardPhoto.image) : preview?.image?this.productMedia(preview.image):this.image(product);
       if(legacyGiftPresentation()){
-      return `<a class="tile ${product.cardPhoto?'d2-picture d2-portrait':''} ${product.imageFit==='cover'?'cover':''} ${product.visualOverlay?'audio-device-card':''}" href="${esc(editionHref(product.productUrl))}"><img class="tile-photo" src="${esc(source)}" alt="${esc(alt)}" loading="lazy">${product.visualOverlay?`<img class="audio-device-overlay" src="${esc(asset('assets/'+product.visualOverlay))}" alt="Illustrative phone and headphones" loading="lazy">`:''}</a>`;
+      return `<a class="tile ${product.cardPhoto?'d2-picture d2-portrait':''} ${product.imageFit==='cover'?'cover':''} ${product.visualOverlay?'audio-device-card':''}" href="${esc(editionHref(product.productUrl))}"><img class="tile-photo" src="${esc(source)}"${this.cardSrcset(source)} alt="${esc(alt)}" decoding="async" loading="lazy">${product.visualOverlay?`<img class="audio-device-overlay" src="${esc(asset('assets/'+product.visualOverlay))}" alt="Illustrative phone and headphones" loading="lazy">`:''}</a>`;
     
       }
       return `<a class="tile ${product.cardPhoto?'d2-picture d2-portrait':product.group==='apparel'?'d2-flat'+(product.apparelKind==='baby-tee'?' d2-photo':''):''} ${product.imageFit==='cover'?'cover':''} ${product.visualOverlay?'audio-device-card':''}" href="${esc(editionHref(product.productUrl))}"><img class="tile-photo" src="${esc(source)}" alt="${esc(alt)}"${imageAttrs(source,'card',['np-birthday','np-big-day'].includes(product.id))}>${product.visualOverlay?`<img class="audio-device-overlay" src="${esc(this.thumbnailMedia(product.visualOverlay))}" alt="Illustrative phone and headphones" loading="lazy">`:''}</a>`;
