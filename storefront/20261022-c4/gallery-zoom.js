@@ -23,6 +23,9 @@ const TRIGGERS = `
 .gz-anchor{position:relative}
 .gz-ready{cursor:zoom-in}
 .gallery-stage>img.gz-hover,.bw-ys-photo-view>img.gz-hover{transition:transform .08s linear}
+.tile>img.tile-photo.gz-hover{transition:transform .14s ease-out}
+.tile:not(.audio-device-card){touch-action:var(--gz-touch,pan-x pan-y)}
+@media(prefers-reduced-motion:reduce){.tile>img.tile-photo.gz-hover{transition:none}}
 button.gz-open,.gz-dialog button{box-sizing:border-box;display:grid;place-items:center;min-width:44px;width:44px;height:44px;min-height:44px;padding:0;margin:0;border:1px solid #123d1840;border-radius:50%;background:#fafaf5f5;color:#123d18;cursor:pointer;font:16px/1 'Space Grotesk',sans-serif;touch-action:manipulation}
 button.gz-open{position:absolute;right:9px;top:9px;z-index:4;box-shadow:0 1px 5px #123d181a}
 .s3-pics figure>div>svg{pointer-events:none}
@@ -187,6 +190,144 @@ function clearHover(img) {
   img.style.transform = ''; img.style.transformOrigin = ''; img.classList.remove('gz-hover');
 }
 
+// Product cards in the lists (2 Jan 2027, Yusuf: "burada da bence mouse over zoom yapsin").
+// Mouse: the photo grows 2x under the pointer, as on the product page. A click still opens the product.
+// Touch: two fingers lift the photo off its card, it follows them and goes back when they let go.
+// One finger scrolls and a tap opens the product as before. A page the visitor has enlarged keeps its own pinch.
+const tileOf = e => e.target.closest?.('.surface .tile:not(.audio-device-card)');
+const photoOf = tile => { const img = tile?.querySelector(':scope>img.tile-photo'); return img?.naturalWidth ? img : null; };
+// Ask for the larger version of the same picture. The card keeps its photo until that one can be painted.
+function larger(img, width) {
+  const big = new Image();
+  big.sizes = Math.ceil(width) + 'px'; big.srcset = img.srcset;
+  return big.decode().then(() => big);
+}
+let card = null, rest = null;   // one mouse per page: the enlarged card, and the one the pointer has just reached
+function leaveCard() {
+  clearTimeout(rest?.timer); rest = null;
+  if (!card) return;
+  card.img.style.transform = ''; card.img.classList.remove('gz-hover');   // the origin stays, so the way back does not jump
+  card = null;
+}
+function aim({tile, img}, [x, y]) {
+  const r = tile.getBoundingClientRect();
+  const at = (p, start, size) => clamp((p - start) / size, 0, 1) * 100 + '%';
+  img.style.transformOrigin = at(x, r.left + tile.clientLeft + img.offsetLeft, img.offsetWidth) + ' ' + at(y, r.top + tile.clientTop + img.offsetTop, img.offsetHeight);
+  img.style.transform = 'scale(2)';
+}
+// A list that scrolls, or a window that closes, under a resting mouse also reports a move.
+// Only a mouse that has really moved enlarges a card, so its place is read for the whole page.
+let pointer = [], resting = false;
+function readMouse(e) {
+  if (e.pointerType !== 'mouse') return;
+  resting = e.clientX === pointer[0] && e.clientY === pointer[1];
+  pointer = [e.clientX, e.clientY];
+}
+function cardHover(e) {
+  if (e.pointerType !== 'mouse' || !fine()) return;
+  const tile = tileOf(e);
+  if (card && card.tile === tile && card.img.isConnected) return aim(card, pointer);
+  if (!tile) return leaveCard();
+  if (resting || rest?.tile === tile) return;
+  leaveCard();
+  rest = {tile, timer:setTimeout(() => {
+    const img = photoOf(tile);
+    rest = null;
+    if (!img?.isConnected) return;
+    card = {tile, img};
+    img.classList.add('gz-hover');
+    aim(card, pointer);
+    if (img.srcset && !img.gzLarge) {
+      img.gzLarge = true;
+      larger(img, img.offsetWidth * 2).then(big => { img.sizes = big.sizes; }, () => { img.gzLarge = false; });
+    }
+  }, 90)};
+}
+
+// Touch events and not pointer events: Safari takes two fingers for a scroll and cancels the pointers, but goes on
+// reporting the touches. All listeners are passive, so a scroll that starts on a photo never waits for this file.
+let lifted = null, landing = null;
+const TOUCH = ['touchmove', 'touchend', 'touchcancel'];
+const pairOf = ([a, b]) => ({d:Math.max(1, Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY)), mid:[(a.clientX + b.clientX) / 2, (a.clientY + b.clientY) / 2]});
+function fingerDown(e) {
+  putBack();
+  if (e.touches.length !== 2 || (window.visualViewport?.scale || 1) > 1.01) return;
+  const targets = [...e.touches].map(t => t.target);
+  const img = targets.map(target => photoOf(tileOf({target}))).find(Boolean);
+  if (!img) return;
+  lift(img);
+  lifted.pair = pairOf(e.touches);
+  // A touch stays with the element it began on, even when the list is drawn again under the fingers.
+  lifted.targets = new Set(targets);
+  for (const el of lifted.targets) for (const type of TOUCH) el.addEventListener(type, fingerMove, {passive:true});
+}
+function fingerMove(e) {
+  if (!lifted) return;
+  if (e.type !== 'touchmove' || e.touches.length !== 2) return putBack();
+  const before = lifted.pair, now = lifted.pair = pairOf(e.touches);
+  lifted.draw(lifted.view = magnify(lifted.view, now.d / before.d, now.mid, before.mid));
+}
+function lift(img) {
+  landing?.();
+  const r = img.getBoundingClientRect(), look = getComputedStyle(img);
+  const layer = document.createElement('div'), shade = document.createElement('div'), photo = new Image();
+  layer.dataset.gzLift = ''; layer.setAttribute('aria-hidden', 'true');
+  layer.style.cssText = 'position:fixed;inset:0;z-index:2147483000;overflow:hidden;pointer-events:none;margin:0;padding:0';
+  shade.style.cssText = 'position:absolute;inset:0;background:#123d18;opacity:0';
+  photo.src = srcOf(img); photo.alt = '';
+  photo.style.cssText = `position:absolute;left:0;top:0;width:${r.width}px;height:${r.height}px;max-width:none;max-height:none;margin:0;transform-origin:0 0;will-change:transform;object-fit:${look.objectFit};object-position:${look.objectPosition};background:${getComputedStyle(img.parentElement).backgroundColor}`;
+  layer.append(shade, photo);
+  const draw = ({x, y, z}) => {
+    photo.style.transform = `translate(${x}px,${y}px) scale(${z})`;
+    shade.style.opacity = clamp((z - 1) / 2, 0, .5);
+  };
+  lifted = {img, layer, view:{x:r.left, y:r.top, z:1}, draw};
+  draw(lifted.view);
+  document.body.append(layer);
+  img.style.visibility = 'hidden';
+  if (img.srcset) larger(img, r.width * 5).then(big => { if (layer.isConnected) photo.src = big.currentSrc; }, () => {});
+}
+function putBack(atOnce) {
+  if (!lifted) return;
+  const {img, layer, draw, targets, view} = lifted;
+  lifted = null;
+  for (const el of targets) for (const type of TOUCH) el.removeEventListener(type, fingerMove);
+  const done = landing = () => { landing = null; img.style.visibility = ''; layer.remove(); };
+  const start = performance.now();
+  // The page can still be moving from the two fingers, so each step aims at the place the card has now.
+  const step = () => {
+    if (landing !== done) return;
+    const left = (1 - clamp((performance.now() - start) / 220, 0, 1)) ** 3, r = img.getBoundingClientRect();
+    if (!left || !r.width) return done();
+    draw({x:r.left + (view.x - r.left) * left, y:r.top + (view.y - r.top) * left, z:1 + (view.z - 1) * left});
+    requestAnimationFrame(step);
+  };
+  if (atOnce === true || matchMedia('(prefers-reduced-motion:reduce)').matches) done(); else requestAnimationFrame(step);
+  // The end of a pinch is never a tap on the card.
+  const still = e => { e.preventDefault(); e.stopPropagation(); };
+  window.addEventListener('click', still, true);
+  setTimeout(() => window.removeEventListener('click', still, true), 300);
+}
+const cardRoots = new WeakSet();
+function bindCards(root) {
+  if (cardRoots.has(root)) return;
+  cardRoots.add(root);
+  root.addEventListener('pointermove', cardHover, {passive:true});
+  root.addEventListener('pointerout', e => { if (e.pointerType === 'mouse' && !e.relatedTarget?.closest?.('.tile')) leaveCard(); });
+  root.addEventListener('wheel', leaveCard, {passive:true});
+  root.addEventListener('touchstart', fingerDown, {passive:true});
+}
+function watchPage() {
+  if (!globalThis.window) return;   // unit tests
+  window.addEventListener('pointermove', readMouse, {capture:true, passive:true});
+  window.addEventListener('pagehide', () => { leaveCard(); putBack(true); landing?.(); });
+  const view = window.visualViewport;
+  view?.addEventListener('resize', () => {
+    const page = document.documentElement.style;
+    if (view.scale > 1.01) page.setProperty('--gz-touch', 'auto'); else page.removeProperty('--gz-touch');
+  });
+}
+
 // Use the existing button for components that have one. Its original handler stays available
 // if the image has not loaded or a native top-layer dialog is unavailable.
 function bind(app, box, get, existing, direct = true) {
@@ -224,6 +365,7 @@ export function installGalleryZoom(Store) {
   const P = Store.prototype;
   if (P.gzInstalled) return;
   P.gzInstalled = true;
+  watchPage();
   const render = P.render;
   P.render = function () {
     const result = render.apply(this, arguments);
@@ -239,6 +381,7 @@ export function installGalleryZoom(Store) {
     const surface = root.querySelector('.surface');
     if (!surface) return;
     guardEditorPhotos(this, root);
+    bindCards(root);
     this.gzMount(surface);
     pendingPosters.get(this)?.refresh();
   };
